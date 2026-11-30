@@ -66,38 +66,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: downloads-nfs-pv
-spec:
-  capacity:
-    storage: 500Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  mountOptions:
-    - nfsvers=4.2
-    - noatime
-  nfs:
-    server: REPLACED_BY_KUSTOMIZE
-    path: /Storage/Media/Downloads
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: downloads-pvc
-  namespace: media
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: ""
-  volumeName: downloads-nfs-pv
-  resources:
-    requests:
-      storage: 500Gi
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
   name: personal-nfs-pv
 spec:
   capacity:
@@ -127,43 +95,9 @@ spec:
     requests:
       storage: 256Gi
 ---
-# Superseded by downloads-pool-nfs-pv and mounted by nothing; pending retirement
-# per docs/ssd-download-pool.md.
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: downloads-ssd-nfs-pv
-spec:
-  capacity:
-    storage: 231Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  mountOptions:
-    - nfsvers=4.2
-    - noatime
-  nfs:
-    server: REPLACED_BY_KUSTOMIZE
-    path: /ssdstage/downloads
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: downloads-ssd-pvc
-  namespace: media
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: ""
-  volumeName: downloads-ssd-nfs-pv
-  resources:
-    requests:
-      storage: 231Gi
----
-# A mergerfs union on carbon: NVMe, HDD overflow, and the draining legacy
-# directory. Separate from /Storage/Media because both writable branches are
-# sync=disabled, confining that to re-downloadable torrent data.
+# A mergerfs union on carbon: NVMe first, HDD overflow. Separate from
+# /Storage/Media because both branches are sync=disabled, confining that to
+# re-downloadable torrent data.
 apiVersion: v1
 kind: PersistentVolume
 metadata:

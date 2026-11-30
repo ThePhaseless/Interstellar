@@ -23,22 +23,12 @@ replacements:
           - spec.nfs.server
       - select:
           kind: PersistentVolume
-          name: downloads-nfs-pv
-        fieldPaths:
-          - spec.nfs.server
-      - select:
-          kind: PersistentVolume
           name: personal-nfs-pv
         fieldPaths:
           - spec.nfs.server
       - select:
           kind: PersistentVolume
           name: photos-nfs-pv
-        fieldPaths:
-          - spec.nfs.server
-      - select:
-          kind: PersistentVolume
-          name: downloads-ssd-nfs-pv
         fieldPaths:
           - spec.nfs.server
       - select:

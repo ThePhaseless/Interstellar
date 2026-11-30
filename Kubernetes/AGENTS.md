@@ -220,7 +220,7 @@ NFS PVs are defined in `Kubernetes/apps/common/media-pv.yaml`. Mount options: `n
 
 The NFS server IP uses placeholder `REPLACED_BY_KUSTOMIZE` — the root `Kubernetes/kustomization.yaml` performs the replacement. Never hardcode the NFS IP.
 
-Reference existing PVCs (`media-pvc`, `downloads-pvc`, `personal-pvc`) in deployments — don't create new NFS PVs unless adding a new share.
+Reference existing PVCs (`media-pvc`, `downloads-pool-pvc`, `personal-pvc`) in deployments — don't create new NFS PVs unless adding a new share.
 
 ## Volumes pattern
 

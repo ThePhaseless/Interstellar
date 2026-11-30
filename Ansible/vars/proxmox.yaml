@@ -37,10 +37,12 @@ nfs_exports:
   - path: /Storage # HDD — large media library
   - path: /SSDStorage # SSD — active/personal files
   # Its own pool, not a directory under /SSDStorage: that one shares a dataset
-  # with the Proxmox root, which has no quota. Export the pool root and let the
-  # PV mount the subdirectory, mirroring /Storage — a path in both this list and
-  # media_managed_paths flaps between mode 0755 and 2775 on every run.
-  - path: /ssdstage # NVMe — qBittorrent download staging
+  # with the Proxmox root, which has no quota. No PV mounts this export since the
+  # SSD-only download PVC was retired; the union reaches the pool through
+  # /srv/downloads. It stays until someone decides to retire it, because that
+  # also means deleting its /etc/exports line on carbon by hand. A path in both
+  # this list and media_managed_paths flaps between mode 0755 and 2775 on every run.
+  - path: /SSDStage # NVMe — download pool root
   # fsid is mandatory for a FUSE mount: nfsd cannot derive a stable one, and
   # without it clients get ESTALE on every reconnect.
   - path: /srv/downloads
@@ -60,8 +62,6 @@ media_runtime_gid: 1000
 media_managed_paths:
   - /Storage/Media/TVShows
   - /Storage/Media/Movies
-  - /Storage/Media/Downloads
-  - /ssdstage/downloads
 
 # Pagewire's printer (Samsung SCX-4300 Series), passed through raw to this VM
 # (talos-2). The ID must match the --device arg in

@@ -63,6 +63,28 @@ Allocation to the NVMe was by *projected final* size, not current size: these
 files are sparse, so packing by today's footprint would fill the pool as they
 grow and trigger a `moveonenospc` copy per torrent.
 
+## Renamed, legacy branch retired (2026-11-30)
+
+The legacy `NC` branch `/Storage/Media/Downloads` had drained to empty, so it
+was removed from the union and the directory deleted. The datasets were renamed
+at the same time:
+
+- `Storage/dl` became `Storage/Downloads`.
+- The pool `ssdstage` was re-imported as `SSDStage`, and `ssdstage/dl` was
+  renamed `SSDStage/Downloads`.
+
+The union is now `/SSDStage/Downloads=RW,75G:/Storage/Downloads=RW` on
+`/srv/downloads`, with its options unchanged. Retired with it:
+`downloads-pvc`/`downloads-nfs-pv`, `downloads-ssd-pvc`/`downloads-ssd-nfs-pv`,
+the `/ssdstage/downloads` directory and its export line. The pool root is still
+exported, as `/SSDStage`, but nothing mounts it. It was kept because removing
+it takes a hand edit of `/etc/exports` on carbon, which Ansible never deletes
+lines from. Container paths did not change:
+the apps still see the union at `/downloads`.
+
+The sections above and below keep the names that were in use when they were
+written.
+
 ## Steps
 
 ### 1. The two download datasets
@@ -142,10 +164,12 @@ it, and set seeding limits so finished torrents are removed and the NVMe recycle
 this work, and retire `/ssdstage/downloads` and `downloads-ssd-pvc`, which this
 design supersedes.
 
+Done 2026-11-30: `/ssdstage/downloads` and `downloads-ssd-pvc` retired.
+
 ## Verify
 
 1. `findmnt /srv/downloads` shows `fuse.mergerfs`; `df` reports the combined size.
-2. From the qBittorrent pod, a new file appears under `/ssdstage/dl` on carbon.
+2. From the qBittorrent pod, a new file appears under `/SSDStage/Downloads` on carbon.
 3. Existing torrents still seed — their files resolve through the HDD branch.
 4. Fill the NVMe past `minfreespace` and confirm the next torrent lands on the
    HDD branch instead of erroring.
@@ -180,10 +204,9 @@ design supersedes.
 
 ## Rollback
 
-Point the three deployments back at `downloads-pvc`, unmount mergerfs, then
-destroy `ssdstage/dl` and `Storage/dl` once anything on them has finished seeding.
-The pre-existing torrent data is untouched throughout — it never leaves
-`/Storage/Media/Downloads`, which is why this is cheap to reverse.
+This path closed on 2026-11-30: `downloads-pvc` and the legacy
+`/Storage/Media/Downloads` branch no longer exist. Going back to a plain HDD
+directory now means a new PV and moving the data off the union.
 
 ## Deliberately not doing
 

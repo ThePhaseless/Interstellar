@@ -59,6 +59,8 @@
       changed_when: false
       loop: "{{ media_managed_paths }}"
 
+    # lineinfile only adds or rewrites lines: a path dropped from nfs_exports
+    # stays in /etc/exports until removed by hand.
     - name: Configure NFS exports
       ansible.builtin.lineinfile:
         path: /etc/exports
@@ -338,7 +340,7 @@
     - name: Send ZFS events to Discord
       ansible.builtin.lineinfile:
         path: /etc/zfs/zed.d/zed.rc
-        regexp: '^#?ZED_SLACK_WEBHOOK_URL='
+        regexp: "^#?ZED_SLACK_WEBHOOK_URL="
         line: 'ZED_SLACK_WEBHOOK_URL="$(cat /etc/discord-webhook-url)/slack"'
       notify: Restart ZED
       tags:
@@ -470,7 +472,7 @@
     # on this pool starts with the all-zero-block check disabled.
     - name: Enable zero-block elision on the NVMe pool root
       ansible.builtin.command:
-        cmd: zfs set compression=zle ssdstage
+        cmd: zfs set compression=zle SSDStage
       changed_when: false
       tags:
         - storage
@@ -485,8 +487,8 @@
       changed_when: dl_dataset.rc == 0
       failed_when: dl_dataset.rc != 0 and 'dataset already exists' not in dl_dataset.stderr
       loop:
-        - ssdstage/dl
-        - Storage/dl
+        - SSDStage/Downloads
+        - Storage/Downloads
       tags:
         - storage
 
@@ -499,8 +501,8 @@
         cmd: zfs set sync=disabled compression=zle {{ item }}
       changed_when: false
       loop:
-        - ssdstage/dl
-        - Storage/dl
+        - SSDStage/Downloads
+        - Storage/Downloads
       tags:
         - storage
 
@@ -509,7 +511,7 @@
     # errors individual torrents, which is visible and recoverable.
     - name: Cap the HDD download dataset so it cannot fill the pool
       ansible.builtin.command:
-        cmd: zfs set quota={{ downloads_hdd_quota }} Storage/dl
+        cmd: zfs set quota={{ downloads_hdd_quota }} Storage/Downloads
       changed_when: false
       tags:
         - storage
@@ -520,12 +522,11 @@
       tags:
         - storage
 
-    # NC keeps the legacy branch writable for torrents already seeding there
-    # while excluding it from new files.
+    # Branch order is the create order: NVMe first, HDD as overflow.
     - name: Mount the download pool union
       ansible.posix.mount:
         path: /srv/downloads
-        src: /ssdstage/dl=RW,{{ downloads_ssd_minfreespace }}:/Storage/dl=RW:/Storage/Media/Downloads=NC
+        src: /SSDStage/Downloads=RW,{{ downloads_ssd_minfreespace }}:/Storage/Downloads=RW
         fstype: fuse.mergerfs
         opts: "{{ downloads_pool_mount_opts | join(',') }}"
         state: mounted
