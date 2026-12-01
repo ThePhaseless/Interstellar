@@ -19,8 +19,12 @@ spec:
     metadata:
       labels:
         app: pelican-panel
+      annotations:
+        kubectl.kubernetes.io/default-container: panel # kubectl exec/logs without -c target the panel
     spec:
       enableServiceLinks: false
+      serviceAccountName: pelican-panel
+      automountServiceAccountToken: false # only pelican-sync mounts a token (kube-api-token below)
       # games.nerine.dev: gateway calls must reach Traefik from the pod IP to match the bypass route;
       # auth: OIDC token exchange without the router hairpin
       hostAliases:
@@ -88,9 +92,10 @@ spec:
               value: Google
             - name: OAUTH_AUTHENTIK_SHOULD_CREATE_MISSING_USERS
               value: "true"
-            # safe only while Authentik emails come from Google; see the email_verified mapping in authentik.tf
+            # Off: linking by email would hand an Authentik identity, and with it pelican-sync's
+            # Root Admin grant, to whichever account holds that email. Accounts come only from SSO.
             - name: OAUTH_AUTHENTIK_SHOULD_LINK_MISSING_USERS
-              value: "true"
+              value: "false"
           volumeMounts:
             - name: data
               mountPath: /pelican-data
@@ -121,7 +126,109 @@ spec:
             limits:
               cpu: 2000m
               memory: 2Gi
+        # Creates the gateway node, copies the node token into pelican-gateway-token and syncs
+        # Root Admin from Authentik's admins group (scripts/pelican-sync.php, one pass per cycle).
+        # Never exits and has no readiness probe: either would take the panel out of its Service.
+        # Overriding command skips the image's /entrypoint.sh, so migrations run only in the panel;
+        # the /up gate waits for them. A failure is logged once per exit code, then "pass recovered".
+        - name: pelican-sync
+          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:219045a24c160c711a18dfa964934b1c22aa3405d106826fdc0b3598863d45a8
+          command:
+            - /bin/ash
+            - -c
+            - |
+              trap 'exit 0' TERM INT
+              touch /tmp/heartbeat
+              last=0
+              while :; do
+                if curl -sf -o /dev/null http://127.0.0.1/up; then
+                  rc=0
+                  timeout 300 php /sync/pelican-sync.php || rc=$?
+                  if [ "$rc" != "$last" ]; then
+                    if [ "$rc" = 0 ]; then echo "pelican-sync: pass recovered"; else echo "pelican-sync: pass failed (exit $rc)"; fi
+                    last=$rc
+                  fi
+                fi
+                touch /tmp/heartbeat
+                sleep "$SYNC_INTERVAL" & wait $!
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          env:
+            - name: SYNC_INTERVAL
+              value: "60"
+            - name: APP_KEY # decrypts the node token
+              valueFrom:
+                secretKeyRef:
+                  name: pelican-panel-secrets
+                  key: APP_KEY
+            # Keep in step with the panel container: same app and database.
+            - name: APP_URL
+              value: https://games.nerine.dev
+            - name: APP_ENV
+              value: production
+            - name: APP_DEBUG
+              value: "false"
+            - name: APP_INSTALLED
+              value: "true"
+            - name: DB_CONNECTION
+              value: sqlite
+            - name: CACHE_STORE
+              value: file
+            - name: QUEUE_CONNECTION
+              value: database
+            - name: LOG_CHANNEL
+              value: stderr
+            - name: XDG_DATA_HOME
+              value: /pelican-data
+          volumeMounts:
+            - name: data
+              mountPath: /pelican-data
+            - name: sync-script
+              mountPath: /sync
+              readOnly: true
+            - name: kube-api-token
+              mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              readOnly: true
+            - name: authentik-token
+              mountPath: /var/run/secrets/authentik
+              readOnly: true
+          livenessProbe: # the loop touches the heartbeat every cycle; a pass is capped at 300s
+            exec:
+              command:
+                [/bin/ash, -c, 'test -n "$(find /tmp/heartbeat -mmin -10)"']
+            periodSeconds: 60
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi # php memory_limit is 256M
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: pelican-data
+        - name: sync-script
+          configMap:
+            name: pelican-sync-script
+        - name: kube-api-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3600
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+        - name: authentik-token
+          secret:
+            secretName: pelican-sync-authentik
+            optional: true # exists only after Terraform Apps CI; the script re-reads it every pass

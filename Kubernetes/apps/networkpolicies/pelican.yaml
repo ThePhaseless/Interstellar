@@ -32,6 +32,7 @@ spec:
 # so Traefik is selected as pods on container port 8443 (the .11:443 hostAliases
 # target), not as 192.168.1.11.
 # Panel pod only: the gateway and operator need the API server (ingress-only by design).
+# The panel's API server rule lives in the CiliumNetworkPolicy below.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -71,3 +72,24 @@ spec:
               - 192.168.0.0/16
               - 100.64.0.0/10
               - 169.254.0.0/16
+---
+# pelican-sync (sidecar in the panel pod) patches one Secret through the API server.
+# Cilium translates kubernetes.default.svc to the apiserver endpoints before policy, so
+# the rule names the kube-apiserver entity on 6443. RBAC (apps/pelican-panel/rbac.yaml)
+# limits the call to that Secret, and only the sidecar mounts a token.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: panel-egress-apiserver
+  namespace: pelican
+spec:
+  endpointSelector:
+    matchLabels:
+      app: pelican-panel
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
