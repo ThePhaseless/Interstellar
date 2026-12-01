@@ -5,3 +5,11 @@ metadata:
 spec:
   interfaces: ["^ens18$"] # never tailscale0
   loadBalancerIPs: true
+  # The L2 announcer does not skip Services of a foreign loadBalancerClass: it
+  # announced adguard-tailscale's tailnet IP (100.104.76.10) on ens18. Services
+  # that must stay off the LAN carry this label.
+  serviceSelector:
+    matchExpressions:
+      - key: lb.interstellar/l2-announce
+        operator: NotIn
+        values: ["false"]

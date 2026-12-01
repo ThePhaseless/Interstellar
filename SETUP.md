@@ -120,9 +120,9 @@ kubectl -n kube-system rollout status ds/cilium --timeout=5m
 cd Kubernetes
 
 # Phase 1 — Foundation
-../scripts/apply-kubernetes.sh bootstrap/metallb
-kubectl -n metallb-system wait --for=condition=ready pod -l app.kubernetes.io/component=controller --timeout=120s
-../scripts/apply-kubernetes.sh bootstrap/metallb
+kubectl -n kube-system rollout status deploy/cilium-operator --timeout=5m # the operator registers the LB-IPAM CRDs
+kubectl wait --for=condition=established crd/ciliumloadbalancerippools.cilium.io crd/ciliuml2announcementpolicies.cilium.io --timeout=120s
+../scripts/apply-kubernetes.sh bootstrap/cilium-lb
 ../scripts/apply-kubernetes.sh bootstrap/reloader
 
 # Phase 2 — Storage & Secrets

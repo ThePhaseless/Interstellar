@@ -44,18 +44,18 @@ flowchart TB
 
 ## 🛠️ Technology Stack
 
-| Layer             | Technology                                                              |
-| ----------------- | ----------------------------------------------------------------------- |
-| **OS**            | TalosOS (immutable Linux)                                               |
-| **Orchestration** | Kubernetes                                                              |
-| **GitOps**        | ArgoCD (app-of-apps pattern)                                            |
-| **Networking**    | Cilium CNI (kube-proxy replacement, DSR, Hubble), MetalLB L2, Tailscale |
-| **Ingress**       | Traefik v3.7 with CrowdSec bouncer plugin                               |
-| **Storage**       | LongHorn CSI (app data) + NFS to ZFS (media)                            |
-| **Secrets**       | Bitwarden Secrets Manager + External Secrets Operator                   |
-| **Security**      | CrowdSec WAF (Traefik plugin)                                           |
-| **Observability** | Grafana, Loki, Mimir, Promtail, Alloy                                   |
-| **IaC**           | Terraform, Ansible, GitHub Actions                                      |
+| Layer             | Technology                                                                              |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| **OS**            | TalosOS (immutable Linux)                                                               |
+| **Orchestration** | Kubernetes                                                                              |
+| **GitOps**        | ArgoCD (app-of-apps pattern)                                                            |
+| **Networking**    | Cilium CNI (kube-proxy replacement, DSR, LB-IPAM + L2 announcements, Hubble), Tailscale |
+| **Ingress**       | Traefik v3.7 with CrowdSec bouncer plugin                                               |
+| **Storage**       | LongHorn CSI (app data) + NFS to ZFS (media)                                            |
+| **Secrets**       | Bitwarden Secrets Manager + External Secrets Operator                                   |
+| **Security**      | CrowdSec WAF (Traefik plugin)                                                           |
+| **Observability** | Grafana, Loki, Mimir, Promtail, Alloy                                                   |
+| **IaC**           | Terraform, Ansible, GitHub Actions                                                      |
 
 ## 🖥️ Hardware
 
@@ -117,17 +117,17 @@ flowchart TB
 
 ### Infrastructure
 
-| Component          | Description                    |
-| ------------------ | ------------------------------ |
-| ArgoCD             | GitOps continuous deployment   |
-| Traefik            | Ingress controller             |
-| CrowdSec           | WAF + threat detection         |
-| MetalLB            | Load balancer (L2 mode)        |
-| LongHorn           | Distributed block storage      |
-| External Secrets   | Bitwarden integration          |
-| Tailscale Operator | Tailnet DNS + cluster access   |
-| Reloader           | Auto-reload on config changes  |
-| USB Device Plugin  | Exposes USB devices to pods    |
+| Component          | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| ArgoCD             | GitOps continuous deployment                        |
+| Traefik            | Ingress controller                                  |
+| CrowdSec           | WAF + threat detection                              |
+| Cilium             | CNI, service load balancing, LAN IPs (LB-IPAM + L2) |
+| LongHorn           | Distributed block storage                           |
+| External Secrets   | Bitwarden integration                               |
+| Tailscale Operator | Tailnet DNS + cluster access                        |
+| Reloader           | Auto-reload on config changes                       |
+| USB Device Plugin  | Exposes USB devices to pods                         |
 
 ## 📂 Repository Structure
 
@@ -145,7 +145,8 @@ Interstellar/
 ├── Kubernetes/
 │   ├── bootstrap/           # Core infrastructure
 │   │   ├── argocd/
-│   │   ├── metallb/
+│   │   ├── cilium/
+│   │   ├── cilium-lb/
 │   │   ├── longhorn/
 │   │   ├── traefik/
 │   │   ├── crowdsec/

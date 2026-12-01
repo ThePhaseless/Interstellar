@@ -26,7 +26,9 @@ defaultClass:
       # Cluster: pods run on any node; Cilium DSR keeps the player's real IP.
       externalTrafficPolicy: Cluster
       loadBalancer:
-        provider: metallb # loadBalancerIPs + allow-shared-ip "pelican-<ip>" on each game Service
+        # Cilium LB-IPAM keys; the operator pins each game Service to its allocation IP and shares it under `pelican-<ip>`.
+        ipAnnotation: lbipam.cilium.io/ips
+        sharingAnnotation: lbipam.cilium.io/sharing-key
     network:
       inClusterEgress:
         gameServers: false # game pods reach no other pod; blockedEgressCIDRs stays default
