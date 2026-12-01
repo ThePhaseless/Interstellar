@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pelican-backup
+  namespace: pelican
+  labels:
+    backup: borg
+spec:
+  # After home-backup (04:30); jobs share one borg repo lock.
+  schedule: "45 4 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          # Preferred, not required: co-locate with the panel's RWO volume when it runs, schedule freely when it does not.
+          affinity:
+            podAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  podAffinityTerm:
+                    labelSelector:
+                      matchLabels:
+                        app: pelican-panel
+                    topologyKey: kubernetes.io/hostname
+          containers:
+            - name: borgbackup
+              image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+              env:
+                - name: BORG_BACKUP_TARGETS
+                  value: |
+                    pelican:/data
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                  readOnly: true
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: pelican-data

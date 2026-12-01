@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# No labels transformer: the backup pod must not match the panel Service or policies.
+namespace: pelican
+
+resources:
+  - externalsecret.yaml
+  - cronjob.yaml
+
+patches:
+  - path: backup-common.yaml
+    target:
+      kind: CronJob
+      labelSelector: backup=borg
+
+configMapGenerator:
+  - name: pelican-backup-script
+    files:
+      - scripts/borg-backup.sh
+    options:
+      disableNameSuffixHash: true

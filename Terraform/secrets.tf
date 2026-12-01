@@ -213,3 +213,41 @@ resource "bitwarden-secrets_secret" "google_oauth_client_secret" {
     ignore_changes = [value]
   }
 }
+
+# 32 ASCII chars -> "base64:" + base64 of them is a valid Laravel APP_KEY (AES-256).
+resource "random_password" "pelican_app_key" {
+  length  = 32
+  special = false
+}
+
+resource "bitwarden-secrets_secret" "pelican_app_key" {
+  key        = "pelican-app-key"
+  value      = "base64:${base64encode(random_password.pelican_app_key.result)}"
+  project_id = local.bitwarden_generated_project_id
+  note       = "Pelican Panel Laravel APP_KEY. Do NOT change after first install: it encrypts stored data. Managed by Terraform."
+}
+
+# The node token exists only once the panel runs and the node is created in its UI,
+# so these start as placeholders; a postcondition would fail every main-branch CI apply until then.
+# Reaching Admin -> Nodes needs a root admin first; see the first-admin bootstrap in Kubernetes/AGENTS.md.
+resource "bitwarden-secrets_secret" "pelican_node_token_id" {
+  key        = "pelican-node-token-id"
+  value      = "fill-me-manually"
+  project_id = local.bitwarden_project_id
+  note       = "Pelican Wings node token_id. Paste from Panel -> Admin -> Nodes -> pelican-k8s -> Configuration. Managed by Terraform."
+
+  lifecycle {
+    ignore_changes = [value]
+  }
+}
+
+resource "bitwarden-secrets_secret" "pelican_node_token" {
+  key        = "pelican-node-token"
+  value      = "fill-me-manually"
+  project_id = local.bitwarden_project_id
+  note       = "Pelican Wings node token. Paste from Panel -> Admin -> Nodes -> pelican-k8s -> Configuration. Managed by Terraform."
+
+  lifecycle {
+    ignore_changes = [value]
+  }
+}

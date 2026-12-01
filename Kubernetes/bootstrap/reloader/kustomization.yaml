@@ -21,4 +21,5 @@ helmCharts:
         ignoreCronJobs: true
         # tailscale: each proxy mounts the state Secret it rewrites on start (restart loop).
         # kube-system: Talos owns those workloads; CoreDNS hot-reloads its Corefile.
-        ignoreNamespaces: kube-system,tailscale
+        # pelican-servers: the pelican-k8s operator owns those StatefulSets and their mounted ConfigMap/Secrets.
+        ignoreNamespaces: kube-system,tailscale,pelican-servers

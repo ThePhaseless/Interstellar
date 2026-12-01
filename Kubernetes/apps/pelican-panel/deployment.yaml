@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pelican-panel
+  namespace: pelican
+  annotations:
+    ignore-check.kube-linter.io/unsafe-sysctls: "ip_unprivileged_port_start is a Kubernetes safe sysctl; Caddy binds :80 as uid 82"
+  labels:
+    app: pelican-panel
+spec:
+  replicas: 1
+  # SQLite on an RWO volume: never run two pods at once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: pelican-panel
+  template:
+    metadata:
+      labels:
+        app: pelican-panel
+    spec:
+      enableServiceLinks: false
+      # games.nerine.dev: gateway calls must reach Traefik from the pod IP to match the bypass route;
+      # auth: OIDC token exchange without the router hairpin
+      hostAliases:
+        - ip: 192.168.1.11
+          hostnames:
+            - auth.nerine.dev
+            - games.nerine.dev
+      securityContext:
+        runAsUser: 82
+        runAsGroup: 82
+        fsGroup: 82
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
+      containers:
+        - name: panel
+          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:219045a24c160c711a18dfa964934b1c22aa3405d106826fdc0b3598863d45a8
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: http
+              containerPort: 80
+          envFrom:
+            - secretRef:
+                name: pelican-panel-secrets
+          env:
+            - name: APP_URL
+              value: https://games.nerine.dev
+            - name: APP_ENV
+              value: production
+            - name: APP_DEBUG
+              value: "false"
+            - name: APP_INSTALLED
+              value: "true"
+            - name: BEHIND_PROXY
+              value: "true"
+            # pod CIDR (Traefik pods); must match the ClientIP in ingress.yaml; Caddy rejects *
+            - name: TRUSTED_PROXIES
+              value: 10.244.0.0/16
+            - name: DB_CONNECTION
+              value: sqlite
+            - name: CACHE_STORE
+              value: file
+            - name: SESSION_DRIVER
+              value: database
+            - name: QUEUE_CONNECTION
+              value: database
+            - name: LOG_CHANNEL
+              value: stderr
+            - name: XDG_DATA_HOME
+              value: /pelican-data
+            - name: AUTH_DISABLE_PASSWORD_LOGIN
+              value: "true"
+            - name: OAUTH_AUTHENTIK_ENABLED
+              value: "true"
+            - name: OAUTH_AUTHENTIK_BASE_URL
+              value: https://auth.nerine.dev
+            - name: OAUTH_AUTHENTIK_DISPLAY_NAME
+              value: Google
+            - name: OAUTH_AUTHENTIK_SHOULD_CREATE_MISSING_USERS
+              value: "true"
+            # safe only while Authentik emails come from Google; see the email_verified mapping in authentik.tf
+            - name: OAUTH_AUTHENTIK_SHOULD_LINK_MISSING_USERS
+              value: "true"
+          volumeMounts:
+            - name: data
+              mountPath: /pelican-data
+          startupProbe:
+            httpGet:
+              path: /up
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: 2000m
+              memory: 2Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pelican-data

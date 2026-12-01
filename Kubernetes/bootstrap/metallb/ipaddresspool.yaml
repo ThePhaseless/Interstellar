@@ -5,4 +5,16 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 192.168.1.11-192.168.1.20
+    - 192.168.1.11-192.168.1.12
+    - 192.168.1.14-192.168.1.20
+---
+# pelican-k8s game Services request .13 explicitly; never auto-assigned
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: games-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.1.13/32
+  autoAssign: false
