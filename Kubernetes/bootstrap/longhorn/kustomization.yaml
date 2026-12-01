@@ -18,7 +18,11 @@ helmCharts:
     valuesInline:
       defaultSettings:
         defaultDataPath: /var/mnt/longhorn
-        storageOverProvisioningPercentage: 100
+        # Scheduling counts PVC size x replicas, not data written, and volumes are thin
+        # (on 2026-12-02 80 GB scheduled per node held 42-60 GB of data).
+        storageOverProvisioningPercentage: 200
+        # Lets a manual Trim Filesystem reach blocks held in system snapshots, not just the head.
+        removeSnapshotsDuringFilesystemTrim: true
         defaultReplicaCount: 2
         replicaAutoBalance: least-effort
         defaultDataLocality: best-effort
