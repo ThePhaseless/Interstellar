@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - node-token-secret.yaml
-  - resourcequota.yaml
 
 helmCharts:
   - name: pelican-k8s
