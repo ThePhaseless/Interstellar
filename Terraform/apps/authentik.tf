@@ -525,16 +525,17 @@ resource "authentik_application" "pelican" {
   meta_icon         = "${local.icon_base}/pelican-panel.svg"
 }
 
-# Same groups as the gate: who may sign in is declared here. Root Admin follows the
-# admins group through the pelican-sync sidecar; other panel permissions are set in Pelican.
+# Same groups as the gate: who may sign in is declared here. Root Admin follows admins and
+# the VIP role (create servers and eggs) follows vips through the pelican-sync sidecar;
+# other panel permissions are set in Pelican.
 resource "authentik_policy_binding" "pelican_access" {
   target = authentik_application.pelican.uuid
   policy = authentik_policy_expression.gamers_vips_or_admins.id
   order  = 0
 }
 
-# pelican-sync reads who is in admins to grant Pelican Root Admin. Object permission on
-# that one group only: no global view_user, so the token cannot list other users.
+# pelican-sync reads who is in admins and vips. Object permission on those two groups
+# only: no global view_user, so the token cannot list other users.
 resource "authentik_rbac_role" "pelican_sync" {
   name = "pelican-sync"
 }
@@ -546,6 +547,13 @@ resource "authentik_rbac_permission_role" "pelican_sync_view_admins" {
   # and the provider reads it back as app_label.codename, so the full form is the stable one.
   permission = "authentik_core.view_group"
   object_id  = authentik_group.admins.id
+}
+
+resource "authentik_rbac_permission_role" "pelican_sync_view_vips" {
+  role       = authentik_rbac_role.pelican_sync.id
+  model      = "authentik_core.group"
+  permission = "authentik_core.view_group" # app_label.codename, see pelican_sync_view_admins
+  object_id  = authentik_group.vips.id
 }
 
 resource "authentik_user" "pelican_sync" {
@@ -562,14 +570,14 @@ resource "authentik_token" "pelican_sync" {
   intent       = "api"
   expiring     = false
   retrieve_key = true
-  description  = "Read-only: members of admins, for Pelican Root Admin sync."
+  description  = "Read-only: members of admins and vips, for Pelican role sync."
 }
 
 resource "bitwarden-secrets_secret" "pelican_sync_authentik_token" {
   key        = "authentik-pelican-sync-token"
   value      = authentik_token.pelican_sync.key
   project_id = local.bitwarden_generated_project_id
-  note       = "Authentik API token for pelican-sync (view admins group only). Managed by Terraform."
+  note       = "Authentik API token for pelican-sync (view admins and vips groups only). Managed by Terraform."
 }
 
 resource "bitwarden-secrets_secret" "pelican_oauth_client_id" {
