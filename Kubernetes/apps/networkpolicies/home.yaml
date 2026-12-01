@@ -24,10 +24,10 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: traefik
       ports:
-        - {port: 3000}
+        - { port: 3000 }
 ---
-# No `from`: LAN clients reach DNS via MetalLB with their own IPs, which no pod
-# or namespace selector can match.
+# No `from`: LAN clients reach DNS via the Cilium L2-announced LoadBalancer IP
+# with their own IPs, which no pod or namespace selector can match.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -39,5 +39,5 @@ spec:
       app: adguard
   ingress:
     - ports:
-        - {protocol: UDP, port: 53}
-        - {port: 53}
+        - { protocol: UDP, port: 53 }
+        - { port: 53 }
