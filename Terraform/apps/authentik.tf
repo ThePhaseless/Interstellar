@@ -497,8 +497,11 @@ resource "authentik_property_mapping_provider_scope" "email_verified" {
 }
 
 resource "authentik_provider_oauth2" "pelican" {
-  name               = "Pelican"
-  client_id          = "pelican"
+  name      = "Pelican"
+  client_id = "pelican"
+  # Authentik 2026.8 derived an empty grant_types list for this new provider, so
+  # every sign-in failed with invalid_request ("Invalid grant_type for provider").
+  grant_types        = ["authorization_code"]
   authorization_flow = data.authentik_flow.default-authorization-flow.id
   invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
   signing_key        = data.authentik_certificate_key_pair.default.id
