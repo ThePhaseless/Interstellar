@@ -27,10 +27,19 @@ spec:
               set -eu
               YEAR=$(date +%Y)
               MONTH=$(date +%m)
-              URL="https://download.db-ip.com/free/dbip-city-lite-${YEAR}-${MONTH}.mmdb.gz"
-              echo "Downloading GeoIP database from ${URL}"
-              # separate lines: set -e ignores a failure on the left of &&, so a DNS miss at boot exited 0
-              wget -q "${URL}" -O /geoip/db.mmdb.gz
+              # db-ip publishes each month's file some hours into the 1st; until then fall back to last month
+              PREV_MONTH=$(( ${MONTH#0} - 1 ))
+              PREV_YEAR=$YEAR
+              if [ "$PREV_MONTH" -eq 0 ]; then PREV_MONTH=12; PREV_YEAR=$(( YEAR - 1 )); fi
+              PREV=$(printf '%d-%02d' "$PREV_YEAR" "$PREV_MONTH")
+              for STAMP in "${YEAR}-${MONTH}" "$PREV"; do
+                URL="https://download.db-ip.com/free/dbip-city-lite-${STAMP}.mmdb.gz"
+                echo "Downloading GeoIP database from ${URL}"
+                # separate lines: set -e ignores a failure on the left of &&, so a DNS miss at boot exited 0
+                if wget -q "${URL}" -O /geoip/db.mmdb.gz; then break; fi
+                rm -f /geoip/db.mmdb.gz
+              done
+              [ -s /geoip/db.mmdb.gz ]
               gunzip -f /geoip/db.mmdb.gz
               echo "GeoIP database ready: $(ls -la /geoip/db.mmdb)"
           volumeMounts:
