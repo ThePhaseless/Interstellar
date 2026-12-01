@@ -55,13 +55,16 @@ helmCharts:
           resources:
             { requests: { cpu: 10m, memory: 32Mi }, limits: { memory: 128Mi } }
         metrics:
-          # For a future Alloy scrape of the hubble-metrics Service (nothing scrapes it yet); no pod annotation for 9965.
+          # Scraped by the hubble job in bootstrap/observability/config/alloy.alloy; no pod annotation for 9965 (would double-count).
+          # The labelsContext names feed the Security Alerts rules and the security-incidents dashboard; change them together.
           enabled:
             - drop:labelsContext=source_namespace,destination_namespace,traffic_direction
             - flow:labelsContext=source_namespace,destination_namespace,traffic_direction
         export:
           static:
-            enabled: true # default path /var/run/cilium/hubble/events.log (tmpfs on Talos); not shipped to Loki yet
+            # default path /var/run/cilium/hubble/events.log (tmpfs on Talos); shipped to Loki by promtail job hubble-flows.
+            # Its JSON paths, the Security Alerts rules and the dashboard read these fields; change fieldMask/allowList together.
+            enabled: true
             fieldMask:
               - time
               - verdict

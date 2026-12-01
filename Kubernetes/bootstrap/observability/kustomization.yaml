@@ -65,6 +65,8 @@ configMapGenerator:
   - name: grafana-dashboard-geo
     files:
       - dashboards/geo-heatmap.json
+      # Served by the "geo" provider into the Security folder.
+      - dashboards/security-incidents.json
     options:
       disableNameSuffixHash: true
       labels:

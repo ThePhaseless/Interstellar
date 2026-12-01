@@ -34,7 +34,7 @@ groups:
         execErrState: Error
         for: 5m
         annotations:
-          summary: "CPU usage on {{ with $labels.instance }}{{ reReplaceAll \":[0-9]+$\" \"\" . }}{{ end }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }}% (threshold: 80%)"
+          summary: 'CPU usage on {{ with $labels.instance }}{{ reReplaceAll ":[0-9]+$" "" . }}{{ end }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }}% (threshold: 80%)'
         labels:
           severity: critical
 
@@ -67,7 +67,7 @@ groups:
         execErrState: Error
         for: 5m
         annotations:
-          summary: "Memory usage on {{ with $labels.instance }}{{ reReplaceAll \":[0-9]+$\" \"\" . }}{{ end }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }}% (threshold: 85%)"
+          summary: 'Memory usage on {{ with $labels.instance }}{{ reReplaceAll ":[0-9]+$" "" . }}{{ end }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }}% (threshold: 85%)'
         labels:
           severity: critical
 
@@ -103,7 +103,7 @@ groups:
         noDataState: OK
         execErrState: Error
         annotations:
-          summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} container {{ $labels.container }} restarted {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.0f\" .Value }}{{ end }}{{ end }} times in 10m"
+          summary: 'Pod {{ $labels.namespace }}/{{ $labels.pod }} container {{ $labels.container }} restarted {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }} times in 10m'
         labels:
           severity: warning
 
@@ -220,7 +220,7 @@ groups:
         execErrState: Error
         for: 5m
         annotations:
-          summary: "PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }}% capacity (threshold: 85%)"
+          summary: 'PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} is at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }}% capacity (threshold: 85%)'
         labels:
           severity: warning
 
@@ -325,7 +325,7 @@ groups:
         execErrState: Error
         for: 1h
         annotations:
-          summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires in {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }} days"
+          summary: 'Certificate {{ $labels.namespace }}/{{ $labels.name }} expires in {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }} days'
         labels:
           severity: warning
 
@@ -361,7 +361,7 @@ groups:
         execErrState: Error
         for: 1h
         annotations:
-          summary: "Backup {{ $labels.namespace }}/{{ $labels.cronjob }} has not succeeded in {{ with $values.B }}{{ printf \"%.0f\" .Value }}{{ end }}h"
+          summary: 'Backup {{ $labels.namespace }}/{{ $labels.cronjob }} has not succeeded in {{ with $values.B }}{{ printf "%.0f" .Value }}{{ end }}h'
         labels:
           severity: warning
 
@@ -462,7 +462,7 @@ groups:
         execErrState: Error
         for: 10m
         annotations:
-          summary: "Longhorn node {{ $labels.node }} storage at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }}% (threshold: 80%)"
+          summary: 'Longhorn node {{ $labels.node }} storage at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }}% (threshold: 80%)'
         labels:
           severity: critical
 
@@ -500,7 +500,7 @@ groups:
         execErrState: Error
         for: 5m
         annotations:
-          summary: "Traefik service {{ with $labels.service }}{{ reReplaceAll \"-[0-9a-f]+@kubernetescrd$\" \"\" . }}{{ end }} 5xx rate at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.1f\" .Value }}{{ end }}{{ end }}% (threshold: 5%)"
+          summary: 'Traefik service {{ with $labels.service }}{{ reReplaceAll "-[0-9a-f]+@kubernetescrd$" "" . }}{{ end }} 5xx rate at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.1f" .Value }}{{ end }}{{ end }}% (threshold: 5%)'
         labels:
           severity: critical
 
@@ -535,7 +535,7 @@ groups:
         execErrState: Error
         for: 10m
         annotations:
-          summary: "Traefik service {{ with $labels.service }}{{ reReplaceAll \"-[0-9a-f]+@kubernetescrd$\" \"\" . }}{{ end }} p95 latency at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.0f\" .Value }}{{ end }}{{ end }}ms (threshold: 750ms)"
+          summary: 'Traefik service {{ with $labels.service }}{{ reReplaceAll "-[0-9a-f]+@kubernetescrd$" "" . }}{{ end }} p95 latency at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }}ms (threshold: 750ms)'
         labels:
           severity: warning
         isPaused: true
@@ -570,7 +570,7 @@ groups:
         execErrState: Error
         for: 10m
         annotations:
-          summary: "Traefik service {{ with $labels.service }}{{ reReplaceAll \"-[0-9a-f]+@kubernetescrd$\" \"\" . }}{{ end }} p95 latency at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.0f\" .Value }}{{ end }}{{ end }}ms (threshold: 1500ms)"
+          summary: 'Traefik service {{ with $labels.service }}{{ reReplaceAll "-[0-9a-f]+@kubernetescrd$" "" . }}{{ end }} p95 latency at {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }}ms (threshold: 1500ms)'
         labels:
           severity: critical
         isPaused: true
@@ -676,7 +676,7 @@ groups:
         execErrState: Error
         for: 1m
         annotations:
-          summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} logged {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf \"%.0f\" .Value }}{{ end }}{{ end }} storage I/O error lines in 5m"
+          summary: 'Pod {{ $labels.namespace }}/{{ $labels.pod }} logged {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }} storage I/O error lines in 5m'
         labels:
           severity: critical
 
@@ -714,6 +714,83 @@ groups:
           summary: kube-apiserver is logging etcd corruption errors
         labels:
           severity: critical
+
+  - name: Security Alerts
+    folder: Alerts
+    interval: 1m
+    rules:
+      # LogQL, not Mimir: hubble_* metric labels cannot carry the destination CIDR.
+      # Label regexes after | json are anchored at both ends, hence no ^ and the trailing .*.
+      # Port 53 is excluded because a kube-dns lookup is translated to a 10.244.x pod IP.
+      # Promtail caps hubble-flows at 10 lines/s per node and verdict, so the count is a lower bound.
+      - uid: game-server-egress-blocked
+        title: Game Server Reaching Private Network
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+            datasourceUid: loki
+            model:
+              expr: 'sum(count_over_time({job="hubble-flows", verdict="DROPPED", src_namespace="pelican-servers"} | json dst_ip="flow.IP.destination", udp_port="flow.l4.UDP.destination_port", tcp_port="flow.l4.TCP.destination_port" | udp_port != "53" | tcp_port != "53" | dst_ip=~`(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.).*` [10m]))'
+              queryType: range
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              expression: A
+              reducer: last
+              type: reduce
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: [10]
+                    type: gt
+              expression: B
+              type: threshold
+        noDataState: OK
+        execErrState: Error
+        for: 0m
+        annotations:
+          summary: 'Game server pods made {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }} blocked connection attempts to private/LAN addresses in 10m. See Security & Incidents → Dropped flows'
+        labels:
+          severity: critical
+
+      # Pre-filtered to > 200 like high-cpu: no data is healthy and gt:0 fires on any series.
+      # Hubble flows count connections, not packets; 200/s is a first guess, tune after a week.
+      - uid: game-server-connection-flood
+        title: Game Server Connection Flood
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+            datasourceUid: mimir
+            model:
+              expr: sum(rate(hubble_flows_processed_total{destination_namespace=~"pelican-servers|pelican", source_namespace="", traffic_direction="ingress"}[5m])) > 200
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              expression: A
+              reducer: last
+              type: reduce
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: [0]
+                    type: gt
+              expression: B
+              type: threshold
+        noDataState: OK
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: 'Game servers are receiving {{ with $values.B }}{{ if and (eq .Value .Value) (gt .Value 0.0) }}{{ printf "%.0f" .Value }}{{ end }}{{ end }} flows/s from the internet (threshold: 200/s)'
+        labels:
+          severity: warning
 
 contactPoints:
   - name: Discord

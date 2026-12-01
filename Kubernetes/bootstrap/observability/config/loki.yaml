@@ -1,5 +1,8 @@
 auth_enabled: false
 
+server:
+  log_level: warn
+
 common:
   path_prefix: /loki
   storage:
@@ -22,17 +25,20 @@ schema_config:
         period: 24h
 
 limits_config:
-  retention_period: 168h
+  # Info is kept for the full period: Traefik access logs and Authentik audit events are info.
+  retention_period: 720h
   reject_old_samples: false
   ingestion_rate_mb: 10
   ingestion_burst_size_mb: 20
+  max_query_series: 5000 # topk-by-IP panels over 30d
   retention_stream:
-    - selector: '{log_level="info"}'
+    - selector: '{log_level="debug"}'
       priority: 1
       period: 48h
-    - selector: '{log_level="debug"}'
+    # Hubble flow lines are bulky under a flood; the hubble_* counts stay in Mimir for 90d.
+    - selector: '{job="hubble-flows"}'
       priority: 2
-      period: 48h
+      period: 168h
 
 compactor:
   retention_enabled: true

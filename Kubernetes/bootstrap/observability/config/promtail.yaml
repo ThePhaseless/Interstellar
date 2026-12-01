@@ -45,14 +45,6 @@ scrape_configs:
     pipeline_stages:
       - cri: {}
 
-      # Talos runs this flannel sidecar at --v=2, which logs every evaluated
-      # connection plus a hex dump of its payload (~11 GB/day, mostly
-      # qBittorrent). Keep warnings, errors and denials only.
-      - match:
-          selector: '{namespace="kube-system", container="kube-network-policies"} !~ "^[WEF][0-9]{4} |Packet denied|not allowed to be connected"'
-          action: drop
-          drop_counter_reason: kube_network_policies_verbose
-
       - match:
           selector: '{namespace="traefik", container="traefik"}'
           stages:
@@ -75,7 +67,6 @@ scrape_configs:
                 - geoip_subdivision_name
             - labels:
                 geoip_country_name:
-                client_ip:
 
       # /dev/kmsg lines are "<level>,<seq>,<timestamp_us>,<flags>;<message>".
       - match:
@@ -148,3 +139,51 @@ scrape_configs:
           __path__: /var/log/pods/kube-system_kube-scheduler-*/*/*.log
     pipeline_stages:
       - cri: {}
+
+  # Hubble flow export from the Cilium agent on each node. Cilium owns the filter
+  # (Kubernetes/bootstrap/cilium: DROPPED verdicts + world -> pelican*). Adjust the
+  # path or the JSON paths here if the export changes. IPs stay in the line; only
+  # bounded fields become labels.
+  - job_name: hubble-flows
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: hubble-flows
+          __path__: /var/run/cilium/hubble/events.log
+    pipeline_stages:
+      - json:
+          expressions:
+            time: time
+            node_name: node_name
+            verdict: flow.verdict
+            src_namespace: flow.source.namespace
+            dst_namespace: flow.destination.namespace
+            src_ip: flow.IP.source
+      # Positions live in an emptyDir; real timestamps let Loki dedupe a re-read file.
+      - timestamp:
+          source: time
+          format: RFC3339Nano
+      - geoip:
+          db: /geoip/db.mmdb
+          source: src_ip
+          db_type: city
+      - labeldrop:
+          - geoip_city_name
+          - geoip_continent_code
+          - geoip_continent_name
+          - geoip_location_latitude
+          - geoip_location_longitude
+          - geoip_subdivision_name
+      - labels:
+          node_name:
+          verdict:
+          src_namespace:
+          dst_namespace:
+          geoip_country_name:
+      # Caps a flood at 10 lines/s per node and verdict so loki-data cannot fill, and a FORWARDED
+      # flood cannot starve the DROPPED lines the egress alert counts; hubble_* metrics keep full counts.
+      - limit:
+          rate: 10
+          burst: 200
+          drop: true
+          by_label_name: verdict
