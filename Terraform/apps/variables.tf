@@ -90,7 +90,7 @@ variable "jellyfin_provider_url" {
 
 variable "adguard_traefik_local_ip" {
   type        = string
-  description = "Traefik MetalLB IP for DNS rewrites (*.nerine.dev) - used by local network clients"
+  description = "Traefik LoadBalancer IP for DNS rewrites (*.nerine.dev) - used by local network clients"
   default     = "192.168.1.11"
 }
 
