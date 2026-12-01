@@ -537,9 +537,11 @@ resource "authentik_rbac_role" "pelican_sync" {
 }
 
 resource "authentik_rbac_permission_role" "pelican_sync_view_admins" {
-  role       = authentik_rbac_role.pelican_sync.id
-  model      = "authentik_core.group"
-  permission = "view_group"
+  role  = authentik_rbac_role.pelican_sync.id
+  model = "authentik_core.group"
+  # Authentik 2026.8 guardian.assign_perm splits on "." even for object permissions,
+  # and the provider reads it back as app_label.codename, so the full form is the stable one.
+  permission = "authentik_core.view_group"
   object_id  = authentik_group.admins.id
 }
 
