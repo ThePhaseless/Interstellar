@@ -1,0 +1,85 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# No top-level namespace: the chart puts Roles/RoleBindings in its own cilium-secrets namespace.
+helmCharts:
+  - name: cilium
+    repo: https://helm.cilium.io
+    version: 1.20.5
+    releaseName: cilium
+    namespace: kube-system
+    valuesInline:
+      ipam: { mode: kubernetes } # keep node podCIDRs from 10.244.0.0/16
+      kubeProxyReplacement: true
+      k8sServiceHost: localhost # KubePrism
+      k8sServicePort: 7445
+      routingMode: native
+      autoDirectNodeRoutes: true # single L2, 192.168.1.0/24
+      ipv4NativeRoutingCIDR: 10.244.0.0/16
+      devices: ens18 # never attach to tailscale0
+      loadBalancer: { mode: dsr, dsrDispatch: opt } # dsr, not hybrid: hybrid SNATs UDP and loses client IPs
+      socketLB: { enabled: true, hostNamespaceOnly: true } # pods use tc LB: Tailscale operator proxies DNAT in the pod netns
+      policyCIDRMatchMode: [nodes] # ipBlock may select node IPs, as vanilla NetworkPolicy does
+      enableLBIPAM: false # MetalLB assigns LB IPs
+      l7Proxy: false
+      envoy: { enabled: false }
+      rollOutCiliumPods: true
+      updateStrategy: { rollingUpdate: { maxUnavailable: 1 } }
+      cgroup: { autoMount: { enabled: false }, hostRoot: /sys/fs/cgroup }
+      securityContext:
+        capabilities: # Sidero guide: no SYS_MODULE on Talos
+          ciliumAgent:
+            - CHOWN
+            - KILL
+            - NET_ADMIN
+            - NET_RAW
+            - IPC_LOCK
+            - SYS_ADMIN
+            - SYS_RESOURCE
+            - DAC_OVERRIDE
+            - FOWNER
+            - SETGID
+            - SETUID
+          cleanCiliumState: [NET_ADMIN, SYS_ADMIN, SYS_RESOURCE]
+      resources: # a limit keeps Talos' OOMController off it
+        requests: { cpu: 100m, memory: 300Mi }
+        limits: { memory: 1Gi }
+      operator:
+        replicas: 1
+        resources:
+          { requests: { cpu: 20m, memory: 64Mi }, limits: { memory: 256Mi } }
+      hubble:
+        tls: { enabled: false } # helm-generated certs would change on every ArgoCD render
+        relay:
+          enabled: true
+          resources:
+            { requests: { cpu: 10m, memory: 32Mi }, limits: { memory: 128Mi } }
+        metrics:
+          # Contract with observability: Alloy scrapes the hubble-metrics Service; no pod annotation for 9965.
+          enabled:
+            - drop:labelsContext=source_namespace,destination_namespace,traffic_direction
+            - flow:labelsContext=source_namespace,destination_namespace,traffic_direction
+        export:
+          static:
+            enabled: true # default path /var/run/cilium/hubble/events.log (tmpfs on Talos); promtail tails it
+            fieldMask:
+              - time
+              - verdict
+              - drop_reason_desc
+              - traffic_direction
+              - IP.source
+              - IP.destination
+              - l4
+              - source.namespace
+              - source.pod_name
+              - source.identity
+              - destination.namespace
+              - destination.pod_name
+              - node_name
+              - is_reply
+            allowList:
+              - '{"verdict":["DROPPED"]}'
+              - '{"source_label":["reserved:world"],"destination_pod":["pelican-servers/"]}'
+              - '{"source_label":["reserved:world"],"destination_pod":["pelican/"]}'
+            fileMaxSizeMb: 10
+            fileMaxBackups: 1 # tmpfs: about 20 MB of RAM per node at most
