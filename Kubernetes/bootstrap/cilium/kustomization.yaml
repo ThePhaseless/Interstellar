@@ -49,19 +49,19 @@ helmCharts:
         resources:
           { requests: { cpu: 20m, memory: 64Mi }, limits: { memory: 256Mi } }
       hubble:
-        tls: { enabled: false } # helm-generated certs would change on every ArgoCD render
+        tls: { enabled: true, auto: { enabled: true, method: cronJob } } # helm method regenerates certs on every render
         relay:
           enabled: true
           resources:
             { requests: { cpu: 10m, memory: 32Mi }, limits: { memory: 128Mi } }
         metrics:
-          # Contract with observability: Alloy scrapes the hubble-metrics Service; no pod annotation for 9965.
+          # For a future Alloy scrape of the hubble-metrics Service (nothing scrapes it yet); no pod annotation for 9965.
           enabled:
             - drop:labelsContext=source_namespace,destination_namespace,traffic_direction
             - flow:labelsContext=source_namespace,destination_namespace,traffic_direction
         export:
           static:
-            enabled: true # default path /var/run/cilium/hubble/events.log (tmpfs on Talos); promtail tails it
+            enabled: true # default path /var/run/cilium/hubble/events.log (tmpfs on Talos); not shipped to Loki yet
             fieldMask:
               - time
               - verdict
@@ -77,9 +77,25 @@ helmCharts:
               - destination.pod_name
               - node_name
               - is_reply
-            allowList:
+            allowList: # the pelican entries match nothing until Pelican's namespaces exist
               - '{"verdict":["DROPPED"]}'
               - '{"source_label":["reserved:world"],"destination_pod":["pelican-servers/"]}'
               - '{"source_label":["reserved:world"],"destination_pod":["pelican/"]}'
             fileMaxSizeMb: 10
             fileMaxBackups: 1 # tmpfs: about 20 MB of RAM per node at most
+
+# No fallback datapath (Talos has cni: none), so ArgoCD must never prune or cascade-delete Cilium.
+# Metadata-only patch: commonAnnotations would also hit pod templates and roll every agent.
+patches:
+  - target: { name: ".*" }
+    patch: |-
+      apiVersion: v1
+      kind: any
+      metadata:
+        name: any
+        annotations:
+          argocd.argoproj.io/sync-options: Prune=false,Delete=false
+  - target: { kind: Job } # hash-named; the old one must prune when the chart bumps
+    patch: |-
+      - op: remove
+        path: /metadata/annotations/argocd.argoproj.io~1sync-options

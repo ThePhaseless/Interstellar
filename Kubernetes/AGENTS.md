@@ -194,7 +194,7 @@ spec:
   externalTrafficPolicy: Local
 ```
 
-Both MetalLB patterns keep the real client IP. `Local` answers only on a node with a ready backend (Traefik, AdGuard). `Cluster` lets the MetalLB announcer forward to a backend on any node, and Cilium's DSR still delivers the client IP for TCP and UDP; use it when backends move between nodes, such as game servers. For `Cluster` Services, expose each backend through one VIP only (several VIPs on one backend is a known Cilium DSR issue), and keep UDP payloads under about 1492 bytes, since larger ones leave no room for the DSR IP option.
+Both MetalLB patterns keep the real client IP. `Local` answers only on a node with a ready backend (Traefik, AdGuard). `Cluster` lets the MetalLB announcer forward to a backend on any node, and Cilium's DSR still delivers the client IP for TCP and UDP; use it when backends move between nodes, such as game servers. For `Cluster` Services, expose each backend through one VIP only (several VIPs on one backend is a known Cilium DSR issue), and keep UDP datagrams to at most 1464 bytes of payload (1492-byte IP packets at MTU 1500), since the DSR IP option adds 8 bytes and larger packets are dropped.
 
 ## Storage
 
