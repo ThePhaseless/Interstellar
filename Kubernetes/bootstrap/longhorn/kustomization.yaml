@@ -34,6 +34,17 @@ helmCharts:
         nodeDrainPolicy: block-if-contains-last-replica
       persistence:
         defaultDataLocality: best-effort
+      # The chart renders its longhorn-manager NetworkPolicy whenever restrictInternalTraffic
+      # is true (the default), even with enabled=false, and it blocked Alloy's scrape.
+      # 9500 is also the unauthenticated REST API, so the peer is Alloy pods only.
+      networkPolicies:
+        metricsScrapeSources:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: observability
+            podSelector:
+              matchLabels:
+                app: alloy
 
 patches:
   - target:

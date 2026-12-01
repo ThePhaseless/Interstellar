@@ -67,6 +67,9 @@ spec:
             - name: geoip
               mountPath: /geoip
               readOnly: true
+            - name: hubble
+              mountPath: /var/run/cilium/hubble
+              readOnly: true
           resources:
             requests:
               cpu: 50m
@@ -93,6 +96,11 @@ spec:
           emptyDir: {}
         - name: geoip
           emptyDir: {}
+        # Only the export directory, so cilium.sock stays out of the pod.
+        - name: hubble
+          hostPath:
+            path: /var/run/cilium/hubble
+            type: DirectoryOrCreate
 
       tolerations:
         - effect: NoSchedule
