@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - cilium/
+  - cilium-lb/
   - metallb/
   - longhorn/
   - external-secrets/
