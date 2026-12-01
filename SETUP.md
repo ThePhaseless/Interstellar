@@ -106,7 +106,17 @@ cd ..
 
 #### E. Kubernetes bootstrap
 
+Talos ships no CNI and no kube-proxy here, so the nodes stay NotReady until Phase 0 installs Cilium. Run Phase 0 from the repo root, inside the mise-trusted checkout that provides `kustomize`, `helm` and `yq`. If step A's `terraform apply` is still waiting for the cluster to become healthy, run Phase 0 from a second shell.
+
+The `yq` step stamps each object with the tracking ID that ArgoCD would set, so ArgoCD takes the objects over later. When ArgoCD first syncs in step H, `app-of-apps` must point at a revision that contains `Kubernetes/bootstrap/cilium`. If it does not, ArgoCD prunes Cilium and the pod network goes down. Install Cilium only this way: `apply-kubernetes.sh` would apply it without the tracking ID, and ArgoCD would never own or prune those objects.
+
 ```bash
+# Phase 0 — CNI
+kustomize build --enable-helm Kubernetes/bootstrap/cilium \
+  | yq '.metadata.annotations["argocd.argoproj.io/tracking-id"] = "app-of-apps:" + (.apiVersion | sub("^[^/]*$"; "") | sub("/[^/]*$"; "")) + "/" + .kind + ":" + (.metadata.namespace // "argocd") + "/" + .metadata.name' \
+  | kubectl apply --server-side -f -
+kubectl -n kube-system rollout status ds/cilium --timeout=5m
+
 cd Kubernetes
 
 # Phase 1 — Foundation

@@ -49,7 +49,7 @@ flowchart TB
 | **OS**            | TalosOS (immutable Linux)                              |
 | **Orchestration** | Kubernetes                                             |
 | **GitOps**        | ArgoCD (app-of-apps pattern)                           |
-| **Networking**    | Flannel CNI, MetalLB L2, Tailscale                     |
+| **Networking**    | Cilium CNI (kube-proxy replacement, DSR, Hubble), MetalLB L2, Tailscale |
 | **Ingress**       | Traefik v3.7 with CrowdSec bouncer plugin              |
 | **Storage**       | LongHorn CSI (app data) + NFS to ZFS (media)           |
 | **Secrets**       | Bitwarden Secrets Manager + External Secrets Operator  |
