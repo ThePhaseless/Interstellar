@@ -20,7 +20,9 @@ helmCharts:
       loadBalancer: { mode: dsr, dsrDispatch: opt } # dsr, not hybrid: hybrid SNATs UDP and loses client IPs
       socketLB: { enabled: true, hostNamespaceOnly: true } # pods use tc LB: Tailscale operator proxies DNAT in the pod netns
       policyCIDRMatchMode: [nodes] # ipBlock may select node IPs, as vanilla NetworkPolicy does
-      enableLBIPAM: false # MetalLB assigns LB IPs
+      enableLBIPAM: true # pools and L2 policy in bootstrap/cilium-lb/
+      l2announcements: { enabled: true }
+      k8sClientRateLimit: { qps: 20, burst: 40 } # each L2-announced Service is a Lease renewed every 2s
       l7Proxy: false
       envoy: { enabled: false }
       rollOutCiliumPods: true
@@ -46,6 +48,7 @@ helmCharts:
         limits: { memory: 1Gi }
       operator:
         replicas: 1
+        rollOutPods: true # operator reads enable-lb-ipam only at start
         resources:
           { requests: { cpu: 20m, memory: 64Mi }, limits: { memory: 256Mi } }
       hubble:
