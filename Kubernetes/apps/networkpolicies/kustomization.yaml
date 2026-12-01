@@ -6,3 +6,4 @@ resources:
   - utilities.yaml
   - home.yaml
   - printing.yaml
+  - pelican.yaml

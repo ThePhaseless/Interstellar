@@ -1,0 +1,50 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - externalsecret.yaml
+  - resourcequota.yaml
+
+helmCharts:
+  - name: pelican-k8s
+    repo: oci://ghcr.io/claiyc/pelican-k8s/charts
+    version: 2.4.2
+    releaseName: pelican-k8s
+    namespace: pelican
+    includeCRDs: true
+    valuesFile: values.yaml
+
+patches:
+  # The gateway calls the panel at its public name; pin it to Traefik so the call
+  # carries a pod source IP (Traefik bypass route) instead of the router hairpin.
+  - target: { kind: Deployment, name: pelican-k8s-gateway }
+    patch: |-
+      - op: add
+        path: /spec/template/spec/hostAliases
+        value: [{ip: 192.168.1.11, hostnames: [games.nerine.dev]}]
+  # Deleting a CRD deletes every GameServer and, with deletionPolicy Delete, its volume.
+  - target: { kind: CustomResourceDefinition }
+    patch: |-
+      - op: add
+        path: /metadata/annotations/argocd.argoproj.io~1sync-options
+        value: Prune=false
+  # NetworkPolicies add up, so the chart's any-source rule must be replaced, not
+  # supplemented: 8080 only from Traefik (browsers and the panel both arrive through
+  # it), 8081 from agents, and no 2022 (SFTP is not offered).
+  - target: { kind: NetworkPolicy, name: pelican-k8s-gateway }
+    patch: |-
+      - op: replace
+        path: /spec/ingress
+        value:
+          - from:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: traefik
+            ports:
+              - {protocol: TCP, port: 8080}
+          - from:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: pelican-servers
+            ports:
+              - {protocol: TCP, port: 8081}

@@ -138,6 +138,17 @@ resource "authentik_group" "vips" {
   }
 }
 
+# Game-server players: passes the games.nerine.dev gate and the Pelican OIDC binding.
+# Membership is managed in the Authentik UI; panel permissions are set in Pelican.
+resource "authentik_group" "gamers" {
+  name  = "gamers"
+  users = []
+
+  lifecycle {
+    ignore_changes = [users]
+  }
+}
+
 resource "authentik_flow" "google_only_auth" {
   name        = "google-only-authentication"
   title       = "Sign in with Google"
@@ -220,6 +231,21 @@ resource "authentik_provider_proxy" "pagewire" {
   access_token_validity = "hours=24"
 }
 
+# Gate for all of games.nerine.dev (panel and gateway share the host, so the cookie
+# also covers the console websocket and file transfers). forward_single for the
+# reason on authentik_provider_proxy.public.
+resource "authentik_provider_proxy" "pelican" {
+  name               = "pelican-proxy"
+  mode               = "forward_single"
+  authorization_flow = data.authentik_flow.default-authorization-flow.id
+  invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
+  external_host      = "https://games.${var.authentik_domain}"
+  # Authentik's API refuses to clear this; inert in forward_single mode.
+  cookie_domain = var.authentik_domain
+
+  access_token_validity = "hours=24"
+}
+
 # Any Google account, copyparty only. MUST stay forward_single: the outpost cannot
 # multiplex two forward_domain providers sharing an external_host, so this one could
 # win every host and open the private services to any Google account.
@@ -256,6 +282,22 @@ resource "authentik_application" "private" {
   meta_launch_url   = "blank://blank"
 }
 
+# Carrier for the gate; the visible tile is authentik_application.pelican (one
+# provider per application, so the two cannot share one).
+resource "authentik_application" "pelican_gate" {
+  name              = "Pelican gate"
+  slug              = "pelican-gate"
+  protocol_provider = authentik_provider_proxy.pelican.id
+  meta_description  = "Forward-auth carrier for games.nerine.dev. Not a launchable app."
+  meta_launch_url   = "blank://blank"
+}
+
+resource "authentik_policy_binding" "pelican_gate_access" {
+  target = authentik_application.pelican_gate.uuid
+  policy = authentik_policy_expression.gamers_vips_or_admins.id
+  order  = 0
+}
+
 # There is no separate "public" application: Authentik forbids two applications
 # on one provider, so authentik_application.copyparty owns the public proxy.
 
@@ -266,6 +308,17 @@ resource "authentik_policy_expression" "vips_or_admins" {
   expression = <<-EOT
     return (
         ak_is_group_member(request.user, name="vips")
+        or ak_is_group_member(request.user, name="admins")
+    )
+  EOT
+}
+
+resource "authentik_policy_expression" "gamers_vips_or_admins" {
+  name       = "gamers-vips-or-admins"
+  expression = <<-EOT
+    return (
+        ak_is_group_member(request.user, name="gamers")
+        or ak_is_group_member(request.user, name="vips")
         or ak_is_group_member(request.user, name="admins")
     )
   EOT
@@ -308,6 +361,7 @@ resource "authentik_outpost" "embedded" {
     authentik_provider_proxy.seerr.id,
     authentik_provider_proxy.crowdsec.id,
     authentik_provider_proxy.pagewire.id,
+    authentik_provider_proxy.pelican.id,
   ]
   config = jsonencode({
     authentik_host                 = "https://auth.${var.authentik_domain}/"
@@ -422,6 +476,72 @@ resource "authentik_policy_binding" "immich_access" {
   target = authentik_application.immich.uuid
   policy = authentik_policy_expression.photos_or_admins.id
   order  = 0
+}
+
+data "authentik_property_mapping_provider_scope" "openid_profile" {
+  managed_list = [
+    "goauthentik.io/providers/oauth2/scope-openid",
+    "goauthentik.io/providers/oauth2/scope-profile",
+  ]
+}
+
+# Replaces the managed email mapping, which sends email_verified False. Pelican after
+# rc.4 refuses SSO create/link on False. True is honest here: every user comes from the
+# Google source, whose user_write refreshes the email on each sign-in, and the brand has
+# no user settings flow, so nobody can edit it. Pelican links accounts by this email:
+# adding a settings flow or another source lets anyone claim an existing panel account.
+resource "authentik_property_mapping_provider_scope" "email_verified" {
+  name       = "Email (verified)"
+  scope_name = "email"
+  expression = "return {\"email\": user.email, \"email_verified\": True}"
+}
+
+resource "authentik_provider_oauth2" "pelican" {
+  name               = "Pelican"
+  client_id          = "pelican"
+  authorization_flow = data.authentik_flow.default-authorization-flow.id
+  invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
+  signing_key        = data.authentik_certificate_key_pair.default.id
+  property_mappings = concat(
+    data.authentik_property_mapping_provider_scope.openid_profile.ids,
+    [authentik_property_mapping_provider_scope.email_verified.id]
+  )
+  allowed_redirect_uris = [{
+    matching_mode     = "strict"
+    redirect_uri_type = "authorization"
+    url               = "https://games.${var.authentik_domain}/auth/oauth/callback/authentik"
+  }]
+}
+
+resource "authentik_application" "pelican" {
+  name              = "Pelican"
+  slug              = "pelican"
+  protocol_provider = authentik_provider_oauth2.pelican.id
+  meta_description  = "Run and manage game servers"
+  meta_launch_url   = "https://games.${var.authentik_domain}/auth/oauth/redirect/authentik"
+  meta_icon         = "${local.icon_base}/pelican-panel.svg"
+}
+
+# Same groups as the gate: who may sign in is declared here; what they may do is
+# set in the panel (Pelican has no group-to-role mapping).
+resource "authentik_policy_binding" "pelican_access" {
+  target = authentik_application.pelican.uuid
+  policy = authentik_policy_expression.gamers_vips_or_admins.id
+  order  = 0
+}
+
+resource "bitwarden-secrets_secret" "pelican_oauth_client_id" {
+  key        = "authentik-pelican-client-id"
+  value      = authentik_provider_oauth2.pelican.client_id
+  project_id = local.bitwarden_generated_project_id
+  note       = "Pelican OIDC client ID (via Authentik). Managed by Terraform."
+}
+
+resource "bitwarden-secrets_secret" "pelican_oauth_client_secret" {
+  key        = "authentik-pelican-client-secret"
+  value      = authentik_provider_oauth2.pelican.client_secret
+  project_id = local.bitwarden_generated_project_id
+  note       = "Pelican OIDC client secret (via Authentik). Managed by Terraform."
 }
 
 # "watchers" → Jellyfin and Seerr login, "writers" → Copyparty upload, "photos" → Immich login.

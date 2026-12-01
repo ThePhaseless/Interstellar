@@ -80,6 +80,13 @@ helmCharts:
           # ~15x the CPU per byte (see Kubernetes/AGENTS.md Key Gotchas).
           http3:
             enabled: false
+          # pelican-k8s gateway calls take up to 16 min and Traefik v3 defaults readTimeout to 60s;
+          # writeTimeout is already 0 (unlimited) and idleTimeout only covers keep-alive.
+          # Cost: it is entrypoint-wide and also bounds header reads, so any public client can hold a
+          # slow-request connection for 20 min instead of 60s; move the gateway to its own entrypoint if that bites.
+          transport:
+            respondingTimeouts:
+              readTimeout: 1200s
       service:
         spec:
           loadBalancerIP: 192.168.1.11

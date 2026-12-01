@@ -24,6 +24,10 @@ data:
               pods: 80
             metricsUtilization:
               source: KubernetesMetrics
+            # Evicting a game server pod kicks every player on it.
+            evictableNamespaces:
+              exclude:
+                - "pelican-servers"
         plugins:
           balance:
             enabled:

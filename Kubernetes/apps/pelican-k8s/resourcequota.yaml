@@ -1,0 +1,35 @@
+# The only hard cap on what the Pelican panel can create here: the panel's node
+# limits are not enforced when an admin creates a server in the UI.
+# Sized 2026-12-01. Memory: ~16.8 GiB free by usage, half kept for the BestEffort
+# majority. No limits.cpu: servers with CPU 0 get no CPU limit.
+# Storage: Longhorn had 8.19 GiB of 3-replica headroom per node; minus the 1Gi
+# panel PVC and ~1.2 GiB margin that is 6Gi for all game volumes together. Each
+# game PVC is the panel disk + 10% (disk 0 requests 22Gi and is rejected), so keep
+# the panel node disk limit at or below requests.storage / 1.1 (5120 MiB now).
+# Raising storage, in this order:
+#   1. Grow the Talos data disks first (separate change); Longhorn does not refuse
+#      an oversized volume, it leaves it degraded.
+#   2. Headroom per node in GiB = (storageMaximum - storageReserved) *
+#      over-provisioning% (100 here) - storageScheduled:
+#      kubectl -n longhorn-system get nodes.longhorn.io -o json | jq -r '.items[] |
+#        .metadata.name as $n | .spec.disks as $s | .status.diskStatus |
+#        to_entries[] | [$n, ((.value.storageMaximum - $s[.key].storageReserved)
+#        - .value.storageScheduled) / 1073741824] | @tsv'
+#      Take the smallest node's value, keep 1Gi spare.
+#   3. New requests.storage = game PVCs in use (kubectl describe on this quota)
+#      + that headroom. Raise persistentvolumeclaims if more servers are wanted.
+#      Commit, push, check ArgoCD Synced.
+#   4. Only then raise the panel node disk limit (Admin > Nodes) to at most
+#      requests.storage / 1.1, in MiB.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: game-servers
+  namespace: pelican-servers
+spec:
+  hard:
+    requests.cpu: "3"
+    requests.memory: 8Gi
+    limits.memory: 12Gi
+    persistentvolumeclaims: "4"
+    requests.storage: 6Gi

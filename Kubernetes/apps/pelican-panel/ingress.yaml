@@ -1,0 +1,56 @@
+# The panel and the pelican-k8s gateway share one host, so the Authentik forward-auth
+# cookie also covers the console websocket and file transfers.
+# Routes 1-2 skip forward-auth only for pod sources on server-side paths; both ends
+# still authenticate each other with the node token.
+# ClientIP matches the TCP peer, not X-Forwarded-For.
+# The pod CIDR here must match TRUSTED_PROXIES in deployment.yaml and the Cilium pod CIDR.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pelican
+  namespace: pelican
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # 1. Gateway -> panel remote API, from pods only.
+    - priority: 300
+      match: Host(`games.nerine.dev`) && ClientIP(`10.244.0.0/16`) && PathPrefix(`/api/remote/`)
+      services:
+        - name: pelican-panel
+          port: 80
+    # 2. Panel -> gateway Wings API, from pods only. Excludes exactly the browser
+    # websocket; /api/servers/{uuid}/ws/deny is a panel call and stays in.
+    - priority: 300
+      match: Host(`games.nerine.dev`) && ClientIP(`10.244.0.0/16`) && (PathPrefix(`/api/servers`) || PathPrefix(`/api/system`) || PathPrefix(`/api/update`) || PathPrefix(`/api/transfers`) || PathPrefix(`/api/diagnostics`) || PathPrefix(`/api/backups`) || PathPrefix(`/api/deauthorize-user`)) && !PathRegexp(`^/api/servers/[^/]+/ws$`)
+      services:
+        - name: pelican-k8s-gateway
+          port: 8080
+    # 3. Every gateway path, behind the gate, so no gateway path can reach the panel.
+    - priority: 200
+      match: Host(`games.nerine.dev`) && (PathPrefix(`/api/servers`) || PathPrefix(`/api/system`) || PathPrefix(`/api/update`) || PathPrefix(`/api/transfers`) || PathPrefix(`/api/diagnostics`) || PathPrefix(`/api/backups`) || PathPrefix(`/api/deauthorize-user`) || Path(`/upload/file`) || Path(`/download/file`) || Path(`/download/backup`))
+      services:
+        - name: pelican-k8s-gateway
+          port: 8080
+      middlewares:
+        - name: public-chain
+          namespace: traefik
+        - name: authentik
+          namespace: traefik
+    # 4. The panel, behind the gate.
+    - priority: 100
+      match: Host(`games.nerine.dev`)
+      services:
+        - name: pelican-panel
+          port: 80
+      middlewares:
+        - name: public-chain
+          namespace: traefik
+        - name: authentik
+          namespace: traefik
+  tls:
+    certResolver: letsencrypt
+    domains:
+      - main: nerine.dev
+        sans:
+          - "*.nerine.dev"

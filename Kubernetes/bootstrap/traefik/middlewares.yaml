@@ -36,7 +36,7 @@ spec:
     amount: 500
 ---
 # Resolves to the private proxy provider (vips + admins) for every host except
-# files.nerine.dev and add.nerine.dev, which forward_single providers claim.
+# those a forward_single provider claims (files, add, bans, print, games).
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:

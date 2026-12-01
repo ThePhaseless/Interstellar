@@ -1,0 +1,73 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: pelican
+spec:
+  podSelector: {}
+---
+# Only Traefik (which applies Authentik forward-auth) reaches the panel. The gateway's
+# ingress comes from the chart policy pelican-k8s-gateway, patched in
+# Kubernetes/apps/pelican-k8s/kustomization.yaml. The operator needs none (no webhooks).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-traefik
+  namespace: pelican
+spec:
+  podSelector:
+    matchLabels:
+      app: pelican-panel
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+      ports:
+        - { protocol: TCP, port: 80 }
+---
+# A compromised panel must not reach the LAN, the tailnet or other pods. Cilium: ipBlock
+# never matches pod IPs, and policy applies after the service LB translates the address,
+# so Traefik is selected as pods on container port 8443 (the .11:443 hostAliases
+# target), not as 192.168.1.11.
+# Panel pod only: the gateway and operator need the API server (ingress-only by design).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: panel-egress
+  namespace: pelican
+spec:
+  podSelector:
+    matchLabels:
+      app: pelican-panel
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - { protocol: TCP, port: 8443 }
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16

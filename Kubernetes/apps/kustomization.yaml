@@ -28,6 +28,9 @@ resources:
   - cloudflare-ddns/
   - c-oop/
   - pagewire/
+  - pelican-k8s/
+  - pelican-panel/
+  - pelican-backup/
 
   - networkpolicies/
 

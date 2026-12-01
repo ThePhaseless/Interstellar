@@ -20,7 +20,7 @@ GitOps homelab: TalosOS Kubernetes on Proxmox, published on the home public IP t
 Detailed conventions and gotchas live in `Kubernetes/AGENTS.md` and `Terraform/AGENTS.md`. Key cross-cutting rules:
 
 - **Ingress**: Use Traefik `IngressRoute` CRD (`traefik.io/v1alpha1`), never standard `networking.k8s.io/v1 Ingress`
-- **Namespaces**: `media`, `utilities`, `home`, plus `printing` (privileged Pod Security, Pagewire only) — declared in `Kubernetes/apps/namespaces.yaml`
+- **Namespaces**: `media`, `utilities`, `home`, plus `printing` (privileged Pod Security, Pagewire only), `pelican` (Pelican panel and the pelican-k8s gateway/operator) and `pelican-servers` (game servers, created at runtime by the panel through pelican-k8s) — declared in `Kubernetes/apps/namespaces.yaml`
 - **Secrets**: Bitwarden SM + External Secrets Operator; stores are `bitwarden-store` (manual) / `bitwarden-store-generated` (Terraform-created)
 - **Storage**: NFS v4.2 for shared media (`media-pvc`, `downloads-pvc`, `personal-pvc`), Longhorn CSI for app config/databases
 - **Terraform naming**: Resources `kebab-case`, locals `snake_case`; secrets use `random_password` → `bitwarden-secrets_secret` with `lifecycle { ignore_changes = [value] }`

@@ -6,3 +6,4 @@ metadata:
 spec:
   ipAddressPools:
     - cluster-pool
+    - games-pool

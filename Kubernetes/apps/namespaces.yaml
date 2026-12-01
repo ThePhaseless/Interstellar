@@ -42,3 +42,27 @@ metadata:
     pod-security.kubernetes.io/enforce: privileged
     pod-security.kubernetes.io/audit: privileged
     pod-security.kubernetes.io/warn: privileged
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pelican
+  labels:
+    name: pelican
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+# Panel-owned GameServers and their volumes live here; pruning this namespace deletes every game volume.
+# warn stays baseline: the pelican-k8s install Jobs run as root.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pelican-servers
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+  labels:
+    name: pelican-servers
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: baseline

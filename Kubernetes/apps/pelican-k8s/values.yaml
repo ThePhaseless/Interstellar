@@ -1,0 +1,32 @@
+serversNamespace:
+  create: false # declared in Kubernetes/apps/namespaces.yaml (Prune=false)
+gateway:
+  panelURL: https://games.nerine.dev
+  existingSecret: pelican-node-token
+  externalIPs: [192.168.1.13] # the panel's allocation dropdown offers only this address
+  sftp:
+    keyOnly: true
+    service:
+      type: ClusterIP # SFTP is not exposed; files go through the panel UI
+  ingress:
+    enabled: false # Traefik IngressRoute in Kubernetes/apps/pelican-panel/ingress.yaml
+agentPriorityClass:
+  preemptionPolicy: Never # an agent must not evict other workloads
+defaultClass:
+  spec:
+    storage:
+      storageClassName: longhorn
+      # Not Ephemeral: that adds a second Longhorn PVC as large as the game PVC.
+      # Local backups live here and are lost on agent moves anyway.
+      scratch:
+        type: EmptyDir
+        sizeGiB: 5
+    exposure:
+      mode: LoadBalancer
+      # Cluster: pods run on any node; Cilium DSR keeps the player's real IP.
+      externalTrafficPolicy: Cluster
+      loadBalancer:
+        provider: metallb # loadBalancerIPs + allow-shared-ip "pelican-<ip>" on each game Service
+    network:
+      inClusterEgress:
+        gameServers: false # game pods reach no other pod; blockedEgressCIDRs stays default
