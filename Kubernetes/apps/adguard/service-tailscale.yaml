@@ -5,6 +5,8 @@ metadata:
   namespace: home
   labels:
     app: adguard
+    # Keeps Cilium's L2 announcer from answering ARP for the tailnet IP on the LAN.
+    lb.interstellar/l2-announce: "false"
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: "adguard"
