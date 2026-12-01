@@ -99,6 +99,8 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /pelican-data
+            - name: laravel-cache
+              mountPath: /var/www/html/storage/framework/cache
           startupProbe:
             httpGet:
               path: /up
@@ -126,8 +128,9 @@ spec:
             limits:
               cpu: 2000m
               memory: 2Gi
-        # Creates the gateway node, copies the node token into pelican-gateway-token and syncs
-        # Root Admin from Authentik's admins group (scripts/pelican-sync.php, one pass per cycle).
+        # Creates the gateway node, copies the node token into pelican-gateway-token, syncs Root Admin
+        # from Authentik's admins group and keeps the VIP role (create servers and eggs) for the vips
+        # group (scripts/pelican-sync.php, one pass per cycle).
         # Never exits and has no readiness probe: either would take the panel out of its Service.
         # Overriding command skips the image's /entrypoint.sh, so migrations run only in the panel;
         # the /up gate waits for them. A failure is logged once per exit code, then "pass recovered".
@@ -187,6 +190,8 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /pelican-data
+            - name: laravel-cache
+              mountPath: /var/www/html/storage/framework/cache
             - name: sync-script
               mountPath: /sync
               readOnly: true
@@ -214,6 +219,10 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: pelican-data
+        # Laravel's file cache, shared: spatie/laravel-permission caches role permissions there for
+        # 24 h, so without sharing, a role change made by pelican-sync never reaches the panel.
+        - name: laravel-cache
+          emptyDir: {}
         - name: sync-script
           configMap:
             name: pelican-sync-script
