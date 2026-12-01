@@ -488,8 +488,8 @@ data "authentik_property_mapping_provider_scope" "openid_profile" {
 # Replaces the managed email mapping, which sends email_verified False. Pelican after
 # rc.4 refuses SSO create/link on False. True is honest here: every user comes from the
 # Google source, whose user_write refreshes the email on each sign-in, and the brand has
-# no user settings flow, so nobody can edit it. Pelican links accounts by this email:
-# adding a settings flow or another source lets anyone claim an existing panel account.
+# no user settings flow, so nobody can edit it. Pelican creates accounts with this email
+# but never links by it (SHOULD_LINK_MISSING_USERS is false in its deployment).
 resource "authentik_property_mapping_provider_scope" "email_verified" {
   name       = "Email (verified)"
   scope_name = "email"
@@ -522,12 +522,49 @@ resource "authentik_application" "pelican" {
   meta_icon         = "${local.icon_base}/pelican-panel.svg"
 }
 
-# Same groups as the gate: who may sign in is declared here; what they may do is
-# set in the panel (Pelican has no group-to-role mapping).
+# Same groups as the gate: who may sign in is declared here. Root Admin follows the
+# admins group through the pelican-sync sidecar; other panel permissions are set in Pelican.
 resource "authentik_policy_binding" "pelican_access" {
   target = authentik_application.pelican.uuid
   policy = authentik_policy_expression.gamers_vips_or_admins.id
   order  = 0
+}
+
+# pelican-sync reads who is in admins to grant Pelican Root Admin. Object permission on
+# that one group only: no global view_user, so the token cannot list other users.
+resource "authentik_rbac_role" "pelican_sync" {
+  name = "pelican-sync"
+}
+
+resource "authentik_rbac_permission_role" "pelican_sync_view_admins" {
+  role       = authentik_rbac_role.pelican_sync.id
+  model      = "authentik_core.group"
+  permission = "view_group"
+  object_id  = authentik_group.admins.id
+}
+
+resource "authentik_user" "pelican_sync" {
+  username = "pelican-sync"
+  name     = "Pelican admin sync"
+  type     = "service_account"
+  path     = "service-accounts"
+  roles    = [authentik_rbac_role.pelican_sync.id]
+}
+
+resource "authentik_token" "pelican_sync" {
+  identifier   = "pelican-sync"
+  user         = authentik_user.pelican_sync.id
+  intent       = "api"
+  expiring     = false
+  retrieve_key = true
+  description  = "Read-only: members of admins, for Pelican Root Admin sync."
+}
+
+resource "bitwarden-secrets_secret" "pelican_sync_authentik_token" {
+  key        = "authentik-pelican-sync-token"
+  value      = authentik_token.pelican_sync.key
+  project_id = local.bitwarden_generated_project_id
+  note       = "Authentik API token for pelican-sync (view admins group only). Managed by Terraform."
 }
 
 resource "bitwarden-secrets_secret" "pelican_oauth_client_id" {

@@ -5,6 +5,7 @@ namespace: pelican
 
 resources:
   - pvc.yaml
+  - rbac.yaml
   - externalsecret.yaml
   - deployment.yaml
   - service.yaml
@@ -14,3 +15,10 @@ labels:
   - pairs:
       app: pelican-panel
     includeSelectors: true
+
+configMapGenerator:
+  - name: pelican-sync-script
+    files:
+      - scripts/pelican-sync.php
+    options:
+      disableNameSuffixHash: true

@@ -20,7 +20,8 @@
 #      + that headroom. Raise persistentvolumeclaims if more servers are wanted.
 #      Commit, push, check ArgoCD Synced.
 #   4. Only then raise the panel node disk limit (Admin > Nodes) to at most
-#      requests.storage / 1.1, in MiB.
+#      requests.storage / 1.1, in MiB. pelican-sync sets the node limits only
+#      when it creates the node, so this UI change is kept.
 apiVersion: v1
 kind: ResourceQuota
 metadata:

@@ -1,0 +1,36 @@
+# Only the pelican-sync container mounts a token for this ServiceAccount (projected
+# volume in deployment.yaml); the panel container gets none.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pelican-panel
+  namespace: pelican
+automountServiceAccountToken: false
+---
+# No create: Kubernetes cannot limit create by name, and create on Secrets here would let a
+# compromised panel mint a service-account-token Secret for the gateway or operator.
+# So pelican-gateway-token is declared in git (apps/pelican-k8s/node-token-secret.yaml).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pelican-sync
+  namespace: pelican
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [pelican-gateway-token]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pelican-sync
+  namespace: pelican
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pelican-sync
+subjects:
+  - kind: ServiceAccount
+    name: pelican-panel
+    namespace: pelican
