@@ -12,7 +12,8 @@ const NODE_FQDN = 'games.nerine.dev';
 // on 443), and a UI edit to any of them breaks every panel-to-gateway call.
 const NODE_ENFORCED = ['fqdn' => NODE_FQDN, 'scheme' => 'https', 'behind_proxy' => true, 'daemon_connect' => 443];
 // Used only when the node is created, so Admin > Nodes edits stick. Memory, disk and CPU
-// follow the pelican-k8s ResourceQuota (see the header of ../../pelican-k8s/resourcequota.yaml).
+// are 0, which Pelican treats as unlimited (Node::isViable checks only limits above 0):
+// one node, trusted users, no quota.
 const NODE_CREATE = [
     '--name' => NODE_NAME,
     '--description' => 'pelican-k8s gateway (created by pelican-sync)',
@@ -21,11 +22,11 @@ const NODE_CREATE = [
     '--scheme' => 'https',
     '--proxy' => '1',
     '--maintenance' => '0',
-    '--maxMemory' => '7168',
+    '--maxMemory' => '0',
     '--overallocateMemory' => '0',
-    '--maxDisk' => '5120',
+    '--maxDisk' => '0',
     '--overallocateDisk' => '0',
-    '--maxCpu' => '300',
+    '--maxCpu' => '0',
     '--overallocateCpu' => '0',
     '--uploadSize' => '256',
     '--daemonListeningPort' => '8080',
