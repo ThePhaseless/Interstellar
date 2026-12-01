@@ -213,14 +213,14 @@ data "talos_machine_configuration" "controlplane" {
           advertisedSubnets = [var.cluster_network]
         }
 
-        # Flannel alone ignores NetworkPolicy; this adds kube-network-policies to enforce it.
+        # CNI and kube-proxy replacement come from Cilium in Kubernetes/bootstrap/cilium, owned by ArgoCD.
         network = {
           cni = {
-            name = "flannel"
-            flannel = {
-              kubeNetworkPoliciesEnabled = true
-            }
+            name = "none"
           }
+        }
+        proxy = {
+          disabled = true
         }
       }
     }),

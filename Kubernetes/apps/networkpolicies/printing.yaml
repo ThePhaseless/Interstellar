@@ -27,10 +27,11 @@ spec:
         - { port: 8080 }
 ---
 # Agent reports. The agent runs in the hostNetwork device pod, so its traffic
-# carries a node address and no pod identity. With Flannel, host-to-ClusterIP
-# traffic usually leaves through flannel.1/cni0 with a 10.244.x source; the LAN
-# range covers a node-IP source. Port 8081 also requires the bearer token in
-# Secret pagewire-agent-token.
+# carries a node address and no pod identity. Under Cilium it arrives as `host`
+# (same node, always allowed) or `remote-node`; the LAN block matches a remote
+# node only because cilium-config sets policyCIDRMatchMode: [nodes]. The
+# 10.244.0.0/16 block is the Flannel-era path, kept for a Flannel rollback.
+# Port 8081 also requires the bearer token in Secret pagewire-agent-token.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

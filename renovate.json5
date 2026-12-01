@@ -44,5 +44,21 @@
       ],
       automerge: false,
     },
+    {
+      // The CNI rolls on every node; minor versions need Cilium's upgrade preflight.
+      description: 'Cilium minors need the upgrade preflight; the CNI rolls on every node',
+      matchDatasources: [
+        'helm',
+      ],
+      matchPackageNames: [
+        'cilium',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'major',
+      ],
+      groupName: 'cilium',
+      automerge: false,
+    },
   ],
 }
