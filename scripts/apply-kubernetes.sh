@@ -9,7 +9,7 @@ NC='\033[0m'
 
 if [[ $# -ne 1 ]]; then
     echo -e "${RED}Usage: $0 <kustomize-directory>${NC}"
-    echo "  e.g. $0 Kubernetes/bootstrap/metallb"
+    echo "  e.g. $0 Kubernetes/bootstrap/cilium-lb"
     exit 1
 fi
 
