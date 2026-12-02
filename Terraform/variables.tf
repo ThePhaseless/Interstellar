@@ -51,13 +51,13 @@ variable "nodes" {
     "talos-2" = {
       vmid           = 111
       vcpus          = 6
-      memory         = 12288
+      memory         = 16384
       data_disk_size = 120
     }
     "talos-3" = {
       vmid           = 112
       vcpus          = 6
-      memory         = 12288
+      memory         = 16384
       data_disk_size = 120
     }
   }
