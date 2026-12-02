@@ -148,3 +148,25 @@ spec:
               app: jellyfin
       ports:
         - {port: 5055}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-alloy-metrics
+  namespace: media
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: [sonarr, radarr, prowlarr]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app: alloy
+      ports:
+        - {port: metrics}
