@@ -22,8 +22,6 @@ resource "adguard_config" "main" {
 
 resource "adguard_user_rules" "nerine_dev_user_rules" {
   rules = [
-    "||nerine.dev^$dnsrewrite=NOERROR;A;${var.adguard_traefik_local_ip},client=192.168.0.0/16",
-    "||*.nerine.dev^$dnsrewrite=NOERROR;A;${var.adguard_traefik_local_ip},client=192.168.0.0/16",
     "@@||brightdata.com^$important",
   ]
 }

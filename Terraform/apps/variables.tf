@@ -88,12 +88,6 @@ variable "jellyfin_provider_url" {
   default     = "http://localhost:8096"
 }
 
-variable "adguard_traefik_local_ip" {
-  type        = string
-  description = "Traefik LoadBalancer IP for DNS rewrites (*.nerine.dev) - used by local network clients"
-  default     = "192.168.1.11"
-}
-
 variable "bitwarden_sonarr_api_key_name" {
   type        = string
   description = "Bitwarden secret key name for Sonarr API key"
