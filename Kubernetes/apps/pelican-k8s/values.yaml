@@ -10,6 +10,10 @@ gateway:
       type: ClusterIP # SFTP is not exposed; files go through the panel UI
   ingress:
     enabled: false # Traefik IngressRoute in Kubernetes/apps/pelican-panel/ingress.yaml
+agent:
+  # The agent, not the panel, enforces the upload size (chart default 100 MiB); the
+  # node's upload_size in pelican-sync.php only gates the panel's file manager.
+  uploadLimitMiB: 1048576 # 1 TiB, effectively unlimited: the game volume is the real cap
 agentPriorityClass:
   preemptionPolicy: Never # an agent must not evict other workloads
 defaultClass:
