@@ -44,10 +44,14 @@ agent:
     - namespace: media
       podName: "jellyfin-*"
       program: jellyfin
+    # A failed password login answers HTTP 200, so Traefik's logs never show it.
+    - namespace: authentik
+      podName: "authentik-server-*"
+      program: authentik
 
   env:
     - name: COLLECTIONS
-      value: "crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/linux LePresidente/jellyfin crowdsecurity/http-dos"
+      value: "crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/linux LePresidente/jellyfin crowdsecurity/http-dos firix/authentik"
 
   resources:
     requests:
