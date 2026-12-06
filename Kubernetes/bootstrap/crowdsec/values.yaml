@@ -58,6 +58,19 @@ agent:
     - name: COLLECTIONS
       value: "crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/linux LePresidente/jellyfin crowdsecurity/http-dos firix/authentik"
 
+  # docker_start.sh updates the hub index and upgrades hub items at start only
+  # when these two paths are volumes; without them the image's index stays.
+  extraVolumes:
+    - name: hub
+      emptyDir: {}
+    - name: data
+      emptyDir: {}
+  extraVolumeMounts:
+    - name: hub
+      mountPath: /etc/crowdsec/hub
+    - name: data
+      mountPath: /var/lib/crowdsec/data
+
   resources:
     requests:
       cpu: 50m
@@ -80,6 +93,30 @@ appsec:
   env:
     - name: COLLECTIONS
       value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules"
+
+  # Same hub volumes as the agent.
+  extraVolumes:
+    - name: hub
+      emptyDir: {}
+    - name: data
+      emptyDir: {}
+  extraVolumeMounts:
+    - name: hub
+      mountPath: /etc/crowdsec/hub
+    - name: data
+      mountPath: /var/lib/crowdsec/data
+
+  # The bouncer 403s while AppSec is down: start the new pod first, and call
+  # it ready only once the WAF port answers.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  readinessProbe:
+    httpGet: null
+    tcpSocket:
+      port: appsec
 
   podAnnotations:
     prometheus.io/scrape: "true"

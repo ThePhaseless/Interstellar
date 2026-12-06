@@ -8,6 +8,8 @@ resources:
   - externalsecret.yaml
   - backup-externalsecret.yaml
   - backup-cronjob.yaml
+  - hub-refresh-rbac.yaml
+  - hub-refresh-cronjob.yaml
   - web-ui
 
 helmCharts:
@@ -28,6 +30,18 @@ patches:
   - path: register-once-patch.yaml
     target:
       name: crowdsec-(agent|appsec)
+  # The old AppSec pod keeps serving while its endpoint is removed; without
+  # this a request still routed to it gets a 403 from the bouncer.
+  - target:
+      kind: Deployment
+      name: crowdsec-appsec
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/lifecycle
+        value:
+          preStop:
+            sleep:
+              seconds: 5
   - target:
       kind: Deployment
     patch: |-
