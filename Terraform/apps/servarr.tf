@@ -162,8 +162,10 @@ resource "radarr_media_management" "movies" {
   recycle_bin                                 = ""
   recycle_bin_cleanup_days                    = 7
   rescan_after_refresh                        = "always"
+  script_import_path                          = ""
   set_permissions_linux                       = false
   skip_free_space_check_when_importing        = false
+  use_script_import                           = false
 }
 
 resource "sonarr_media_management" "series" {
