@@ -37,17 +37,22 @@ lapi:
 
 agent:
   acquisition:
+    # /var/log/containers holds symlinks, and inotify on a symlink misses the
+    # kubelet's log rotation: the tail then stalls until the pod restarts.
     - namespace: traefik
       podName: "traefik-*"
       program: traefik
+      poll_without_inotify: true
     # Brute-force detection, via the LePresidente/jellyfin collection.
     - namespace: media
       podName: "jellyfin-*"
       program: jellyfin
+      poll_without_inotify: true
     # A failed password login answers HTTP 200, so Traefik's logs never show it.
     - namespace: authentik
       podName: "authentik-server-*"
       program: authentik
+      poll_without_inotify: true
 
   env:
     - name: COLLECTIONS
