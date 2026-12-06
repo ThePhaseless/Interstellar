@@ -104,6 +104,12 @@ helmCharts:
       accessLog:
         enabled: true
         format: json
+        # JSON access logs drop every header by default, and CrowdSec's
+        # http-bad-user-agent scenario reads request_User-Agent.
+        fields:
+          headers:
+            names:
+              User-Agent: keep
 
       metrics:
         prometheus:
