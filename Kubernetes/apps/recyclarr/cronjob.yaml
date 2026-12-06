@@ -25,6 +25,9 @@ spec:
               args:
                 - recyclarr sync
               env:
+                # The v9 image points the CLI at a long-running server; empty makes each run start its own.
+                - name: RECYCLARR_SERVER_URL
+                  value: ""
                 - name: TZ
                   value: Europe/Warsaw
                 - name: SONARR_API_KEY
