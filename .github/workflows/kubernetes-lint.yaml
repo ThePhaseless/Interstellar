@@ -48,3 +48,7 @@ jobs:
       - name: Run repository lint script
         run: |
           ./scripts/lint-kubernetes.sh
+
+      - name: Test Traefik plugin
+        run: |
+          ./scripts/test-traefik-plugin.sh

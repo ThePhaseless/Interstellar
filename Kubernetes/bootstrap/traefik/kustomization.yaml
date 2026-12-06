@@ -42,6 +42,9 @@ helmCharts:
               secretName: crowdsec-bouncer-key
               defaultMode: 0400
               optional: true
+          - name: authentik-challenge-plugin
+            configMap:
+              name: traefik-plugin-authentik-challenge
 
       updateStrategy:
         type: Recreate
@@ -132,6 +135,12 @@ helmCharts:
           crowdsec-bouncer:
             moduleName: "github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin"
             version: "v1.5.0"
+        localPlugins:
+          authentik-challenge:
+            moduleName: nerine.dev/authentikchallenge
+            mountPath: /plugins-local/src/nerine.dev/authentikchallenge
+            type: localPath
+            volumeName: authentik-challenge-plugin
 
       persistence:
         enabled: true
@@ -180,5 +189,12 @@ configMapGenerator:
   - name: traefik-backup-script
     files:
       - scripts/borg-backup.sh
+    options:
+      disableNameSuffixHash: true
+  - name: traefik-plugin-authentik-challenge
+    files:
+      - plugins/authentik-challenge/.traefik.yml
+      - plugins/authentik-challenge/go.mod
+      - plugins/authentik-challenge/main.go
     options:
       disableNameSuffixHash: true

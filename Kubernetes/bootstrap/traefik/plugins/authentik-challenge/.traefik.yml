@@ -1,0 +1,6 @@
+displayName: Authentik Basic challenge
+type: middleware
+import: nerine.dev/authentikchallenge
+summary: Turns Authentik's login redirect into a 401 Basic challenge for clients that are not browsers.
+testData:
+  realm: authentik
