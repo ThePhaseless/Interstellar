@@ -33,13 +33,13 @@ spec:
           type: RuntimeDefault
       containers:
         - name: pagewire
-          # Exception to the tag@digest rule until Pagewire's first release: the device
-          # image in Kubernetes/apps/pagewire-device floats on main too, so panel and device containers
-          # run one agent protocol. Driver bundles need no tag here: the device image
-          # pulls them by the digests locked into it. The Pagewire packageRule in
-          # renovate.json5 keeps Renovate from pinning a digest on either image. After
-          # the release, pin both images to <version>@sha256:<digest> from the same
-          # release, drop imagePullPolicy: Always in both files, and remove that rule.
+          # main@sha256 until Pagewire's first release. The pagewire packageRule in
+          # renovate.json5 groups this image with the device image in
+          # Kubernetes/apps/pagewire-device and automerges each new main digest, so
+          # panel and device always run one commit and one agent protocol. Driver
+          # bundles need no tag here: the device image pulls them by the digests locked
+          # into it. After the release, move both images to <version>@sha256:<digest>
+          # and drop minimumReleaseAge: null from that rule.
           image: ghcr.io/thephaseless/pagewire:main@sha256:911f8dfcc74276fb08225c81ca665fd08ee9463812ab8a6f7645a6ae7f9b38bc
           imagePullPolicy: Always
           ports:

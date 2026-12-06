@@ -36,7 +36,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: device
-          # Floats on main with the panel; see the image comment in Kubernetes/apps/pagewire/deployment.yaml.
+          # Moves with the panel image in one Renovate group; see the image comment in Kubernetes/apps/pagewire/deployment.yaml.
           image: ghcr.io/thephaseless/pagewire-device:main@sha256:ac7e3096a7f0b08c4cdac2bac12eda180da9ae8a74e4315628b18f75de92f8fa
           imagePullPolicy: Always
           env:
