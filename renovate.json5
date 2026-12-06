@@ -3,7 +3,27 @@
   extends: [
     'local>ThePhaseless/renovate-config',
   ],
+  customManagers: [
+    {
+      description: "The CrowdSec bouncer plugin version annotated with '# renovate:' in Traefik's Helm values",
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^Kubernetes/bootstrap/traefik/kustomization\\.yaml$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) extractVersion=(?<extractVersion>\\S+)\\s+version: "(?<currentValue>[^"]+)"',
+      ],
+    },
+  ],
   packageRules: [
+    {
+      description: 'A Traefik plugin that fails to load takes every route behind it down, and its minors have changed AppSec body handling',
+      matchPackageNames: [
+        'maxlerebourg/crowdsec-bouncer-traefik-plugin',
+      ],
+      groupName: 'crowdsec-bouncer-plugin',
+      automerge: false,
+    },
     {
       description: 'Pagewire floats on main with its device and driver images until its first release; remove this rule when Kubernetes/apps/pagewire/deployment.yaml pins <version>@sha256',
       matchPackageNames: [
