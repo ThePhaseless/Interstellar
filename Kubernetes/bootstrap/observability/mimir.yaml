@@ -35,7 +35,7 @@ spec:
         runAsGroup: 10001
       containers:
         - name: mimir
-          image: grafana/mimir:3.2.5@sha256:245ce851e2f5d27db6bd37720d9ab12bcb017f4b4e20340d9b58266435dbe4b6
+          image: grafana/mimir:3.2.7@sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6
           args:
             - -config.file=/etc/mimir/mimir.yaml
           ports:

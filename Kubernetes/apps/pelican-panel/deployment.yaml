@@ -44,7 +44,7 @@ spec:
             value: "0"
       containers:
         - name: panel
-          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:219045a24c160c711a18dfa964934b1c22aa3405d106826fdc0b3598863d45a8
+          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:d29ba122d848b677785bf420da24c63eb7cf345faed8bd5f56e2769b7807d936
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -135,7 +135,7 @@ spec:
         # Overriding command skips the image's /entrypoint.sh, so migrations run only in the panel;
         # the /up gate waits for them. A failure is logged once per exit code, then "pass recovered".
         - name: pelican-sync
-          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:219045a24c160c711a18dfa964934b1c22aa3405d106826fdc0b3598863d45a8
+          image: ghcr.io/pelican/panel:v1.0.0-rc.4@sha256:d29ba122d848b677785bf420da24c63eb7cf345faed8bd5f56e2769b7807d936
           command:
             - /bin/ash
             - -c
