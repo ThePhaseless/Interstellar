@@ -168,6 +168,26 @@ config:
           reason: "Home public IP"
           expression:
             - evt.Overflow.Alert.Source.IP in LookupHost("nerine.dev")
+  # The image's default profiles with one change: each earlier decision for
+  # the same IP or range adds 4h to the ban.
+  profiles.yaml: |
+    name: default_ip_remediation
+    filters:
+      - Alert.Remediation == true && Alert.GetScope() == "Ip"
+    decisions:
+      - type: ban
+        duration: 4h
+    duration_expr: Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)
+    on_success: break
+    ---
+    name: default_range_remediation
+    filters:
+      - Alert.Remediation == true && Alert.GetScope() == "Range"
+    decisions:
+      - type: ban
+        duration: 4h
+    duration_expr: Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)
+    on_success: break
   config.yaml.local: |
     api:
       server:
