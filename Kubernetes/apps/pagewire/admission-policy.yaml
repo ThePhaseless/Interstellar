@@ -1,13 +1,15 @@
 # The printing namespace runs at the privileged Pod Security level because the device
-# pod needs hostNetwork, so this policy is the only guard there. Pods may use
-# hostNetwork, but not privileged containers, hostPath volumes, hostPID, hostIPC,
-# added capabilities or allowPrivilegeEscalation: true. Every container must drop
-# ALL capabilities (no NET_RAW on the node's network), and neither the pod nor a
-# container may set an Unconfined seccomp or AppArmor profile. It covers containers,
-# initContainers and ephemeralContainers (kubectl debug needs --profile=restricted).
-# Needs Kubernetes 1.30 or later. ArgoCD applies it from this directory. kustomize
-# v5.8.3 adds no namespace to these cluster-scoped kinds; older builds (kubectl's
-# v5.8.1) stamp namespace: printing, which the API server drops.
+# DaemonSet needs hostNetwork, so this policy is the only guard there. Only pods labelled
+# app.kubernetes.io/name: pagewire-device may use hostNetwork. No pod may use privileged
+# containers, hostPath volumes, hostPID, hostIPC, added capabilities or
+# allowPrivilegeEscalation: true. Every container must drop ALL capabilities (no NET_RAW
+# on the node's network) and run with a read-only root file system, and neither the pod
+# nor a container may set an Unconfined seccomp or AppArmor profile. It covers
+# containers, initContainers and ephemeralContainers (kubectl debug needs a --custom
+# profile that sets readOnlyRootFilesystem: true and drops ALL capabilities). Copied from
+# Pagewire's deploy/examples/admission-policy.yaml. Needs Kubernetes 1.30 or later.
+# kustomize v5.8.3 adds no namespace to these cluster-scoped kinds; older builds
+# (kubectl's v5.8.1) stamp namespace: printing, which the API server drops.
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -32,6 +34,11 @@ spec:
       message: hostPID is not allowed
     - expression: "!has(object.spec.hostIPC) || !object.spec.hostIPC"
       message: hostIPC is not allowed
+    - expression: >-
+        !has(object.spec.hostNetwork) || !object.spec.hostNetwork ||
+        (has(object.metadata.labels) && 'app.kubernetes.io/name' in object.metadata.labels &&
+        object.metadata.labels['app.kubernetes.io/name'] == 'pagewire-device')
+      message: hostNetwork is allowed only for app.kubernetes.io/name=pagewire-device
     - expression: "!has(object.spec.volumes) || object.spec.volumes.all(v, !has(v.hostPath))"
       message: hostPath volumes are not allowed
     - expression: >-
@@ -54,6 +61,11 @@ spec:
         variables.initContainers.all(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) && 'ALL' in c.securityContext.capabilities.drop) &&
         variables.ephemeralContainers.all(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) && 'ALL' in c.securityContext.capabilities.drop)
       message: containers must drop ALL capabilities
+    - expression: >-
+        variables.containers.all(c, has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) && c.securityContext.readOnlyRootFilesystem) &&
+        variables.initContainers.all(c, has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) && c.securityContext.readOnlyRootFilesystem) &&
+        variables.ephemeralContainers.all(c, has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) && c.securityContext.readOnlyRootFilesystem)
+      message: containers must set readOnlyRootFilesystem
     - expression: >-
         !(has(object.spec.securityContext) && has(object.spec.securityContext.seccompProfile) && object.spec.securityContext.seccompProfile.type == 'Unconfined') &&
         variables.containers.all(c, !(has(c.securityContext) && has(c.securityContext.seccompProfile) && c.securityContext.seccompProfile.type == 'Unconfined')) &&

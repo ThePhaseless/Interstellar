@@ -25,9 +25,10 @@
       automerge: false,
     },
     {
-      description: 'Pagewire floats on main with its device and driver images until its first release; remove this rule when Kubernetes/apps/pagewire/deployment.yaml pins <version>@sha256',
+      description: 'Pagewire panel and device images float on main until its first release; remove this rule when Kubernetes/apps/pagewire pins both to <version>@sha256',
       matchPackageNames: [
         'ghcr.io/thephaseless/pagewire',
+        'ghcr.io/thephaseless/pagewire-device',
       ],
       enabled: false,
     },

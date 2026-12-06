@@ -26,12 +26,12 @@ spec:
       ports:
         - { port: 8080 }
 ---
-# Agent reports. The agent runs in the hostNetwork device pod, so its traffic
+# Agent reports. The agent runs in the hostNetwork device DaemonSet, so its traffic
 # carries a node address and no pod identity. Under Cilium it arrives as `host`
 # (same node, always allowed) or `remote-node`; the LAN block matches a remote
 # node only because cilium-config sets policyCIDRMatchMode: [nodes]. The
 # 10.244.0.0/16 block is the Flannel-era path, kept for a Flannel rollback.
-# Port 8081 also requires the bearer token in Secret pagewire-agent-token.
+# Port 8081 also requires the bearer token in Secret pagewire-token.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

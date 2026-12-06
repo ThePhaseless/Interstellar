@@ -29,10 +29,11 @@ metadata:
     pod-security.kubernetes.io/audit: restricted
     pod-security.kubernetes.io/warn: restricted
 ---
-# Privileged only for the device pod's hostNetwork (mDNS and the IPP and eSCL ports on
-# the node's LAN IP). Kubernetes/apps/pagewire/admission-policy.yaml refuses privileged
-# containers, hostPath, hostPID/IPC, added capabilities, privilege escalation and
-# Unconfined seccomp or AppArmor here, and makes every container drop ALL capabilities.
+# Privileged only for the device DaemonSet's hostNetwork (mDNS and the IPP and eSCL ports
+# on the node's LAN IP). Kubernetes/apps/pagewire/admission-policy.yaml allows hostNetwork
+# only for pagewire-device pods, refuses privileged containers, hostPath, hostPID/IPC,
+# added capabilities, privilege escalation and Unconfined seccomp or AppArmor here, and
+# makes every container drop ALL capabilities and run with a read-only root.
 apiVersion: v1
 kind: Namespace
 metadata:

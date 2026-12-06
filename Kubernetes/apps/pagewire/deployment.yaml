@@ -1,7 +1,6 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  # PAGEWIRE_K8S_OWNER below must name this Deployment: it owns the device pod.
   name: pagewire
   namespace: printing
   labels:
@@ -21,7 +20,10 @@ spec:
       labels:
         app: pagewire
     spec:
-      serviceAccountName: pagewire
+      # The panel talks to no Kubernetes API: the device containers are the static
+      # DaemonSet in Kubernetes/apps/pagewire-device, which reports to it on the internal port.
+      automountServiceAccountToken: false
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
@@ -30,16 +32,14 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        # The name is load-bearing: the control plane reads the image of the container
-        # named "pagewire" in this Deployment and runs the device pod's probe, agent
-        # and fetch-blobs containers from it. Renaming it falls back to a registry tag.
         - name: pagewire
           # Exception to the tag@digest rule until Pagewire's first release: the device
-          # and driver images float on main too, so all of them run one agent protocol.
-          # The Pagewire packageRule in renovate.json5 keeps Renovate from pinning a digest
-          # here. After the release, pin <version>@sha256:<digest>, drop imagePullPolicy:
-          # Always, add PAGEWIRE_IMAGE_OVERRIDES for the device and driver images, and
-          # remove that packageRule.
+          # image in Kubernetes/apps/pagewire-device floats on main too, so panel and device containers
+          # run one agent protocol. Driver bundles need no tag here: the device image
+          # pulls them by the digests locked into it. The Pagewire packageRule in
+          # renovate.json5 keeps Renovate from pinning a digest on either image. After
+          # the release, pin both images to <version>@sha256:<digest> from the same
+          # release, drop imagePullPolicy: Always in both files, and remove that rule.
           image: ghcr.io/thephaseless/pagewire:main
           imagePullPolicy: Always
           ports:
@@ -48,12 +48,9 @@ spec:
             - name: internal
               containerPort: 8081
           env:
-            # Must equal <--domain>/<device name> in
-            # Kubernetes/bootstrap/generic-device-plugin/daemonset.yaml.
-            - name: PAGEWIRE_USB_RESOURCE
-              value: devic.es/printer
-            - name: PAGEWIRE_K8S_OWNER
-              value: pagewire
+            # The device containers send the same token (Secret from externalsecret.yaml).
+            - name: PAGEWIRE_AGENT_TOKEN_FILE
+              value: /run/secrets/pagewire-agent-token/token
             # Other Host headers get 421, which blocks DNS rebinding.
             - name: PAGEWIRE_ALLOWED_HOSTS
               value: print.nerine.dev
@@ -95,6 +92,9 @@ spec:
               mountPath: /data/scans
             - name: tmp
               mountPath: /tmp
+            - name: agent-token
+              mountPath: /run/secrets/pagewire-agent-token
+              readOnly: true
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -104,3 +104,6 @@ spec:
             claimName: pagewire-scans
         - name: tmp
           emptyDir: {}
+        - name: agent-token
+          secret:
+            secretName: pagewire-token
