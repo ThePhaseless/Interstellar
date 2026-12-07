@@ -14,5 +14,9 @@ for f in chapters/*.md; do
   pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
     --wrap=preserve --syntax-highlighting=none
 done
-pdflatex main && bibtex main && pdflatex main && pdflatex main
+pdflatex main
+# bez żadnego cytowania BibTeX kończy się błędem, więc do pierwszego cytowania go pomijamy
+# (\\include zapisuje cytowania rozdziałów w chapters/*.aux, nie w main.aux)
+if grep -qF '\\citation' main.aux chapters/*.aux; then bibtex main; fi
+pdflatex main && pdflatex main
 """
