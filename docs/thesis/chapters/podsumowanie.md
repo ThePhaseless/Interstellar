@@ -1,3 +1,0 @@
-# Podsumowanie i\ wnioski
-
-TODO
