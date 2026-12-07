@@ -26,8 +26,8 @@
 \usepackage{booktabs}
 \usepackage{siunitx}
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
-\graphicspath{{obrazy/}}
-% Makra dla LaTeX-a generowanego przez Pandoc z rozdzialy/*.md (z szablonu pandoc 3.14, templates/common.latex)
+\graphicspath{{images/}}
+% Makra dla LaTeX-a generowanego przez Pandoc z chapters/*.md (z szablonu pandoc 3.14, templates/common.latex)
 \usepackage{longtable,array,calc} % tabele Markdown bez .float -> longtable; booktabs i caption są wyżej
 \newcounter{none} % for unnumbered tables
 \providecommand{\tightlist}{} % pusty: listy zachowują odstępy klasy SGGW (enumitem)
@@ -74,21 +74,21 @@
 {Infrastructure as Code, homelab, cloud repatriation, Kubernetes, Terraform, GitOps}
 \tableofcontents
 
-\include{rozdzialy/wstep}
-\include{rozdzialy/technologie}
-\include{rozdzialy/projekt}
-\include{rozdzialy/implementacja}
-\include{rozdzialy/odtwarzanie}
-\include{rozdzialy/koszty}
-\include{rozdzialy/podsumowanie}
+\include{chapters/wstep}
+\include{chapters/technologie}
+\include{chapters/projekt}
+\include{chapters/implementacja}
+\include{chapters/odtwarzanie}
+\include{chapters/koszty}
+\include{chapters/podsumowanie}
 
 \bibliographystyle{SGGW-thesis}
-\bibliography{bibliografia}
+\bibliography{bibliography}
 
-% Odkomentuj po pierwszym \citegsi{...} (pozycje GSI też trzymaj w bibliografia.bib).
+% Odkomentuj po pierwszym \citegsi{...} (pozycje GSI też trzymaj w bibliography.bib).
 % Bez żadnego \citegsi BibTeX zgłasza błąd dla pliku gsi.aux.
 %\bibliographystylegsi{SGGW-thesis}
-%\bibliographygsi{bibliografia}
+%\bibliographygsi{bibliography}
 
 \beforelastpage
 

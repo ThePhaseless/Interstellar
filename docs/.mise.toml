@@ -7,10 +7,10 @@ tinytex = { version = "2026.10", postinstall = "tlmgr update --self && tlmgr ins
 [tasks.thesis]
 description = "Build docs/thesis/main.pdf"
 dir = "{{config_root}}/thesis"
-# rozdzialy/*.md -> rozdzialy/*.tex (generowane, w .gitignore), które main.tex dołącza przez \include
+# chapters/*.md -> chapters/*.tex (generowane, w .gitignore), które main.tex dołącza przez \include
 run = """
 set -e
-for f in rozdzialy/*.md; do
+for f in chapters/*.md; do
   pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
     --wrap=preserve --syntax-highlighting=none
 done

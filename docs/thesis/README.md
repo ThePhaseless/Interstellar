@@ -12,11 +12,11 @@ mise trust && mise install
 mise run thesis        # buduje thesis/main.pdf
 ```
 
-Rozdziały są w `rozdzialy/`, obrazy w `obrazy/`, bibliografia w `bibliografia.bib`.
+Rozdziały są w `chapters/`, obrazy w `images/`, bibliografia w `bibliography.bib`.
 
 ## Pisanie w Markdownie
 
-Rozdziały pisze się w `rozdzialy/*.md`. `mise run thesis` najpierw zamienia każdy z nich Pandokiem na `.tex` o tej samej nazwie, a potem buduje PDF. Wygenerowane `.tex` git ignoruje, a każde budowanie je nadpisuje, więc nie pisz rozdziału ręcznie jako `rozdzialy/*.tex`. Ręczny LaTeX wstaw do Markdownu (sekcja „Surowy LaTeX”) albo trzymaj w pliku poza `rozdzialy/`. Nowy rozdział potrzebuje własnej linii `\include{rozdzialy/<nazwa>}` w `main.tex`. Strona tytułowa, streszczenia i oświadczenia zostają w `main.tex`.
+Rozdziały pisze się w `chapters/*.md`. `mise run thesis` najpierw zamienia każdy z nich Pandokiem na `.tex` o tej samej nazwie, a potem buduje PDF. Wygenerowane `.tex` git ignoruje, a każde budowanie je nadpisuje, więc nie pisz rozdziału ręcznie jako `chapters/*.tex`. Ręczny LaTeX wstaw do Markdownu (sekcja „Surowy LaTeX”) albo trzymaj w pliku poza `chapters/`. Nowy rozdział potrzebuje własnej linii `\include{chapters/<nazwa>}` w `main.tex`. Strona tytułowa, streszczenia i oświadczenia zostają w `main.tex`.
 
 Cytowania i odwołania pisze się zwykłym LaTeX-em, a etykiety nadaje atrybutami Pandoca.
 
@@ -32,7 +32,7 @@ Cytowania i odwołania pisze się zwykłym LaTeX-em, a etykiety nadaje atrybutam
 
 ### Cytowania i odwołania
 
-Pandoc przepuszcza polecenia LaTeX-a bez zmian, więc cytuje się tak jak w LaTeX-u, kluczami z `bibliografia.bib`:
+Pandoc przepuszcza polecenia LaTeX-a bez zmian, więc cytuje się tak jak w LaTeX-u, kluczami z `bibliography.bib`:
 
 ```markdown
 Terraform\ \cite{devops-directive-terraform}, Kubernetes\ \cite{devops-directive-kubernetes,kubernetes-docs},
@@ -54,7 +54,7 @@ W Markdownie twarda spacja to ukośnik i spacja: `w\ procesie`, `Terraform\ \cit
 ![Schemat sieci](schemat.png){#fig:schemat width=80%}
 ```
 
-Plik leży w `obrazy/` i jest w formacie PNG, JPG albo PDF (pdflatex nie czyta SVG). Pandoc robi z tego `figure` z podpisem i etykietą `fig:schemat`. Obraz bez `width` zostaje zmniejszony do szerokości i wysokości strony, jeśli się nie mieści. Przypis w podpisie (`![Podpis[^1]](…)`) działa.
+Plik leży w `images/` i jest w formacie PNG, JPG albo PDF (pdflatex nie czyta SVG). Pandoc robi z tego `figure` z podpisem i etykietą `fig:schemat`. Obraz bez `width` zostaje zmniejszony do szerokości i wysokości strony, jeśli się nie mieści. Przypis w podpisie (`![Podpis[^1]](…)`) działa.
 
 ### Tabele
 
