@@ -8,7 +8,7 @@ Plik jest publiczny. W odpowiedziach nie wpisuj haseł, tokenów, danych osobowy
 
 Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyzji o teście.
 
-- [ ] Na jakim sprzęcie działa `carbon`? README (2025-03, nadal na `main`) podaje Intel i5-12600K, 32 GB RAM, iGPU UHD 770, „1TB NVMe” i węzły po 8 vCPU / 16 GB. Plan migracji na Talosa (commit `bc91666`, 2025-12-17) i specyfikacja energii z 2026-06 podają AMD Ryzen 9 3950X na płycie MSI MS-7C37, około 64 GB RAM, Intel Arc B580 i 2 × 1 TB NVMe; repo wspomina też kontrolery FCH (AMD). Która konfiguracja jest aktualna? Jeśli i5 to wcześniejsza maszyna, kiedy ją wymieniono i dlaczego? Jaki sprzęt był serwerem w 2024 roku (CPU, RAM, GPU, dyski) i czy to ten sam komputer co dzisiejszy `carbon`? Czy README z węzłami 8 vCPU / 16 GB jest po prostu nieaktualne wobec `Terraform/variables.tf` (dziś 4/16, 6/12, 6/12)? (historia/01, historia/03, historia/04, historia/05, technologie/01, odtwarzanie-i-koszty)
+- [ ] Na jakim sprzęcie działa `carbon`? README (2025-03, nadal na `main`) podaje Intel i5-12600K, 32 GB RAM, iGPU UHD 770, „1TB NVMe” i węzły po 8 vCPU / 16 GB. Plan migracji na Talosa (commit `bc91666`, 2025-12-17) i specyfikacja energii z 2026-06 podają AMD Ryzen 9 3950X na płycie MSI MS-7C37, około 64 GB RAM, Intel Arc B580 i 2 × 1 TB NVMe; repo wspomina też kontrolery FCH (AMD). Która konfiguracja jest aktualna? Jeśli i5 to wcześniejsza maszyna, kiedy ją wymieniono i dlaczego? Jaki sprzęt był serwerem w 2024 roku (CPU, RAM, GPU, dyski) i czy to ten sam komputer co dzisiejszy `carbon`? Czy README z węzłami 8 vCPU / 16 GB jest po prostu nieaktualne wobec `Terraform/variables.tf` (dziś 4/16, 6/16, 6/16)? Od 2026-12-02 RAM węzłów zgadza się z README, różni się liczba vCPU, a same VM Talosa mają łącznie 48 GiB, więcej niż 32 GB z README. (historia/01, historia/03, historia/04, historia/05, technologie/01, odtwarzanie-i-koszty)
   Odpowiedź:
 
 - [ ] Czy konto Oracle Cloud jest w trybie Free Tier, czy Pay As You Go? Pliki bazy wiedzy podają, że od 2026-06-15 darmowy limit A1 wynosi 2 OCPU / 12 GB. Do 2026-08-20 działały dwie VM: `oracle-proxy` (HAProxy, 1 OCPU / 6 GB) i `compute` (3 OCPU / 18 GB). Commit `7158f21` (2026-08-20, PR #567) usunął `oracle-proxy` i podniósł `compute` do 4 OCPU / 24 GB. Czy OCI naliczało opłaty od czerwca, w którym z tych dwóch układów, i czy budżet `free-tier-guard` zgłosił przekroczenie? (technologie/01, technologie/05, odtwarzanie-i-koszty)
@@ -107,7 +107,7 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Dlaczego 2026-08-19 zdecydowałeś „no default memory requests” (commit `787476f` wycofał LimitRange), zamiast zostawić domyślne requesty pamięci? (historia/05)
   Odpowiedź:
 
-- [ ] Jakie VM poza trzema węzłami Talosa działają na `carbon` (Home Assistant, inne) i ile mają RAM i vCPU? (historia/05, odtwarzanie-i-koszty)
+- [ ] Jakie VM poza trzema węzłami Talosa działają na `carbon` (Home Assistant, inne) i ile mają RAM i vCPU? Czym była zatrzymana VM `HACK-TAHOE`, usunięta najpóźniej 2026-12-02 (commit `d361923`), i ile pamięci zajmowała? Do czego służą zatrzymane kontenery `allofcreate` (48 GB) i `minecraft` (10 GB), które wymienia PR #805, i czy na `carbon` działa jeszcze coś poza Terraformem? (historia/05, odtwarzanie-i-koszty)
   Odpowiedź:
 
 ## IaC i CI
@@ -189,7 +189,10 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Czy konfiguracja routera Mercusys (przekierowania 80/443, pula DHCP .180-.253, restart w poniedziałki o 03:00) jest gdzieś zapisana poza `CLAUDE.md`, np. jako eksport ustawień? (odtwarzanie-i-koszty)
   Odpowiedź:
 
-- [ ] Czy rozważałeś zmianę CNI na Cilium lub Calico zamiast `kube-network-policies` obok Flannela? (technologie/03)
+- [ ] Dlaczego w 2026-12 przeszedłeś na Cilium (CNI, zastąpienie kube-proxy i adresy LoadBalancer) zamiast zostać przy Flannelu, kube-network-policies i MetalLB? Czy przesądziły serwery gier (UDP i DSR z prawdziwym IP gracza), Hubble, czy koszt logów kube-network-policies? PR #791 opisuje różnice, ale nie podaje powodu. Czy porównywałeś Cilium z Calico? (historia/05, technologie/03)
+  Odpowiedź:
+
+- [ ] Czy rezygnacja ze split-horizon w LAN (przepisanie `*.nerine.dev` w AdGuardzie usunięte 2026-12-02, commit `5765f4f`) kosztuje coś w praktyce? Jellyfin traktuje teraz odtwarzacze w domu jak zdalne, a przy awarii łącza usługi nie są dostępne po nazwie nawet z LAN. (technologie/03)
   Odpowiedź:
 
 - [ ] Dlaczego reguła Tailscale `tag:secured → compute:22` (commit `8575c0b`) została wycofana tego samego dnia, 2026-11-10 (commit `c958239`)? (historia/05)
@@ -235,7 +238,10 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Dlaczego Borg z Hetzner Storage Box, a nie restic lub Kopia do B2 lub S3? Liczyła się cena, natywna obsługa Borga przez Storage Box, czy coś innego? (technologie/04)
   Odpowiedź:
 
-- [ ] Które dane są celowo bez kopii: biblioteka mediów `/Storage/Media` („da się pobrać ponownie”), Pagewire (`pagewire-data`, `pagewire-blobs`), `clips-sftp-state`? (technologie/04)
+- [ ] Które dane są celowo bez kopii: biblioteka mediów `/Storage/Media` („da się pobrać ponownie”), Pagewire (`pagewire-data`; `pagewire-blobs` usunięto 2026-12-06), `clips-sftp-state`? (technologie/04)
+  Odpowiedź:
+
+- [ ] Czy dane serwerów gier (PVC w `pelican-servers`) mają zostać bez kopii poza domem? Kopia Borg obejmuje tylko panel, a lokalne kopie Pelicana znikają, gdy pod agenta zmieni węzeł. (technologie/04)
   Odpowiedź:
 
 - [ ] Jak robiona jest kopia VM Home Assistanta (VMID 102): vzdump, kopia z samego HA, żadna? Czy kiedykolwiek ją odtwarzałeś? (technologie/04, odtwarzanie-i-koszty)
@@ -285,7 +291,13 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Dlaczego usunąłeś serwery gier (FTB Skies Expert, DawnCraft, PufferPanel; pliki skasowane 2025-02-12 w commicie `c8dccdd`)? Czy działały potem gdzie indziej, skoro README z 2025-03 wymienia „Game server sharing” przez Tailscale? (historia/02)
   Odpowiedź:
 
-- [ ] Gdzie dziś działa serwer Minecraft z tagiem `tag:minecraft` (od commitu `7168368`, 2026-04-08): Oracle VPS, Proxmox, inny komputer? Co jest na porcie 8100? (technologie/05)
+- [ ] Gdzie dziś działa serwer Minecraft z tagiem `tag:minecraft` (od commitu `7168368`, 2026-04-08): Oracle VPS, Proxmox, inny komputer? Co jest na porcie 8100? Czy to zatrzymany kontener `minecraft` (10 GB) na `carbon`, o którym mówi PR #805, i czy przeniesiesz go do Pelicana? (technologie/05)
+  Odpowiedź:
+
+- [ ] Jakie gry działają na Pelicanie (`games.nerine.dev`, od 2026-12-01) poza Valheimem, ile osób jest w grupie `gamers` i czy Pelican zastąpił płatny serwer lub hosting gier? (historia/05, technologie/05)
+  Odpowiedź:
+
+- [ ] Dlaczego wybrałeś Pelicana z backendem pelican-k8s zamiast Pterodactyla, PufferPanel (w compose dodany 2024-07-29, wyłączony 2024-08-09) albo osobnego hosta z Dockerem? Czy masz związek z projektem pelican-k8s? (technologie/05)
   Odpowiedź:
 
 - [ ] Do czego służyły kontener MSSQL („test mssql”, commit `534fc1f`, 2025-03-03) i projekt Magnum w `docker-compose.dev.yaml` (commit `c0d65d8`, 2024-12-03)? (historia/02)
@@ -303,7 +315,7 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Czy poczta z domeny przeszła z Gmaila do zewnętrznego dostawcy opisanego w `docs/email-provider-research.md` (np. Zoho Mail Lite)? Jeśli tak, do kogo i za ile? (historia/05, technologie/05)
   Odpowiedź:
 
-- [ ] Ile osób poza Tobą korzysta z homelabu, w przybliżeniu w grupach `vips`, `watchers`, `photos`, `writers`? (historia/05, technologie/05)
+- [ ] Ile osób poza Tobą korzysta z homelabu, w przybliżeniu w grupach `vips`, `watchers`, `photos`, `writers`, `gamers`? (historia/05, technologie/05)
   Odpowiedź:
 
 - [ ] Do czego służy c-oop (`c-oop.nerine.dev`, od commitu `d9446b8`, 2026-11-22): zajęcia z programowania obiektowego w C++, nauka z innymi? Czy chcesz go opisać w pracy? (historia/05, technologie/05)
