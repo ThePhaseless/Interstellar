@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: pagewire-device
+  namespace: printing
+  labels:
+    app.kubernetes.io/name: pagewire-device
+  annotations:
+    # The agent re-reads the token file on every report; a Reloader rollout would
+    # restart the printer without waiting for idle.
+    reloader.stakater.com/auto: "false"
+    ignore-check.kube-linter.io/host-network: "mDNS/DNS-SD and the IPP and eSCL ports must be on the node's LAN; Pagewire's deploy/examples has Multus and LoadBalancer variants without it."
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pagewire-device
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pagewire-device
+    spec:
+      # The node Ansible passes the printer to (printer_vmid in Ansible/vars/proxmox.yaml);
+      # Terraform sets device ownership in containerd only there (usb_printer in
+      # Terraform/variables.tf). Not the NFD usb label: it goes with printer power, and
+      # the DaemonSet would delete the pod whenever the printer is off.
+      nodeSelector:
+        kubernetes.io/hostname: talos-2
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      # A pod deletion is not drained; only the agent's own restarts wait for idle.
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: device
+          # Moves with the panel image in one Renovate group; see the image comment in Kubernetes/apps/pagewire/deployment.yaml.
+          image: ghcr.io/thephaseless/pagewire-device:main@sha256:ac7e3096a7f0b08c4cdac2bac12eda180da9ae8a74e4315628b18f75de92f8fa
+          imagePullPolicy: Always
+          env:
+            - name: PAGEWIRE_PANEL_URL
+              value: http://pagewire.printing.svc:8081
+            - name: PAGEWIRE_AGENT_TOKEN_FILE
+              value: /run/secrets/pagewire-agent-token/token
+            # The workload name the panel shows; one device container per node.
+            - name: PAGEWIRE_DEVICE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            # On a needed USB device missing from the container (plugged in after
+            # it started), the agent waits for idle and restarts its container so
+            # the device plugin's /dev/bus/usb is expanded again. "off" only
+            # reports it; then delete the pod after plugging in a device.
+            # - name: PAGEWIRE_USB_RESTART
+            #   value: "off"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+              # Must equal <--domain>/<device name> in
+              # Kubernetes/bootstrap/generic-device-plugin/daemonset.yaml.
+              devic.es/usb: 1
+            limits:
+              cpu: "2"
+              memory: 1536Mi
+              devic.es/usb: 1
+          # The runtime gives the device plugin's USB nodes this uid and gid only
+          # with device_ownership_from_security_context = true, which Terraform sets on
+          # usb_printer nodes (CRICustomizationConfig in Terraform/talos.tf).
+          securityContext:
+            runAsUser: 65532
+            runAsGroup: 65532
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: run
+              mountPath: /run
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+            - name: agent-token
+              mountPath: /run/secrets/pagewire-agent-token
+              readOnly: true
+      volumes:
+        - name: run
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+        - name: tmp
+          emptyDir: {}
+        # No sizeLimit: passing it evicts the pod; expected use in Pagewire's docs/kubernetes.md.
+        - name: data
+          emptyDir: {}
+        - name: agent-token
+          secret:
+            secretName: pagewire-token

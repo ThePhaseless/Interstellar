@@ -12,7 +12,7 @@ spec:
     - name: http
       port: 8080
       targetPort: http
-    # Agent reports from the device pod only; never route the ingress here.
+    # Agent reports from the device DaemonSet only; never route the ingress here.
     - name: internal
       port: 8081
       targetPort: internal

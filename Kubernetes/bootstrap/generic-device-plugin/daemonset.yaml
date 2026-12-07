@@ -1,5 +1,6 @@
-# squat/generic-device-plugin exposes the USB printer as the extended resource
-# devic.es/printer. Based on the upstream manifest at release 0.2.0.
+# squat/generic-device-plugin exposes each node's USB bus as the extended resource
+# devic.es/usb, which Pagewire's device DaemonSet requests. Based on the upstream
+# manifest at release 0.2.0.
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -33,16 +34,17 @@ spec:
           args:
             # The resource name is <domain>/<device name>. 0.2.0 changed the default
             # domain from squat.ai to devic.es; it is passed explicitly so the name stays
-            # devic.es/printer on any version.
-            # devic.es/printer must match PAGEWIRE_USB_RESOURCE in Kubernetes/apps/pagewire/deployment.yaml.
+            # devic.es/usb on any version. It must match the request in
+            # Kubernetes/apps/pagewire-device/daemonset.yaml.
             - --domain=devic.es
-            # count 3 lets the one printer be allocated three times at once: the device
-            # pod requests devic.es/printer in each USB container (the probe init
-            # container, plus ipp-usb, or the printer app and AirSane). The probe pod
-            # pagewire runs before a printer is configured requests it too, so with the
-            # printer unplugged that pod stays Pending.
-            # The vendor:product must match printer_usb_id in Ansible/vars/proxmox.yaml.
-            - '--device={"name":"printer","groups":[{"count":3,"usb":[{"vendor":"04e8","product":"342e"}]}]}'
+            # The directory form hands the whole /dev/bus/usb to the container, as the
+            # nodes that exist when it starts. The printer is often off, and the
+            # vendor/product form would list only its node at allocation, so a printer
+            # switched on later would never reach the pod. The Pagewire agent notices a
+            # needed device missing and restarts its container to pick it up.
+            # count 1: the one device container on the printer node takes it, and sees
+            # every USB device on that node, the VM's virtual ones included.
+            - '--device={"name":"usb","groups":[{"paths":[{"path":"/dev/bus/usb"}],"count":1}]}'
           ports:
             - name: http
               containerPort: 8080

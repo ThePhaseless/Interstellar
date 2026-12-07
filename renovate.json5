@@ -25,11 +25,15 @@
       automerge: false,
     },
     {
-      description: 'Pagewire floats on main with its device and driver images until its first release; remove this rule when Kubernetes/apps/pagewire/deployment.yaml pins <version>@sha256',
+      description: 'Pagewire panel and device images run main@sha256; every main commit gets its own digest PR that merges without waiting, so each commit deploys',
       matchPackageNames: [
         'ghcr.io/thephaseless/pagewire',
+        'ghcr.io/thephaseless/pagewire-device',
       ],
-      enabled: false,
+      groupName: 'pagewire',
+      groupSlug: 'pagewire',
+      minimumReleaseAge: null,
+      automerge: true,
     },
     {
       description: 'LinuxServer once published the Ubuntu base version (20.04.1) as a tag',

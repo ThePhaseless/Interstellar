@@ -64,7 +64,7 @@ media_managed_paths:
   - /Storage/Media/Movies
 
 # Pagewire's printer (Samsung SCX-4300 Series), passed through raw to this VM
-# (talos-2). The ID must match the --device arg in
-# Kubernetes/bootstrap/generic-device-plugin/daemonset.yaml.
+# (talos-2). Moving it also means moving usb_printer in Terraform/variables.tf and the
+# nodeSelector in Kubernetes/apps/pagewire-device/daemonset.yaml.
 printer_vmid: 111
 printer_usb_id: "04e8:342e"

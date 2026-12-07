@@ -39,6 +39,8 @@ variable "nodes" {
     data_disk_file_id = optional(string)
     gpu               = optional(bool, false)
     gpu_device        = optional(string)
+    # The node Ansible passes Pagewire's USB printer to (printer_vmid in Ansible/vars/proxmox.yaml).
+    usb_printer = optional(bool, false)
   }))
   default = {
     "talos-1" = {
@@ -53,6 +55,7 @@ variable "nodes" {
       vcpus          = 6
       memory         = 16384
       data_disk_size = 120
+      usb_printer    = true
     }
     "talos-3" = {
       vmid           = 112

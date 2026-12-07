@@ -195,6 +195,20 @@ data "talos_machine_configuration" "controlplane" {
       volumeType = "directory"
     }) : null,
 
+    # The Pagewire device container runs as uid/gid 65532 and gets /dev/bus/usb from the
+    # generic device plugin; containerd hands it the nodes as root:root 0664 unless this is on.
+    # It applies to every non-root pod with devices on the node, so only the printer node sets it.
+    # Applying, changing or removing it restarts CRI on that node.
+    each.value.usb_printer ? yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "CRICustomizationConfig"
+      name       = "device-ownership"
+      content    = <<-EOT
+        [plugins.'io.containerd.cri.v1.runtime']
+          device_ownership_from_security_context = true
+      EOT
+    }) : null,
+
     yamlencode({
       cluster = {
         allowSchedulingOnControlPlanes = true

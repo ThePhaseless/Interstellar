@@ -4,9 +4,7 @@ kind: Kustomization
 namespace: printing
 
 resources:
-  - serviceaccount.yaml
-  - role.yaml
-  - rolebinding.yaml
+  - externalsecret.yaml
   - pvc.yaml
   - deployment.yaml
   - service.yaml

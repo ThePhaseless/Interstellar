@@ -226,3 +226,18 @@ resource "bitwarden-secrets_secret" "pelican_app_key" {
   project_id = local.bitwarden_generated_project_id
   note       = "Pelican Panel Laravel APP_KEY. Do NOT change after first install: it encrypts stored data. Managed by Terraform."
 }
+
+# Shared by the Pagewire panel and its device DaemonSet (ExternalSecret in
+# Kubernetes/apps/pagewire). The panel reads it only at start: after a -replace,
+# restart deploy/pagewire once ESO has refreshed the Secret.
+resource "random_password" "pagewire_agent_token" {
+  length  = 64
+  special = false
+}
+
+resource "bitwarden-secrets_secret" "pagewire_agent_token" {
+  key        = "pagewire-agent-token"
+  value      = random_password.pagewire_agent_token.result
+  project_id = local.bitwarden_generated_project_id
+  note       = "Pagewire agent token (panel <-> device containers). Managed by Terraform."
+}
