@@ -1,0 +1,18 @@
+[tools]
+pandoc = "3.14"
+# postinstall: LaTeX packages the SGGW class needs on top of TinyTeX; fmtutil because tlmgr
+# does not rebuild the format, so polski would not find the Polish hyphenation patterns
+tinytex = { version = "2026.10", postinstall = "tlmgr update --self && tlmgr install tocbibind polski hyphen-polish doi multibib && fmtutil-sys --byfmt pdflatex" }
+
+[tasks.thesis]
+description = "Build docs/thesis/main.pdf"
+dir = "{{config_root}}/thesis"
+# chapters/*.md -> chapters/*.tex (generowane, w .gitignore), które main.tex dołącza przez \include
+run = """
+set -e
+for f in chapters/*.md; do
+  pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
+    --wrap=preserve --syntax-highlighting=none
+done
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+"""

@@ -1,0 +1,95 @@
+\documentclass{SGGW-thesis}
+
+% Flagi typu pracy - ustaw jedną
+\INZYNIERSKAtrue
+%\LICENCJACKAtrue
+%\MAGISTERSKAtrue
+
+% Flagi wydziału - ustaw jedną
+%\WIItrue
+\WZIMtrue
+
+\title{Projekt i implementacja zautomatyzowanego\\środowiska Homelab z~wykorzystaniem\\Infrastructure as Code w~procesie częściowej\\repatriacji usług chmurowych}
+\Etitle{Design and Implementation of an Automated Homelab Environment\\Using Infrastructure as Code in the Partial Repatriation of Cloud Services}
+\author{Jakub Orchowski}
+\date{2027}
+\album{000000} % TODO: numer albumu
+\thesis{Praca dyplomowa na kierunku:}
+\course{Informatyka}
+\promotor{Artura Krupy} % TODO: dopisz tytuł naukowy w dopełniaczu, np. "dra inż.\ Artura Krupy"
+\pworkplace{Instytut Informatyki Technicznej\\Katedra Sztucznej Inteligencji}
+
+\usepackage{multibib}
+\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
+\graphicspath{{images/}}
+% Makra dla LaTeX-a generowanego przez Pandoc z chapters/*.md (z szablonu pandoc 3.14, templates/common.latex)
+\usepackage{longtable,array,calc} % tabele Markdown bez .float -> longtable; booktabs i caption są wyżej
+\newcounter{none} % for unnumbered tables
+\providecommand{\tightlist}{} % pusty: listy zachowują odstępy klasy SGGW (enumitem)
+% ~~x~~, [x]{.underline}, [x]{.mark} -> \st, \ul, \hl; przez ulem i xcolor z klasy zamiast soul z szablonu
+\providecommand{\st}[1]{\sout{#1}}
+\providecommand{\ul}[1]{\uline{#1}}
+\providecommand{\hl}{\bgroup\markoverwith{\textcolor{yellow}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon}
+% \pandocfootnotemark{n} saves the footnote mark and hyperref anchor;
+% \pandocfootnotetext{n}{text} restores them, so the footnote text
+% gets the right number and link target.
+\makeatletter
+\protected\def\pandocfootnotemark#1{\footnotemark{}%
+  \expandafter\xdef\csname pandoc@fn@#1\endcsname{%
+    \noexpand\pandoc@fnrestore
+    {\unexpanded\expandafter{\@thefnmark}}%
+    {\ifdefined\Hy@footnote@currentHref
+       \unexpanded\expandafter{\Hy@footnote@currentHref}\fi}}}
+\def\pandoc@fnrestore#1#2{%
+  \gdef\@thefnmark{#1}%
+  \ifdefined\Hy@footnote@currentHref\gdef\Hy@footnote@currentHref{#2}\fi}
+\newcommand\pandocfootnotetext[1]{%
+  \csname pandoc@fn@#1\endcsname\@footnotetext}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+\makeatother
+
+\begin{document}
+\maketitle
+\statementpage
+\abstractpage
+{Projekt i implementacja zautomatyzowanego środowiska Homelab z~wykorzystaniem Infrastructure as Code w~procesie częściowej repatriacji usług chmurowych}
+{TODO: streszczenie po polsku.}
+{Infrastructure as Code, homelab, repatriacja chmury, Kubernetes, Terraform, GitOps}
+{Design and Implementation of an Automated Homelab Environment Using Infrastructure as Code in the Partial Repatriation of Cloud Services}
+{TODO: abstract in English.}
+{Infrastructure as Code, homelab, cloud repatriation, Kubernetes, Terraform, GitOps}
+\tableofcontents
+
+\include{chapters/wstep}
+\include{chapters/technologie}
+\include{chapters/projekt}
+\include{chapters/implementacja}
+\include{chapters/odtwarzanie}
+\include{chapters/koszty}
+\include{chapters/podsumowanie}
+
+\bibliographystyle{SGGW-thesis}
+\bibliography{bibliography}
+
+% Odkomentuj po pierwszym \citegsi{...} (pozycje GSI też trzymaj w bibliography.bib).
+% Bez żadnego \citegsi BibTeX zgłasza błąd dla pliku gsi.aux.
+%\bibliographystylegsi{SGGW-thesis}
+%\bibliographygsi{bibliography}
+
+\beforelastpage
+
+\end{document}
