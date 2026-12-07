@@ -17,6 +17,8 @@ Oznaczenia: [commit `abc1234`, data], [plik `ścieżka`] (stan na `main`), [PR #
 | 2025-12-17 | plan migracji k3s/LXC → Talos/VM na gałęzi migracyjnej, gdzie usunięto kod k3s, LXC i NVIDIA; na `main` ten kod zostaje do scalenia 2026-02-26 | k3s (stan faktyczny [nieznane]) | [commit `bc91666`, 2025-12-17], [plik `Ansible/k3s.yaml` w `f50bd66`], [commit `327eff3`, 2026-02-26] |
 | 2026-02-01 → dziś | 3 VM z Talos Linux na Proxmox, Intel Arc B580 przekazany do talos-1 (gałąź migracyjna; na `main` od 2026-02-26, `327eff3`) | Kubernetes (Talos) + ArgoCD | [commit `6757719`, 2026-02-01] |
 | 2026-08-20 | koniec ostatniego compose (`compose.proxy.yaml` z HAProxy na Oracle) | Kubernetes (Talos) | [PR #567], [commit `7158f21`, 2026-08-20] |
+| 2026-12-01 | sieć klastra: Cilium zastępuje Flannela, kube-network-policies i kube-proxy, które dotąd generował Talos; Talos ma teraz `cni.name none` i `proxy.disabled true`, a Ciliumem zarządza ArgoCD | Kubernetes (Talos) + ArgoCD | [commit `1b214f1`, 2026-12-01], [PR #791] |
+| 2026-12-02 | talos-2 i talos-3 dostają 16 GiB RAM zamiast 12 GiB, razem 48 GiB | Kubernetes (Talos) + ArgoCD | [commit `d361923`, 2026-12-02], [PR #805] |
 
 Dwie pułapki przy czytaniu historii:
 
@@ -34,7 +36,7 @@ Dwie pułapki przy czytaniu historii:
 | plan migracji Talos [commit `bc91666`, 2025-12-17] | AMD Ryzen 9 3950X (32 wątki) | 62,71 GiB | / 94 GiB + /Storage 10,77 TiB ZFS | Intel Arc B580 |
 | specyfikacja oszczędzania energii [commit `4367315`, 2026-06-18] | AMD Ryzen 9 3950X (16c/32t, TDP 105 W) | 64 GB DDR4 | 5×3 TB HDD 7200 rpm (RAIDZ1), 2×1 TB NVMe (mirror) | nie podano |
 
-Na rzecz Ryzena przemawia [wniosek]: obecne VM zajmują razem 16 vCPU i 40 GiB RAM (16+12+12) [plik `Terraform/variables.tf`], czego nie zmieściłby host z 32 GB. Tabela węzłów w README (3×8 vCPU, 3×16 GB) też nie zgadza się z `variables.tf`, więc README jest najpewniej nieaktualne: przy migracji 2026-02-01 poprawiono w nim tylko GPU. Najprostsze wyjaśnienie to wymiana płyty i CPU (i5-12600K → Ryzen 9 3950X) między 2025-03 a 2025-12 [wniosek; pytanie 4]. Pliki z [commit `4367315`] usunięto później z repo [commit `c3bd45f`, 2026-08-13]; cytuję z nich wyłącznie dane sprzętowe.
+Na rzecz Ryzena przemawia [wniosek]: obecne VM zajmują razem 16 vCPU i 48 GiB RAM (16+16+16) [plik `Terraform/variables.tf`], [commit `d361923`, 2026-12-02], czego nie zmieściłby host z 32 GB. Już wcześniej, do 2026-12-02, VM miały razem 40 GiB (16+12+12), też więcej niż 32 GB. Tabela węzłów w README (3×8 vCPU, 3×16 GB) zgadza się teraz z `variables.tf` co do RAM, ale nie co do vCPU (4/6/6), a sekcja sprzętu w README nadal podaje i5 i 32 GB. README jest więc najpewniej nieaktualne: przy migracji 2026-02-01 poprawiono w nim tylko GPU. Najprostsze wyjaśnienie to wymiana płyty i CPU (i5-12600K → Ryzen 9 3950X) między 2025-03 a 2025-12 [wniosek; pytanie 4]. Pliki z [commit `4367315`] usunięto później z repo [commit `c3bd45f`, 2026-08-13]; cytuję z nich wyłącznie dane sprzętowe.
 
 Wersja Proxmox VE: spec z 2026-06-14 podaje 9.2.3, spec z 2026-06-18 podaje „7.0.6-2 on Debian 13 trixie” (to raczej wersja jądra niż PVE) [commit `4367315`], a `SETUP.md` wymaga „Proxmox VE 8+ (IOMMU)” [plik `SETUP.md`]. PVE 9.x działa na Debianie 13, a PVE 8 stracił wsparcie w 2026-08 [źródło: https://pve.proxmox.com/wiki/FAQ, dostęp 2026-11-27]. „Trixie” w specyfikacji wskazuje więc na PVE 9 [wniosek], a wymóg „8+” w `SETUP.md` dopuszcza już nieutrzymywaną wersję.
 
@@ -42,6 +44,7 @@ Wersja Proxmox VE: spec z 2026-06-14 podaje 9.2.3, spec z 2026-06-18 podaje „7
 
 - Kontroler SATA ASMedia ASM1062 obsługuje 2 z 5 dysków puli `Storage`; nie wolno go odpinać w regułach oszczędzania energii [plik `CLAUDE.md`, Key Gotchas].
 - Konwerter CH340 (`1a86:7523`) to koordynator Zigbee przekazany do VM Home Assistanta [plik `CLAUDE.md`].
+- Na `carbon` stała też zatrzymana VM `HACK-TAHOE`. Usunięto ją najpóźniej 2026-12-02; po jej usunięciu host miał około 12 GiB wolnej pamięci, z której talos-2 i talos-3 dostały po 4 GiB [commit `d361923`, 2026-12-02]. Czym była ta VM, repo nie mówi [nieznane]; pytanie o VM na `carbon` jest w `odtwarzanie-i-koszty.md`, w sekcji „Pytania do autora”.
 - Wtyczka pomiarowa w HA pokazała średnio 147,4 W przed pierwszą fazą oszczędzania i 130,2 W po niej [commit `4367315`, 2026-06-18]; resztę danych o energii zawiera plik o kosztach.
 
 ## 3. Proxmox VE (hypervisor)
@@ -96,8 +99,8 @@ Rynek a wybór: zmiany Broadcomu (koniec licencji wieczystych, okresowy brak dar
 
 - System trzech VM `talos-1..3`, każda pełni rolę control-plane i worker. Wirtualny IP API `192.168.1.100` jest obsługiwany przez Talosa [plik `Terraform/talos.tf`], [plik `Terraform/variables.tf`].
 - Obrazy budowane przez Image Factory z rozszerzeniami: `iscsi-tools`, `qemu-guest-agent`, `util-linux-tools`, `tailscale` na wszystkich węzłach; `mei`, `xe`, `i915` tylko na węźle GPU [plik `Terraform/variables.tf`].
-- Węzły (stan `main`): talos-1 4 vCPU / 16 GiB / GPU; talos-2 i talos-3 6 vCPU / 12 GiB; każdy ma dysk danych 120 GB dla Longhorna [plik `Terraform/variables.tf`].
-- Wersje: Talos `v1.14.6`, konfiguracja generowana dla `v1.13.9`, Kubernetes `1.37.2`, aktualizowane przez Renovate [plik `Terraform/variables.tf`].
+- Węzły (stan `main` na 2026-12-07): talos-1 4 vCPU / 16 GiB / GPU; talos-2 i talos-3 6 vCPU / 16 GiB (do 2026-12-02 po 12 GiB [commit `d361923`, 2026-12-02]); talos-2 ma też drukarkę USB (`usb_printer = true`, §8); każdy ma dysk danych 120 GB dla Longhorna [plik `Terraform/variables.tf`].
+- Wersje: Talos `v1.14.7`, konfiguracja generowana dla `v1.13.9`, Kubernetes `1.37.3`, aktualizowane przez Renovate [plik `Terraform/variables.tf`]. Ostatni bump z Talos v1.14.6 / Kubernetes 1.37.2 przyszedł 2026-12-01 [commit `10dc12a`, 2026-12-01], [PR #788]. Renovate scalił go automatycznie, ale zmiana czekała niezastosowana, bo przebieg Terraform CI na `main` padł na blokadzie stanu w OCI (`412`/`404`), a CI nie ponawia takiego przebiegu [plik `CLAUDE.md`].
 - Aktualizacje OS idą przez `talos_machine`, węzeł po węźle (moduł `talos-node`), z bramką czekającą, aż wszystkie wolumeny Longhorna będą zdrowe [commit `feb2ee9`, 2026-10-02].
 
 ### Od kiedy i co zastąpił
@@ -111,7 +114,7 @@ Rynek a wybór: zmiany Broadcomu (koniec licencji wieczystych, okresowy brak dar
 
 | Rozwiązanie | Licencja | Wymagania (min.) | Mocne strony | Ograniczenia |
 | --- | --- | --- | --- | --- |
-| Talos Linux (wybrany) | MPL-2.0 [źródło: https://github.com/siderolabs/talos, dostęp 2026-11-27] | control plane 2 GiB RAM, 2 rdzenie, 10 GiB dysku (zal. 4 GiB/4/100 GiB); worker 1 GiB/1/10 GiB; amd64 wymaga x86-64-v2 [źródło: https://docs.siderolabs.com/talos/v1.14/getting-started/system-requirements, dostęp 2026-11-27] | system z SquashFS, „We have no shell. We have no SSH.”, całe zarządzanie przez API [źródło: https://docs.siderolabs.com/talos/v1.14/learn-more/philosophy, dostęp 2026-11-27]; Talos 1.14 wspiera Kubernetes 1.33-1.37, więc używana para Talos v1.14.6 + Kubernetes 1.37.2 mieści się w macierzy (data wydania 1.14 podana na stronie jako „2026-08-27 (TBD)”) [źródło: https://docs.siderolabs.com/talos/v1.14/getting-started/support-matrix, dostęp 2026-11-27] | brak powłoki, debugowanie tylko przez `talosctl`; sprzęt specjalny (GPU) tylko przez rozszerzenia systemowe [wniosek; przykład w §8] |
+| Talos Linux (wybrany) | MPL-2.0 [źródło: https://github.com/siderolabs/talos, dostęp 2026-11-27] | control plane 2 GiB RAM, 2 rdzenie, 10 GiB dysku (zal. 4 GiB/4/100 GiB); worker 1 GiB/1/10 GiB; amd64 wymaga x86-64-v2 [źródło: https://docs.siderolabs.com/talos/v1.14/getting-started/system-requirements, dostęp 2026-11-27] | system z SquashFS, „We have no shell. We have no SSH.”, całe zarządzanie przez API [źródło: https://docs.siderolabs.com/talos/v1.14/learn-more/philosophy, dostęp 2026-11-27]; Talos 1.14 wspiera Kubernetes 1.33-1.37, więc w macierzy mieści się para używana przy odczycie 2026-11-27 (Talos v1.14.6 + Kubernetes 1.37.2) i obecna, od 2026-12-01 (v1.14.7 + 1.37.3) [wniosek] (data wydania 1.14 podana na stronie jako „2026-08-27 (TBD)”) [źródło: https://docs.siderolabs.com/talos/v1.14/getting-started/support-matrix, dostęp 2026-11-27] | brak powłoki, debugowanie tylko przez `talosctl`; sprzęt specjalny (GPU) tylko przez rozszerzenia systemowe [wniosek; przykład w §8] |
 | k3s | Apache-2.0, projekt CNCF Sandbox [źródło: https://github.com/k3s-io/k3s; https://www.cncf.io/projects/k3s/, dostęp 2026-11-27] | serwer 2 rdzenie / 2 GB, agent 1 rdzeń / 512 MB [źródło: https://docs.k3s.io/installation/requirements, dostęp 2026-11-27] | jeden plik binarny poniżej 100 MB, pełna zgodność z Kubernetes [źródło: https://github.com/k3s-io/k3s, dostęp 2026-11-27] | system pod spodem trzeba utrzymywać samemu [wniosek] |
 | kubeadm na Ubuntu/Debian | [nieznane] (licencji nie sprawdzono w tej sesji) | 2 GB RAM, 2 CPU dla control plane; swap wyłączony lub tolerowany [źródło: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/, dostęp 2026-11-27] | referencyjny instalator upstream [źródło: jw.] | OS, aktualizacje i hardening po stronie administratora [wniosek] |
 | Flatcar Container Linux | Apache 2.0, CNCF Incubating od 2024-08-02 [źródło: https://github.com/flatcar/Flatcar; https://www.cncf.io/projects/flatcar/, dostęp 2026-11-27] | nie opublikowano na sprawdzonych stronach | niezmienny, root tylko do odczytu, automatyczne aktualizacje, następca CoreOS | to tylko OS: Kubernetesa trzeba doinstalować (np. kubeadm) |
@@ -123,11 +126,11 @@ Rynek: we wrześniu 2026 Sidero Labs (twórcę Talosa) przejęła firma Yardi Sy
 ### Ograniczenia napotkane w tym repo
 
 - Dodanie `shutdownGracePeriodByPodPriority` bez wyzerowania `shutdownGracePeriod` i `shutdownGracePeriodCriticalPods` położyło kubelet na wszystkich węzłach naraz [commit `59abe12`, 2026-08-19], [plik `CLAUDE.md`]. Przy `talosctl upgrade` kubelet i tak chwilowo crash-loopuje, zanim konfiguracja się zbiegnie [plik `Terraform/AGENTS.md`].
-- Talosowy `runtime.OOMController` zabija całe grupy cgroup QoS (BestEffort w pierwszej kolejności) przy presji PSI. Objaw: exit 137 bez `OOMKilled`. Pomaga zapas RAM na węzłach [plik `CLAUDE.md`]: talos-3 dostał z powrotem 12 GiB [commit `1727f68`, 2026-08-19], po tym jak „rebalance node memory” zwiększył talos-1 z 10 do 16 GB, ale talos-2 i talos-3 zmniejszył z 12 do 8 GB [commit `7707c14`, 2026-06-24].
+- Talosowy `runtime.OOMController` zabija całe grupy cgroup QoS (BestEffort w pierwszej kolejności) przy presji PSI. Objaw: exit 137 bez `OOMKilled`. Pomaga zapas RAM na węzłach [plik `CLAUDE.md`]: talos-3 dostał z powrotem 12 GiB [commit `1727f68`, 2026-08-19], po tym jak „rebalance node memory” zwiększył talos-1 z 10 do 16 GB, ale talos-2 i talos-3 zmniejszył z 12 do 8 GB [commit `7707c14`, 2026-06-24]. Kolejne podniesienie, talos-2 i talos-3 z 12 do 16 GiB, miało inny powód niż OOM: serwer gry Valheim (Pelican) potrzebował 8 GB, a żaden węzeł nie miał już 8 GiB pamięci do zaplanowania, więc pod wisiał w `Pending`. Zmianę zastosowano lokalnie, po jednym węźle: drain, apply ograniczony do węzła, uncordon [commit `d361923`, 2026-12-02], [PR #805].
 - etcd leży w partycji `EPHEMERAL`, nie w osobnej `ETCD`, więc `talosctl reset --system-labels-to-wipe ETCD` nie działa [plik `CLAUDE.md`].
 - Uszkodzone snapshoty overlay containerd dawały `exec format error` z plikiem 0 bajtów. Pewnym wyjściem okazało się odtworzenie dysku VM od zera [plik `CLAUDE.md`].
 - `talosctl processes` pokazuje każdy proces jako `S` i nie widać w nim zawieszonego NFS; trzeba czytać `/proc/stat` [plik `CLAUDE.md`].
-- Terraform nie zmieni `cluster.network.*` (np. ustawień Flannela) na żywym klastrze; potrzebny jest `talosctl upgrade-k8s` [plik `Terraform/AGENTS.md`].
+- Terraform nie zmieni `cluster.network.*` na żywym klastrze; potrzebny jest `talosctl upgrade-k8s` [plik `Terraform/AGENTS.md`]. Tak było z ustawieniem kube-network-policies dla Flannela, którego Talos używał do 2026-12-01. Przy przejściu na Cilium zmiana w Talosie (`cni.name none`, `proxy.disabled true`) też nic nie robiła aż do `upgrade-k8s` w trakcie przełączenia [commit `1b214f1`, 2026-12-01]. `upgrade-k8s` usuwa przy tym z klastra obiekty z inwentarza `talos-bootstrap-manifests-inventory`, których konfiguracja już nie generuje, i tak zniknęły Flannel, kube-network-policies i kube-proxy. Ciliuma w tym inwentarzu nie ma, bo należy do ArgoCD [plik `Terraform/AGENTS.md`].
 - Provider `talos` przy aktualizacji OS czekał 15 minut i zgłaszał błąd mimo udanej aktualizacji (błąd w Talos v1.14.0) [plik `Terraform/AGENTS.md`].
 - Dysku danych Longhorna nie da się wybrać po numerze seryjnym. Talos 1.13 go nie pokazuje, więc używa się dowiązania `/dev/disk/by-id/...-scsi1` [plik `Terraform/AGENTS.md`].
 - Na węźle GPU fbcon potrafił zająć 100% jednego vCPU i zagłodzić etcd, stąd `fbcon=map:9` w parametrach jądra [plik `Terraform/talos.tf`], [plik `Terraform/AGENTS.md`].
@@ -144,7 +147,7 @@ Rynek: we wrześniu 2026 Sidero Labs (twórcę Talosa) przejęła firma Yardi Sy
 
 ### Rola
 
-Kubernetes uruchamia wszystkie aplikacje (media, narzędzia, dom, drukowanie) i komponenty infrastruktury (Traefik, Authentik, Longhorn, ArgoCD, ESO, CrowdSec, MetalLB) [plik `README.md`], [plik `CLAUDE.md`]. Klaster ma 3 węzły, każdy jest control-plane i workerem [plik `Terraform/talos.tf`]. Węzeł talos-1 ma GPU dla Jellyfina i aplikacji z akceleracją sprzętową [plik `Kubernetes/AGENTS.md`]. Dostarczanie manifestów opisuje plik o IaC i GitOps.
+Kubernetes uruchamia wszystkie aplikacje (media, narzędzia, dom, drukowanie) i komponenty infrastruktury (Traefik, Authentik, Longhorn, ArgoCD, ESO, CrowdSec, Cilium) [plik `README.md`], [plik `CLAUDE.md`]. Cilium jest siecią klastra i nadaje adresy LoadBalancer w LAN od 2026-12-01; wcześniej tę rolę dzieliły Flannel, kube-proxy i MetalLB [commit `1b214f1`, 2026-12-01], [commit `6781fa7`, 2026-12-01]; szczegóły są w pliku o sieci (`technologie/03-siec-i-bezpieczenstwo.md`). Klaster ma 3 węzły, każdy jest control-plane i workerem [plik `Terraform/talos.tf`]. Węzeł talos-1 ma GPU dla Jellyfina i aplikacji z akceleracją sprzętową [plik `Kubernetes/AGENTS.md`]. Dostarczanie manifestów opisuje plik o IaC i GitOps.
 
 ### Historia
 
@@ -167,7 +170,7 @@ Motyw przejścia z compose na Kubernetes nie jest zapisany w żadnym commicie [n
 ### Ograniczenia napotkane w tym repo (wybór)
 
 - Bez domyślnych requestów i limitów większość podów jest BestEffort, więc pierwsza ginie przy presji pamięci (§4). Próbę z LimitRange wycofano tego samego dnia [commit `787476f`, 2026-08-19].
-- Drenaż przed planowanym restartem jest obowiązkowy. Bez niego każdy montaż RWX Longhorna wisi ok. 12 minut [plik `CLAUDE.md`, Workflow].
+- Drenaż przed planowanym restartem jest obowiązkowy. Bez niego każdy montaż RWX Longhorna wisi ok. 12 minut [plik `CLAUDE.md`, Workflow]. Ten czas zmierzono jeszcze na Flannelu i kube-proxy, czyli przed 2026-12-01. Na Ciliumie usługa udziału może zostać osiągalna po przeniesieniu share-managera, bo datapath BPF działa dłużej niż kontener agenta, więc liczbę trzeba sprawdzić ponownie [plik `CLAUDE.md`, Workflow], [commit `1b214f1`, 2026-12-01].
 - Zasoby zarządzane przez ArgoCD wolno tylko poprawiać na miejscu; odtworzenie app-of-apps kiedyś skończyło się utratą danych [plik `CLAUDE.md`].
 
 ### Kiedy lepiej wybrać coś innego
@@ -223,7 +226,7 @@ Tymczasem [PR #567] (2026-08-20) mówi, że `compute` powiększono do 4 OCPU / 2
 
 ### Intel GPU (device plugin + NFD)
 
-- Mimo nazwy katalogu `Kubernetes/bootstrap/intel-gpu-operator` nie ma tam operatora Intela. Jest zwykły DaemonSet `intel/intel-gpu-plugin:0.37.1` z `-shared-dev-num=5` i `-allocation-policy=balanced`, chart Node Feature Discovery 0.20.1 i reguła NFD oznaczająca węzły z GPU [plik `Kubernetes/bootstrap/intel-gpu-operator/gpu-plugin.yaml`], [plik `Kubernetes/bootstrap/intel-gpu-operator/kustomization.yaml`].
+- Mimo nazwy katalogu `Kubernetes/bootstrap/intel-gpu-operator` nie ma tam operatora Intela. Jest zwykły DaemonSet `intel/intel-gpu-plugin:0.37.3` (do 2026-12-06 0.37.1 [commit `ee4c2af`, 2026-12-06]) z `-shared-dev-num=5` i `-allocation-policy=balanced`, chart Node Feature Discovery 0.20.1 i reguła NFD oznaczająca węzły z GPU [plik `Kubernetes/bootstrap/intel-gpu-operator/gpu-plugin.yaml`], [plik `Kubernetes/bootstrap/intel-gpu-operator/kustomization.yaml`].
 - Pody GPU używają `nodeSelector: intel.feature.node.kubernetes.io/gpu: "true"` i zasobu `gpu.intel.com/xe` [plik `Kubernetes/AGENTS.md`].
 - Od [commit `6757719`, 2026-02-01]. Zastąpił `nvidia-device-plugin` z ery k3s [commit `1b4af72`, 2025-08-16]. Dlaczego zmieniono kartę z NVIDIA na Intel Arc B580: [nieznane; pytanie 3]. Współdzielenie GPU podniesiono z 2 do 5 [commit `bbc4bf9`, 2026-02-24].
 - Projekt: Apache-2.0; `xe` to „the official upstream kernel driver for the latest (Xe2 or newer)”, obejmuje „discrete Battlemage” [źródło: https://github.com/intel/intel-device-plugins-for-kubernetes/blob/main/cmd/gpu_plugin/README.md, dostęp 2026-11-27].
@@ -234,6 +237,7 @@ Tymczasem [PR #567] (2026-08-20) mówi, że `compute` powiększono do 4 OCPU / 2
 
 - CronJob w `kube-system` co 4 godziny, profil `LowNodeUtilization` na rzeczywistym zużyciu (`KubernetesMetrics`), progi 50% / 80% [plik `Kubernetes/apps/descheduler/policy-configmap.yaml`], [plik `Kubernetes/apps/descheduler/cronjob.yaml`].
 - Od [commit `1fffc31`, 2026-06-27]; przejście na metryki zamiast requestów [commit `ae206b4`, 2026-06-28]. Wcześniej nic nie wyrównywało obciążenia [wniosek].
+- Od 2026-12-01 descheduler pomija przestrzeń `pelican-servers`, bo wyrzucenie poda serwera gry rozłącza wszystkich graczy [commit `4c6442c`, 2026-12-01], [plik `Kubernetes/apps/descheduler/policy-configmap.yaml`].
 - Projekt SIG Scheduling, Apache-2.0; „finds pods that can be moved and evicts them”, a nowe miejsce wybiera domyślny scheduler [źródło: https://github.com/kubernetes-sigs/descheduler, dostęp 2026-11-27].
 - Ograniczenie: tylko wyrzuca pody, a przy trzech węzłach i podach `Recreate` z wolumenami RWO każda eksmisja to przerwa w usłudze [wniosek].
 
@@ -242,6 +246,13 @@ Tymczasem [PR #567] (2026-08-20) mówi, że `compute` powiększono do 4 OCPU / 2
 - Chart 3.14.0, 2 repliki, `--kubelet-insecure-tls` i preferowane adresy InternalIP („Talos-friendly kubelet args”) [plik `Kubernetes/bootstrap/metrics-server/kustomization.yaml`], [commit `fe74ed3`, 2026-02-28].
 - Służy do `kubectl top` i jako źródło danych dla descheduler'a [commit `fe74ed3`], [plik `Kubernetes/apps/descheduler/policy-configmap.yaml`].
 - Ograniczenie z dokumentacji: „meant only for autoscaling purposes”, a nie jako dokładne źródło zużycia zasobów; do monitoringu służy scrapowanie kubeleta [źródło: https://github.com/kubernetes-sigs/metrics-server, dostęp 2026-11-27]. W tym repo monitoring robi osobny stos (Mimir/Loki) [plik `README.md`].
+
+### Urządzenia USB w podach (węzeł z drukarką)
+
+- W repo od 2026-12-06: containerd na węźle z drukarką oddaje węzły urządzeń USB użytkownikowi poda. Talos dostaje tam dokument `CRICustomizationConfig` z `device_ownership_from_security_context = true`, tylko na węzłach z `usb_printer = true`, czyli dziś na talos-2 [commit `53827d2`, 2026-12-06], [plik `Terraform/talos.tf`], [plik `Terraform/variables.tf`].
+- Powód: kontener urządzenia Pagewire działa jako uid/gid 65532 i dostaje `/dev/bus/usb` od generic device plugin, a bez tej opcji containerd przekazuje urządzenia jako `root:root 0664`, więc proces bez roota nie może ich otworzyć do zapisu [commit `53827d2`, 2026-12-06].
+- Ograniczenia z komentarza w `talos.tf`: opcja dotyczy każdego poda bez roota, który dostaje urządzenia na tym węźle, dlatego włączono ją tylko na węźle z drukarką; dodanie, zmiana lub usunięcie restartuje CRI na węźle [plik `Terraform/talos.tf`].
+- Samą drukarkę do VM talos-2 przekazuje Ansible, nie Terraform (§3) [plik `CLAUDE.md`]. Aplikację opisuje plik o aplikacjach (`technologie/05-aplikacje-i-repatriacja.md`).
 
 ## 9. Najważniejsze wnioski do rozdziału „Technologie”
 

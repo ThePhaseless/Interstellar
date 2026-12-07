@@ -1,6 +1,6 @@
 # Infrastructure as Code, GitOps, CI/CD i narzędzia dewelopera
 
-Plik obejmuje: Terraform (razem z dwoma krótkimi epizodami OpenTofu), Ansible, Kustomize z Helmem, Argo CD (app-of-apps), GitHub Actions (z `act`), Renovate (i Dependabota), pre-commit z linterami oraz środowisko dewelopera (devcontainer, Nix flake, mise, uv). Stan obecny opisuję według brancha `main` na dzień 2026-11-27. Uwaga o datach: przebudowę E4 (od `bc91666` z 2025-12-17 do commitów z lutego 2026) autor robił na bocznej gałęzi, scalonej do `main` dopiero commitem `327eff3` 2026-02-26. Daty w tabelach to daty commitów; tam, gdzie to ważne, podaję osobno datę pojawienia się na `main`. Okresy E1-E5 mają nazwy i granice ze wspólnego briefu.
+Plik obejmuje: Terraform (razem z dwoma krótkimi epizodami OpenTofu), Ansible, Kustomize z Helmem, Argo CD (app-of-apps), GitHub Actions (z `act`), Renovate (i Dependabota), pre-commit z linterami oraz środowisko dewelopera (devcontainer, Nix flake, mise, uv). Stan obecny opisuję według brancha `main` na dzień 2026-12-07 (commit `e51499c`); pierwsza wersja pliku opisywała stan z 2026-11-27. Uwaga o datach: przebudowę E4 (od `bc91666` z 2025-12-17 do commitów z lutego 2026) autor robił na bocznej gałęzi, scalonej do `main` dopiero commitem `327eff3` 2026-02-26. Daty w tabelach to daty commitów; tam, gdzie to ważne, podaję osobno datę pojawienia się na `main`. Okresy E1-E5 mają nazwy i granice ze wspólnego briefu.
 
 Oznaczenia: [commit `hash`, data], [plik `ścieżka`], [PR #N] to dowody z repo; [wniosek] to moje rozumowanie; [źródło: URL, dostęp 2026-11-27] to strona WWW; [nieznane] to brak danych. Wszystkie strony WWW otwarto 2026-11-27.
 
@@ -11,7 +11,7 @@ Oznaczenia: [commit `hash`, data], [plik `ścieżka`], [PR #N] to dowody z repo;
 | VM-ki na Proxmoxie, konfiguracja maszyn Talos, Oracle Cloud, DNS w Cloudflare, Tailscale (ACL, klucze), sekrety w Bitwarden, Hetzner Storage Box, zmienne i sekrety GitHub Actions | Terraform, root `Terraform/` | `Terraform/*.tf`, moduł `Terraform/modules/talos-node` | lokalny `plan`/`apply`, potem workflow `terraform.yaml` na `main` |
 | Konfiguracja aplikacji przez ich API (Sonarr, Radarr, Prowlarr, AdGuard, Authentik, Jellyfin) | Terraform, root `Terraform/apps/` | `Terraform/apps/*.tf` | lokalnie z `scripts/port-forward-apps.sh`, potem `terraform-apps.yaml` |
 | Host Proxmox (serwer NFS, oszczędzanie energii, alerty smartd/ZFS, passthrough drukarki), urządzenia osobiste | Ansible | `Ansible/*.yaml` | workflow `ansible.yaml` na `main` |
-| Wszystko, co działa w Kubernetesie | Kustomize + Helm, Argo CD | `Kubernetes/` | `git push`, potem auto-sync Argo CD |
+| Wszystko, co działa w Kubernetesie (poza obiektami serwerów gier, które panel Pelican tworzy w `pelican-servers`, sekcja 6) | Kustomize + Helm, Argo CD | `Kubernetes/` | `git push`, potem auto-sync Argo CD |
 | Wersje obrazów, chartów, providerów, akcji i narzędzi | Renovate | `renovate.json5` + wspólny preset `ThePhaseless/renovate-config` | PR-y, część scalana automatycznie |
 | Narzędzia CLI dewelopera | mise (+ uv dla Pythona) | `.mise.toml`, `mise.lock`, `pyproject.toml`, `uv.lock` | lokalnie `mise install`, `mise run install` |
 
@@ -41,6 +41,8 @@ Oznaczenia: [commit `hash`, data], [plik `ścieżka`], [PR #N] to dowody z repo;
 | 2026-06-23 | Stan `Terraform/apps/` przeniesiony z sekretu Kubernetesa do OCI | [commit `eefc9d7`, 2026-06-23] |
 | 2026-08-19 | Reguła: `terraform plan`/`apply` lokalnie przed pushem, CI tylko jako potwierdzenie | [commit `111db10`, 2026-08-19] |
 | 2026-10-02 | Moduł `talos-node`: aktualizacje węzłów jeden po drugim, z bramkami zdrowia Longhorna | [commit `feb2ee9`, 2026-10-02] |
+| 2026-12-01 | Cilium jako CNI: bootstrap dostaje fazę 0 (ręczne wgranie Cilium ze znacznikiem Argo CD), obiekty Cilium są chronione przed prune, a Renovate wstrzymuje podbicia minor/major Cilium do decyzji człowieka | [commit `1b214f1`, 2026-12-01] [commit `f2c33d8`, 2026-12-01] [commit `f697d78`, 2026-12-01] |
+| 2026-12-06 | CI `kubernetes-lint.yaml` testuje lokalną wtyczkę Traefika; Renovate śledzi wtyczkę bouncera CrowdSec i wdraża każdy commit Pagewire osobnym PR-em z digestem | [commit `60ede01`, 2026-12-06] [commit `d10a6aa`, 2026-12-06] [commit `ea1a235`, 2026-12-06] |
 
 ## 3. Terraform
 
@@ -101,6 +103,7 @@ Kiedy wybrać coś innego:
 - Wykrywanie adresów w CI. Workflow sam szuka adresu Proxmoxa (`carbon`) i API Talosa w `tailscale status` [plik `.github/workflows/terraform.yaml`]. Skraca też keepalive TCP, bo podczas restartu przy aktualizacji Talos wyłącza Tailscale przed apid i strumień zdarzeń providera wisiałby do 2 h (komentarz w workflow) [plik `.github/workflows/terraform.yaml`].
 - Zmiana konfiguracji kubeleta położyła wszystkie węzły naraz, bo łańcuch modułów serializuje tylko aktualizacje OS, nie zmiany konfiguracji [plik `CLAUDE.md`, Key Gotchas „Adding `shutdownGracePeriodByPodPriority`…”].
 - Plan jest szyfrowany (`gpg --symmetric`) przed zapisaniem jako artefakt, bo zawiera wartości wrażliwe [plik `.github/workflows/terraform.yaml`].
+- CI na `main` potrafi zakończyć się błędem, nic nie stosując, i nic go potem nie ponawia. Krok planu pada na blokadzie stanu w OCI (`412`/`404`), kiedy blokadę trzyma inny przebieg, np. plan z PR-a. Tak było 2026-12-01: automatycznie scalone podbicie Talos v1.14.7 / Kubernetes 1.37.3 [PR #788] [commit `10dc12a`, 2026-12-01] przez jakiś czas wisiało niezastosowane. Niezależnie od tego pobieranie wydań z GitHuba w CI (binarka `sm-action`, archiwum `bws`, charty Helm) co jakiś czas kończy się błędem `618 jwt:expired`, a pomaga ponowienie joba. Repo zapisuje z tego regułę: po każdym scaleniu do `main` sprawdzić, czy przebieg Terraform naprawdę wykonał apply [plik `AGENTS.md`, Key Gotchas „Terraform CI on `main` can fail without applying anything…”] [commit `6c8a50e`, 2026-12-01] [PR #795]. [wniosek] Przy automerge Renovate (sekcja 11.E) oznacza to, że scalenie na `main` nie gwarantuje jeszcze zmiany na infrastrukturze.
 
 ## 4. Ansible
 
@@ -139,7 +142,7 @@ Kiedy wybrać coś innego: przy dziesiątkach serwerów z ciągłym wymuszaniem 
 ## 5. Kustomize i Helm
 
 ### Rola
-Każdy katalog w `Kubernetes/` ma `kustomization.yaml`; root łączy `bootstrap/` i `apps/` i wstrzykuje adres serwera NFS przez `replacements` [plik `Kubernetes/kustomization.yaml`]. Charty Helm nie są instalowane przez `helm install`: 12 komponentów infrastruktury (Argo CD, Authentik, CrowdSec, External Secrets, Intel GPU, Longhorn, MetalLB, metrics-server, obserwowalność, Reloader, operator Tailscale, Traefik) jest renderowanych przez `helmCharts:` w Kustomize [`git grep helmCharts: main -- Kubernetes`]. Argo CD uruchamia Kustomize z `--enable-helm` [plik `Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml`].
+Każdy katalog w `Kubernetes/` ma `kustomization.yaml`; root łączy `bootstrap/` i `apps/` i wstrzykuje adres serwera NFS przez `replacements` [plik `Kubernetes/kustomization.yaml`]. Charty Helm nie są instalowane przez `helm install`. Przez `helmCharts:` w Kustomize renderowanych jest 13 komponentów: 12 w `bootstrap/` (Argo CD, Authentik, Cilium, CrowdSec, External Secrets, Intel GPU, Longhorn, metrics-server, obserwowalność, Reloader, operator Tailscale, Traefik) i jeden w `apps/` (pelican-k8s, operator serwerów gier) [`git grep -l helmCharts e51499c -- Kubernetes`]. Do 2026-12-01 na liście był też MetalLB; tego dnia doszły Cilium i pelican-k8s, a MetalLB usunięto [commit `1b214f1`, 2026-12-01] [commit `6781fa7`, 2026-12-01] [commit `4c6442c`, 2026-12-01]. Argo CD uruchamia Kustomize z `--enable-helm` [plik `Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml`].
 
 ### Historia
 - `kubectl kustomize Kubernetes/ --enable-helm | kubectl apply` w CI już w E3 [commit `06ecf16`, 2025-09-12].
@@ -182,10 +185,13 @@ Jedna aplikacja Argo CD `app-of-apps` wskazuje na ścieżkę `Kubernetes` w gał
 Kiedy wybrać coś innego: Flux, gdy GUI jest zbędne, a ważniejsze są mniejsze zużycie zasobów i składanie z kontrolerów. Push z CI, gdy klaster jest jednorazowy albo testowy.
 
 ### Ograniczenia napotkane w repo
-- Argo CD nie może być pierwszym elementem w pustym klastrze. Bootstrap przechodzi ręcznie przez `scripts/apply-kubernetes.sh` warstwa po warstwie (MetalLB, Reloader, Longhorn, ESO, Traefik, CrowdSec, Tailscale, …), dopiero potem aplikacje, Terraform `apps`, a Argo CD na końcu [plik `SETUP.md`, sekcja Bootstrap Runbook]. Skrypt robi `kubectl apply --server-side --force-conflicts` z 3 ponowieniami [plik `scripts/apply-kubernetes.sh`].
+- Argo CD nie może być pierwszym elementem w pustym klastrze. Od 2026-12-01 Talos działa tu bez CNI i bez kube-proxy, więc węzły są NotReady, dopóki nie pojawi się Cilium [commit `1b214f1`, 2026-12-01]. Bootstrap zaczyna się więc od fazy 0, poza skryptem: `kustomize build --enable-helm Kubernetes/bootstrap/cilium`, potem `yq` dopisuje każdemu obiektowi adnotację `argocd.argoproj.io/tracking-id` w takiej postaci, jaką nadałby Argo CD, a na końcu `kubectl apply --server-side` [plik `SETUP.md`, sekcja Bootstrap Runbook, krok E] [commit `f697d78`, 2026-12-01]. Dalej `scripts/apply-kubernetes.sh` przechodzi warstwa po warstwie (`cilium-lb`, Reloader, Longhorn, ESO, Traefik, CrowdSec, Tailscale, …), potem idą aplikacje i Terraform `apps`, a Argo CD na końcu (krok H) [plik `SETUP.md`, sekcja Bootstrap Runbook]. Do 2026-12-01 pierwszą warstwą skryptu był MetalLB [commit `6781fa7`, 2026-12-01]. Skrypt robi `kubectl apply --server-side --force-conflicts` z 3 ponowieniami [plik `scripts/apply-kubernetes.sh`].
+- Cilium wolno wgrywać ręcznie tylko tą komendą ze znacznikiem, nigdy zwykłym `kubectl apply` ani skryptem. Obiekt bez znacznika i tak wygląda na Synced, bo porównanie Argo CD pomija tę adnotację, ale Argo CD nigdy go nie przejmie ani nie usunie [plik `AGENTS.md`, Key Gotchas „Talos runs with CNI `none`…”].
+- Wgrany ze znacznikiem obiekt, którego nie ma w rewizji porównywanej przez Argo CD, jest kandydatem do prune, a usunięcie DaemonSetu Cilium odcina sieć na wszystkich węzłach. Dlatego przy pierwszym syncu (krok H) `app-of-apps` musi wskazywać rewizję, która zawiera `Kubernetes/bootstrap/cilium` [plik `SETUP.md`, krok E]. Przy ręcznym wgraniu przed scaleniem commita kontroler `argocd-application-controller` zostaje na 0 replikach, aż commit trafi na `origin/main`, a przed jego ponownym uruchomieniem robi się twarde odświeżenie `app-of-apps` [plik `AGENTS.md`, Key Gotchas „A stamped object…”] [commit `f697d78`, 2026-12-01]. Niezależnie od tego każdy obiekt Cilium poza Jobem generującym certyfikaty Hubble ma w kustomizacji `argocd.argoproj.io/sync-options: Prune=false,Delete=false`, więc revert ani usunięcie `app-of-apps` nie zdejmie CNI. Koszt: obiekt, który zniknie z chartu po podbiciu wersji, zostaje w klastrze, dopóki ktoś nie usunie go ręcznie [commit `f2c33d8`, 2026-12-01] [plik `Kubernetes/bootstrap/cilium/kustomization.yaml`] [plik `AGENTS.md`].
+- W przestrzeni `pelican-servers` część obiektów nie pochodzi z repo: panel Pelican tworzy przez pelican-k8s obiekty serwerów gier w trakcie działania. Argo CD ich nie dotyka tylko dlatego, że śledzenie adnotacjami ich nie oznacza, więc nie mogą trafić do repo. Przestrzeń nazw i oba CRD pelican-k8s mają `Prune=false`, bo usunięcie któregokolwiek z nich kasuje wszystkie wolumeny gier (`deletionPolicy: Delete`) [plik `Kubernetes/AGENTS.md`] [commit `4c6442c`, 2026-12-01].
 - Duże CRD wymagały server-side apply [commit `65b252c`, 2026-02-26]. Niezmienny szablon PVC w StatefulSecie Mimira blokował sync [commit `5dd5867`, 2026-02-28].
 - Incydent z historii: przebudowa app-of-apps przez zmianę nazw i struktury zasobów skończyła się utratą danych. Stąd zakazy usuwania i odtwarzania zasobów zarządzanych przez Argo CD [plik `CLAUDE.md`, Key Gotchas „Critical incident history”]. Daty incydentu w repo nie ma [nieznane] (pytanie 7).
-- `prune: true` oznacza, że usunięcie pliku z repo usuwa zasób z klastra; [wniosek] dla PVC to ryzyko utraty danych, co tłumaczy powyższe zakazy.
+- `prune: true` oznacza, że usunięcie pliku z repo usuwa zasób z klastra; [wniosek] dla PVC to ryzyko utraty danych, co tłumaczy powyższe zakazy. Obiekty Cilium i `pelican-servers` (wyżej) to miejsca, w których repo z tego samego powodu świadomie wyłącza prune.
 
 ## 7. GitHub Actions i `act`
 
@@ -197,9 +203,9 @@ Kiedy wybrać coś innego: Flux, gdy GUI jest zbędne, a ważniejsze są mniejsz
 | `terraform-apps.yaml` | push/PR w `Terraform/apps/**` | jak wyżej, plus kubeconfig przez `talosctl` i port-forward do aplikacji |
 | `terraform-destroy.yaml` | tylko ręcznie | plan zniszczenia, apply za bramką akceptacji w środowisku `server` |
 | `ansible.yaml` | push w wybranych plikach Ansible, ręcznie | `uv`, `ansible-galaxy`, SSH przez Tailscale, wybór playbooka |
-| `ansible-lint.yaml`, `kubernetes-lint.yaml` | push/PR | `ansible-lint`; `kustomize build` + `kube-linter` |
+| `ansible-lint.yaml`, `kubernetes-lint.yaml` | push/PR | `ansible-lint`; `kustomize build` + `kube-linter`, od 2026-12-06 także `scripts/test-traefik-plugin.sh` [commit `60ede01`, 2026-12-06] |
 
-[plik `.github/workflows/*.yaml`]. Wszystkie akcje są przypięte do SHA z komentarzem wersji [wniosek: efekt presetu Renovate `config:best-practices`, który przypina digesty; plik `renovate.json5` + preset].
+[plik `.github/workflows/*.yaml`]. Wyzwalacze sprawdzone ponownie na `e51499c`: w zakresie `e7ae5da..e51499c` pięć plików workflow zmieniło się tylko przez podbicia przypiętych akcji, a `kubernetes-lint.yaml` dostał dodatkowo krok testu wtyczki [wniosek: `git diff e7ae5da e51499c -- .github/workflows`]. Wszystkie akcje są przypięte do SHA z komentarzem wersji [wniosek: efekt presetu Renovate `config:best-practices`, który przypina digesty; plik `renovate.json5` + preset].
 
 Liczba uruchomień od początku istnienia plików (sukces / porażka): `terraform.yaml` 327/121, `terraform-apps.yaml` 171/55, `ansible.yaml` 51/9, `kubernetes-lint.yaml` 850/52, `ansible-lint.yaml` 112/6, `terraform-destroy.yaml` 0/0 [GitHub API `actions/workflows/<plik>/runs?status=…`, odczyt 2026-11-27]. [wniosek] Co czwarte uruchomienie Terraform kończy się błędem, co zgadza się z decyzją, żeby plan i apply robić najpierw lokalnie.
 
@@ -226,11 +232,15 @@ Renovate otwiera PR-y z aktualizacjami obrazów, chartów Helm w `helmCharts`, p
 - grupę „All non-major dependencies” z automerge;
 - automerge dla lockfile maintenance i pre-commit.
 
-Reguły lokalne w repo:
-- Pagewire wyłączony, dopóki nie ma pierwszego wydania;
+Reguły lokalne w repo [plik `renovate.json5`]:
+- Pagewire, czyli obrazy panelu i `pagewire-device`, działa na `main@sha256`. Każdy commit w `main` Pagewire dostaje własny PR z nowym digestem (grupa `pagewire`), scalany automatycznie i bez czekania (`minimumReleaseAge: null`), więc na klaster trafia każdy commit [commit `ea1a235`, 2026-12-06] [PR #812]. Wcześniej, do 2026-12-06, Renovate miał Pagewire wyłączony do pierwszego wydania;
 - filtr starych tagów qBittorrent;
 - grupa `talos-cluster` (Talos + Kubernetes);
-- podbicia minor/major Kubernetesa bez automerge, bo każdy minor Talosa ogranicza wersję Kubernetesa, a `upgrade-k8s` przechodzi o jeden minor naraz (komentarz w pliku) [plik `renovate.json5`].
+- podbicia minor/major Kubernetesa bez automerge, bo każdy minor Talosa ogranicza wersję Kubernetesa, a `upgrade-k8s` przechodzi o jeden minor naraz (komentarz w pliku);
+- podbicia minor/major Cilium (grupa `cilium`) bez automerge. CNI przetacza się po każdym węźle, a minor wymaga upstreamowej procedury „upgrade preflight”, więc aktualizację robi człowiek [commit `1b214f1`, 2026-12-01];
+- wtyczka bouncera CrowdSec dla Traefika (`maxlerebourg/crowdsec-bouncer-traefik-plugin`). Jej wersja siedzi w wartościach Helma Traefika z komentarzem `# renovate:`, który czyta własny manager regex (`customManagers`). Wtyczka ma osobną grupę bez automerge: jeśli się nie załaduje, padają wszystkie trasy za nią, a jej wersje minor zmieniały już obsługę treści żądań w AppSec [commit `d10a6aa`, 2026-12-06].
+
+[wniosek] Automerge jest wyłączony tam, gdzie zła wersja zatrzymuje cały klaster albo cały ruch (Kubernetes, Cilium, wtyczka Traefika), a włączony bez zwłoki dla własnego projektu autora (Pagewire).
 
 Skala: 677 scalonych PR-ów Renovate od 2024-07-17 do 2026-11-23, wobec 20 PR-ów autora i 3 Dependabota [`gh pr list --state merged`, odczyt 2026-11-27].
 
@@ -247,7 +257,7 @@ Skala: 677 scalonych PR-ów Renovate od 2024-07-17 do 2026-11-23, wobec 20 PR-ó
 | Renovate (wybrany) | AGPL-3.0-only, Mend.io | ma managery `mise` (z `mise.lock`) i `kustomize` (obrazy, bazy, `helmCharts`) | https://github.com/renovatebot/renovate ; https://docs.renovatebot.com/modules/manager/mise/ ; https://docs.renovatebot.com/modules/manager/kustomize/ (dostęp 2026-11-27) |
 | Dependabot | usługa GitHub | Helm v3, Terraform ≤ 1.15.x, OpenTofu, Actions, Docker, pre-commit, uv; brak Kustomize i mise | https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories (dostęp 2026-11-27) |
 
-Kiedy wybrać coś innego: Dependabot wystarczy w repo z samymi pakietami języka (npm, pip) i akcjami, bez Kustomize. [wniosek] Uwaga: Dependabot deklaruje Terraform do 1.15.x, a repo przypina 1.17.2 [plik `.mise.toml`].
+Kiedy wybrać coś innego: Dependabot wystarczy w repo z samymi pakietami języka (npm, pip) i akcjami, bez Kustomize. [wniosek] Uwaga: Dependabot deklaruje Terraform do 1.15.x, a repo przypina 1.17.3 [plik `.mise.toml`].
 
 ## 9. pre-commit i lintery
 
@@ -266,6 +276,10 @@ Konfiguracja:
 - `.kube-linter.yaml` świadomie wyłącza m.in. `run-as-non-root`, `no-read-only-root-fs` i wymaganie limitów CPU/pamięci, każdorazowo z komentarzem [plik `.kube-linter.yaml`].
 - Brak limitów jest decyzją projektową, która ma skutek opisany w Key Gotchas: OOM controller Talosa zabija najpierw pody BestEffort [plik `CLAUDE.md`, Key Gotchas „Containers dying with exit 137…”].
 - `.tflint.hcl` włącza konwencję nazewnictwa oraz wymóg dokumentowania zmiennych i wyjść [plik `Terraform/.tflint.hcl`].
+
+Skrypty kontrolne przed ryzykowną zmianą (od 2026-12):
+- `scripts/netpol-matrix.sh` uruchamia na każdym węźle pod testowy dla każdej roli źródłowej i drukuje macierz połączeń dozwolonych i blokowanych przez NetworkPolicy (OK, REFUSED, TIMEOUT, …). Wynik zapisuje się przed zmianą ścieżki danych i porównuje z wynikiem po zmianie; skrypt sam niczego nie ocenia. Powstał przy przejściu na Cilium [commit `cdfb521`, 2026-12-01] [plik `scripts/netpol-matrix.sh`].
+- `scripts/test-traefik-plugin.sh` uruchamia `go vet` i testy lokalnej wtyczki `authentik-challenge`, sprawdza, czy ConfigMap ma wszystkie jej pliki, i ładuje ją w obrazie Traefika, który wdraża chart. Wtyczka, która się nie załaduje, wyłącza wszystkie wtyczki Traefika, także bouncer CrowdSec. Skrypt działa w CI `kubernetes-lint.yaml` [commit `60ede01`, 2026-12-06] [plik `scripts/test-traefik-plugin.sh`].
 
 ## 10. Środowisko dewelopera: devcontainer → Nix flake → mise, uv
 
@@ -306,7 +320,7 @@ Repo zawiera instrukcje dla agentów (`AGENTS.md` od 2026-02-01, `CLAUDE.md` od 
 
 ### A. Zmiana w Kubernetesie (aplikacja, chart, konfiguracja)
 1. Edycja manifestu w `Kubernetes/…`. Lokalnie `mise run lint-kubernetes`, czyli `kustomize build --enable-helm` + `kube-linter` [plik `.mise.toml`] [plik `scripts/lint-kubernetes.sh`]. Przy commicie uruchamia się pre-commit (yaml, prettier, wykrywanie kluczy) [plik `.pre-commit-config.yaml`].
-2. `git push` na `main` (albo PR). CI `kubernetes-lint.yaml` powtarza lint [plik `.github/workflows/kubernetes-lint.yaml`].
+2. `git push` na `main` (albo PR). CI `kubernetes-lint.yaml` powtarza lint, a od 2026-12-06 ładuje też lokalną wtyczkę Traefika w wyrenderowanym obrazie (`scripts/test-traefik-plugin.sh`) [plik `.github/workflows/kubernetes-lint.yaml`] [commit `60ede01`, 2026-12-06].
 3. Argo CD widzi nowy commit w `main` i renderuje `Kubernetes/` z `--enable-helm`. `selfHeal` cofa ręczne zmiany w zarządzanych polach, `prune` usuwa zasoby skasowane z repo, `PruneLast` robi to na końcu [plik `Kubernetes/bootstrap/argocd/app-of-apps.yaml`] [plik `Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml`].
 4. Sekrety nie są w repo. ExternalSecret pobiera je z Bitwarden przez ESO [plik `CLAUDE.md`, sekcja Conventions]. Reloader restartuje pody po zmianie ConfigMap lub Secretu [wniosek: komponent `Kubernetes/bootstrap/reloader`].
 5. Zmiana jest gotowa, gdy Argo CD pokazuje Synced/Healthy. Tymczasowe poprawki ręczne są dozwolone tylko tam, gdzie Argo CD ich nie cofnie [plik `CLAUDE.md`, sekcja Workflow].
@@ -324,7 +338,7 @@ To samo co B, ale lokalnie potrzebny jest `./scripts/port-forward-apps.sh`, a CI
 Push zmiany w `Ansible/setup-proxmox.yaml`, `vars/proxmox.yaml`, `maintenance.yaml` lub `inventory_tailscale.py` uruchamia `ansible.yaml`. Workflow wybiera playbook na podstawie zmienionych plików i wykonuje go przez Tailscale SSH [plik `.github/workflows/ansible.yaml`].
 
 ### E. Aktualizacje zależności
-Renovate otwiera PR. Grupa non-major i lockfile maintenance scalają się automatycznie po 3 dniach od wydania. Dalej zmiana płynie ścieżką A, B lub D zależnie od pliku [plik `renovate.json5` + preset]. [wniosek] Automerge na `main` w połączeniu z auto-apply oznacza, że podbicie providera Terraform może zostać zastosowane bez udziału człowieka; łagodzi to tylko `minimumReleaseAge` i to, że plan w CI musi przejść.
+Renovate otwiera PR. Grupa non-major i lockfile maintenance scalają się automatycznie po 3 dniach od wydania; PR-y z digestem Pagewire scalają się od razu (sekcja 8). Podbicia minor/major Kubernetesa i Cilium oraz wtyczka bouncera czekają na człowieka. Dalej zmiana płynie ścieżką A, B lub D zależnie od pliku [plik `renovate.json5` + preset]. [wniosek] Automerge na `main` w połączeniu z auto-apply oznacza, że podbicie providera Terraform może zostać zastosowane bez udziału człowieka; łagodzi to tylko `minimumReleaseAge` i to, że plan w CI musi przejść.
 
 ### Porównanie z wcześniejszymi okresami
 
@@ -356,6 +370,6 @@ Renovate otwiera PR. Grupa non-major i lockfile maintenance scalają się automa
 - Technologie: sekcje 3-10 (rola, licencje, tabele alternatyw, „kiedy wybrać coś innego”).
 - Projekt: sekcja 1 (podział odpowiedzialności), sekcja 3 (dwa rooty i stan w OCI), sekcja 11 (przepływ zmiany i porównanie modeli push/pull).
 - Implementacja: sekcje 3, 4, 6, 7 (workflow, bootstrap, moduł `talos-node`, ograniczenia napotkane w repo).
-- Odtwarzanie po awarii: stan Terraform w OCI (sekcja 3), bootstrap przez `apply-kubernetes.sh` przed Argo CD (sekcja 6), CI poza domem (sekcja 7), `terraform-destroy.yaml` z bramką akceptacji.
+- Odtwarzanie po awarii: stan Terraform w OCI (sekcja 3), bootstrap przed Argo CD: faza 0 z Cilium wgrywanym ręcznie ze znacznikiem Argo CD, potem `apply-kubernetes.sh` (sekcja 6), ochrona CNI przed prune (sekcja 6), CI, które może nie zastosować scalonej zmiany (sekcja 3), CI poza domem (sekcja 7), `terraform-destroy.yaml` z bramką akceptacji.
 - Analiza kosztów: koszty narzędzi = 0 zł dla repo publicznego (GitHub Actions, Renovate); ryzyko licencyjne Terraform BUSL (sekcja 3) i ewentualnej opłaty za runnery self-hosted (sekcja 7).
 - Podsumowanie: epizody OpenTofu (zwłaszcza drugi) jako przykład, że o wyborze narzędzia zdecydowało dopasowanie do dostawcy (backend stanu), mimo że licencja przemawiała za OpenTofu.

@@ -1,20 +1,20 @@
 # Technologie: przechowywanie danych, kopie zapasowe, sekrety i obserwowalność
 
-Plik opisuje warstwę danych homelaba: gdzie leżą dane, jak są kopiowane, skąd biorą się sekrety i jak autor widzi stan systemu. Każda technologia ma rolę, datę wprowadzenia, poprzednika, alternatywy oraz ograniczenia, które wyszły w praktyce. Stan obecny odczytano z brancha `main` (tip `9b1d576`, 2026-11-25). Nazwy okresów E1-E5 są wspólne dla całej bazy wiedzy.
+Plik opisuje warstwę danych homelaba: gdzie leżą dane, jak są kopiowane, skąd biorą się sekrety i jak autor widzi stan systemu. Każda technologia ma rolę, datę wprowadzenia, poprzednika, alternatywy oraz ograniczenia, które wyszły w praktyce. Stan obecny odczytano z brancha `main` (tip `e51499c`, 2026-12-07); pierwsza wersja pliku opisywała tip `9b1d576` z 2026-11-25. Nazwy okresów E1-E5 są wspólne dla całej bazy wiedzy.
 
 Oznaczenia dowodów: [commit `hash`, data], [plik `ścieżka`], [PR #N], [wniosek], [źródło: URL, dostęp 2026-11-27], [nieznane].
 
-## Mapa warstwy danych (stan na 2026-11)
+## Mapa warstwy danych (stan na 2026-12-07)
 
 | Warstwa | Technologia | Co trzyma | Gdzie fizycznie |
 | --- | --- | --- | --- |
-| Pule dyskowe hosta | ZFS na Proxmoxie (`carbon`) | wszystko | pula `Storage` (HDD, RAIDZ1 z 5 dysków), `rpool` (system Proxmoxa i dyski VM), `ssdstage` (NVMe na pobierane torrenty) |
+| Pule dyskowe hosta | ZFS na Proxmoxie (`carbon`) | wszystko | pula `Storage` (HDD, RAIDZ1 z 5 dysków), `rpool` (system Proxmoxa i dyski VM), `SSDStage` (NVMe na pobierane torrenty; do 2026-11-30 pod nazwą `ssdstage`) |
 | Udziały plikowe dla klastra | NFS v4.2 z hosta + statyczne PV | media, pobrane pliki, pliki osobiste, zdjęcia Immich | `/Storage/Media`, `/Storage/Photos`, `/SSDStorage`, `/srv/downloads` |
-| Pula pobierania | mergerfs (NVMe najpierw, HDD jako przelew) | torrenty w trakcie i seedowane | `/ssdstage/dl` + `/Storage/dl` + `/Storage/Media/Downloads` |
+| Pula pobierania | mergerfs (NVMe najpierw, HDD jako przelew) | torrenty w trakcie i seedowane | `/SSDStage/Downloads` + `/Storage/Downloads` (do 2026-11-30 także stara gałąź `/Storage/Media/Downloads`) |
 | Wolumeny aplikacji | Longhorn CSI | konfiguracje aplikacji, bazy, dane observability | dysk `scsi1` każdej VM Talos, zvol na `local-zfs` (`rpool`) |
 | Kopia poza domem | BorgBackup → Hetzner Storage Box (BX11) | konfiguracje, zrzuty Postgresa, zdjęcia, pliki osobiste | Hetzner, repozytorium `backups/interstellar` |
 | Sekrety | Bitwarden Secrets Manager + External Secrets Operator | hasła, klucze, tokeny | chmura Bitwarden, synchronizowane do `Secret` w klastrze |
-| Obserwowalność | Grafana, Loki, Mimir, Alloy, Promtail, node-exporter, kube-state-metrics, talos-kmsg-shipper | metryki, logi, alerty | wolumeny Longhorn w namespace `observability` |
+| Obserwowalność | Grafana, Loki, Mimir, Alloy, Promtail, node-exporter, kube-state-metrics, talos-kmsg-shipper | metryki, logi, przepływy sieciowe z Hubble (Cilium), alerty | wolumeny Longhorn w namespace `observability` |
 | Restart po zmianie konfiguracji | Stakater Reloader | - | Deployment w namespace `reloader` |
 
 Źródła tabeli: [plik `Ansible/setup-proxmox.yaml`], [plik `Ansible/vars/proxmox.yaml`], [plik `Kubernetes/apps/common/media-pv.yaml`], [plik `Kubernetes/bootstrap/longhorn/kustomization.yaml`], [plik `Terraform/proxmox.tf`], [plik `Terraform/hetzner.tf`], [plik `Kubernetes/bootstrap/observability/kustomization.yaml`]. Układ RAIDZ1 z 5 dysków pochodzi z wpisu Key Gotchas o kontrolerze ASMedia [plik `CLAUDE.md`]; sama pula nie jest tworzona przez repo (zob. pytania).
@@ -23,7 +23,7 @@ Oznaczenia dowodów: [commit `hash`, data], [plik `ścieżka`], [PR #N], [wniose
 
 ### Rola
 
-ZFS daje redundancję dysków, sumy kontrolne, snapshoty i zbiory danych (datasety) z osobnymi ustawieniami. Pule: `Storage` (HDD, biblioteka mediów, zdjęcia, pobrane pliki), `rpool` (root Proxmoxa: `root=ZFS=rpool/ROOT/pve-1`; na nim datastore `local-zfs` z dyskami VM), `ssdstage` (NVMe do pobierania) [plik `Ansible/setup-proxmox.yaml`], [plik `Terraform/variables.tf`].
+ZFS daje redundancję dysków, sumy kontrolne, snapshoty i zbiory danych (datasety) z osobnymi ustawieniami. Pule: `Storage` (HDD, biblioteka mediów, zdjęcia, pobrane pliki), `rpool` (root Proxmoxa: `root=ZFS=rpool/ROOT/pve-1`; na nim datastore `local-zfs` z dyskami VM), `SSDStage` (NVMe do pobierania) [plik `Ansible/setup-proxmox.yaml`], [plik `Terraform/variables.tf`]. Pula NVMe nazywała się do 2026-11-30 `ssdstage`; tego dnia zaimportowano ją ponownie jako `SSDStage` [commit `1a09367`, 2026-11-30].
 
 ### Od kiedy
 
@@ -44,8 +44,8 @@ mdadm + ext4 (stary skrypt robił `mkfs.ext4 /dev/md0` i wpis w `/etc/fstab`) [p
 | `zfs_vdev_async_write_max_active=32`, `..._min_dirty_percent=10` | - | kolejka zapisów rośnie, zanim ZFS zacznie dławić piszącego (NFS) | [commit `61c109d`, 2026-08-31] |
 | `zfs_dirty_data_max` | 256 MiB | txg na `rpool` synchronizuje się w ułamku sekundy, więc etcd nie traci lidera | [commit `34899c2`, 2026-09-21], [commit `d795946`, 2026-09-21], [commit `cca052c`, 2026-09-22] |
 | `compression=zle` na datasetach pobierania | - | `off` wyłącza też wykrywanie bloków zerowych; `zle` je zostawia | [commit `064f440`, 2026-09-02] |
-| `sync=disabled`, `recordsize=1M` na `ssdstage/dl`, `Storage/dl` | - | szybkie zapisy na danych, które da się pobrać ponownie | [commit `0bdd584`, 2026-09-01], [plik `docs/ssd-download-pool.md`] |
-| `quota=2T` na `Storage/dl` | - | pobieranie nie zapełni puli do poziomu, przy którym ZFS zwalnia | [plik `Ansible/vars/proxmox.yaml`] |
+| `sync=disabled`, `recordsize=1M` na `SSDStage/Downloads`, `Storage/Downloads` (do 2026-11-30 `ssdstage/dl`, `Storage/dl`) | - | szybkie zapisy na danych, które da się pobrać ponownie | [commit `0bdd584`, 2026-09-01], [commit `1a09367`, 2026-11-30], [plik `docs/ssd-download-pool.md`] |
+| `quota=2T` na `Storage/Downloads` | - | pobieranie nie zapełni puli do poziomu, przy którym ZFS zwalnia | [plik `Ansible/vars/proxmox.yaml`], [plik `Ansible/setup-proxmox.yaml`] |
 | ZED + smartd → Discord | - | alerty dyskowe hosta (Postfix na hoście wyłączony) | [commit `dc32b4e`, 2026-10-26] |
 
 ### Ograniczenia napotkane w repo
@@ -56,7 +56,7 @@ Studia przypadków z Key Gotchas [plik `CLAUDE.md`]:
 - `hd-idle -c scsi` na dyskach SATA nie usypiał ich wcale; pierwsza konfiguracja miała właśnie tę opcję, więc talerze kręciły się bez przerwy. Poprawne jest `-c ata` dla SATA i `-c scsi` dla SAS. Smartd pomaga sprawdzić, czy dyski spały: `STANDBY` w logu oznacza sen, a komunikat „spins up disk” nie oznacza wybudzenia [commit `957d2a2`, 2026-11-19].
 - Parametry modułu ZFS są globalne. Strojenie pod usypianie HDD (`txg_timeout=30`, duży `dirty_data_max`) objęło też pulę NVMe z etcd. Sync trwał 6-25 s, etcd zgłaszał `apply request took too long`, przegrywał wybory lidera, a za nim padały wszystkie kontrolery z leader election [commit `34899c2`, 2026-09-21]. Naprawa: `zfs_dirty_data_max=256MiB` (sync ok. 0,4 s) [commit `cca052c`, 2026-09-22].
 - Zmiana `/etc/modprobe.d/zfs.conf` wymaga `update-initramfs -u`, bo moduł ładuje się z initramfs ze starymi opcjami.
-- `compression=off` wyłącza wykrywanie bloków zerowych. Kopiowanie mergerfs przez `sendfile()` nie zna dziur, więc rzadki torrent (0,9 GiB danych) zajął 79 GiB i zapełnił limit 2 TiB [commit `064f440`, 2026-09-02].
+- `compression=off` wyłącza wykrywanie bloków zerowych. Kopiowanie mergerfs przez `sendfile()` nie zna dziur, więc rzadki torrent (0,9 GiB danych) zajął 79 GiB i zapełnił limit 2 TiB ówczesnego `Storage/dl` [commit `064f440`, 2026-09-02].
 - Utknięte (wedged) klienty NFSv4 w VM Talos po kilkusekundowych przestojach hypervisora; skutek tego samego strojenia txg [commit `034599f`, 2026-09-21].
 
 ### Alternatywy
@@ -77,7 +77,7 @@ Studia przypadków z Key Gotchas [plik `CLAUDE.md`]:
 
 ### Rola
 
-Host Proxmox eksportuje przez `nfs-kernel-server` katalogi `/Storage`, `/SSDStorage`, `/ssdstage` i `/srv/downloads` (union mergerfs, z wymuszonym `fsid=72`) tylko dla trzech węzłów Talos i localhosta [plik `Ansible/vars/proxmox.yaml`]. W klastrze są statyczne PV/PVC: `media-pvc` (8 Ti), `downloads-pvc`, `personal-pvc` (`/SSDStorage`), `downloads-ssd-pvc`, `downloads-pool-pvc`, `immich-upload` (`/Storage/Photos`), z opcjami `nfsvers=4.2,noatime` [plik `Kubernetes/apps/common/media-pv.yaml`]. Adres serwera podstawia root `kustomization.yaml` [plik `CLAUDE.md`].
+Host Proxmox eksportuje przez `nfs-kernel-server` katalogi `/Storage`, `/SSDStorage`, `/SSDStage` i `/srv/downloads` (union mergerfs, z wymuszonym `fsid=72`) tylko dla trzech węzłów Talos i localhosta [plik `Ansible/vars/proxmox.yaml`]. Eksportu `/SSDStage` żaden PV już nie montuje, bo unia sięga puli NVMe przez `/srv/downloads`. Został, ponieważ jego usunięcie wymaga ręcznej edycji `/etc/exports` na `carbon`: Ansible dopisuje i poprawia linie, ale żadnej nie kasuje [plik `Ansible/vars/proxmox.yaml`], [plik `Ansible/setup-proxmox.yaml`]. W klastrze są statyczne PV/PVC: `media-pvc` (8 Ti), `personal-pvc` (`/SSDStorage`), `downloads-pool-pvc` (`/srv/downloads`), `immich-upload` (`/Storage/Photos`), z opcjami `nfsvers=4.2,noatime` [plik `Kubernetes/apps/common/media-pv.yaml`]. Do 2026-11-30 były jeszcze `downloads-pvc` (`/Storage/Media/Downloads`) i nieużywany już wtedy `downloads-ssd-pvc` (`/ssdstage/downloads`); wycofano je razem ze starą gałęzią unii [commit `1a09367`, 2026-11-30]. Adres serwera podstawia root `kustomization.yaml` [plik `CLAUDE.md`].
 
 ### Od kiedy i co zastąpił
 
@@ -91,6 +91,7 @@ Host Proxmox eksportuje przez `nfs-kernel-server` katalogi `/Storage`, `/SSDStor
 - Jeden zablokowany transport do serwera blokuje wszystkie montowania z tego serwera na danym węźle [plik `Kubernetes/AGENTS.md`], [commit `36e6157`, 2026-09-01].
 - Serwer NFS musi wstać przed VM i zatrzymać się po nich (override `Before=pve-guests.service`) [plik `CLAUDE.md`].
 - Udział FUSE (mergerfs) wymaga stałego `fsid`, inaczej klienci dostają `ESTALE` po każdym ponownym połączeniu [plik `Ansible/vars/proxmox.yaml`].
+- Proces działający jako root, który zapisuje w drzewach mediów, musi oddawać pliki grupie mediów (gid 1000). Usunięcie pliku wymaga prawa zapisu do katalogu, więc jeden katalog roota z prawami `755` w `Movies/` przerywa masowe usuwanie w Radarrze. 2026-11-23 folder wgrany przez copyparty (`0:1000 2755`) zatrzymał takie usuwanie i zostawił na dysku pliki 16 filmów. Od tej poprawki copyparty zapisuje nowe pliki jako `1000:1000` z prawami 664/775, a Jellyfin startuje z `umask 002` [commit `3692ecb`, 2026-11-27], [plik `Kubernetes/AGENTS.md`].
 
 ### Alternatywy
 
@@ -100,7 +101,7 @@ Host Proxmox eksportuje przez `nfs-kernel-server` katalogi `/Storage`, `/SSDStor
 
 ### Rola
 
-qBittorrent pobiera i seeduje z unii mergerfs: najpierw NVMe (`/ssdstage/dl`), przy braku miejsca HDD (`/Storage/dl`), a stara gałąź `/Storage/Media/Downloads` ma tryb `NC` (bez tworzenia nowych plików), więc z czasem się opróżnia. Opcje: `category.create=ff`, `minfreespace=25G` (dla NVMe 75G), `moveonenospc=true`, `inodecalc=path-hash`, `noforget` [plik `Ansible/vars/proxmox.yaml`], [plik `docs/ssd-download-pool.md`].
+qBittorrent pobiera i seeduje z unii mergerfs `/srv/downloads`: najpierw NVMe (`/SSDStage/Downloads`), przy braku miejsca HDD (`/Storage/Downloads`). Do 2026-11-30 unia miała trzecią gałąź, starą `/Storage/Media/Downloads` w trybie `NC` (bez tworzenia nowych plików). Kiedy się opróżniła, wypadła z unii, a katalog usunięto. Przy okazji zmieniono nazwy: `Storage/dl` to teraz `Storage/Downloads`, a pulę `ssdstage` zaimportowano ponownie jako `SSDStage` z datasetem `SSDStage/Downloads` [commit `1a09367`, 2026-11-30]. Aplikacje nadal widzą unię pod `/downloads` [plik `docs/ssd-download-pool.md`]. Opcje: `category.create=ff`, `minfreespace=25G` (dla NVMe 75G), `moveonenospc=true`, `inodecalc=path-hash`, `noforget` [plik `Ansible/vars/proxmox.yaml`], [plik `docs/ssd-download-pool.md`].
 
 ### Od kiedy
 
@@ -117,6 +118,7 @@ Pobieranie wprost na HDD. Dokument podaje zmierzony efekt: `write_cache_overload
 - Usunięcie pliku otwartego przez NFS zostawia osierocone `.nfs*` pełnej wielkości (95 GB znalezione). Wyzwala to „Mark as failed” w Sonarr/Radarr na seedowanym torrencie [commit `957d2a2`, 2026-11-19].
 - Relokacja przez `sendfile()` zapisuje dziury jako zera (zob. ZFS `zle`).
 - Narzut FUSE+NFS ok. 20% (139 vs 168 MB/s) przy obciążeniu do ok. 60 MB/s [plik `docs/ssd-download-pool.md`].
+- Od 2026-11-30 nie ma już taniego wycofania. Wcześniej wystarczyło przepiąć aplikacje z powrotem na `downloads-pvc`, bo stare dane nie opuszczały `/Storage/Media/Downloads`. Teraz powrót do zwykłego katalogu na HDD wymaga nowego PV i przeniesienia danych z unii [plik `docs/ssd-download-pool.md`], [commit `1a09367`, 2026-11-30].
 
 ### Alternatywy
 
@@ -147,7 +149,7 @@ Wszystkie trzy VM Talos stoją na jednym hoście `carbon` (`proxmox_node = "carb
 | Data | Co | Dowód |
 | --- | --- | --- |
 | 2026-02-26 | przypięcie charta do 1.7.2, potem 1.8.2 i 1.11.0, usunięcie joba uninstall i hooków | [commit `657cc68`], [commit `2a4c717`], [commit `2aa6c62`], [commit `bcf28ca`] |
-| 2026-03-06 | 17 zawieszonych VolumeSnapshot (ok. 36 GiB) usuniętych, presja dysku | [commit `142f214`, 2026-03-06] |
+| 2026-03-06 | 17 zawieszonych VolumeSnapshot (ok. 36 GiB) usuniętych, presja dysku; nadprzydział (`storageOverProvisioningPercentage`) zmniejszony z 200 do 100% | [commit `142f214`, 2026-03-06] |
 | 2026-03-10 | PVC Loki zmniejszony do 1 Gi, żeby zmieścić się w wolnym miejscu Longhorna | [commit `5ecd2fe`, 2026-03-10] |
 | 2026-05-23 | procedura awaryjna dla `emergency_ro` | [commit `91c55e5`, 2026-05-23] |
 | 2026-06-03 | dane observability RWO → RWX, żeby jeden job backupu mógł je zamontować | [commit `1ff0808`, 2026-06-03] |
@@ -155,6 +157,8 @@ Wszystkie trzy VM Talos stoją na jednym hoście `carbon` (`proxmox_node = "carb
 | 2026-09-21/22 | burza odbudów replik, timeouty `engine-replica-timeout`; przyczyną okazał się konflikt IP talos-3, a dławienie odbudów cofnięto | [commit `7c1a8e3`], [commit `9903e08`, 2026-09-22], [commit `0b25106`, 2026-09-22] |
 | 2026-09-24 | cache modeli Immich ML z Longhorna na lokalny PV węzła GPU | [commit `e690d6b`, 2026-09-24] |
 | 2026-10-02 | aktualizacje Talos węzeł po węźle, każda czeka na zdrowe wolumeny Longhorna | [commit `feb2ee9`, 2026-10-02] |
+| 2026-12-01 | NetworkPolicy `longhorn-manager` z charta blokowała Alloyowi scrape portu 9500, więc metryk `longhorn_*` nie było w Mimirze, a wszystkie alerty Longhorna tygodniami stały w NoData. Chart renderuje tę politykę zawsze, gdy `restrictInternalTraffic` jest włączone (domyślnie), nawet przy `enabled: false`. Poprawka wpuszcza przez `metricsScrapeSources` tylko pody Alloya, bo 9500 to też nieuwierzytelnione REST API managera | [commit `ba035dc`, 2026-12-01], [PR #793], [plik `Kubernetes/bootstrap/longhorn/kustomization.yaml`], [plik `Kubernetes/AGENTS.md`] |
+| 2026-12-02 | nadprzydział z 100 z powrotem do 200%. Wolumen 22 GiB serwera Valheim (Pelican) się nie mieścił: każdy węzeł miał 80 GB zaplanowane przy limicie 89 GB, a trzymał 42-60 GB danych. Do tego `removeSnapshotsDuringFilesystemTrim: true` i opisana ręczna procedura trim oraz usuwania sierot | [commit `c07b2c4`, 2026-12-02], [PR #804], [plik `Kubernetes/bootstrap/longhorn/kustomization.yaml`] |
 
 ### Ograniczenia napotkane w repo
 
@@ -165,8 +169,11 @@ Wszystkie trzy VM Talos stoją na jednym hoście `carbon` (`proxmox_node = "carb
 - RecurringJob: etykieta `recurring-job-group.longhorn.io/default` wraca przez webhook, choć grupa jest pusta. Wcześniejsza diagnoza, że ręczne snapshoty znikają po sekundach [commit `1ff0808`, 2026-06-03], została sprostowana pomiarem (snapshot przetrwał 30 min) [commit `2924c95`, 2026-09-22]. Nadaje się do pracy jako przykład poprawionej diagnozy.
 - Usunięcie klucza z `defaultSettings` nie resetuje żywego `Setting`, więc repo i klaster mogą się rozjechać [commit `d10f74a`, 2026-09-22].
 - Livelock odbudowy replik przy 8-sekundowym `engine-replica-timeout`; według gotchy trzeba wtedy wstrzymać odbudowy, dokładanie zasobów nie pomaga [plik `Kubernetes/AGENTS.md`]. Zastrzeżenie: obserwacje z 2026-09-21 okazały się skutkiem konfliktu IP talos-3 [commit `0b25106`, 2026-09-22], a timeout wrócił do 8 s [commit `b11c5b1`, 2026-09-22]. To opis mechanizmu, nie problem, który dziś występuje.
-- RWX przez share-manager NFS wydłuża zamykanie węzła (ok. 12 min na montowanie bez drenażu) [commit `fb226ed`, 2026-08-19], [plik `CLAUDE.md`, sekcja Workflow].
+- RWX przez share-manager NFS wydłuża zamykanie węzła (ok. 12 min na montowanie bez drenażu) [commit `fb226ed`, 2026-08-19], [plik `CLAUDE.md`, sekcja Workflow]. Ten czas zmierzono jeszcze na Flannelu i kube-proxy, przed 2026-12-01; według `CLAUDE.md` na Ciliumie trzeba go zmierzyć ponownie, bo datapath BPF działa dłużej niż kontener agenta.
 - Niezgodność `revisionCounterDisabled` między repliką a wolumenem daje pętlę błędów [plik `Kubernetes/AGENTS.md`].
+- Planowanie replik liczy rozmiar PVC razy liczbę replik, a nie zapisane dane. Wolumen, który nie mieści się pod limitem (pojemność − rezerwa) × `storageOverProvisioningPercentage`, stoi jako `faulted` z `ReplicaSchedulingFailure: insufficient storage`, a pod czeka w `Init` z `FailedAttachVolume`. Tak skończył pierwszy serwer Valheim 2026-12-02, przy nadprzydziale 100% [plik `Kubernetes/AGENTS.md`], [commit `c07b2c4`, 2026-12-02].
+- Longhorn nie oddaje miejsca sam. ext4 nie zgłasza zwolnionych bloków, więc replika zostaje przy swoim największym rozmiarze: 2026-12-02 `loki-data` zajmował 10,2 GiB przy 0,3 GB plików, a `jellyfin-config` 13,2 GiB przy 5,3 GB. Repo celowo nie ma RecurringJob `filesystem-trim` ani automatycznego usuwania sierot (`orphanResourceAutoDeletion`), więc trim i kasowanie osieroconych katalogów replik robi się ręcznie; na talos-3 leżało ich 9, ok. 16 GB. Żadna z tych czynności nie zmienia limitu planowania, który liczy rozmiary PVC [plik `Kubernetes/AGENTS.md`], [commit `c07b2c4`, 2026-12-02].
+- PodDisruptionBudgety `instance-manager` potrafią zostać przy 0 dozwolonych zakłóceniach po odłączeniu wszystkich wolumenów, nawet z `node-drain-policy` ustawionym na `always-allow`, i wtedy `kubectl drain` wisi. `kubectl drain --disable-eviction` przechodzi dalej, ale jest bezpieczny dopiero po zeskalowaniu do 0 wszystkich obciążeń z wolumenami Longhorna [plik `Kubernetes/AGENTS.md`], [commit `6c8a50e`, 2026-12-01].
 
 ### Alternatywy
 
@@ -245,7 +252,7 @@ Jedyny zapisany motyw to deduplikacja i kompresja w porównaniu z backupem Longh
 
 ### Co jest kopiowane, kiedy i jak
 
-Wszystkie joby: Borg, `--compression zstd`, retencja `--keep-daily 7 --keep-weekly 4 --keep-monthly 6` per prefiks archiwum, potem `borg compact` [plik `Kubernetes/apps/borgbackup/scripts/borg-backup.sh`] (skrypt identyczny we wszystkich 6 kopiach, sprawdzone sumą md5).
+Wszystkie joby: Borg, `--compression zstd`, retencja `--keep-daily 7 --keep-weekly 4 --keep-monthly 6` per prefiks archiwum, potem `borg compact` [plik `Kubernetes/apps/borgbackup/scripts/borg-backup.sh`] (skrypt identyczny we wszystkich 7 kopiach, sprawdzone sumą md5; siódma doszła z `pelican-backup`).
 
 | Godz. (UTC [wniosek]: CronJoby nie ustawiają `timeZone`) | CronJob (namespace) | Prefiks archiwum | Źródło | Spójność | Dowód |
 | --- | --- | --- | --- | --- | --- |
@@ -255,8 +262,9 @@ Wszystkie joby: Borg, `--compression zstd`, retencja `--keep-daily 7 --keep-week
 | 03:50 | `crowdsec-backup` (crowdsec) | `crowdsec-` | `crowdsec-config-pvc`, `crowdsec-db-pvc` | na żywo | [plik `Kubernetes/bootstrap/crowdsec/backup-cronjob.yaml`] |
 | 04:00 | `media-backup` (media) | nazwa PVC bez `-config` | każdy PVC z etykietą `backup.interstellar/enabled=true`: bazarr, jellyfin, prowlarr, qbittorrent, radarr, seerr, sonarr; wykluczenia z adnotacji (cache, logi, MediaCover, Backups) | na żywo, job przypięty do węzła poda | [plik `Kubernetes/apps/media-backup/scripts/media-backup-orchestrator.sh`], [plik `Kubernetes/apps/*/pvc.yaml`] |
 | 04:30 | `home-backup` (home) | `home-` | PVC `adguard-data` (bez `querylog.json*`) | AdGuard skalowany do 0 na czas kopii, więc spójna | [plik `Kubernetes/apps/home-backup/scripts/home-backup.sh`], [commit `c664dd4`, 2026-06-19] |
+| 04:45 | `pelican-backup` (pelican), od 2026-12-01 | `pelican-` | PVC `pelican-data` (1 Gi, dane panelu Pelican z bazą SQLite) | na żywo, crash-consistent; job woli węzeł panelu, bo wolumen jest RWO | [plik `Kubernetes/apps/pelican-backup/cronjob.yaml`], [commit `4c6442c`, 2026-12-01], [PR #794] |
 
-Wszystkie siedem CronJobów pasuje do wyrażenia `.*backup.*` w alercie „Backup Not Succeeding”, więc każdy jest monitorowany [plik `Kubernetes/bootstrap/observability/config/grafana-alerting.yaml`].
+Wszystkie dziewięć CronJobów pasuje do wyrażenia `.*backup.*` w alercie „Backup Not Succeeding”, więc każdy jest monitorowany [plik `Kubernetes/bootstrap/observability/config/grafana-alerting.yaml`].
 
 Snapshoty po stronie Hetznera: co tydzień (niedziela, godz. 6, strefa wg API Hetznera), maks. 10, czyli okno ok. 10 tygodni. Uzasadnienie w commicie: snapshoty mają przetrwać zniszczenie repo przez przejętego klienta, bo pod backupu ma klucz SSH z prawem zapisu, a snapshotów tym kluczem usunąć się nie da. Cel 6 miesięcy wymagałby BX31 [commit `b6b0e81`, 2026-08-20]. Storage Box ma `delete_protection` i `prevent_destroy` [plik `Terraform/hetzner.tf`].
 
@@ -265,8 +273,9 @@ Snapshoty po stronie Hetznera: co tydzień (niedziela, godz. 6, strefa wg API He
 | Dane | Gdzie | Status | Dowód / komentarz |
 | --- | --- | --- | --- |
 | Biblioteka mediów (filmy, seriale) | `/Storage/Media` (8 Ti PV) | brak kopii | żaden job tego nie montuje; [wniosek] dane da się pobrać ponownie, decyzja do potwierdzenia |
-| Pobierane torrenty | `/ssdstage/dl`, `/Storage/dl` | brak kopii | z założenia „re-downloadable” [plik `docs/ssd-download-pool.md`] |
-| Pagewire | `pagewire-data`, `pagewire-blobs` (namespace `printing`) | brak kopii | brak etykiety, a orkiestrator przegląda tylko namespace `media` [plik `Kubernetes/apps/pagewire/pvc.yaml`]; aplikacja z 2026-11-25. Od 2026-11-27 skany leżą poza Longhornem, na NFS w `/Storage/Media/Scans` (PVC `pagewire-scans`, 100 Gi), czyli w bibliotece mediów, która też nie ma kopii [commit `e7ae5da`, 2026-11-27] |
+| Pobierane torrenty | `/SSDStage/Downloads`, `/Storage/Downloads` | brak kopii | z założenia „re-downloadable” [plik `docs/ssd-download-pool.md`] |
+| Pagewire | `pagewire-data` (namespace `printing`) | brak kopii | brak etykiety, a orkiestrator przegląda tylko namespace `media` [plik `Kubernetes/apps/pagewire/pvc.yaml`]; aplikacja z 2026-11-25. Drugi PVC, `pagewire-blobs` (pliki producentów, np. wtyczka HP), usunięto 2026-12-06: te pliki trzyma teraz pod urządzenia [commit `7567e40`, 2026-12-06]. Od 2026-11-27 skany leżą poza Longhornem, na NFS w `/Storage/Media/Scans` (PVC `pagewire-scans`, 100 Gi), czyli w bibliotece mediów, która też nie ma kopii [commit `e7ae5da`, 2026-11-27] |
+| Serwery gier (Pelican) | PVC w `pelican-servers` na Longhornie, tworzone przez panel w czasie działania (dysk z panelu + 10%) | brak kopii Borg | żaden job ich nie montuje. Lokalne kopie Pelicana trafiają do katalogu roboczego agenta, który jest `EmptyDir` (5 GiB), więc znikają, gdy pod agenta zmieni węzeł; repo nazywa to stanem oczekiwanym [plik `Kubernetes/AGENTS.md`], [plik `Kubernetes/apps/pelican-k8s/values.yaml`]. Kopią objęty jest tylko panel (`pelican-backup`) |
 | clips-sftp | `clips-sftp-state` (utilities) | brak kopii | nie jest w `BORG_BACKUP_TARGETS` [plik `Kubernetes/apps/clips-sftp/pvc.yaml`] |
 | CrowdSec web UI | `crowdsec-web-ui-data` | brak kopii | [plik `Kubernetes/bootstrap/crowdsec/web-ui/pvc.yaml`] |
 | Cache Immich ML | `immich-ml-local-cache` | brak kopii | cache, odtwarzalny |
@@ -293,7 +302,7 @@ Poza Borgiem, ale odtwarzalne z innego miejsca:
 | Wynik | raczej „2-2-1” | przed przejęciem klienta chronią snapshoty, których klucz poda nie usunie (okno 10 tygodni) |
 | Retencja | 7 dziennych, 4 tygodniowe, 6 miesięcznych w Borgu | plus 10 tygodniowych snapshotów Hetznera |
 
-Spójność kopii. Bazy Postgres (Immich, Authentik) są zrzucane logicznie, a AdGuard zatrzymywany. Pozostałe wolumeny (Mimir, Loki, Grafana, Traefik, CrowdSec, aplikacje *arr z bazami SQLite) są kopiowane na żywo, czyli crash-consistent [commit `fb226ed`, 2026-08-19]. [wniosek] Bazy SQLite aplikacji *arr mogą po odtworzeniu wymagać naprawy. Aplikacje mają własne katalogi `Backups`, ale adnotacje `excludes` wyłączają je z kopii. AdGuard ma jedną replikę [plik `Kubernetes/apps/adguard/deployment.yaml`], więc [wniosek] na czas `home-backup` (od 04:30) DNS w LAN przestaje odpowiadać, o ile klienci nie mają zapasowego resolvera.
+Spójność kopii. Bazy Postgres (Immich, Authentik) są zrzucane logicznie, a AdGuard zatrzymywany. Pozostałe wolumeny (Mimir, Loki, Grafana, Traefik, CrowdSec, aplikacje *arr i panel Pelican z bazami SQLite) są kopiowane na żywo, czyli crash-consistent [commit `fb226ed`, 2026-08-19]. [wniosek] Bazy SQLite aplikacji *arr mogą po odtworzeniu wymagać naprawy. Aplikacje mają własne katalogi `Backups`, ale adnotacje `excludes` wyłączają je z kopii. AdGuard ma jedną replikę [plik `Kubernetes/apps/adguard/deployment.yaml`], więc [wniosek] na czas `home-backup` (od 04:30) DNS w LAN przestaje odpowiadać, o ile klienci nie mają zapasowego resolvera.
 
 Zależność cykliczna przy odtwarzaniu. Hasło repo i klucz SSH istnieją w Bitwarden i w stanie Terraform (generują je `random_password` i `tls_private_key`) [plik `Terraform/hetzner.tf`]. Procedura odtwarzania pobiera je przez `bws secret get` [plik `SETUP.md`]. [wniosek] Bez dostępu do Bitwarden i do stanu Terraform w OCI archiwów nie da się odszyfrować. Czy autor ma kopię offline: pytanie.
 
@@ -329,7 +338,7 @@ Motyw wyboru Bitwarden SM zamiast SOPS/Sealed Secrets/Vault nie jest zapisany; p
 ### Ograniczenia napotkane w repo
 
 - `bitwarden-sdk-server` wymaga certyfikatów TLS przed instalacją (`scripts/generate-bitwarden-tls.sh`) [plik `Kubernetes/bootstrap/external-secrets/kustomization.yaml`].
-- Burze odświeżeń Bitwarden SDK o pełnej godzinie potrafiły zabić przez OOM Flannel na węźle GPU; obejście: rozrzucić `refreshInterval` [plik `CLAUDE.md`]. Źródła się tu różnią: raport z dochodzenia podaje jako przyczynę restartów węzła GPU stare dane członka etcd, a restarty Flannela nazywa skutkiem ubocznym rebootów [plik `.opencode/tmp/GPU-Crash-Investigation.md` w `d033e3c`]; zob. `historia/04-przebudowa-gitops.md`.
+- Burze odświeżeń Bitwarden SDK o pełnej godzinie potrafią zabić przez OOM pod CNI na węźle GPU. Do przejścia na Cilium (2026-12-01) tak padał Flannel; obejście: rozrzucić `refreshInterval` [plik `CLAUDE.md`]. Źródła się tu różnią: raport z dochodzenia podaje jako przyczynę restartów węzła GPU stare dane członka etcd, a restarty Flannela nazywa skutkiem ubocznym rebootów [plik `.opencode/tmp/GPU-Crash-Investigation.md` w `d033e3c`]; zob. `historia/04-przebudowa-gitops.md`.
 - Reapply CRD przez Helm przekraczał limit adnotacji, więc `installCRDs: false` [commit `3c5ef40`, 2026-02-26].
 - ExternalSecret wskazujący klucz, którego nie ma jeszcze w Bitwarden, kończy się `SecretSyncedError`; dla byparr-proxy trzeba go było usunąć [commit `dea8f50`, 2026-04-14].
 - Zależność od chmury Bitwarden przy starcie od zera (zob. zależność cykliczna w sekcji 7).
@@ -359,16 +368,16 @@ Serwera Prometheus w repo nie ma: metryki zbiera Alloy, a przechowuje Mimir. Sk�
 
 | Element | Rola | Dowód |
 | --- | --- | --- |
-| Grafana | dashboardy (cluster, Traefik, media, logi, geo, IP, CrowdSec, Longhorn), alerty z kontaktami Discord i e-mail, logowanie przez Authentik OIDC | [plik `Kubernetes/bootstrap/observability/kustomization.yaml`], [commit `f5c2493`, 2026-02-20] |
-| Mimir | magazyn metryk, `filesystem`, `replication_factor: 1`, retencja 14 dni | [plik `Kubernetes/bootstrap/observability/config/mimir.yaml`] |
-| Alloy | scrape kubelet/cAdvisor/podów/Longhorna i `remote_write` do Mimira; allowlista metryk tylko pod dashboardy i alerty | [plik `Kubernetes/bootstrap/observability/config/alloy.alloy`], [commit `8ec8693`, 2026-02-28] |
-| Loki | logi, `filesystem`, retencja 168 h, dla logów `info` i `debug` 48 h | [plik `Kubernetes/bootstrap/observability/config/loki.yaml`] |
-| Promtail | zbieranie logów podów, wzbogacanie GeoIP dla logów Traefika | [commit `4491ce8`, 2026-02-19], [commit `517cafd`, 2026-11-07] |
+| Grafana | dashboardy (cluster, Traefik, media, logi, geo, IP, CrowdSec, Longhorn, od 2026-12-01 także „Security & Incidents”), alerty z kontaktami Discord i e-mail, logowanie przez Authentik OIDC | [plik `Kubernetes/bootstrap/observability/kustomization.yaml`], [commit `f5c2493`, 2026-02-20], [commit `ba035dc`, 2026-12-01] |
+| Mimir | magazyn metryk, `filesystem`, `replication_factor: 1`, retencja 90 dni od 2026-12-01. Najpierw było 31 dni, a od 2026-03-06 14 dni, bo Mimir zajmował najwięcej miejsca na dysku | [plik `Kubernetes/bootstrap/observability/config/mimir.yaml`], [commit `142f214`, 2026-03-06], [commit `ba035dc`, 2026-12-01] |
+| Alloy | scrape kubelet/cAdvisor/podów/Longhorna i `remote_write` do Mimira; allowlista metryk tylko pod dashboardy i alerty. Od 2026-12-01 także metryki Hubble z Service `hubble-metrics` (osobny job, bo Cilium stawia adnotację scrape na Service, nie na podzie) i wskaźniki CrowdSec `cs_*`; od 2026-12-02 polityki sieciowe wpuszczają go do sidecarów exportarr w `media` | [plik `Kubernetes/bootstrap/observability/config/alloy.alloy`], [commit `8ec8693`, 2026-02-28], [commit `ba035dc`, 2026-12-01], [commit `31dffaa`, 2026-12-02], [PR #808] |
+| Loki | logi, `filesystem`, retencja 720 h (30 dni); krócej trzymane są logi `debug` (48 h) i linie przepływów Hubble (`job="hubble-flows"`, 168 h). Do 2026-12-01 retencja wynosiła 168 h, a logi `info` i `debug` znikały po 48 h. Logi dostępu Traefika i dziennik audytu Authentika są na poziomie `info`, więc dopiero teraz zostają na 30 dni | [plik `Kubernetes/bootstrap/observability/config/loki.yaml`], [commit `ba035dc`, 2026-12-01], [PR #793] |
+| Promtail | zbieranie logów podów, wzbogacanie GeoIP dla logów Traefika. Od 2026-12-01 wysyła też eksport przepływów Hubble z każdego węzła (`/var/run/cilium/hubble/events.log`: odrzucone pakiety i ruch ze świata do Pelicana), z GeoIP i limitem 10 linii/s na węzeł i werdykt | [commit `4491ce8`, 2026-02-19], [commit `517cafd`, 2026-11-07], [commit `ba035dc`, 2026-12-01] |
 | node-exporter, kube-state-metrics | metryki węzłów i obiektów | [commit `d7f1515`, 2026-07-16], [commit `4491ce8`, 2026-02-19] |
 | talos-kmsg-shipper | DaemonSet `cat /dev/kmsg` → Loki (Talos nie ma SSH, więc log jądra trzeba wysłać z klastra) | [commit `70fb7b4`, 2026-06-21] |
 | smartd + ZED na hoście | alerty dyskowe prosto na Discord | [commit `dc32b4e`, 2026-10-26] |
 
-Alerty (Grafana-managed): CPU, pamięć, restarty i crashloopy, Pod Not Ready, PVC prawie pełny, Node Not Ready i flapping, wygasające certyfikaty, Backup Not Succeeding, 6 reguł Longhorna, 5xx i p95 Traefika, błędy I/O w podach, korupcja etcd [plik `Kubernetes/bootstrap/observability/config/grafana-alerting.yaml`].
+Alerty (Grafana-managed): CPU, pamięć, restarty i crashloopy, Pod Not Ready, PVC prawie pełny, Node Not Ready i flapping, wygasające certyfikaty, Backup Not Succeeding, 6 reguł Longhorna, 5xx i p95 Traefika, błędy I/O w podach, korupcja etcd [plik `Kubernetes/bootstrap/observability/config/grafana-alerting.yaml`]. Od 2026-12-01 dochodzą dwa alerty dla serwerów gier: „Game Server Reaching Private Network” (Loki liczy odrzucone przez Hubble próby połączeń z `pelican-servers` do adresów prywatnych, LAN i Tailscale) oraz „Game Server Connection Flood” (Mimir, ponad 200 przepływów/s z zewnątrz do `pelican-servers` i `pelican`) [commit `ba035dc`, 2026-12-01], [PR #793].
 
 ### Od kiedy i co zastąpiło
 
@@ -382,12 +391,17 @@ Nie zapisano; pytanie. [wniosek] Alloy jako agent z `remote_write` i Mimir jako 
 
 - Szablony powiadomień Grafany używają forka alertmanagera bez części funkcji (`humanizeDuration` itd.); brakująca funkcja wywraca Grafanę przy starcie [commit `b3eb223`, 2026-07-23].
 - Plik provisioningu alertów musi być poprawnym YAML-em, a `summary` z `printf` trzeba cytować [commit `f09c21e`, 2026-07-16].
-- Loki 3.7 odrzuca wszystkie zapisy, gdy WAL przekroczy 90% wolumenu [commit `62cdbd0`, 2026-08-08]; PVC powiększony 1 → 10 Gi [commit `2874089`, 2026-08-08]. 97% wolumenu logów robił `kube-network-policies` na `--v=2` [plik `Kubernetes/AGENTS.md`].
+- Loki 3.7 odrzuca wszystkie zapisy, gdy WAL przekroczy 90% wolumenu [commit `62cdbd0`, 2026-08-08]; PVC powiększony 1 → 10 Gi [commit `2874089`, 2026-08-08]. Do 2026-12-01 97% wolumenu logów robił `kube-network-policies` na `--v=2`, a Promtail odrzucał te linie osobnym etapem `match` [plik `Kubernetes/AGENTS.md` w `ba035dc^`]. Po przejściu na Cilium ten kontener zniknął, a etap usunięto [commit `ba035dc`, 2026-12-01].
+- [wniosek] Retencja Lokiego wzrosła z 168 do 720 h, a Mimira z 14 do 90 dni, przy tych samych PVC po 10 Gi (`loki-data`, `mimir-data`) [plik `Kubernetes/bootstrap/observability/loki-pvc.yaml`], [plik `Kubernetes/bootstrap/observability/mimir-pvc.yaml`]. Część miejsca zwolniło zniknięcie logów `kube-network-policies`, ale czy 10 Gi wystarczy na 30 dni logów, pokaże dopiero alert „PVC Almost Full” (próg 85%). Przy Lokim to ważne, bo powyżej 90% wolumenu WAL odrzuca wszystkie zapisy.
+- Init container Promtaila pobierał bazę GeoIP `dbip-city-lite` z bieżącego miesiąca, którą db-ip publikuje dopiero kilka godzin po początku miesiąca. Do tego czasu każdy pod Promtaila stał w `Init:CrashLoopBackOff` i żadne logi nie trafiały do Lokiego. Teraz w takiej sytuacji bierze bazę z poprzedniego miesiąca [commit `15a8ebe`, 2026-12-01], [PR #792].
+- Polityka sieciowa Longhorna przez kilka tygodni odcinała Alloyowi metryki, więc alerty Longhorna stały w NoData i niczego nie zgłaszały (zob. sekcja 4, wiersz z 2026-12-01) [commit `ba035dc`, 2026-12-01].
+- `cs_alerts` i `cs_active_decisions` z CrowdSec to wskaźniki (gauge), a nie liczniki: spadają, gdy LAPI czyści stare alerty albo wygasają bany. `rate()` czy `increase()` czyta każdy spadek jako reset licznika i pokazuje skoki, których nie było; licznikiem do `rate()` jest `cs_appsec_block_total` [plik `Kubernetes/AGENTS.md`].
+- Dziennik audytu Authentika istnieje w Lokim wyłącznie jako linie logu `info` z `"event": "Created Event"`, więc każda reguła skracająca retencję `info` kasuje też ten dziennik. Tak było do 2026-12-01, kiedy reguła na `{log_level="info"}` przycinała go razem z logami dostępu Traefika do 48 h [plik `Kubernetes/AGENTS.md`], [commit `ba035dc`, 2026-12-01].
 - Alloy nie obserwuje swojego pliku konfiguracyjnego, więc zmiana działa dopiero po restarcie DaemonSetu [commit `d10f74a`, 2026-09-22].
 - Metryka potrzebna alertowi backupu była odcinana przez allowlistę Alloya [commit `c37bf8b`, 2026-09-22].
 - Odczyty sysfs GPU przez eksportery wybudzają kartę i kosztują 7-8 W, więc eksporterów GPU się nie dodaje [plik `CLAUDE.md`].
 - Mimir zabijał się sam i alarmował przy NoData [commit `6046838`, 2026-09-21].
-- Monitoring działa w klastrze, który monitoruje. [wniosek] Przy awarii całego klastra (albo AdGuarda/DNS) alerty z Grafany nie wyjdą; niezależne są tylko smartd/ZED na hoście.
+- Monitoring działa w klastrze, który monitoruje. [wniosek] Przy awarii całego klastra (albo CoreDNS) alerty z Grafany nie wyjdą; niezależne są tylko smartd/ZED na hoście. AdGuard nie leży na tej ścieżce, bo pody rozwiązują nazwy przez CoreDNS i resolvery węzłów (1.1.1.1, 8.8.8.8) [plik `CLAUDE.md`].
 
 ### Alternatywy
 
@@ -403,7 +417,7 @@ Nie zapisano; pytanie. [wniosek] Alloy jako agent z `remote_write` i Mimir jako 
 | Netdata | agent GPL-3.0-or-later; UI zamknięte („Closed-source but free to use”, NCUL1) | | [źródło: https://github.com/netdata/netdata, dostęp 2026-11-27] |
 | Uptime Kuma | MIT, 2.5.12 | katalog danych na NFS „NOT supported” | [źródło: https://github.com/louislam/uptime-kuma, dostęp 2026-11-27] |
 
-[wniosek] Promtail po EOL to konkretne zadanie na przyszłość: Alloy już działa w klastrze, więc migracja zbierania logów sprowadza się do zmiany konfiguracji.
+[wniosek] Promtail po EOL to konkretne zadanie na przyszłość: Alloy już działa w klastrze, więc migracja zbierania logów sprowadza się do zmiany konfiguracji. Od 2026-12-01 przenieść trzeba też potok przepływów Hubble z GeoIP i limitem linii, który dodano do Promtaila już po jego EOL [commit `ba035dc`, 2026-12-01].
 
 ### Kiedy wybrać coś innego
 
@@ -417,7 +431,7 @@ Restartuje Deploymenty, StatefulSety i DaemonSety po zmianie danych w ConfigMap 
 
 ### Od kiedy
 
-[commit `6757719`, 2026-02-01], najpierw na adnotacjach per aplikacja. Pierwszy raz Reloader pojawia się jednak wcześniej, w `Kubernetes/infrastructure` na gałęzi migracyjnej [commit `d0ae5b1`, 2026-01-27]; zob. `historia/03-iac-i-pierwszy-kubernetes.md`. Od [commit `700a268`, 2026-11-12] `autoReloadAll: true` z wyjątkami: Joby i CronJoby (przerwałyby backup), namespace `kube-system` i `tailscale` (pętla restartów), qBittorrent i Jellyfin z opt-outem (przerwanie pobierania albo odtwarzania). Powód zapisany w commicie: zmiany konfiguracji aplikacji bez adnotacji nie docierały do działającego poda.
+[commit `6757719`, 2026-02-01], najpierw na adnotacjach per aplikacja. Pierwszy raz Reloader pojawia się jednak wcześniej, w `Kubernetes/infrastructure` na gałęzi migracyjnej [commit `d0ae5b1`, 2026-01-27]; zob. `historia/03-iac-i-pierwszy-kubernetes.md`. Od [commit `700a268`, 2026-11-12] `autoReloadAll: true` z wyjątkami: Joby i CronJoby (przerwałyby backup), namespace `kube-system` i `tailscale` (pętla restartów), qBittorrent i Jellyfin z opt-outem (przerwanie pobierania albo odtwarzania). Powód zapisany w commicie: zmiany konfiguracji aplikacji bez adnotacji nie docierały do działającego poda. Od 2026-12-01 Reloader pomija też namespace `pelican-servers`, bo StatefulSety serwerów gier i montowane przez nie ConfigMapy i Secrety należą do operatora pelican-k8s [commit `4c6442c`, 2026-12-01], [plik `Kubernetes/bootstrap/reloader/kustomization.yaml`].
 
 ### Ograniczenia
 
@@ -425,7 +439,7 @@ Nawet zmiana samego komentarza w pliku configMapGeneratora zmienia hash i restar
 
 ### Alternatywy
 
-Reloader ma licencję Apache-2.0 (v1.4.25 z 2026-11-20, równolegle bety v2; repo używa charta 2.2.20) i obsługuje Deployment, StatefulSet, DaemonSet, DeploymentConfig i Argo Rollout [źródło: https://github.com/stakater/Reloader, dostęp 2026-11-27], [źródło: https://api.github.com/repos/stakater/Reloader/releases, dostęp 2026-11-27]. [wniosek] Zamienniki: hash treści w nazwie ConfigMapy (`configMapGenerator` bez `disableNameSuffixHash` robi to samo dla ConfigMap, ale nie dla Secretów z ESO) albo aplikacje, które same przeładowują pliki.
+Reloader ma licencję Apache-2.0 (v1.4.25 z 2026-11-20, równolegle bety v2; repo używa charta 2.2.21, do 2026-12-06 2.2.20 [commit `ee4c2af`, 2026-12-06]) i obsługuje Deployment, StatefulSet, DaemonSet, DeploymentConfig i Argo Rollout [źródło: https://github.com/stakater/Reloader, dostęp 2026-11-27], [źródło: https://api.github.com/repos/stakater/Reloader/releases, dostęp 2026-11-27]. [wniosek] Zamienniki: hash treści w nazwie ConfigMapy (`configMapGenerator` bez `disableNameSuffixHash` robi to samo dla ConfigMap, ale nie dla Secretów z ESO) albo aplikacje, które same przeładowują pliki.
 
 ## Pytania do autora
 
@@ -435,7 +449,7 @@ Reloader ma licencję Apache-2.0 (v1.4.25 z 2026-11-20, równolegle bety v2; rep
 4. Czego używałeś do kopii zapasowych między wycofaniem Duplicati (2024-02) a Borgiem (2026-02)? Czy w tym czasie była jakakolwiek kopia poza domem?
 5. Dlaczego Borg + Hetzner Storage Box, a nie restic/Kopia do B2 lub S3? Czy liczyła się cena, natywna obsługa Borga przez Storage Box czy coś innego?
 6. Czy brak kopii biblioteki mediów (`/Storage/Media`) to świadoma decyzja („da się pobrać ponownie”)?
-7. Czy Pagewire (`pagewire-data`, `pagewire-blobs`) i `clips-sftp-state` mają celowo zostać bez kopii?
+7. Czy Pagewire (`pagewire-data`; `pagewire-blobs` usunięto 2026-12-06) i `clips-sftp-state` mają celowo zostać bez kopii?
 8. Czy VM Home Assistant ma jakąkolwiek kopię (vzdump, kopia z HA, nic)?
 9. Czy masz offline'ową kopię hasła repo Borg i klucza SSH poza Bitwarden i stanem Terraform? Bez nich archiwa są nie do odczytania.
 10. Czy wykonałeś pełny test odtworzenia z Borga (np. archiwa `verifytest-*` z 2026-08)? Jeśli tak: kiedy, co odtwarzałeś i ile to trwało?
@@ -447,12 +461,13 @@ Reloader ma licencję Apache-2.0 (v1.4.25 z 2026-11-20, równolegle bety v2; rep
 16. Czy nocne zatrzymanie AdGuarda na czas `home-backup` (od 04:30) powoduje przerwę w DNS w LAN, czy klienci mają zapasowy resolver?
 17. Czy przypadki sekretów zapisanych w repo (2024-02-26 i 2026-08-13) wpłynęły na wybór Bitwarden SM + External Secrets zamiast trzymania sekretów w plikach?
 18. Czy migracja z Promtaila (EOL 2026-03-02) do Alloya jest zaplanowana?
+19. Czy dane serwerów gier (PVC w `pelican-servers`) mają zostać bez kopii poza domem? Kopia Borg obejmuje tylko panel, a lokalne kopie Pelicana znikają, gdy pod agenta zmieni węzeł.
 
 ## Do której części pracy
 
 - Technologie: sekcje 1-4, 6, 8-10 z tabelami alternatyw.
 - Projekt: mapa warstwy danych, podział NFS (duże pliki) / Longhorn (konfiguracje i bazy), dwa projekty Bitwarden, układ jobów backupu.
 - Implementacja: strojenie ZFS, mergerfs, orkiestrator `media-backup`, ESO i bootstrap tokena, Reloader.
-- Odtwarzanie po awarii: sekcja 7 (3-2-1, braki w kopii, zależność cykliczna, brak zapisanego testu), procedura z `SETUP.md`, incydenty Longhorna.
+- Odtwarzanie po awarii: sekcja 7 (3-2-1, braki w kopii, w tym serwery gier, zależność cykliczna, brak zapisanego testu), procedura z `SETUP.md`, incydenty Longhorna (także planowanie replik i nadprzydział z 2026-12-02).
 - Analiza kosztów: Hetzner BX11 vs BX31 (snapshoty), ceny B2/S3 z tabeli celów kopii, wpływ ZFS i hd-idle na pobór prądu.
 - Podsumowanie: poprawione diagnozy (RecurringJob, `BORG_LOCK_WAIT`, konflikt IP zamiast awarii Longhorna) jako lekcje.
