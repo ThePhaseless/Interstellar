@@ -10,3 +10,5 @@
 *.fdb_latexmk
 *.synctex.gz
 main.pdf
+# generowane z rozdzialy/*.md przez mise run thesis
+rozdzialy/*.tex
