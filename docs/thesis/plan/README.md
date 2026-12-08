@@ -12,7 +12,7 @@ Na czym opiera się plan:
 
 Te sprawy zmieniają układ pracy albo harmonogram. Uzgodnij je z promotorem (szczegóły w `struktura-pracy.md` §8):
 
-1. **Termin złożenia:** wynika z semestru, w którym kończysz studia: 31 stycznia albo 30 czerwca ([RS] §34 ust. 1). Przesunąć go może tylko prodziekan ([RS] §34 ust. 2). Od tego zależy harmonogram w sekcji 4.
+1. **Termin złożenia:** wynika z semestru, w którym kończysz studia: 31 stycznia albo 30 czerwca ([RS] §34 ust. 1). Przedłużyć go może prodziekan, najwyżej o 6 miesięcy, na twój wniosek zaopiniowany przez promotora ([RS] §34 ust. 2). Od tego zależy harmonogram w sekcji 4.
 2. **Układ rozdziałów:** układ z [Z100] §7, w którym przegląd literatury wchodzi do wstępu, czy wzór WII z osobnym przeglądem i „materiałem i metodyką”. Ściągi idą za kolejnością z [DOD] (cel i zakres przed przeglądem literatury), z osobnymi częściami jak we wzorze WII, bo łatwiej połączyć dwie części niż podzielić jedną. We wzorze WII przegląd literatury stoi przed celem i zakresem.
 3. **Stopka wydziału** (WII czy WZIM) i **krój pisma** (Times z [Z100] czy Latin Modern z klasy).
 4. **Czy kod IaC spełnia wymóg**, że oprogramowanie ma być „głównym elementem pracy” ([DOD]).
@@ -22,7 +22,7 @@ Te sprawy zmieniają układ pracy albo harmonogram. Uzgodnij je z promotorem (sz
 
 Kolejność jak w pracy. Objętości to szacunek; razem dają 36–48 stron. [DOD] podaje około 30 stron, inne uczelnie od 25 do 60 (`struktura-pracy.md` §4). Przy krótszej pracy skracaj najpierw przegląd literatury i implementację. Ta tabela jest jedynym miejscem z objętościami; ściągi do niej odsyłają.
 
-| # | Część | Ściąga | Plik w `chapters/` | Strony |
+| # | Część | Ściąga | Plik w [`chapters/`](../chapters) | Strony |
 | --- | --- | --- | --- | --- |
 | 1 | Wstęp | [01-wstep.md](01-wstep.md) | `wstep.md` | 2–3 |
 | 2 | Cel i zakres | [02-cel-i-zakres.md](02-cel-i-zakres.md) | brak (patrz niżej) | 1–2 |
@@ -35,23 +35,41 @@ Kolejność jak w pracy. Objętości to szacunek; razem dają 36–48 stron. [DO
 | 9 | Wnioski | [09-wnioski.md](09-wnioski.md) | `podsumowanie.md` | 2 |
 | — | Streszczenia, oświadczenia, wykaz GSI, dodatki, sprawy formalne | [10-streszczenie-i-elementy-formalne.md](10-streszczenie-i-elementy-formalne.md) | `main.tex` | — |
 
-Pliki w `chapters/` pochodzą ze starego szkieletu i nie mają miejsca na cel i zakres ani na przegląd literatury. Możesz dodać `chapters/<nazwa>.md` z linią `\include{chapters/<nazwa>}` w `main.tex` (opis w `../README.md`) albo włączyć te części do wstępu, jak w [Z100]. Nazwy plików nie trafiają do PDF-a.
+Pliki w [`chapters/`](../chapters) pochodzą ze starego szkieletu i nie mają miejsca na cel i zakres ani na przegląd literatury. Możesz dodać `chapters/<nazwa>.md` z linią `\include{chapters/<nazwa>}` w `main.tex` (opis w `../README.md`) albo włączyć te części do wstępu, jak w [Z100]. Nazwy plików nie trafiają do PDF-a.
+
+### Granice części: gdzie trafia który fakt
+
+Każdy fakt jest opisany w jednej części. W pozostałych częściach wystarczy odesłanie („opisane w części X”).
+
+| Część | Co tu trafia | Czego tu nie ma |
+| --- | --- | --- |
+| 01 Wstęp | kontekst i motywacja, historia sprzed repo i okresy E1–E5 jako tło, skąd się wziął problem, układ pracy | szczegóły techniczne, definicje |
+| 02 Cel i zakres | problem badawczy, cel, cechy do odtworzenia (prywatność, odtwarzalność, dostępność, trwałość danych; bezpieczeństwo dostępu z architektury), kryterium kosztu (≤ 2 × subskrypcje), zakres i wyłączenia, w tym zastrzeżenie o stosie mediów | opis rozwiązania |
+| 03 Przegląd literatury | definicje (IaC, GitOps, repatriacja, RTO/RPO, 3-2-1, zero trust, TCO, SLI/SLO), podobne rozwiązania, stan prawny potrzebny do zakresu | opis twojego systemu |
+| 04 Założenia | wymagania, wybór technologii z alternatywami i powodem odrzucenia, metoda weryfikacji | jak to wdrożono |
+| 05 Projekt | architektura stanu obecnego: warstwy, sieć, tożsamość, dane, sekrety, przepływ zmian, podział dom / chmura; co i dlaczego, bez szczegółów plików | historia, kroki wdrożenia |
+| 06 Implementacja | jak to zrobiono w repo: układ repo i narzędzia (stan obecny), budowa od zera, fragmenty kodu, krótka ewolucja E1–E5 (co który okres poprawił), napotkane problemy, wkład własny | definicje, uzasadnienia wyboru narzędzi |
+| 07 Weryfikacja | testy i pomiary: odbudowa, kopie, RPO, dryf, bezpieczeństwo, dostępność, prywatność (przepływ danych) | koszty |
+| 08 Koszty | energia (pomiar mocy), sprzęt, usługi, czas, porównanie z subskrypcjami | — |
+| 09 Wnioski | odpowiedź na problem i cel, ograniczenia, dalsze prace | nowe fakty |
+
+Poza częścią 06 opisujesz tylko stan obecny (`main`). Historia trafia do wstępu i do podrozdziału o ewolucji w części 06.
 
 ## 3. W jakiej kolejności pisać
 
 Kolejność pisania różni się od kolejności w pracy. Najpierw idą części, do których masz już materiał, a wstęp i streszczenie na końcu, bo opisują całość.
 
 1. **Decyzje z sekcji 1** oraz odpowiedzi na pytania z sekcji „Najpierw” w `pytania-do-autora.md`.
-2. **Uruchom pomiary, które wymagają czasu** (`07-weryfikacja.md`, `08-koszty.md`):
-   - pomiar mocy przez co najmniej 30 dni;
-   - sonda dostępności spoza klastra, kilka tygodni, jeśli robisz pomiar dostępności;
+2. **Zabezpiecz dane, które wymagają czasu** (`07-weryfikacja.md`, `08-koszty.md`):
+   - pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W (`08-koszty.md` temat 2);
+   - dostępność z Grafany/Mimira, bez sondy spoza klastra (decyzja autora 2026-12-08, pomiar obowiązkowy): Mimir trzyma 90 dni, więc eksport przed ich upływem (`07-weryfikacja.md` temat 6);
    - zbieranie faktur i cen.
 3. **Cel i zakres** (`02`), w wersji roboczej. Wyznacza, co mierzysz i co opisujesz.
 4. **Założenia: wymagania i technologie** (`04`). Każde wymaganie dostaje test w `07` albo `08`.
 5. **Projekt i implementacja** (`05`, `06`). Baza wiedzy ma do nich najwięcej materiału.
 6. **Testy odtworzenia i bezpieczeństwa** (`07`), a potem ich opis.
 7. **Przegląd literatury** (`03`). Lektury można czytać równolegle z krokami 3–6.
-8. **Koszty** (`08`), kiedy pomiar mocy się skończy.
+8. **Koszty** (`08`); dane o mocy już są, brakuje faktur i cen.
 9. **Wnioski** (`09`), potem **wstęp** (`01`), na końcu **streszczenia** (`10`).
 10. **Sprawy formalne** (`10`): GSI, dodatki, JSA, druk.
 
@@ -65,11 +83,11 @@ Plan jest napięty: wymaga pisania kilku części równolegle i ma tylko tydzie�
 
 | Tydzień | Daty | Co zrobić |
 | --- | --- | --- |
-| 1 | 08–14.12 | Decyzje z sekcji 1. Odpowiedzi na pytania „Najpierw”. **Start pomiaru mocy** (kończy się około 8.01). Test dryfu na obecnym klastrze, przed odbudową (`07`). Cel i zakres w wersji roboczej |
+| 1 | 08–14.12 | Decyzje z sekcji 1. Odpowiedzi na pytania „Najpierw”. Inwentarz prywatności i pierwszy eksport dostępności z Mimira (`07` tematy 1, 6). Test dryfu na obecnym klastrze, przed odbudową (`07`). Cel i zakres w wersji roboczej |
 | 2 | 15–21.12 | Wymagania i technologie (`04`). Test odbudowy z gita, a na odbudowanym klastrze test odtworzenia z Borga (`07`). Faktury i ceny |
 | 3 | 22–28.12 | Projekt (`05`) z diagramami. Testy bezpieczeństwa (`07`) |
 | 4 | 29.12–04.01 | Implementacja (`06`). Lektury do przeglądu |
-| 5 | 05–11.01 | Weryfikacja (`07`). Przegląd literatury (`03`). Koniec pomiaru mocy. Z średniej wyłącz okna testów odbudowy, bo zaniżają albo zawyżają pobór |
+| 5 | 05–11.01 | Weryfikacja (`07`). Przegląd literatury (`03`). Eksport dostępności z Mimira za cały okres pomiaru; okna testów odbudowy poza wynikiem (`07` temat 6) |
 | 6 | 12–18.01 | Koszty (`08`). Wnioski, wstęp, streszczenia. **Cała wersja do promotora** |
 | 7 | 19–25.01 | Poprawki. JSA. Druk i płyta |
 | — | do 31.01 | Złożenie w dziekanacie |
@@ -78,7 +96,7 @@ Plan jest napięty: wymaga pisania kilku części równolegle i ma tylko tydzie�
 
 | Okres | Co zrobić |
 | --- | --- |
-| grudzień | Decyzje z sekcji 1. Odpowiedzi na pytania. Start pomiaru mocy i sondy dostępności |
+| grudzień | Decyzje z sekcji 1. Odpowiedzi na pytania. Pierwszy eksport dostępności z Mimira, potem co miesiąc (`07` temat 6) |
 | styczeń | Cel i zakres, wymagania i technologie (`02`, `04`). Lektury |
 | luty | Projekt i implementacja (`05`, `06`). Część pracy do promotora do pierwszej oceny |
 | marzec | Test dryfu przed odbudową, potem test odbudowy z gita, na odbudowanym klastrze odtworzenie z Borga, na końcu testy bezpieczeństwa. Weryfikacja (`07`) |
@@ -94,3 +112,4 @@ Plan jest napięty: wymaga pisania kilku części równolegle i ma tylko tydzie�
 - Rysunki i listingi to najwyżej około 25% pracy. Pełny kod trafia do załącznika.
 - Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) lepiej unikać.
 - Treści, które powstały z pomocą GSI, oznacza się według [PO9] (`struktura-pracy.md` §7).
+- Ustalenie autora 2026-12-08: bez wersji narzędzi w tekście pracy. Wersja w ściągach to tło dla ciebie, gdy tłumaczy ograniczenie (np. błąd poprawiony w konkretnym wydaniu); do tekstu nie trafia.

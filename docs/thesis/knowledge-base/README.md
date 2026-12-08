@@ -2,7 +2,7 @@
 
 Materiał źródłowy do pracy „Projekt i implementacja zautomatyzowanego środowiska Homelab z wykorzystaniem Infrastructure as Code w procesie częściowej repatriacji usług chmurowych”. Opisuje, jak homelab wyglądał na początku, jak się zmieniał i dlaczego. Przy technologiach podaje alternatywy, ograniczenia i sytuacje, w których lepiej wybrać coś innego.
 
-Stan na 2026-12-07: gałąź `main` w commicie `e51499c`. Bazę napisano najpierw na `9b1d576` z 2026-11-25 (część plików już na `e7ae5da` z 2026-11-27), a potem uzupełniono o 56 commitów z zakresu `e7ae5da..e51499c` [wniosek: `git log e7ae5da..e51499c`]. Repo zaczyna się 2024-01-01, ale serwer działał już wcześniej. To, co było przed pierwszym commitem, da się tylko wywnioskować, a resztę zebrano jako pytania do autora.
+Stan na 2026-12-07: gałąź `main` w commicie [`e51499c`](https://github.com/ThePhaseless/Interstellar/commit/e51499c). Bazę napisano najpierw na [`9b1d576`](https://github.com/ThePhaseless/Interstellar/commit/9b1d576) z 2026-11-25 (część plików już na [`e7ae5da`](https://github.com/ThePhaseless/Interstellar/commit/e7ae5da) z 2026-11-27), a potem uzupełniono o 56 commitów z zakresu `e7ae5da..e51499c` [wniosek: `git log e7ae5da..e51499c`]. Repo zaczyna się 2024-01-01, ale serwer działał już wcześniej. To, co było przed pierwszym commitem, da się tylko wywnioskować, a resztę zebrano jako pytania do autora.
 
 ## Pliki
 
@@ -28,7 +28,7 @@ Numery rozdziałów: 1 wstęp, 2 technologie, 3 projekt, 4 implementacja, 5 odtw
 ## Jak czytać oznaczenia
 
 - [commit `abc1234`, RRRR-MM-DD], [plik `ścieżka`], [PR #N]: fakt sprawdzony w repo. Wszystkie cytowane commity istnieją na `main`, a daty zgadzają się z `git log`.
-- [źródło: URL, dostęp 2026-11-27]: fakt ze strony internetowej. Źródła dodane przy aktualizacji do `e51499c` mają datę dostępu 2026-12-07. Licencje, ceny i status projektów zmieniają się, więc przed oddaniem pracy trzeba je sprawdzić jeszcze raz. Oznaczenie „ART” przy cenie znaczy, że pochodzi z artykułu, a nie ze strony producenta.
+- [źródło: URL, dostęp 2026-11-27]: fakt ze strony internetowej. Źródła dodane przy aktualizacji do [`e51499c`](https://github.com/ThePhaseless/Interstellar/commit/e51499c) mają datę dostępu 2026-12-07. Licencje, ceny i status projektów zmieniają się, więc przed oddaniem pracy trzeba je sprawdzić jeszcze raz. Oznaczenie „ART” przy cenie znaczy, że pochodzi z artykułu, a nie ze strony producenta.
 - [wniosek]: rozumowanie autora pliku na podstawie dowodów. Motywu autora projektu nie należy z tego wyprowadzać.
 - [nieznane]: repo tego nie mówi. Zwykle jest do tego pytanie w [pytania-do-autora.md](pytania-do-autora.md).
 
@@ -36,7 +36,7 @@ Motywy decyzji („dlaczego wybrałem X”) są podane tylko wtedy, gdy zapisano
 
 ## Znane rozbieżności z dokumentacją repo
 
-- `README.md` na `main` (także w `e51499c`) podaje nieaktualny sprzęt (i5-12600K, 32 GB) i tabelę węzłów (3 × 8 vCPU / 16 GB; w Terraformie jest 4/6/6 vCPU i 16/16/16 GiB). Aktualne dane są w [odtwarzanie-i-koszty.md](odtwarzanie-i-koszty.md), a rozmiary węzłów w `Terraform/variables.tf`.
-- `Terraform/AGENTS.md` podaje backend `kubernetes` dla `Terraform/apps`, a stan od 2026-06-23 leży w OCI [plik `Terraform/apps/backend.tf`].
-- Od 2026-12-01 tabela technologii i lista komponentów w `README.md` wymieniają Cilium zamiast Flannela i MetalLB [commit `f697d78`, 2026-12-01], [commit `76a37d5`, 2026-12-01], ale sekcje sprzętu i węzłów zostały bez zmian, więc ten sam plik opisuje część klastra w stanie obecnym, a część w dawnym [plik `README.md`].
+- `README.md` na `main` (także w [`e51499c`](https://github.com/ThePhaseless/Interstellar/commit/e51499c)) podaje nieaktualny sprzęt (i5-12600K, 32 GB) i tabelę węzłów (3 × 8 vCPU / 16 GB; w Terraformie jest 4/6/6 vCPU i 16/16/16 GiB). Aktualne dane są w [odtwarzanie-i-koszty.md](odtwarzanie-i-koszty.md), a rozmiary węzłów w [`Terraform/variables.tf`](../../../Terraform/variables.tf).
+- [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) podaje backend `kubernetes` dla [`Terraform/apps`](../../../Terraform/apps), a stan od 2026-06-23 leży w OCI [plik [`Terraform/apps/backend.tf`](../../../Terraform/apps/backend.tf)].
+- Od 2026-12-01 tabela technologii i lista komponentów w `README.md` wymieniają Cilium zamiast Flannela i MetalLB [commit [`f697d78`](https://github.com/ThePhaseless/Interstellar/commit/f697d78), 2026-12-01], [commit [`76a37d5`](https://github.com/ThePhaseless/Interstellar/commit/76a37d5), 2026-12-01], ale sekcje sprzętu i węzłów zostały bez zmian, więc ten sam plik opisuje część klastra w stanie obecnym, a część w dawnym [plik [`README.md`](../../../README.md)].
 - Część wpisów „Key Gotchas” obalono później. Lista jest w sekcji o obalonych twierdzeniach w [historia/04-przebudowa-gitops.md](historia/04-przebudowa-gitops.md).
