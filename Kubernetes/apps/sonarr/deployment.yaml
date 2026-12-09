@@ -51,7 +51,7 @@ spec:
 
       containers:
         - name: sonarr
-          image: linuxserver/sonarr:4.0.20@sha256:c7d1df25e428da6c9ace05daea0d34e59522978a3843ea1944812f855af4086c
+          image: linuxserver/sonarr:4.0.20@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535
           envFrom:
             - configMapRef:
                 name: media-runtime-config
@@ -93,7 +93,7 @@ spec:
             initialDelaySeconds: 30
 
         - name: api-extractor
-          image: bitnami/kubectl:latest@sha256:dcd171e373cc4d94003388f7f63aa95a67ec17aef68cdb65f122ee324d72da3f
+          image: bitnami/kubectl:latest@sha256:0f8dfc72d1fd8731347148ad1cb821c5053af1defea41d1500b37e5af9d61316
           imagePullPolicy: IfNotPresent
           command:
             [

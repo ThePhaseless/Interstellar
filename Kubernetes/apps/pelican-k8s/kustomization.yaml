@@ -7,7 +7,7 @@ resources:
 helmCharts:
   - name: pelican-k8s
     repo: oci://ghcr.io/claiyc/pelican-k8s/charts
-    version: 2.5.0
+    version: 2.6.0
     releaseName: pelican-k8s
     namespace: pelican
     includeCRDs: true
