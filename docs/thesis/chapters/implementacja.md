@@ -2,33 +2,29 @@
 
 Spowodowane problemem ciągłej odbudowy, projekt był z czasem tworzone i poprawiane zgodnie z konceptem Infrastructure as a Code (w skrócie IaC) - Dzięki czemu jesteśmy odtworzyć naszą infrastrukturę (włącznie z ew. częścią chmurową) w stosunkowo niewielkim czasie i definitywnie mniejszym nakładem wiedzy niż gdybyśmy mieli stawiać wszystko manualnie.
 
-## Budowa od zera
+## Układ projektu
 
-Zanim jednak przejdziemy do bezpośredniego stawiania w.w. infrastruktury, musimy zrozumieć jak repozytorium działa, jak jest podzielone ze względu na aplikacje, zależności i kategorie ale również spełnić niektóre wymogi, które zostały nałożone przezemnie jako forma "Best Practices" oraz zapewnienie niezależnego bezpieczeństwa systemów.
+Zanim jednak przejdziemy do bezpośredniego stawiania w.w. infrastruktury, musimy zrozumieć jak repozytorium działa, jak jest podzielone ze względu na aplikacje, zależności i kategorie ale również spełnić niektóre wymogi, które zostały nałożone przezemnie jako forma "Best Practices" oraz zapewnienie niezależnego bezpieczeństwa systemów. Projekt podzielony został logicznie i funkcjonalnie na następujące katalogi:
 
-### Układ projektu
-
-Projekt podzielony został logicznie i funkcjonalnie na następujące katalogi:
-
-#### Zmiany wdrażane bezpośrednio przez dewelopera albo GitHub Actions
+### Zmiany wdrażane bezpośrednio przez dewelopera albo GitHub Actions
 
 - `Terraform/` - Główny folder trzymający pliki deklaracyjne infrastrucktury
     - `apps/` - Deklaracje stanu Aplikacji takich jak `Jellyfin`, `Sonarr` oraz `AdGuard Home`
     - `./` - Deklaracje stanu systemów oraz zasobów zarówno w chmurze: m.in. `oracle OCI`, `proxmox`, `tailscale` oraz `bitwarden-secrets`
 - `Ansible/` - W momencie gdy czegoś nie dało się "zadeklarować" w terraformie a nie należy to do bezpośrednich serwisów których będziemy używać (np. zależności do uruchomienia serwisów), to powstawały tzw. _Playbooki Ansible_ - czyli zestaw instrukcji pozwalający dojść do oczekiwanego stanu maszyny poprzez sprawdzanie i zmianę ustawień w określonych warunkach.
 
-#### Zmiany wdrażane przez system CI/CD AgroCD oraz Reloader
+### Zmiany wdrażane przez system CI/CD AgroCD oraz Reloader
 
 - `Kubernetes/` - Folder zawierający zasoby w postaci plików YAML bezpośrednio działające na klustrze oraz pliki konfiguracyjne serwisów gdy nie mają swojego providera `Terraform` (`Ansible` służy do przygotowania środowiska a nie konfigurowania go podczas samego użytkowania)
     - `boostrap/` - Usługi z których korzystają serwisy - nie są to rzeczy które są bezpośrednio używane przez użytkownika poza `Traefik`iem, `ArgoCD` oraz `Authentik`iem
     - `apps/` - Główny folder projektu definiujący serwisy działające na klustrze z którymi użytkownik bezpośrednio wchodzi w interakcje
 
-#### Pozostałe
+### Pozostałe
 
 - `scripts/` - Folder zawierający skrypty pomocnicze do zarządzania projektem
 - `.github/workflows/` - Folder zawierający automatyzacje (_workflowy_) Github Actions do wdrażania zmian na infrastrukturze bez potrzeby ręcznego pobierania sekretów na urządzenie trzecie.
 
-#### Pliki ważne
+### Pliki ważne
 
 Są to pliki leżące w głównym (zerowym/root) folderze lub `scripts/` które są unikatowe oraz służą jako źródło prawdy lub pomagają w utrzymaniu projektu podczas jego cyklu developmentu. Do najważniejszych należą:
 
@@ -44,3 +40,55 @@ Są to pliki leżące w głównym (zerowym/root) folderze lub `scripts/` które 
 ### Pozostałe pliki (?)
 
 TODO: idk czy warto
+
+## Stawianie środowiska
+
+Instrukcje do poprawnego postawienia środowiska zostały już opisane w ramach przejścia na IaC w pliku `SETUP.md` po angielsku w repozytorium projektu, ale na potrzeby tej pracy opiszę je poniżej:
+
+### Konta zewnętrzne
+
+Pomimo że takie środowisko dałoby się skonfigurować tak, żeby w pełni używać tylko i wyłącznie własnych zasobów, to z praktycznego oraz prywatnościowego punktu widzenia nie ma to większego sensu z uwagi na to, że odbieramy sobie możliwość zabezpieczeń opartych na doświadczeniu i zaawansowaniu firm oraz nie zyskujemy za dużo w kwestii prywatności, bo dane przechodzące przez nie tak są już wtedy szyfrowane lub nie przechodzą przez nie wcale.
+
+Serwisy z których korzysta ten homelab to:
+- Cloudflare (z domeną w dowolnym serwisie, w moim przypadku OVH)
+- Google Cloud
+- Oracle Cloud
+- Bitwarden Secrets Manager
+- Tailscale
+- Hetzer Cloud
+
+### Wymagania wstępne
+
+Podczas tworzenia i rozwijania tego projektu szybko okazało się, że kompletna lub pełna automatyzacja w tym projekcie mija się z jego motywacjami, gdyż wiele akcji jest na tak niskim poziomie i niezmienne, że zadeklarowanie tego w kodzie nie ma sensu lub często nawet bywało niemożliwe, dlatego przed rozpoczęciem integracji, należy również:
+
+1. Zainstalować Proxmox VE na naszej wybranej maszynie.
+2. Stworzyć pulę o nazwie `Storage` oraz `SSDStage`.
+3. Zmapować kartę graficzną w UI Proxmox'a jako urządzenie o nazwie `gpu`.
+4. Zmapować kontroler USB Zigbee z nazwą `zigbee`.
+5. Wygenerować sekrety Proxmox `proxmox-user`, `proxmox-token-id` oraz `proxmox-api-token`.
+6. Zainstalować i zalogować Tailscale z ew. flagą `--ssh` maszyne z zainstalowanym Proxmox'em i przypisać mu nowy tag `tag:proxmox`.
+7. Przypisać w routerze maszynie statyczny adres IP `192.168.1.10` oraz wykluczyć z DHCP zakres `192.168.1.10-192.168.1.20`, `192.168.1.100-192.168.1.120` na odpowiednio serwisy w sieci lokalnej oraz maszyny wirtualne na nasz klaster.
+8. Stworzyć nową Aplikację GitHub z dostępem do repozytorium.
+9. Stworzyć w Bitwarden Secrets Manager 2 projekty - `interstellar` i `interstellar-generated`.
+10. W projektcie `interstellar` uzupełnić sekrety tworząc je zgodnie z dokumentacją producenta wraz z następującymi uprawnieniami:
+    - `tailscale-oauth-client-id, tailscale-oauth-secret, tailscale-tailnet`: `devices:core, auth_keys, dns, oauth_keys, policy_file, tag tag:ci`
+    - `cloudflare-api-token`: `Zone:Zone:Read`, `Zone:DNS:Edit` na strefę naszej domeny
+    - (Hetzner) `hcloud-token`: `Read & Write`
+    - (Oracle Cloud Infrastructure) `oci-config`, `oci-private-key`: tenancy (compartment w root, budżet, VCN, instancja, bucket, domena e-mail, poświadczenia SMTP) lub ew. grupa `Administrators`
+    - `gh-app-id`, `gh-app-private-key`: `Secrets i Variables (read and write)`, `Metadata (read)`
+    - `bitwarden-access-token-kubernetes`: `read` - to **NIE** jest ten sam token którego używamy do terraforma
+    - `google-oauth-client-id`, `google-oauth-client-secret`: Bez permisji, zamiast tego Google OAuth redirect URI ustawić na `https://auth.<domain>/source/oauth/callback/google/`
+11. Stworzyć i ustawić sekret `BW_ACCESS_TOKEN` dla GitHub Actions (dla bezpieczeństwa - inny od poprzednio stworzonych).
+12. Dodać do repozytorium aplikację GitHub `Renovate`.
+
+### Środowisko deweloperskie
+
+W tej części zakładam, że deweloper używa środowiska bazującego na UNIX (Unix-like), czyli MacOS lub dowolna popularna dystrybucja Linux'a bazująca na Debian/Ubuntu albo Fedora a samo repozytorium jest już na dysku użytkownika.
+
+Z racji, że projekt był tworzony na dużej ilości maszyn, od laptopów z MacOS, przez tablety z Windowsem, po komputery z Linux'em, zależało mi również na przenośnej i deklaracyjnej metodzie utrzymania również środowiska deweloperskiego. Po wielu próbach, ostatecznie najwygodniejszym wyborem okazał się `mise`\cite{mise}, który wraz ze standardowym `git`'em jest właśnie jedynym wymaganiem na systemie dewelopera, aby móc kontynuować.
+
+Dowoma komendami - `mise trust & mise install` - instalujemy wszelkie zależności narzędziowe projektu (zdeklarowane wcześniej w `.mise.toml` i `mise.lock`). Uzupełniamy w pliku `.env` skopiowanym z `.env.example` pole `BWS_ACCESS_TOKEN=...` jednym z naszych wcześniej wygenerowanych sekretów do Bitwarden Secrets Manager'a **z permisją do zapisu**.
+
+Pozostałe sekrety znajdują się już w wyżej wymienionym *BWS*, więc wystarczy, że uruchomimy skrypt komendą `source scripts/setup-env.sh` - dzięki niemu wpiszemy pozostałe sekrety do aktualnej powłoki jako zmienne środowiskowe z których niedługo skorzysta Terraform - tutaj ważne jest, że nie zostaną one zapisane na stałe, tylko do końca aktywnej sesji powłoki, więc gdybyśmy mieli uruchomić okno terminala ponownie, ten krok trzeba byłoby ponowić.
+
+### Stawianie
