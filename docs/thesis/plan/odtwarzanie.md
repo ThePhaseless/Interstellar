@@ -1,6 +1,6 @@
 # Przewodnik: chapters/odtwarzanie.md
 
-Rola: weryfikacja minimum: inwentarz prywatności, dryf (sprawdzenie IaC z tytułu), dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza minimum: próbne odtworzenie z Borga, RPO, bezpieczeństwo ([07-weryfikacja.md](07-weryfikacja.md), tematy 4, 5, 7). Poza pracą: odbudowa od zera ([07-weryfikacja.md](07-weryfikacja.md), temat 3; decyzja 2026-12-11, [README.md](README.md), §0). Materiał: [07-weryfikacja.md](07-weryfikacja.md), tematy 0–2, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6.
+Rola: weryfikacja minimum: inwentarz prywatności, dryf (sprawdzenie IaC z tytułu), dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza minimum: próbne odtworzenie z Borga, RPO, bezpieczeństwo ([07-weryfikacja.md](zrodla/07-weryfikacja.md), tematy 4, 5, 7). Poza pracą: odbudowa od zera ([07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 3; decyzja 2026-12-11, [README.md](README.md), §0). Materiał: [07-weryfikacja.md](zrodla/07-weryfikacja.md), tematy 0–2, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6.
 Budżet: około 1020 słów (80 + 220 + 300 + 240 + 180), około 55 zdań, plus tabele.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
@@ -8,13 +8,13 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 1: kiedy, na czym, w jakiej kolejności (5 zdań, ~80 słów)
 - Powiedz: jeden commit `main` z datą; kolejność: dryf 1 w tygodniu 1 → dryf 2 i eksport Mimira w tygodniu 5; inwentarz osobno; wynik → procedura → interpretacja; zapis sesji.
-- Fakty: zapis sesji ([07-weryfikacja.md](07-weryfikacja.md), temat 0); eksport przed 2027-02-15, bo retencja 90 dni zaczyna wtedy zacierać najstarsze próbki [wniosek]; harmonogram ([README.md](README.md), §4).
+- Fakty: zapis sesji ([07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 0); eksport przed 2027-02-15, bo retencja 90 dni zaczyna wtedy zacierać najstarsze próbki [wniosek]; harmonogram ([README.md](README.md), §4).
 - Literatura: [do uzupełnienia] (luka 6: testowanie niezawodności).
 - Nie pisz: mapy wymaganie → test (to [technologie.md](technologie.md), część 4); wyników.
 
 ## Część 2: inwentarz prywatności (~220 słów + tabela)
 
-Sprawdza N1. Źródło: [07-weryfikacja.md](07-weryfikacja.md), temat 1.
+Sprawdza N1. Źródło: [07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 1.
 
 ### Akapit 1: pytanie i procedura (6 zdań, ~115 słów)
 - Powiedz: kto poza domem czyta każdą kategorię danych jawnie, kto widzi szyfrogram, kto metadane; odniesienie: chmurowy odpowiednik; wiersz tabeli = polecenie; ruch wychodzący 24 h z Hubble.
@@ -34,7 +34,7 @@ Sprawdza F4, N3 i IaC z tytułu. Dwa przebiegi: tydzień 1 i tydzień 5 ([README
 
 ### Akapit 1: procedura (4 zdania, ~80 słów)
 - Powiedz: dwa rooty, `plan -detailed-exitcode`, kod 0 = brak zmian; Argo CD: `app-of-apps` Synced i Healthy, zasoby poza Synced; żadnego `apply`.
-- Fakty: flagi jak w CI ([`terraform.yaml`](../../../.github/workflows/terraform.yaml)); Degraded, gdy zasób nie-Synced ([`argocd-cm.yaml`](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml)); polecenia ([07-weryfikacja.md](07-weryfikacja.md), temat 2).
+- Fakty: flagi jak w CI ([`terraform.yaml`](../../../.github/workflows/terraform.yaml)); Degraded, gdy zasób nie-Synced ([`argocd-cm.yaml`](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml)); polecenia ([07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 2).
 - Literatura: `zajaczkowska-2025` (s. 37) — dryf w IaC; `opengitops-v1` (zasada 4) — ciągłe uzgadnianie.
 - Nie pisz: poleceń linijka po linijce.
 
@@ -61,7 +61,7 @@ Sprawdza N4, F1.
 
 ### Akapit 1: źródło i miara (4 zdania, ~70 słów)
 - Powiedz: Mimir w tym samym klastrze; okres od pierwszej próbki do eksportu; SLI: odpowiedzi bez 5xx na Traefiku + gotowość podów i węzłów.
-- Fakty: retencja 90 dni od 2026-12-01 ([`ba035dc`](https://github.com/ThePhaseless/Interstellar/commit/ba035dc)); pierwsza próbka 2026-11-17 [pomiar 2026-12-11]; metryka `up` poza listą Alloya ([`alloy.alloy`](../../../Kubernetes/bootstrap/observability/config/alloy.alloy)); zapytania i eksport ([07-weryfikacja.md](07-weryfikacja.md), temat 6).
+- Fakty: retencja 90 dni od 2026-12-01 ([`ba035dc`](https://github.com/ThePhaseless/Interstellar/commit/ba035dc)); pierwsza próbka 2026-11-17 [pomiar 2026-12-11]; metryka `up` poza listą Alloya ([`alloy.alloy`](../../../Kubernetes/bootstrap/observability/config/alloy.alloy)); zapytania i eksport ([07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 6).
 - Literatura: `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”) — SLI jako stosunek dobrych żądań; `sre-book` (rozdz. 4) — SLO.
 - Nie pisz: `up` jako miary.
 
@@ -108,4 +108,4 @@ Sprawdza N3, N4; F5 tylko negatywnie: żadna awaria nie zapisuje odtworzenia z k
 
 ## Rysunki i tabele
 
-Inwentarz (część 2); dryf, dwa przebiegi (część 3); dostępność per usługa albo wykres dzienny SLI (część 4). Kolumny: [07-weryfikacja.md](07-weryfikacja.md), „Rysunki i tabele do przygotowania”.
+Inwentarz (część 2); dryf, dwa przebiegi (część 3); dostępność per usługa albo wykres dzienny SLI (część 4). Kolumny: [07-weryfikacja.md](zrodla/07-weryfikacja.md), „Rysunki i tabele do przygotowania”.

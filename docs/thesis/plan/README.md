@@ -44,7 +44,7 @@ Autora, wiążące:
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
 2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez nowych `\include` ani zmian układu w `main.tex`; uzupełnienie `TODO`, streszczeń, słów kluczowych, flagi wydziału i wykazu GSI robi autor normalnie (doprecyzowane 2026-12-11, [streszczenie.md](streszczenie.md)).
 3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([odtwarzanie.md](odtwarzanie.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
-4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
+4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](zrodla/07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
 7. (2026-12-08) Dostępność z Grafany i Mimira, bez sondy spoza klastra.
@@ -57,7 +57,7 @@ Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmien
 - Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (tabela i około 180 słów).
 - Użycie GSI przy pisaniu pracy opisujesz we wstępie, udział agentów AI w kodzie w [implementacja.md](implementacja.md), część 8.
 - Awarie z historii: dwie; trzecia tylko kosztem innej części.
-- Przewodniki wiążą; pliki `01`–`10` to materiał źródłowy (§3).
+- Przewodniki wiążą; pliki `01`–`10` w `zrodla/` to materiał źródłowy (§3).
 
 ## 1. Do uzgodnienia z promotorem
 
@@ -86,7 +86,7 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 ## 3. Materiał źródłowy
 
-- [01-wstep.md](01-wstep.md), [02-cel-i-zakres.md](02-cel-i-zakres.md), [03-przeglad-literatury.md](03-przeglad-literatury.md) → `wstep.md`; [04-zalozenia-wymagania-technologie.md](04-zalozenia-wymagania-technologie.md) → `technologie.md`; [05-projekt.md](05-projekt.md) → `projekt.md`; [06-implementacja.md](06-implementacja.md) → `implementacja.md`; [07-weryfikacja.md](07-weryfikacja.md) → `odtwarzanie.md`; [08-koszty.md](08-koszty.md) → `koszty.md`; [09-wnioski.md](09-wnioski.md) → `podsumowanie.md`; [10-streszczenie-i-elementy-formalne.md](10-streszczenie-i-elementy-formalne.md) → `streszczenie.md`. To pełne ściągi sprzed decyzji o minimum: fakty z dowodami, polecenia pomiarów, szablony tabel. Ich objętości, harmonogram i układ części (osobny cel, osobny przegląd, nowe `\include`) nie obowiązują; przy sprzeczności wiąże przewodnik i §0. Tematy, które przewodnik nazywa dodatkami, robisz tylko, jeśli zostanie czas.
+- [01-wstep.md](zrodla/01-wstep.md), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md) → `wstep.md`; [04-zalozenia-wymagania-technologie.md](zrodla/04-zalozenia-wymagania-technologie.md) → `technologie.md`; [05-projekt.md](zrodla/05-projekt.md) → `projekt.md`; [06-implementacja.md](zrodla/06-implementacja.md) → `implementacja.md`; [07-weryfikacja.md](zrodla/07-weryfikacja.md) → `odtwarzanie.md`; [08-koszty.md](zrodla/08-koszty.md) → `koszty.md`; [09-wnioski.md](zrodla/09-wnioski.md) → `podsumowanie.md`; [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) → `streszczenie.md`. To pełne ściągi sprzed decyzji o minimum: fakty z dowodami, polecenia pomiarów, szablony tabel. Ich objętości, harmonogram i układ części (osobny cel, osobny przegląd, nowe `\include`) nie obowiązują; przy sprzeczności wiąże przewodnik i §0. Tematy, które przewodnik nazywa dodatkami, robisz tylko, jeśli zostanie czas.
 - [literatura.md](literatura.md): źródła z kluczami, statusem lektury, lukami i wpisami BibTeX.
 - [`../knowledge-base/`](../knowledge-base/README.md): historia projektu, oś czasu, komponenty, odtwarzanie i koszty, wymagania SGGW; pytania, na które odpowiedź znasz tylko ty: [pytania-do-autora.md](../knowledge-base/pytania-do-autora.md).
 

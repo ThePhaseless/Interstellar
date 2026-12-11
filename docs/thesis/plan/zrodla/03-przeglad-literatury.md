@@ -1,18 +1,18 @@
 # Ściąga: Przegląd literatury i istniejących rozwiązań
 
-> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [wstep.md](wstep.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [wstep.md](../wstep.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](../README.md), §0.
 
 - Rola tej części (hasła): definicje pojęć używanych dalej, każda ze źródłem; kto definiuje i czym definicje się różnią; podobne rozwiązania z kryteriami porównania; stan prawny potrzebny do zakresu; tylko to, co ma dalsze użycie.
-- Granice z innymi częściami [plan/README.md](README.md) §2, „Granice części”:
+- Granice z innymi częściami [plan/README.md](../README.md) §2, „Granice części”:
   - tu: definicje (chmura, repatriacja, IaC, GitOps, RTO/RPO, 3-2-1, zero trust, TCO, SLI/SLO, prywatność i ochrona danych, dostępność, integralność danych), podobne rozwiązania, stan prawny (ochrona danych, przenoszenie danych z chmury, prawo autorskie przy stosie mediów);
   - nie tu: opis twojego systemu, także „gdzie projekt spełnia albo łamie zasadę X” ([plan/05](05-projekt.md), [plan/07](07-weryfikacja.md)); wybór narzędzi ([plan/04](04-zalozenia-wymagania-technologie.md)); wyniki pomiarów ([plan/07](07-weryfikacja.md), [plan/08](08-koszty.md)); fakty z repo o stosie mediów ([plan/02](02-cel-i-zakres.md), [plan/06](06-implementacja.md)).
 - Wymagania:
-  - [Z100] §1 ust. 2 pkt 2: praca inżynierska „wykorzystuje aktualną literaturę naukową krajową i/lub zagraniczną” [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §3]
-  - [Z100] §7: przegląd jako element wstępu; wzór [WII] i [DOD] wydzielają go jako osobną część [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2]
-  - [DOD]: przegląd „wymagany”, krytyczny, odniesiony do podobnych rozwiązań; ok. 20 pozycji, min. 15, w tym książki [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §3, §4]
-  - [U7]: tylko to, co jest potrzebne dalej; wnioski odniesione do celu [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §4]
-  - [U15]: przegląd nie dłuższy od projektu i testów [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §4]
-- Objętość: patrz [plan/README.md](README.md) §2 (6–8 stron). Górna granica z [U15]: krócej niż projekt + weryfikacja.
+  - [Z100] §1 ust. 2 pkt 2: praca inżynierska „wykorzystuje aktualną literaturę naukową krajową i/lub zagraniczną” [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §3]
+  - [Z100] §7: przegląd jako element wstępu; wzór [WII] i [DOD] wydzielają go jako osobną część [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §2]
+  - [DOD]: przegląd „wymagany”, krytyczny, odniesiony do podobnych rozwiązań; ok. 20 pozycji, min. 15, w tym książki [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §3, §4]
+  - [U7]: tylko to, co jest potrzebne dalej; wnioski odniesione do celu [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §4]
+  - [U15]: przegląd nie dłuższy od projektu i testów [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §4]
+- Objętość: patrz [plan/README.md](../README.md) §2 (6–8 stron). Górna granica z [U15]: krócej niż projekt + weryfikacja.
 - Jak czytać tę ściągę:
   - [cytat]: słowa źródła w cudzysłowie, z miejscem (strona, sekcja, artykuł); w pracy cytat w cudzysłowie z przypisem albo własne tłumaczenie oznaczone jako tłumaczenie;
   - [parafraza]: streszczenie twórcy ściągi, nie słowa źródła; nie wstawiać w cudzysłów;
@@ -78,7 +78,7 @@ Punkty do napisania:
    - [cytat]: „Repatriation refers to the process of moving workloads from public cloud environments back to on-premises or private cloud infrastructure.”
    - [cytat]: „According to IDC's Server and Storage Workloads Survey, only 8-9% of companies plan full workload repatriation. Instead, most organizations repatriate specific elements of their workloads, such as production data, backup processes, and compute resources.”
    - Różnica definicji [parafraza]: IDC mówi o powrocie „back” do infrastruktury lokalnej lub chmury prywatnej; Roslan i in. dodają chmurę hybrydową jako cel; Data Act (pkt 3) nie zakłada, że obciążenie było wcześniej lokalne.
-5. Repatriacja pełna a częściowa: rozróżnienie potrzebne do tabeli „co wróciło / co zostało” [KB [technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.1–4.2]; wniosek z końca §4.2 jest tam, nie kopiować go.
+5. Repatriacja pełna a częściowa: rozróżnienie potrzebne do tabeli „co wróciło / co zostało” [KB [technologie/05](../../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.1–4.2]; wniosek z końca §4.2 jest tam, nie kopiować go.
 
 Dalej: definicja „częściowej” do zakresu ([plan/02](02-cel-i-zakres.md)) i do tabeli repatriacji w [plan/08](08-koszty.md) i [plan/09](09-wnioski.md) (cecha C8).
 
@@ -114,11 +114,11 @@ Punkty do napisania:
    - Wniosek do zaznaczenia jako [wniosek]: Schrems II bez decyzji 2023/1795 opisuje stan nieaktualny; argument suwerenności opiera się dziś na niepewności, czy decyzja przetrwa, nie na braku podstawy transferu.
 6. Które motywy dotyczą gospodarstwa domowego, a które tylko firm: pytanie do tekstu; motywy autora są tylko częściowo w [plan/02](02-cel-i-zakres.md) („Ustalenia autora”: cechy i kryterium kosztu), ogólny motyw startu homelabu to pytanie w [plan/01](01-wstep.md) („Od ciebie” pkt 4).
 
-Dalej: motywy autora zestawione z motywami z literatury ([plan/01](01-wstep.md), [plan/02](02-cel-i-zakres.md)); uzależnienie od dostawcy wraca przy usługach, które zostały w chmurze [KB [technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2] i przy kryterium licencji w [plan/04](04-zalozenia-wymagania-technologie.md).
+Dalej: motywy autora zestawione z motywami z literatury ([plan/01](01-wstep.md), [plan/02](02-cel-i-zakres.md)); uzależnienie od dostawcy wraca przy usługach, które zostały w chmurze [KB [technologie/05](../../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2] i przy kryterium licencji w [plan/04](04-zalozenia-wymagania-technologie.md).
 
 Ostrzeżenia:
 - a16z: autorzy sami nazywają liczby szacunkami; 37signals: blog firmowy, przypadek jednej firmy.
-- Barclays CIO Survey 2024 (83%): tylko źródła wtórne, nie cytować [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §5].
+- Barclays CIO Survey 2024 (83%): tylko źródła wtórne, nie cytować [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §5].
 - Liczb z Flexery ani 37signals nie wpisywać przed lekturą źródła.
 - Data Act art. 29 dotyczy dostawców usług przetwarzania danych (IaaS, PaaS, SaaS); czy obejmuje konkretną usługę konsumencką (np. zdjęcia w chmurze), sprawdzić w rozdziale VI rozporządzenia (art. 23–31) przed tezą.
 
@@ -147,7 +147,7 @@ Punkty do napisania:
    - Granice wyjątku według TSUE. Oba wyroki wykładają art. 3 ust. 2 tiret drugie dyrektywy 95/46/WE, poprzedniczki RODO, nie samo RODO; brzmienie wyjątku w RODO jest takie samo („czysto osobistym lub domowym”):
      - Lindqvist, C-101/01, wyrok z 6.11.2003, ECLI:EU:C:2003:596 (identyfikator rozpoznany w Publications Office), pkt 47 [cytat]: wyłączenie obejmuje „wyłącznie działania wchodzące w zakres życia prywatnego lub rodzinnego jednostki, co w sposób oczywisty nie ma miejsca w przypadku przetwarzania danych osobowych polegającego na ich opublikowaniu w Internecie w taki sposób, że staną się one dostępne dla nieograniczonej liczby osób.” [źródło: http://publications.europa.eu/resource/celex/62001CJ0101.POL (dostęp 2026-12-08)]. Klucz `tsue-lindqvist`.
      - Ryneš, C-212/13, wyrok z 11.12.2014, ECLI:EU:C:2014:2428: pkt 29 wyjątek „musi podlegać ścisłej wykładni”; pkt 33 [cytat]: nadzór kamer, który „rozciąga się choćby częściowo na przestrzeń publiczną i tym samym jest skierowany poza sferę prywatną osoby dokonującej w ten sposób przetwarzania danych”, nie jest czynnością o czysto osobistym lub domowym charakterze [źródło: http://publications.europa.eu/resource/celex/62013CJ0212 (dostęp 2026-12-08)]. Klucz `tsue-rynes`.
-   - Pytanie otwarte, bez źródła rozstrzygającego [nieznane]: czy usługi udostępniane znajomym spoza domu (konta logujące się przez Google) to jeszcze podtrzymywanie więzi społecznych, czy już udostępnianie środków przetwarzania w rozumieniu motywu 18 [parafraza]. Fakty o dostępie znajomych są w [KB [media-prawo-i-etyka.md](../knowledge-base/media-prawo-i-etyka.md) §3.4]; ocena należy do zakresu ([plan/02](02-cel-i-zakres.md)), nie do tej części.
+   - Pytanie otwarte, bez źródła rozstrzygającego [nieznane]: czy usługi udostępniane znajomym spoza domu (konta logujące się przez Google) to jeszcze podtrzymywanie więzi społecznych, czy już udostępnianie środków przetwarzania w rozumieniu motywu 18 [parafraza]. Fakty o dostępie znajomych są w [KB [media-prawo-i-etyka.md](../../knowledge-base/media-prawo-i-etyka.md) §3.4]; ocena należy do zakresu ([plan/02](02-cel-i-zakres.md)), nie do tej części.
 4. Prywatność jako ryzyko (ujęcie inżynierskie): NIST Privacy Framework v1.0, 16.01.2020, doi:10.6028/NIST.CSWP.01162020. Klucz `nist-privacy-framework`.
    - §1.2.1, s. 3 [cytat]: „privacy risks can also arise by means unrelated to cybersecurity incidents”; podejście: „consider privacy events as potential problems individuals could experience arising from system, product, or service operations with data […] through a complete life cycle from data collection through disposal”.
    - Dodatek B (słownik), s. 30 [cytat]: „Privacy Risk: The likelihood that individuals will experience problems resulting from data processing, and the impact should they occur.”; „Problematic Data Action: A data action that could cause an adverse effect for individuals.”
@@ -208,7 +208,7 @@ Punkty do napisania:
 5. Polskie źródło recenzowane o orkiestracji kontenerów (tło, jeśli przegląd ma objąć Kubernetesa): Pankowski, Powroźnik, „Porównanie platform do orkiestracji kontenerów aplikacji” (tytuł angielski w Crossref: „Comparison of application container orchestration platforms”), Journal of Computer Sciences Institute 29 (2023) 383–390, doi:10.35784/jcsi.3823, CC BY-SA 4.0, tekst po polsku, czytany. §6, s. 389 [cytat]: „Złożona architektura Kubernetes oraz Apache Mesos może czasami powodować znaczne obciążenie, co może wpływać na ich wydajność. Przodują one pod względem funkcjonalności.” Klucz `pankowski-2023`.
 6. Kubernetes na małym sprzęcie (tło): Koziolek, Eskandani, „Lightweight Kubernetes Distributions: A Performance Comparison of MicroK8s, k3s, k0s, and Microshift”, ICPE '23, ACM, s. 17–29, doi:10.1145/3578244.3583737; tylko streszczenie (PDF ACM zablokowany dla automatów) [cytat]: „there is an increasing interest to use container orchestration frameworks not only in data centers, but also on resource-constrained hardware, such as Internet-of-Things devices, Edge gateways, or developer workstations.” Klucz `koziolek-2023`.
 
-Dalej: pojęcia do założeń (kryterium deklaratywności przy wyborze narzędzi w [plan/04](04-zalozenia-wymagania-technologie.md)); dryf i odbudowa w [plan/07](07-weryfikacja.md) tematy 2–3; ewolucja od serwera ręcznego w [plan/06](06-implementacja.md) i [plan/01](01-wstep.md). Fakty o narzędziach projektu: [KB [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md) §1, §3–5]; pomiar dryfu (`terraform plan -detailed-exitcode`): [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 4].
+Dalej: pojęcia do założeń (kryterium deklaratywności przy wyborze narzędzi w [plan/04](04-zalozenia-wymagania-technologie.md)); dryf i odbudowa w [plan/07](07-weryfikacja.md) tematy 2–3; ewolucja od serwera ręcznego w [plan/06](06-implementacja.md) i [plan/01](01-wstep.md). Fakty o narzędziach projektu: [KB [technologie/02](../../knowledge-base/technologie/02-iac-gitops-ci.md) §1, §3–5]; pomiar dryfu (`terraform plan -detailed-exitcode`): [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §6 pkt 4].
 
 Ostrzeżenia:
 - Bliki Fowlera i Morrisa to wpisy internetowe, nie recenzowane; Rahman i in. oraz Kumara i in. to źródła naukowe do tych samych pojęć.
@@ -232,7 +232,7 @@ Punkty do napisania:
    - wynik [parafraza]: w ich eksperymencie GitOps usuwał dryf konfiguracji szybciej niż Ansible.
 4. Różnice [parafraza]: OpenGitOps definiuje GitOps przez cztery właściwości stanu pożądanego, bez wskazania gita (git to „canonical example” magazynu stanu, hasło „State Store”); gitops.tech przez sposób wdrażania (Continuous Deployment); Shrestha i Nur Ali przez git jako „single source of truth”. Tylko OpenGitOps wymaga modelu pull (zasada 3).
 
-Dalej: zasady jako kryteria w założeniach ([plan/04](04-zalozenia-wymagania-technologie.md)) i w ocenie we wnioskach ([plan/09](09-wnioski.md)); dryf w [plan/07](07-weryfikacja.md) temat 2. Gdzie projekt odstępuje od zasad (ręczny bootstrap Ciliuma, Terraform w CI w modelu push): opis systemu, należy do [plan/05](05-projekt.md) i [plan/07](07-weryfikacja.md); fakty w [KB [technologie/02-iac-gitops-ci.md](../knowledge-base/technologie/02-iac-gitops-ci.md) §6] i w [`CLAUDE.md`](../../../CLAUDE.md).
+Dalej: zasady jako kryteria w założeniach ([plan/04](04-zalozenia-wymagania-technologie.md)) i w ocenie we wnioskach ([plan/09](09-wnioski.md)); dryf w [plan/07](07-weryfikacja.md) temat 2. Gdzie projekt odstępuje od zasad (ręczny bootstrap Ciliuma, Terraform w CI w modelu push): opis systemu, należy do [plan/05](05-projekt.md) i [plan/07](07-weryfikacja.md); fakty w [KB [technologie/02-iac-gitops-ci.md](../../knowledge-base/technologie/02-iac-gitops-ci.md) §6] i w [`CLAUDE.md`](../../../../CLAUDE.md).
 
 Ostrzeżenia:
 - OpenGitOps to specyfikacja społeczności, nie norma.
@@ -252,10 +252,10 @@ Punkty do napisania:
 2. Wymóg testowania odtworzenia w prawie: RODO art. 32 ust. 1 lit. c–d (cytaty w temacie 12, pkt 2).
 3. Google SRE Book, rozdz. 17 i 26: Beyer, Jones, Petoff, Murphy (red.), *Site Reliability Engineering: How Google Runs Production Systems*, O’Reilly 2016, ISBN 978-1-491-92912-4; wersja online na licencji CC BY-NC-ND 4.0 (stopka strony: „Copyright © 2017”, przedmowa: „Copyright 2016”). Klucz `sre-book`. Strona https://sre.google/books/ wymienia też nowe, drugie wydanie (sześcioro redaktorów); jego roku i ISBN nie sprawdzono, cytaty niżej są z wydania pierwszego.
    - rozdz. 26 „Data Integrity: What You Read Is What You Wrote” (autorzy rozdziału: Raymond Blum, Rhandeev Singh) [źródło: https://sre.google/sre-book/data-integrity/ (dostęp 2026-12-08)] [cytat]: „No one really wants to make backups; what people really want are restores.”; „The most important difference between backups and archives is that backups can be loaded back into an application, while archives cannot.”; „you only know that you can recover your recent state if you actually do so.”; „automate these tests whenever possible and then run them continuously.”
-   - rozdz. 17 „Testing for Reliability” (Alex Perry, Max Luebbe) ma o odtwarzaniu tylko podrozdział „Testing Disaster” [cytat]: „Many disaster recovery tools can be carefully designed to operate offline.” Do testów odtworzenia cytować rozdz. 26, nie 17 (poprawka względem poprzedniej wersji ściągi i [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §5]).
-4. ISO/IEC 27031:2025: płatna, nieczytana; nie cytować [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §5].
+   - rozdz. 17 „Testing for Reliability” (Alex Perry, Max Luebbe) ma o odtwarzaniu tylko podrozdział „Testing Disaster” [cytat]: „Many disaster recovery tools can be carefully designed to operate offline.” Do testów odtworzenia cytować rozdz. 26, nie 17 (poprawka względem poprzedniej wersji ściągi i [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §5]).
+4. ISO/IEC 27031:2025: płatna, nieczytana; nie cytować [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §5].
 
-Dalej: wartości docelowe RTO/RPO w [plan/04](04-zalozenia-wymagania-technologie.md); pomiary w [plan/07](07-weryfikacja.md) temat 3 (odbudowa, RTO), temat 4 (odtworzenie z Borga), temat 5 (RPO); plan testu [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) §B.8]; pomiary 1–3 w [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 1–3].
+Dalej: wartości docelowe RTO/RPO w [plan/04](04-zalozenia-wymagania-technologie.md); pomiary w [plan/07](07-weryfikacja.md) temat 3 (odbudowa, RTO), temat 4 (odtworzenie z Borga), temat 5 (RPO); plan testu [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) §B.8]; pomiary 1–3 w [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §6 pkt 1–3].
 
 Ostrzeżenia:
 - NIST SP 800-34 pisze o systemach federalnych USA i procesach „mission/business”; przeniesienie na dom zaznaczyć.
@@ -268,7 +268,7 @@ Punkty do napisania:
 1. Reguła 3-2-1: Ruggiero, Heckathorn, „Data Backup Options”, US-CERT, 2012 (wyprodukowane przez Carnegie Mellon University dla US-CERT), s. 1 i powtórzenie na s. 5 [cytat]: „3 – Keep 3 copies of any important file: 1 primary and 2 backups.”, „2 – Keep the files on 2 different media types to protect against different types of hazards.”, „1 – Store 1 copy offsite (e.g., outside your home or business facility).” [źródło: https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf (dostęp 2026-12-08)]. Klucz `ruggiero-2012`.
    - Adresaci, s. 1 [cytat]: „All computer users, from home users to professional information security officers, should back up the critical data”; źródło wprost obejmuje użytkowników domowych.
    - Pochodzenie reguły, przypis 1 na s. 1: Krogh, *The DAM Book: Digital Asset Management for Photographers*, wyd. 2, O’Reilly 2009, s. 207. Krogha nie czytano; cytować jako „za: Ruggiero, Heckathorn 2012” albo po lekturze.
-   - Pytania do tekstu: czy snapshot w tym samym centrum danych albo replika na tych samych dyskach to osobna kopia? Ocena projektu („raczej 2-2-1”) to [wniosek] KB i należy do [plan/07](07-weryfikacja.md) temat 5, nie tutaj [KB [technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7].
+   - Pytania do tekstu: czy snapshot w tym samym centrum danych albo replika na tych samych dyskach to osobna kopia? Ocena projektu („raczej 2-2-1”) to [wniosek] KB i należy do [plan/07](07-weryfikacja.md) temat 5, nie tutaj [KB [technologie/04](../../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7].
 2. Trwałość danych: źródła normowe nie mają definicji „durability”; słownik NIST nie ma takiego hasła (https://csrc.nist.gov/glossary/term/durability zwraca 404, dostęp 2026-12-08). Najbliższe definicje:
    - słownik NIST, hasło „data integrity” [cytat]: „The property that data has not been changed, destroyed, or lost in an unauthorized or accidental manner.”, źródło hasła: CNSSI 4009-2022 przez NIST SP 1800-25B [źródło: https://csrc.nist.gov/glossary/term/data_integrity (dostęp 2026-12-08)]; inne brzmienia w tym samym haśle (SP 800-57) mówią tylko o zmianie „in an unauthorized manner”, bez utraty. Klucz `nist-glossary-data-integrity`.
    - Avižienis i in. 2004, integrity: §2.3, s. 13 [cytat]: „integrity: absence of improper system alterations.” Dotyczy systemu, nie samych danych; pełny opis źródła w temacie 10.
@@ -283,7 +283,7 @@ Ostrzeżenia:
 
 ### Temat 10 — hasła: dostępność, SLI, SLO, SLA
 
-Autor wskazał dostępność jako cechę i wybrał pomiar z Grafany (2026-12-08) [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 8], [plan/07](07-weryfikacja.md) temat 6.
+Autor wskazał dostępność jako cechę i wybrał pomiar z Grafany (2026-12-08) [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §6 pkt 8], [plan/07](07-weryfikacja.md) temat 6.
 
 Punkty do napisania:
 
@@ -320,10 +320,10 @@ Punkty do napisania:
    - s. 9, kryterium poziomu „Traditional” [cytat, fragment]: „manually configured lifecycles […] static security policies […] least privilege established only at provisioning”; „Optimal” [cytat, fragment]: „fully automated, just-in-time lifecycles […] dynamic least privilege access”.
 3. Różnice [parafraza]: NIST definiuje zasady i architekturę (co ma być spełnione), CISA daje skalę dojrzałości per filar (jak daleko jest organizacja); oba piszą dla administracji federalnej USA.
 
-Dalej: kryteria tabeli wyników testu bezpieczeństwa w [plan/07](07-weryfikacja.md) temat 7 (brzmienie zasad z §2.1 przepisane wyżej); model dostępu opisuje [plan/05](05-projekt.md). Pomiar: [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 7]; fakty o modelu dostępu: [KB [technologie/03](../knowledge-base/technologie/03-siec-i-bezpieczenstwo.md) §12].
+Dalej: kryteria tabeli wyników testu bezpieczeństwa w [plan/07](07-weryfikacja.md) temat 7 (brzmienie zasad z §2.1 przepisane wyżej); model dostępu opisuje [plan/05](05-projekt.md). Pomiar: [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §6 pkt 7]; fakty o modelu dostępu: [KB [technologie/03](../../knowledge-base/technologie/03-siec-i-bezpieczenstwo.md) §12].
 
 Ostrzeżenia:
-- Zasady sprawdza test, nie opis [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §5].
+- Zasady sprawdza test, nie opis [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §5].
 - Tabela „zasada → mechanizm w projekcie” to opis systemu: należy do [plan/05](05-projekt.md) i [plan/07](07-weryfikacja.md), nie tutaj.
 
 ### Temat 9 — hasła: TCO, koszt własnego sprzętu a chmura, składniki kosztu
@@ -347,7 +347,7 @@ Punkty do napisania:
 5. Różnice [parafraza]: Ellram definiuje TCO ogólnie (wszystkie koszty związane z zakupem, nie tylko cena); Walker porównuje dwie opcje dla jednego zasobu (godzina CPU); Kashef i Altmann dają listę składników dla połączenia własnego centrum danych i chmury. Żadne nie dotyczy gospodarstwa domowego.
 6. Dane wejściowe do rachunku (ustawa o PIT, KŚT 487, stawka 30%; taryfa Enea G11) nie są literaturą przeglądu; są w [plan/08](08-koszty.md) tematy 2 i 4.
 
-Dalej: uzasadnienie metody w [plan/08](08-koszty.md) temat 1 (odsyła tu jako „temat 9”); [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) §C.4]; tabele kosztów [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 6].
+Dalej: uzasadnienie metody w [plan/08](08-koszty.md) temat 1 (odsyła tu jako „temat 9”); [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) §C.4]; tabele kosztów [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §6 pkt 6].
 
 Pytania do tekstu: jak źródła liczą próg opłacalności (po ilu latach własny sprzęt wychodzi taniej) i czy robią analizę wrażliwości? Sprawdzić przy lekturze Walkera i Kashefa z Altmannem; sam rachunek w [plan/08](08-koszty.md).
 
@@ -358,11 +358,11 @@ Ostrzeżenia:
 
 ### Temat 13 — hasła: stan prawny stosu mediów (prawo autorskie)
 
-Materiał: [KB [media-prawo-i-etyka.md](../knowledge-base/media-prawo-i-etyka.md) §1] (przepisy, orzeczenia, doktryna; wszystkie adresy sprawdzone tam 2026-12-08). Tu tylko stan prawny; fakty z repo (seedowanie, brak VPN, dostęp znajomych, §3–§4 tamtego pliku) należą do [plan/02](02-cel-i-zakres.md) i [plan/06](06-implementacja.md). To nie jest porada prawna; miejsca sporne oznaczono jako sporne.
+Materiał: [KB [media-prawo-i-etyka.md](../../knowledge-base/media-prawo-i-etyka.md) §1] (przepisy, orzeczenia, doktryna; wszystkie adresy sprawdzone tam 2026-12-08). Tu tylko stan prawny; fakty z repo (seedowanie, brak VPN, dostęp znajomych, §3–§4 tamtego pliku) należą do [plan/02](02-cel-i-zakres.md) i [plan/06](06-implementacja.md). To nie jest porada prawna; miejsca sporne oznaczono jako sporne.
 
 Punkty do napisania:
 
-1. Ustawa z 4.02.1994 o prawie autorskim i prawach pokrewnych, t.j. Dz.U. 2025 poz. 24, zm. Dz.U. 2026 poz. 1296 i 1477 (zmiany nie dotykają przepisów niżej) [KB [media-prawo-i-etyka.md](../knowledge-base/media-prawo-i-etyka.md) §1.1]; [źródło: https://eli.gov.pl/api/acts/DU/2025/24 (dostęp 2026-12-08)]. Klucz `ustawa-prawo-autorskie`.
+1. Ustawa z 4.02.1994 o prawie autorskim i prawach pokrewnych, t.j. Dz.U. 2025 poz. 24, zm. Dz.U. 2026 poz. 1296 i 1477 (zmiany nie dotykają przepisów niżej) [KB [media-prawo-i-etyka.md](../../knowledge-base/media-prawo-i-etyka.md) §1.1]; [źródło: https://eli.gov.pl/api/acts/DU/2025/24 (dostęp 2026-12-08)]. Klucz `ustawa-prawo-autorskie`.
    - art. 23 ust. 1 [cytat]: „Bez zezwolenia twórcy wolno nieodpłatnie korzystać z już rozpowszechnionego utworu w zakresie własnego użytku osobistego.”; ust. 2: krąg osób „pozostających w związku osobistym, w szczególności pokrewieństwa, powinowactwa lub stosunku towarzyskiego” [cytat] [KB §1.2].
    - art. 35 [cytat]: „Dozwolony użytek nie może naruszać normalnego korzystania z utworu lub godzić w słuszne interesy twórcy.” [KB §1.2].
    - art. 77 ust. 1: art. 23 nie obejmuje programów komputerowych [KB §1.2].
@@ -377,7 +377,7 @@ Punkty do napisania:
 4. Obchodzenie zabezpieczeń przy kopii własnej płyty: sporne [KB §1.5–§1.6]: Kawecki, Kozieł, „Systemy DRM a dozwolony użytek – propozycje zmian”, Internetowy Przegląd Prawniczy TBSP UJ 2012 nr 2(9), s. 15–20, s. 18 [cytat]: „zgodnie z przepisami ustawy […] obchodzenie zabezpieczeń przed kopiowaniem jest nielegalne” [źródło: https://ruj.uj.edu.pl/xmlui/handle/item/50463 (2026-12-08: przekierowanie 301 na https://ruj.uj.edu.pl/handle/item/50463 ; ten adres nie odpowiedział w 30 s z tej maszyny; KB podaje go jako sprawdzony tego samego dnia)]. Klucz `kawecki-koziel-2012`. Pogląd przeciwny (Kępiński, Kleban) znany tylko z drugiej ręki, przez Konopczyńską 2013 [KB §1.5].
 5. Polskiego orzeczenia rozstrzygającego kwestię źródła przy art. 23 nie znaleziono [KB §1.3, „nieznane”].
 
-Dalej: zastrzeżenie o stosie mediów w zakresie ([plan/02](02-cel-i-zakres.md)); ograniczenie zastępowania serwisów VOD w kosztach ([plan/08](08-koszty.md)); ograniczenia we wnioskach ([plan/09](09-wnioski.md)). Pytania do promotora: [KB [media-prawo-i-etyka.md](../knowledge-base/media-prawo-i-etyka.md) §6].
+Dalej: zastrzeżenie o stosie mediów w zakresie ([plan/02](02-cel-i-zakres.md)); ograniczenie zastępowania serwisów VOD w kosztach ([plan/08](08-koszty.md)); ograniczenia we wnioskach ([plan/09](09-wnioski.md)). Pytania do promotora: [KB [media-prawo-i-etyka.md](../../knowledge-base/media-prawo-i-etyka.md) §6].
 
 Ostrzeżenia:
 - Temat wchodzi do przeglądu tylko wtedy, gdy stos mediów jest w zakresie albo zakres go wyłącza z podaniem powodu ([U7]); decyzja w [plan/02](02-cel-i-zakres.md).
@@ -403,14 +403,14 @@ Punkty do napisania:
    - Najbliższy stos (Proxmox, Talos, OpenTofu, Ansible, Argo CD): bhamm-lab, ale ma 46 gwiazdek, czyli mały zasięg [wniosek].
    - Głos przeciwny z README cluster-template [cytat]: „Bare Metal is strongly recommended over virtualized platforms like Proxmox.”
    - Klucze: `khuedoan-homelab`, `onedr0p-home-ops`, `bhamm-lab` (pozostałe dopisać, jeśli trafią do tabeli w pracy).
-3. Prace dyplomowe (pliki w [`examples/`](../examples/README.md); spisy treści i wstępy opisuje [examples/README.md](../examples/README.md)):
-   - PUT 2026, „Projekt i wdrożenie aplikacji do zbierania i wizualizacji danych sieciowych w klastrze Kubernetes na platformie Microsoft Azure”, Politechnika Poznańska, praca inż. zespołowa (Mazoń, Medyński, Zdrojewski), CC BY 4.0, https://zenodo.org/records/23776223 (2026-12-08: strona zwraca automatom 403, rekord potwierdzony przez API Zenodo, data publikacji 2026-02-12): Kubernetes w Azure (AKS), Terraform (podrozdz. 4.7), Flux jako GitOps (podrozdz. 3.3, s. 25 druku); ma osobny „2.4 Przegląd podobnych systemów i rozwiązań” z kryteriami (dane, funkcje, „Aspekty prywatności i bezpieczeństwa”, architektura) [plik [`examples/put-2026-kubernetes-azure-gitops.pdf`](../examples/put-2026-kubernetes-azure-gitops.pdf), spis treści]. Wzór budowy porównania; chmura publiczna, nie dom. Klucz `put-2026`.
-   - VUT 2021, „Setup of Application-Computation On-Premise Mini-Cloud Based on Kubernetes”, VUT Brno FIT, bachelor's: mały klaster on-premise, Kubespray (Ansible), monitoring, testy wyłączenia węzła; słowo „GitOps” nie występuje w tekście [wniosek: przeszukanie tekstu PDF] [plik [`examples/vut-2021-on-premise-kubernetes.pdf`](../examples/vut-2021-on-premise-kubernetes.pdf)]. Autor Samuel Stuchlý; strona tytułowa podaje 2020, examples/README.md 2021. Klucz `vut-stuchly`.
-   - PW 2018, „Implementacja i testy wydajności środowiska Kubernetes na maszynach bezdyskowych”, Politechnika Warszawska, inż., Informatyka: Kubespray i Ansible w sieci uczelnianej [plik [`examples/pw-2018-kubernetes-maszyny-bezdyskowe.pdf`](../examples/pw-2018-kubernetes-maszyny-bezdyskowe.pdf)]. Autor Krzysztof Nazarewski. Klucz `pw-nazarewski-2018`.
-   - WSIiU 2017, „Monitorowanie otoczenia za pomocą mikrokontrolerów Raspberry Pi w oparciu o system zarządzania klastrem Kubernetes”, mgr: Kubernetes na Raspberry Pi; jedyna z ośmiu prac z podrozdziałem „Przegląd literatury w dziedzinie” (1.4) [plik [`examples/wsiiu-2017-kubernetes-raspberry-pi.pdf`](../examples/wsiiu-2017-kubernetes-raspberry-pi.pdf)]. Autora nie odczytano (pusta pierwsza strona PDF); bez wpisu BibTeX.
-   - UZ 2024, „Projekt i implementacja aplikacji do bezpiecznego zarządzania kopiami zapasowymi baz danych SQL”: przykład podrozdziału „Przegląd aktualnych rozwiązań na rynku” (1.3) [plik [`examples/uz-2024-kopie-zapasowe-baz-danych.pdf`](../examples/uz-2024-kopie-zapasowe-baz-danych.pdf)]. Autor Marcel Zawadzki. Klucz `uz-zawadzki-2024`.
+3. Prace dyplomowe (pliki w [`examples/`](../../examples/README.md); spisy treści i wstępy opisuje [examples/README.md](../../examples/README.md)):
+   - PUT 2026, „Projekt i wdrożenie aplikacji do zbierania i wizualizacji danych sieciowych w klastrze Kubernetes na platformie Microsoft Azure”, Politechnika Poznańska, praca inż. zespołowa (Mazoń, Medyński, Zdrojewski), CC BY 4.0, https://zenodo.org/records/23776223 (2026-12-08: strona zwraca automatom 403, rekord potwierdzony przez API Zenodo, data publikacji 2026-02-12): Kubernetes w Azure (AKS), Terraform (podrozdz. 4.7), Flux jako GitOps (podrozdz. 3.3, s. 25 druku); ma osobny „2.4 Przegląd podobnych systemów i rozwiązań” z kryteriami (dane, funkcje, „Aspekty prywatności i bezpieczeństwa”, architektura) [plik [`examples/put-2026-kubernetes-azure-gitops.pdf`](../../examples/put-2026-kubernetes-azure-gitops.pdf), spis treści]. Wzór budowy porównania; chmura publiczna, nie dom. Klucz `put-2026`.
+   - VUT 2021, „Setup of Application-Computation On-Premise Mini-Cloud Based on Kubernetes”, VUT Brno FIT, bachelor's: mały klaster on-premise, Kubespray (Ansible), monitoring, testy wyłączenia węzła; słowo „GitOps” nie występuje w tekście [wniosek: przeszukanie tekstu PDF] [plik [`examples/vut-2021-on-premise-kubernetes.pdf`](../../examples/vut-2021-on-premise-kubernetes.pdf)]. Autor Samuel Stuchlý; strona tytułowa podaje 2020, examples/README.md 2021. Klucz `vut-stuchly`.
+   - PW 2018, „Implementacja i testy wydajności środowiska Kubernetes na maszynach bezdyskowych”, Politechnika Warszawska, inż., Informatyka: Kubespray i Ansible w sieci uczelnianej [plik [`examples/pw-2018-kubernetes-maszyny-bezdyskowe.pdf`](../../examples/pw-2018-kubernetes-maszyny-bezdyskowe.pdf)]. Autor Krzysztof Nazarewski. Klucz `pw-nazarewski-2018`.
+   - WSIiU 2017, „Monitorowanie otoczenia za pomocą mikrokontrolerów Raspberry Pi w oparciu o system zarządzania klastrem Kubernetes”, mgr: Kubernetes na Raspberry Pi; jedyna z ośmiu prac z podrozdziałem „Przegląd literatury w dziedzinie” (1.4) [plik [`examples/wsiiu-2017-kubernetes-raspberry-pi.pdf`](../../examples/wsiiu-2017-kubernetes-raspberry-pi.pdf)]. Autora nie odczytano (pusta pierwsza strona PDF); bez wpisu BibTeX.
+   - UZ 2024, „Projekt i implementacja aplikacji do bezpiecznego zarządzania kopiami zapasowymi baz danych SQL”: przykład podrozdziału „Przegląd aktualnych rozwiązań na rynku” (1.3) [plik [`examples/uz-2024-kopie-zapasowe-baz-danych.pdf`](../../examples/uz-2024-kopie-zapasowe-baz-danych.pdf)]. Autor Marcel Zawadzki. Klucz `uz-zawadzki-2024`.
    - Politecnico di Torino 2025, Abdusamatov, „Automating Deployment and Operation of a Scalable Bare-Metal Kubernetes Cluster”, praca magisterska, https://webthesis.biblio.polito.it/id/eprint/38950 (dostęp 2026-12-08): klaster bare-metal z Argo CD, Cluster API, Metal3 i Ansible, nie homelab; czytano tylko metadane.
-   - Poprzednia notatka „nie znaleziono prac dyplomowych o homelabie z IaC” [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §5] jest nieścisła: prac o homelabie nie ma, ale są prace o własnych klastrach Kubernetes z IaC (wyżej).
+   - Poprzednia notatka „nie znaleziono prac dyplomowych o homelabie z IaC” [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §5] jest nieścisła: prac o homelabie nie ma, ale są prace o własnych klastrach Kubernetes z IaC (wyżej).
 4. Artykuły naukowe: recenzowanego artykułu o homelabie z IaC/GitOps nie znaleziono (arXiv, Crossref, wyszukiwarka; 2026-12-08). Najbliższe: Hossain i in. 2026 (temat 9: własny system IAM z IaC na zwykłym sprzęcie), Shrestha, Nur Ali 2024 (temat 5), Koziolek, Eskandani 2023 (temat 4). Preprint nierecenzowany: Albrechtsen, Mauro, Worm, „GitOps for Capture the Flag Platforms”, arXiv:2603.16265, 2026 (nie czytano).
 5. Pytania do tekstu (porównanie krytyczne, [DOD]): który element tego projektu nie występuje w żadnym repozytorium z tabeli (pomiar kosztu? pomiar prywatności? częściowa repatriacja jako cel?); które rozwiązania z tabeli są lepsze i dlaczego (np. testy kopii e2e w khuedoan/homelab).
 
@@ -441,7 +441,7 @@ Priorytet 3, tylko jeśli temat wchodzi do pracy:
 11. Koziolek, Eskandani 2023 i Hossain i in. 2026 (pełny tekst; dziś streszczenia)
 12. Humble, Farley 2010 (dziś nieczytana)
 13. Krogh 2009, s. 207 (źródło reguły 3-2-1; dziś z drugiej ręki)
-14. Temat 13: ustawa i wyroki z [KB [media-prawo-i-etyka.md](../knowledge-base/media-prawo-i-etyka.md) §1]
+14. Temat 13: ustawa i wyroki z [KB [media-prawo-i-etyka.md](../../knowledge-base/media-prawo-i-etyka.md) §1]
 
 Priorytet 4, źródła branżowe i przykłady: IDC 2024, a16z 2021, 37signals, Flexera 2026, bliki Fowlera i Morrisa, gitops.tech, repozytoria i prace z tematu 11.
 
@@ -474,7 +474,7 @@ Reguła liczenia:
 
 ## Wpisy BibTeX
 
-Do skopiowania do [`bibliography.bib`](../bibliography.bib) dopiero po lekturze pozycji. Format jak w tamtym pliku: pole `key`, tytuł w podwójnych nawiasach, adres w `note` z datą dostępu. Użyte tylko typy i pola obsługiwane przez [`SGGW-thesis.bst`](../SGGW-thesis.bst) (bez `isbn` i `urldate`: ISBN w `note`). Adresy EUR-Lex odpowiadają automatom kodem 202 (strona weryfikacji przeglądarki); treść aktów sprawdzono przez publications.europa.eu, adresy w tematach.
+Do skopiowania do [`bibliography.bib`](../../bibliography.bib) dopiero po lekturze pozycji. Format jak w tamtym pliku: pole `key`, tytuł w podwójnych nawiasach, adres w `note` z datą dostępu. Użyte tylko typy i pola obsługiwane przez [`SGGW-thesis.bst`](../../SGGW-thesis.bst) (bez `isbn` i `urldate`: ISBN w `note`). Adresy EUR-Lex odpowiadają automatom kodem 202 (strona weryfikacji przeglądarki); treść aktów sprawdzono przez publications.europa.eu, adresy w tematach.
 
 ```bibtex
 % Temat 1
@@ -1115,17 +1115,17 @@ Do skopiowania do [`bibliography.bib`](../bibliography.bib) dopiero po lekturze 
 - opcjonalnie: styl deklaratywny i imperatywny, tylko z narzędziami, które klasyfikuje źródło (Kumara i in. §5.2.2: Puppet, Chef, Ansible); Terraforma i Kustomize źródło nie klasyfikuje
 
 ## Czego brakuje (pomiary, odpowiedzi autora)
-- `bibliography.bib` ma 5 wpisów (kursy i dokumentacja): `devops-directive-terraform`, `devops-directive-kubernetes`, `kubernetes-docs`, `github-actions-quickstart`, `ansible-getting-started` [plik [`bibliography.bib`](../bibliography.bib)]. Żaden wpis z tej ściągi nie jest tam jeszcze dopisany.
-- Motywy autora do zestawienia z literaturą (temat 3): brak w KB. W [pytania-do-autora.md](../knowledge-base/pytania-do-autora.md) nie ma pytania o ogólny motyw startu homelabu; pytanie stoi w [plan/01](01-wstep.md) („Od ciebie” pkt 4). Najbliższe w pytaniach: „Najpierw” (płatne usługi przed homelabem i rezygnacje) oraz „Aplikacje i repatriacja”.
-- Co faktycznie zrezygnowano z chmury (do definicji „częściowej”): kolumna „Abonament był / zrezygnowano” to pytanie [KB [technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.1].
+- `bibliography.bib` ma 5 wpisów (kursy i dokumentacja): `devops-directive-terraform`, `devops-directive-kubernetes`, `kubernetes-docs`, `github-actions-quickstart`, `ansible-getting-started` [plik [`bibliography.bib`](../../bibliography.bib)]. Żaden wpis z tej ściągi nie jest tam jeszcze dopisany.
+- Motywy autora do zestawienia z literaturą (temat 3): brak w KB. W [pytania-do-autora.md](../../knowledge-base/pytania-do-autora.md) nie ma pytania o ogólny motyw startu homelabu; pytanie stoi w [plan/01](01-wstep.md) („Od ciebie” pkt 4). Najbliższe w pytaniach: „Najpierw” (płatne usługi przed homelabem i rezygnacje) oraz „Aplikacje i repatriacja”.
+- Co faktycznie zrezygnowano z chmury (do definicji „częściowej”): kolumna „Abonament był / zrezygnowano” to pytanie [KB [technologie/05](../../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.1].
 - Kryterium prywatności: otwarte w [plan/07](07-weryfikacja.md) temat 1 pkt 6; ta część daje tylko definicje do wyboru (temat 12).
 - Trwałość danych: brak definicji normowej (temat 7 pkt 2).
 - Pełne teksty: Walker, Ellram, Beetz i Harrer, Tablan i Olariu, Koziolek i Eskandani, Hossain i in.; książki Morrisa i Humble'a z Farleyem; Krogh; ISO/IEC 27031 (płatna).
 - Brak literatury naukowej o homelabie: tylko repozytoria i prace dyplomowe (temat 11). Brak książki o Kubernetesie i źródeł o zarządzaniu sekretami i wirtualizacji (Proxmox, Talos), jeśli przegląd ma je obejmować ([U7]).
-- Do sprawdzenia przed oddaniem: stan sprawy C-703/25 P (temat 3); czy art. 29 Data Act obejmuje usługi konsumenckie (temat 3); adres RUJ dla Kaweckiego i Kozieła (temat 13); rok i ISBN drugiego wydania SRE Book (temat 6); rok pracy VUT (strona tytułowa: 2020, [examples/README.md](../examples/README.md): 2021).
+- Do sprawdzenia przed oddaniem: stan sprawy C-703/25 P (temat 3); czy art. 29 Data Act obejmuje usługi konsumenckie (temat 3); adres RUJ dla Kaweckiego i Kozieła (temat 13); rok i ISBN drugiego wydania SRE Book (temat 6); rok pracy VUT (strona tytułowa: 2020, [examples/README.md](../../examples/README.md): 2021).
 
 ## Pułapki
-- Układ: osobny przegląd (wzór [WII], [DOD]) czy przegląd w ramach wstępu ([Z100] §7) rozstrzyga promotor [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §8 pkt 1].
+- Układ: osobny przegląd (wzór [WII], [DOD]) czy przegląd w ramach wstępu ([Z100] §7) rozstrzyga promotor [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §8 pkt 1].
 - Przegląd dłuższy od projektu i testów [U15].
 - Temat bez dalszego użycia, np. MTD bez progu niedostępności albo stos mediów poza zakresem, kłóci się z [U7].
 - Opis narzędzi „jak w dokumentacji” należy do założeń metodycznych, a i tam jest źle widziany [U1, U2].
@@ -1141,7 +1141,7 @@ Do skopiowania do [`bibliography.bib`](../bibliography.bib) dopiero po lekturze 
 - „11 dziewiątek” S3 podane jako gwarancja; to deklaracja projektowa.
 - Brak krytyki: [DOD] wymaga odniesienia do podobnych rozwiązań, nie samego opisu.
 - Powtarzanie treści z założeń metodycznych lub projektu [DOD].
-- Zasady GSI: źródła wskazane przez GSI trzeba sprawdzić ([PO9] §4); ta ściąga i baza wiedzy powstały z pomocą GSI [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §7].
+- Zasady GSI: źródła wskazane przez GSI trzeba sprawdzić ([PO9] §4); ta ściąga i baza wiedzy powstały z pomocą GSI [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §7].
 
 ## Checklista przed oddaniem tej części
 - [ ] Każdy temat prowadzi do konkretnego miejsca dalej (wymaganie, test, tabela kosztów, wniosek).

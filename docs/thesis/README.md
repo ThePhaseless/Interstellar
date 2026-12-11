@@ -12,7 +12,7 @@ mise trust && mise install
 mise run thesis        # buduje thesis/main.pdf
 ```
 
-Rozdziały są w `chapters/`, obrazy w `images/`, bibliografia w `bibliography.bib`. Plan pisania i ściągi do każdej części są w `plan/`, materiał źródłowy w `knowledge-base/`.
+Rozdziały są w `chapters/`, obrazy w `images/`, bibliografia w `bibliography.bib`. Przewodniki do każdej części są w `plan/`, stare ściągi w `plan/zrodla/`, materiał źródłowy w `knowledge-base/`.
 
 ## Pisanie w Markdownie
 

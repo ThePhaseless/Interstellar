@@ -1,6 +1,6 @@
 # Przewodnik: chapters/wstep.md
 
-Rola: tło i problem, cel i zakres, krótki przegląd pojęć i podobnych rozwiązań, opis użycia GSI; w minimum ten plik mieści też cel i zakres oraz przegląd literatury ([README.md](README.md), §0). Materiał: [01-wstep.md](01-wstep.md), [02-cel-i-zakres.md](02-cel-i-zakres.md), [03-przeglad-literatury.md](03-przeglad-literatury.md) (tematy 2, 4–7, 11); reszta to dodatki.
+Rola: tło i problem, cel i zakres, krótki przegląd pojęć i podobnych rozwiązań, opis użycia GSI; w minimum ten plik mieści też cel i zakres oraz przegląd literatury ([README.md](README.md), §0). Materiał: [01-wstep.md](zrodla/01-wstep.md), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md) (tematy 2, 4–7, 11); reszta to dodatki.
 Budżet: około 1210 słów (350 + 350 + 510), 65–70 zdań. Część 2 piszesz pierwszą jako wersję roboczą, resztę w tygodniu 6.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
@@ -16,7 +16,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 ### Akapit 2: skąd problem u ciebie (6 zdań, ~110 słów)
 - Powiedz: pliki i media z każdego miejsca; przed repo serwer stawiany ręcznie, potem Portainer; błąd konfiguracji → utrata danych → od zera, wiele razy; brak 3-2-1 [autor, 2026-12-08]; od 2024 konfiguracja w gicie, długo bez kopii i z dryfem.
 - Fakty: etapy sprzed repo ([os-czasu.md](../knowledge-base/os-czasu.md), „Okresy”, wiersz „Przed repo”) [autor, 2026-12-08]; Portainer od pierwszego commita ([`386f12a`](https://github.com/ThePhaseless/Interstellar/commit/386f12a)) do 2025-02-12 ([`c8dccdd`](https://github.com/ThePhaseless/Interstellar/commit/c8dccdd)); brak kopii w repo 2024-02-26 → 2026-02-24 ([`06b7e79`](https://github.com/ThePhaseless/Interstellar/commit/06b7e79), [`16fdd8f`](https://github.com/ThePhaseless/Interstellar/commit/16fdd8f)); serwer sam commituje „Synced latest changes” od 2025-04-23 ([`a0ed77e`](https://github.com/ThePhaseless/Interstellar/commit/a0ed77e)), dryf [wniosek].
-- Literatura: [do uzupełnienia] (luka 6: „snowflake server”, kandydat `fowler-snowflake` w [03-przeglad-literatury.md](03-przeglad-literatury.md)).
+- Literatura: [do uzupełnienia] (luka 6: „snowflake server”, kandydat `fowler-snowflake` w [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md)).
 - Nie pisz: okresów E1–E5 i CGNAT (to [implementacja.md](implementacja.md), część 7); „brak kopii” jako pewnika poza repo (pytanie 3).
 - Decyzja: koniec akapitu na utracie danych czy na dryfie (pytanie 2).
 
@@ -41,7 +41,7 @@ Wyznacza, co mierzysz w `odtwarzanie.md` i `koszty.md` i co oceniasz w `podsumow
 
 ### Akapit 2: cel główny i szczegółowe (7 zdań, ~120 słów; cel 1 zdanie wyróżnione, 3–5 punktów)
 - Powiedz: cel jako zadanie z potrzeby; cechy w kolejności autora: prywatność → dostępność i trwałość danych → bezpieczeństwo dostępu; koszt ≤ 2 × subskrypcje o podobnym efekcie; cel szczegółowy tylko z wynikiem w `odtwarzanie.md` albo `koszty.md`.
-- Fakty: cechy i kryterium w słowach autora ([02-cel-i-zakres.md](02-cel-i-zakres.md), „Ustalenia autora (2026-12-08)”); prywatność z miarą, kryterium kosztu, IaC z tytułu sprawdzane dryfem, odtwarzalność poza celem: decyzje 2026-12-11 ([README.md](README.md), §0).
+- Fakty: cechy i kryterium w słowach autora ([02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), „Ustalenia autora (2026-12-08)”); prywatność z miarą, kryterium kosztu, IaC z tytułu sprawdzane dryfem, odtwarzalność poza celem: decyzje 2026-12-11 ([README.md](README.md), §0).
 - Nie pisz: celu przepisanego z notatki roboczej; cechy bez pomiaru (trwałość, bezpieczeństwo dostępu) jako spełnionej.
 
 ### Akapit 3: jak sprawdzisz (4 zdania, ~70 słów)
@@ -88,7 +88,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez 
 
 ### Akapit 6: co wyróżnia ten projekt (3–4 zdania, ~60 słów)
 - Powiedz: wejście na domowym IP przez Traefika i Authentika zamiast tunelu; Bitwarden + ESO; repatriacja i koszt jako cel; co inni robią lepiej (regularne testy odtworzenia w bhamm-lab).
-- Fakty: wejście 80/443 ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas); „repatriacji i kosztu nie ma w żadnym repo” to [wniosek] ([03-przeglad-literatury.md](03-przeglad-literatury.md), temat 11), sprawdź w README obu repozytoriów.
+- Fakty: wejście 80/443 ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas); „repatriacji i kosztu nie ma w żadnym repo” to [wniosek] ([03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md), temat 11), sprawdź w README obu repozytoriów.
 - Nie pisz: opisu architektury; „lepsze” bez kryterium.
 
 ## Pytania do autora

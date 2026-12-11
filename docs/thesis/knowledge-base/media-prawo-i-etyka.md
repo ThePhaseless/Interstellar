@@ -244,8 +244,8 @@ Czego nie sprawdziłem: komentarzy do ustawy w Legalis i LEX (dostęp płatny), 
 
 | Część planu | Co z tego pliku |
 | --- | --- |
-| Cel i zakres, [plan/02](../plan/02-cel-i-zakres.md) (wiersz „Media: Jellyfin + *arr”, temat „zakres, granice, wyłączenia”) | pkt 1.3–1.5 jako tło dla tego, czego praca nie obejmuje; pkt 5 (wzorce zastrzeżeń); pytania 1, 3, 7 z pkt 6 |
-| Założenia, wymagania, technologie, [plan/04](../plan/04-zalozenia-wymagania-technologie.md) (F4) | tabela w pkt 2 (opis narzędzi i licencji); oddzielenie narzędzia od sposobu użycia |
-| Implementacja, [plan/06](../plan/06-implementacja.md) | pkt 3 (seedowanie, brak VPN, dostęp), pkt 4 (ścieżka importu własnych płyt); pytania 2 i 4 |
-| Koszty i repatriacja, [plan/08](../plan/08-koszty.md) oraz [KB [technologie/05](technologie/05-aplikacje-i-repatriacja.md) §4] | pkt 1.6 i pkt 4: zamiennik VOD jest pełny tylko dla legalnych źródeł; pytanie 6 |
-| Wnioski, [plan/09](../plan/09-wnioski.md) | ograniczenia wynikające z pkt 1.3–1.5 (nierozstrzygnięty stan prawny) |
+| Cel i zakres, [plan/02](../plan/zrodla/02-cel-i-zakres.md) (wiersz „Media: Jellyfin + *arr”, temat „zakres, granice, wyłączenia”) | pkt 1.3–1.5 jako tło dla tego, czego praca nie obejmuje; pkt 5 (wzorce zastrzeżeń); pytania 1, 3, 7 z pkt 6 |
+| Założenia, wymagania, technologie, [plan/04](../plan/zrodla/04-zalozenia-wymagania-technologie.md) (F4) | tabela w pkt 2 (opis narzędzi i licencji); oddzielenie narzędzia od sposobu użycia |
+| Implementacja, [plan/06](../plan/zrodla/06-implementacja.md) | pkt 3 (seedowanie, brak VPN, dostęp), pkt 4 (ścieżka importu własnych płyt); pytania 2 i 4 |
+| Koszty i repatriacja, [plan/08](../plan/zrodla/08-koszty.md) oraz [KB [technologie/05](technologie/05-aplikacje-i-repatriacja.md) §4] | pkt 1.6 i pkt 4: zamiennik VOD jest pełny tylko dla legalnych źródeł; pytanie 6 |
+| Wnioski, [plan/09](../plan/zrodla/09-wnioski.md) | ograniczenia wynikające z pkt 1.3–1.5 (nierozstrzygnięty stan prawny) |

@@ -1,6 +1,6 @@
 # Przewodnik: chapters/podsumowanie.md
 
-Rola: każdy cel szczegółowy z `wstep.md` → osiągnięty albo nie, na podstawie `odtwarzanie.md` i `koszty.md`; 2–3 ograniczenia; 2–3 kierunki dalszych prac. Bez nowych faktów. Materiał: [09-wnioski.md](09-wnioski.md) tematy 1–3. Piszesz w tygodniu 6, po `odtwarzanie.md` i `koszty.md`.
+Rola: każdy cel szczegółowy z `wstep.md` → osiągnięty albo nie, na podstawie `odtwarzanie.md` i `koszty.md`; 2–3 ograniczenia; 2–3 kierunki dalszych prac. Bez nowych faktów. Materiał: [09-wnioski.md](zrodla/09-wnioski.md) tematy 1–3. Piszesz w tygodniu 6, po `odtwarzanie.md` i `koszty.md`.
 Budżet: około 445 słów (245 + 100 + 100), 24–27 zdań, plus tabela.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 

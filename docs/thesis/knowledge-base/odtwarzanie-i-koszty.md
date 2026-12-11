@@ -341,7 +341,7 @@ Koszt roczny środowiska domowego:
 - Porównanie: `K_dom = K_e + K_a + K_u` wobec `K_chmura = Σ` abonamentów zastąpionych usług, po cenach z dnia porównania, w tej samej walucie i z VAT.
 - Wrażliwość: wynik dla co najmniej trzech wartości `P_śr` (np. 83 W, 110 W, 130 W) i dwóch cen energii; próg opłacalności w miesiącach: `cena_sprzętu / (K_chmura/12 − (K_e + K_u)/12)`.
 - Koszty pominięte, nazwane wprost: czas pracy autora, ryzyko utraty danych, wartość edukacyjna.
-- Kryterium autora ([plan/02](../plan/02-cel-i-zakres.md), „Ustalenia autora”, 2026-12-08) liczy prąd, czas i zdalny magazyn kopii, a o amortyzacji jeszcze nie rozstrzyga. Ta metoda liczy amortyzację i pomija czas. Wybór należy do autora: [plan/08](../plan/08-koszty.md) tematy 1, 4 i 5.
+- Kryterium autora ([plan/02](../plan/zrodla/02-cel-i-zakres.md), „Ustalenia autora”, 2026-12-08) liczy prąd, czas i zdalny magazyn kopii, a o amortyzacji jeszcze nie rozstrzyga. Ta metoda liczy amortyzację i pomija czas. Wybór należy do autora: [plan/08](../plan/zrodla/08-koszty.md) tematy 1, 4 i 5.
 
 ### C.5. Przykład liczbowy (tylko ilustracja metody)
 

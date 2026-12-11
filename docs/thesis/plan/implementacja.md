@@ -1,6 +1,6 @@
 # Przewodnik: chapters/implementacja.md
 
-Rola: jak projekt jest zrobiony w repo: układ, budowa od zera według [`SETUP.md`](../../../SETUP.md), kroki ręczne z powodem, listingi, ewolucja E1–E5, wkład własny. Tekst autora w [`../chapters/implementacja.md`](../chapters/implementacja.md) zostaje w rozdziale; przy akapicie: zostaje / popraw / wytnij. Materiał: [06-implementacja.md](06-implementacja.md) tematy 1–4, 6; temat 5 (problemy) to dodatek, awarie są w `odtwarzanie.md`.
+Rola: jak projekt jest zrobiony w repo: układ, budowa od zera według [`SETUP.md`](../../../SETUP.md), kroki ręczne z powodem, listingi, ewolucja E1–E5, wkład własny. Tekst autora w [`../chapters/implementacja.md`](../chapters/implementacja.md) zostaje w rozdziale; przy akapicie: zostaje / popraw / wytnij. Materiał: [06-implementacja.md](zrodla/06-implementacja.md) tematy 1–4, 6; temat 5 (problemy) to dodatek, awarie są w `odtwarzanie.md`.
 Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: `main` na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c).
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
@@ -133,7 +133,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 7: ewolucja E1–E5 (~180 słów + tabela; dziś brak)
 
-Jedyne miejsce na historię repo (wstęp kończy się przed nim). Okres: słabość poprzednika → zmiana → commit. Daty: [os-czasu.md](../knowledge-base/os-czasu.md), „Okresy”; commity: [06-implementacja.md](06-implementacja.md), temat 4 pkt 1–5.
+Jedyne miejsce na historię repo (wstęp kończy się przed nim). Okres: słabość poprzednika → zmiana → commit. Daty: [os-czasu.md](../knowledge-base/os-czasu.md), „Okresy”; commity: [06-implementacja.md](zrodla/06-implementacja.md), temat 4 pkt 1–5.
 
 ### Akapit 1: od skryptów do CI, E1–E2 (3 zdania, ~55 słów)
 - Powiedz: E1 konfiguracja pierwszy raz w gicie (skrypty, compose), wdrażanie ręczne, VPS jako wejście zza CGNAT; E2 CI → Tailscale SSH → `docker compose up`, Renovate; zostaje dryf (fakt we wstępie) i brak kopii.
@@ -161,7 +161,7 @@ Jedyne miejsce na historię repo (wstęp kończy się przed nim). Okres: słabo�
 
 ### Akapit 2: co cudze i udział agentów AI (2–3 zdania, ~45 słów)
 - Powiedz: platforma i aplikacje gotowe; wkład = wybór, połączenie, konfiguracja, automatyzacja budowy; agenci AI w części commitów, jawnie.
-- Fakty: lista cudzych narzędzi ([06-implementacja.md](06-implementacja.md), temat 6 pkt 3); na 2266 commitach `main`: 27 z `Co-Authored-By: Claude` (2026-08-13 → 2026-10-27), 67 z `Claude-Session`, 3 z `Co-authored-by: Copilot`; pliki obu listingów bez takich trailerów (`git log --grep`, 2026-12-11); brak trailera nie dowodzi braku udziału [wniosek].
+- Fakty: lista cudzych narzędzi ([06-implementacja.md](zrodla/06-implementacja.md), temat 6 pkt 3); na 2266 commitach `main`: 27 z `Co-Authored-By: Claude` (2026-08-13 → 2026-10-27), 67 z `Claude-Session`, 3 z `Co-authored-by: Copilot`; pliki obu listingów bez takich trailerów (`git log --grep`, 2026-12-11); brak trailera nie dowodzi braku udziału [wniosek].
 - Nie pisz: GSI przy pisaniu pracy (to [wstep.md](wstep.md), część 1, akapit 4).
 - Decyzja: oznaczenie kodu powstałego z GSI (pytanie 3).
 
@@ -183,5 +183,5 @@ Listingi poza liczbą słów; podpis: plik, commit, zakres linii.
 
 - Listing 1 (część 3, akapit 4): [`Terraform/bitwarden.tf`](../../../Terraform/bitwarden.tf) l. 36–51 na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c): `precondition` / `postcondition` dla sekretów ręcznych; plan staje z nazwą klucza.
 - Listing 2 (część 5, akapit 6): [`Terraform/modules/talos-node/main.tf`](../../../Terraform/modules/talos-node/main.tf) l. 35–53 na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c): `drain_on_upgrade` i bramka `before_update`, nie przy tworzeniu.
-- Tabela (część 7): okres → słabość poprzedniego stanu → zmiana → commit, wiersze E1–E5; dane z [06-implementacja.md](06-implementacja.md), temat 4 pkt 1–5.
+- Tabela (część 7): okres → słabość poprzedniego stanu → zmiana → commit, wiersze E1–E5; dane z [06-implementacja.md](zrodla/06-implementacja.md), temat 4 pkt 1–5.
 - Zapasowy listing: polecenie fazy 0 w [`SETUP.md`](../../../SETUP.md) (5 linii).

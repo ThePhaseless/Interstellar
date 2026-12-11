@@ -1,6 +1,6 @@
 # Przewodnik: chapters/koszty.md
 
-Rola: koszt utrzymania i kryterium celu „≤ 2 × suma subskrypcji o podobnym efekcie” (N5); w minimum z decyzji 2026-12-11 ([README.md](README.md), §0). Materiał: [08-koszty.md](08-koszty.md) tematy 1–3, 6, 7; tematy 4, 5, 8, 9 to dodatki.
+Rola: koszt utrzymania i kryterium celu „≤ 2 × suma subskrypcji o podobnym efekcie” (N5); w minimum z decyzji 2026-12-11 ([README.md](README.md), §0). Materiał: [08-koszty.md](zrodla/08-koszty.md) tematy 1–3, 6, 7; tematy 4, 5, 8, 9 to dodatki.
 Budżet: około 550 słów (90 + 140 + 80 + 120 + 120), około 30 zdań, plus 2 tabele; 2–3 strony.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. Cenniki, taryfy i kursy podajesz z datą dostępu (luka 6).
 
@@ -8,7 +8,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. C
 
 ### Akapit 1: co wchodzi do kosztu, warunek (5 zdań, ~90 słów)
 - Powiedz: kryterium jednym zdaniem; składniki: prąd, magazyn kopii, czas; koszt krańcowy; r = koszt utrzymania / koszyk ≤ 2; PLN brutto, kursy NBP z jednego dnia.
-- Fakty: składniki w słowach autora, 2026-12-08 ([02-cel-i-zakres.md](02-cel-i-zakres.md), „Ustalenia autora”); wzory `K_utrz`, `r`, koszt krańcowy ([08-koszty.md](08-koszty.md), temat 1); kursy NBP 2026-12-08: EUR 4,4382 zł, USD 4,0913 zł.
+- Fakty: składniki w słowach autora, 2026-12-08 ([02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), „Ustalenia autora”); wzory `K_utrz`, `r`, koszt krańcowy ([08-koszty.md](zrodla/08-koszty.md), temat 1); kursy NBP 2026-12-08: EUR 4,4382 zł, USD 4,0913 zł.
 - Literatura: [do uzupełnienia] (luka 6: TCO, kandydaci `walker-2009`, `kashef-altmann-2012`).
 - Nie pisz: uzasadnienia mnożnika 2 (to [wstep.md](wstep.md), część 2); wzorów amortyzacji.
 - Decyzja: czas autora i amortyzacja w kwocie czy osobno (pytanie 2).
@@ -45,7 +45,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. C
 
 ### Akapit 1: zestawienie i odpowiedź tak / nie (6 zdań, ~120 słów)
 - Powiedz: `K_utrz`, `K_sub`, r; tak / nie z warunkami; który składnik decyduje. Tabela: składnik, kwota roczna, źródło.
-- Fakty: bez czasu `K_e + K_k` = 1181,4–1306,5 zł/rok, kryterium zachodzi od ok. 49–54 zł/mies. koszyka; z czasem potrzeba ok. 365–430 zł/mies. [wniosek] ([08-koszty.md](08-koszty.md), temat 7). Z koszykiem A (1187,12 zł/rok, próg 2× = 2374,24 zł): r ≈ 1,00–1,10 bez czasu, kryterium zachodzi; z czasem nie zachodzi [wniosek].
+- Fakty: bez czasu `K_e + K_k` = 1181,4–1306,5 zł/rok, kryterium zachodzi od ok. 49–54 zł/mies. koszyka; z czasem potrzeba ok. 365–430 zł/mies. [wniosek] ([08-koszty.md](zrodla/08-koszty.md), temat 7). Z koszykiem A (1187,12 zł/rok, próg 2× = 2374,24 zł): r ≈ 1,00–1,10 bez czasu, kryterium zachodzi; z czasem nie zachodzi [wniosek].
 - Nie pisz: wyniku bez faktury jako ostatecznego; „opłaca się” bez wartości r.
 
 ## Pytania do autora
@@ -56,4 +56,4 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. C
 4. Co jeszcze wisi na wtyczce `gabinet_serwer`; czy sprawdzisz ją watomierzem?
 5. Rejestrator i cena `nerine.dev`: czy wchodzi do kosztu? VAT Hetznera, faktury OCI?
 
-Szablony tabel: [08-koszty.md](08-koszty.md), „Tabele do wypełnienia”; wykres mocy tylko jako dodatek.
+Szablony tabel: [08-koszty.md](zrodla/08-koszty.md), „Tabele do wypełnienia”; wykres mocy tylko jako dodatek.

@@ -1,6 +1,6 @@
 # Przewodnik: main.tex (streszczenia, bibliografia i elementy formalne)
 
-Rola: strony formalne w [`../main.tex`](../main.tex) i [`../bibliography.bib`](../bibliography.bib): streszczenia PL i EN ze słowami kluczowymi, bibliografia, strona tytułowa, oświadczenia, zgoda, wykaz GSI, oddanie. Streszczenia piszesz na końcu, po `podsumowanie.md` (tydzień 6). Materiał: [10-streszczenie-i-elementy-formalne.md](10-streszczenie-i-elementy-formalne.md) tematy 1–5, 7; tematy 6 i 8 to dodatki. Skróty aktów ([Z100], [Z93], [PO9], [RS], [RA], [WII]): [struktura-pracy.md](../knowledge-base/struktura-pracy.md), sekcja 1.
+Rola: strony formalne w [`../main.tex`](../main.tex) i [`../bibliography.bib`](../bibliography.bib): streszczenia PL i EN ze słowami kluczowymi, bibliografia, strona tytułowa, oświadczenia, zgoda, wykaz GSI, oddanie. Streszczenia piszesz na końcu, po `podsumowanie.md` (tydzień 6). Materiał: [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) tematy 1–5, 7; tematy 6 i 8 to dodatki. Skróty aktów ([Z100], [Z93], [PO9], [RS], [RA], [WII]): [struktura-pracy.md](../knowledge-base/struktura-pracy.md), sekcja 1.
 Budżet: dwa streszczenia po ≤ 1000 znaków (~5 zdań, ~130 słów), razem ~260 słów, poza słowami rozdziałów; reszta to dane i czynności.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 

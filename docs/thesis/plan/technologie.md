@@ -1,6 +1,6 @@
 # Przewodnik: chapters/technologie.md
 
-Rola: założenia metodyczne: wymagania z cech celu (cel w `wstep.md`), założenia, wybór technologii z jedną alternatywą i powodem, tabela wymaganie → sprawdzenie. Tylko „dlaczego to, a nie tamto”. Materiał: [04-zalozenia-wymagania-technologie.md](04-zalozenia-wymagania-technologie.md) (tematy 2–4, 6–7, 9); macierz kryteriów, licencje i wybór aplikacji to dodatki.
+Rola: założenia metodyczne: wymagania z cech celu (cel w `wstep.md`), założenia, wybór technologii z jedną alternatywą i powodem, tabela wymaganie → sprawdzenie. Tylko „dlaczego to, a nie tamto”. Materiał: [04-zalozenia-wymagania-technologie.md](zrodla/04-zalozenia-wymagania-technologie.md) (tematy 2–4, 6–7, 9); macierz kryteriów, licencje i wybór aplikacji to dodatki.
 Budżet: około 1300 słów (250 + 100 + 800 + 150), 70–75 zdań, plus tabela.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W części 3 pierwszy klucz z wiersza narzędzia, reszta tylko pod konkretne zdanie (luka 9).
 
@@ -115,11 +115,11 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 
 | ID | Sprawdzenie | Część `odtwarzanie.md` | Źródło |
 | --- | --- | --- | --- |
-| F1 | dostępność per usługa | 4 | Mimir ([07](07-weryfikacja.md), temat 6) |
+| F1 | dostępność per usługa | 4 | Mimir ([07](zrodla/07-weryfikacja.md), temat 6) |
 | F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |
-| F4 | `terraform plan` bez zmian; `app-of-apps` Synced i Healthy | 3 | [07](07-weryfikacja.md), temat 2 |
-| F5 | brak w minimum; żadna awaria nie zapisuje odtworzenia z kopii | 5 | opis w `projekt.md`; [07](07-weryfikacja.md), temat 8 |
-| N1 | inwentarz: kto widzi jawnie, kto szyfrogram; zaliczone, gdy żadnych treści jawnie u obcych | 2 | [07](07-weryfikacja.md), temat 1 |
-| N3 | dryf; awarie: naprawa w kodzie czy ręcznie | 3, 5 | [07](07-weryfikacja.md), tematy 2, 8 |
+| F4 | `terraform plan` bez zmian; `app-of-apps` Synced i Healthy | 3 | [07](zrodla/07-weryfikacja.md), temat 2 |
+| F5 | brak w minimum; żadna awaria nie zapisuje odtworzenia z kopii | 5 | opis w `projekt.md`; [07](zrodla/07-weryfikacja.md), temat 8 |
+| N1 | inwentarz: kto widzi jawnie, kto szyfrogram; zaliczone, gdy żadnych treści jawnie u obcych | 2 | [07](zrodla/07-weryfikacja.md), temat 1 |
+| N3 | dryf; awarie: naprawa w kodzie czy ręcznie | 3, 5 | [07](zrodla/07-weryfikacja.md), tematy 2, 8 |
 | N4 | dostępność wobec SLO 99%, luki w danych | 4 | Mimir, 90 dni |
-| N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](08-koszty.md), tematy 1–3, 6, 7 |
+| N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](zrodla/08-koszty.md), tematy 1–3, 6, 7 |
