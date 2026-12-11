@@ -81,7 +81,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 - Powiedz: co noc Borg (deduplikacja, kompresja, szyfrowanie u klienta) do Hetznera w Niemczech; Postgres jako zrzut; retencja; migawki skrzynki poza zasięgiem klucza klienta; bez kopii: media, pobierane; ocena 3-2-1.
 - Fakty: 9 CronJobów, `pg_dump` ([`cronjob.yaml`](../../../Kubernetes/apps/borgbackup/cronjob.yaml)); retencja 7/4/6 ([`borg-backup.sh`](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh)); migawki ([`hetzner.tf`](../../../Terraform/hetzner.tf), [`b6b0e81`](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81)); „raczej 2-2-1”, media 1 TB wobec ok. 10,77 TiB [wniosek] ([technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7).
 - Literatura: `krogh-dpbestflow` — odesłanie do wstępu.
-- Nie pisz: czasu odbudowy, RPO ani odtwarzania z kopii jako wyniku (poza pracą, [README.md](README.md), §0).
+- Nie pisz: czasu odbudowy (poza pracą, [README.md](README.md), §0); RPO i odtwarzania z kopii jako wyniku.
 - Decyzja: które dane celowo bez kopii (pytanie 4).
 
 ### Akapit 3: sekrety, N2 (4 zdania, ~75 słów)

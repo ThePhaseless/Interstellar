@@ -1,14 +1,14 @@
 # Przewodnik: chapters/odtwarzanie.md
 
-Rola: weryfikacja minimum: inwentarz prywatności, dryf (sprawdzenie IaC z tytułu), dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza pracą: odbudowa od zera, próbne odtworzenie z Borga, RPO, bezpieczeństwo (decyzja 2026-12-11, [README.md](README.md), §0; [07-weryfikacja.md](07-weryfikacja.md), tematy 3–5, 7). Materiał: [07-weryfikacja.md](07-weryfikacja.md), tematy 0–2, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6.
+Rola: weryfikacja minimum: inwentarz prywatności, dryf (sprawdzenie IaC z tytułu), dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza minimum: próbne odtworzenie z Borga, RPO, bezpieczeństwo ([07-weryfikacja.md](07-weryfikacja.md), tematy 4, 5, 7). Poza pracą: odbudowa od zera ([07-weryfikacja.md](07-weryfikacja.md), temat 3; decyzja 2026-12-11, [README.md](README.md), §0). Materiał: [07-weryfikacja.md](07-weryfikacja.md), tematy 0–2, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6.
 Budżet: około 1020 słów (80 + 220 + 300 + 240 + 180), około 55 zdań, plus tabele.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 1: przebieg pomiarów (~80 słów)
 
 ### Akapit 1: kiedy, na czym, w jakiej kolejności (5 zdań, ~80 słów)
-- Powiedz: jeden commit `main` z datą; kolejność: eksport Mimira i dryf 1 w tygodniu 1 → dryf 2 i eksport za cały okres w tygodniu 5; inwentarz osobno; wynik → procedura → interpretacja; zapis sesji.
-- Fakty: zapis sesji ([07-weryfikacja.md](07-weryfikacja.md), temat 0); pierwszy eksport wcześnie, bo retencja 90 dni zetrze najstarsze próbki około 2027-02-15 [wniosek]; harmonogram ([README.md](README.md), §4).
+- Powiedz: jeden commit `main` z datą; kolejność: dryf 1 w tygodniu 1 → dryf 2 i eksport Mimira w tygodniu 5; inwentarz osobno; wynik → procedura → interpretacja; zapis sesji.
+- Fakty: zapis sesji ([07-weryfikacja.md](07-weryfikacja.md), temat 0); eksport przed 2027-02-15, bo retencja 90 dni zaczyna wtedy zacierać najstarsze próbki [wniosek]; harmonogram ([README.md](README.md), §4).
 - Literatura: [do uzupełnienia] (luka 6: testowanie niezawodności).
 - Nie pisz: mapy wymaganie → test (to [technologie.md](technologie.md), część 4); wyników.
 

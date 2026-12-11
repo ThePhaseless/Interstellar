@@ -28,11 +28,11 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 
 | Tydzień | Daty | Co | Przewodnik | Plik | Strony |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy eksport z Mimira, pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) części 3, 4 | `wstep.md` | 1–2 |
+| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) część 3 | `wstep.md` | 1–2 |
 | 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [odtwarzanie.md](odtwarzanie.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
 | 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
-| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira za cały okres. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 9–10 |
+| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 9–10 |
 | 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
 | — | do 31.01 | Złożenie w dziekanacie | | | |
@@ -91,9 +91,9 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 ## 4. Pomiary z terminem
 
-Kolejność ma znaczenie, bo retencja Mimira zaciera najstarsze dane.
+Twardy termin ma tylko eksport z Mimira.
 
-1. Pierwszy eksport dostępności z Mimira w tygodniu 1: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc najstarsze dane znikną około 2027-02-15 [wniosek]. Drugi eksport, za cały okres, w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 4).
+1. Eksport dostępności z Mimira za cały okres w tygodniu 5, przed 2027-02-15: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc wtedy zaczną znikać najstarsze dane [wniosek] ([odtwarzanie.md](odtwarzanie.md), część 4).
 2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 3).
 3. Inwentarz prywatności z 24 h ruchu wychodzącego ([odtwarzanie.md](odtwarzanie.md), część 2).
 4. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
