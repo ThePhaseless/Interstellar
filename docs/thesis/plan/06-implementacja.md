@@ -1,6 +1,6 @@
 # Ściąga: Implementacja (część „omówienie wyników”: realizacja projektu)
 
-- Rola tej części (hasła): jak projekt z części 05 jest zrobiony w repo; układ repo i narzędzia (stan dzisiejszy); budowa środowiska od zera krok po kroku; kluczowe fragmenty kodu i konfiguracji; krótko: co każdy okres E1–E5 poprawił względem poprzedniego; problemy i ich rozwiązania; podział: praca autora a gotowe narzędzia.
+- Rola tej części (hasła): jak projekt z części 05 jest zrobiony w repo; układ repo i narzędzia (stan dzisiejszy); budowa środowiska od zera: kolejność, zależności i kroki ręczne z powodem (pełna procedura z poleceniami w dodatku); kluczowe fragmenty kodu i konfiguracji; krótko: co każdy okres E1–E5 poprawił względem poprzedniego; problemy i ich rozwiązania; podział: praca autora a gotowe narzędzia.
 - Granice z innymi częściami:
   - architektura (co i dlaczego, warstwy, sieć, tożsamość, dane, przepływ zmiany): opisane w [plan/05](05-projekt.md); tu tylko pliki, polecenia, kolejność;
   - wybór technologii i alternatywy: opisane w [plan/04](04-zalozenia-wymagania-technologie.md);
@@ -71,6 +71,8 @@ Checklista:
 - [ ] Nic z historii w tym temacie.
 
 ### Temat 2 — hasła: budowa środowiska od zera, kolejność, kroki ręczne
+
+Podział z dodatkiem (ustalone 2026-12-11): w rozdziale zostają kolejność kroków A–H (diagram albo tabela „X przed Y, bo…”), miejsca, gdzie automatyzacja się kończy, z powodem, i najwyżej jeden listing z tematu 3. Polecenia krok po kroku idą do dodatku z instrukcją odtworzenia ([plan/10](10-streszczenie-i-elementy-formalne.md) temat 6 pkt 2), przypiętego do commitu pracy [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2: implementacja tylko z fragmentami kluczowymi [U1, U15], instrukcja odtworzenia w dodatkach [U1, U12]; bez opisu narzędzi „jak w dokumentacji” [U2]]. Punkty poniżej to materiał do obu części: przy każdym rozstrzygnij, czy to decyzja (rozdział), czy samo polecenie (dodatek). Układ zatwierdza promotor.
 
 Źródło główne: [`SETUP.md`](../../../SETUP.md) (270 linii), sekcje „Secrets” (GitHub Repository Secret, Bitwarden projects and machine accounts, Bitwarden Secrets (Manual), Auto-generated Secrets), „Bootstrap” (Prerequisites, 1. Environment Setup, 2. Bootstrap Runbook A–H, 3. Validation), „Restore from Backups”. Odpowiednik przy odbudowie istniejącego środowiska: [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) §B.4] (kroki 0–11); przy odbudowie stan w OCI już jest, więc krok A to `terraform init` z backendem OCI, a krok C odpada [KB §B.4, wniosek].
 
