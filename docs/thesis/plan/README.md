@@ -10,7 +10,7 @@ Na czym opiera się plan:
 
 ## 0. Minimum (decyzja autora 2026-12-11)
 
-Piszesz najpierw minimum potrzebne do zaliczenia, na termin 31.01.2027. Minimum to części z [Z100] §7 ust. 1 pkt 1, jedynego wiążącego przepisu o treści pracy, w plikach, które już są w `../chapters/`; bez nowych plików i bez zmian w `main.tex`. Objętość około 30 stron [DOD]. Wszystko inne w tym katalogu (osobny przegląd literatury, dodatek z procedurą, testy bezpieczeństwa, pełny rachunek kosztów, inwentarz prywatności) to dodatki na lepszą ocenę: robisz je tylko, jeśli zostanie czas.
+Piszesz najpierw minimum potrzebne do zaliczenia, na termin 31.01.2027. Minimum to części z [Z100] §7 ust. 1 pkt 1, jedynego wiążącego przepisu o treści pracy, w plikach, które już są w `../chapters/`; bez nowych plików i bez zmian w `main.tex`. Objętość około 30 stron [DOD]. Co napisać w każdym pliku i ile słów: [minimum.md](minimum.md). Wszystko inne w tym katalogu (osobny przegląd literatury, dodatek z procedurą, testy bezpieczeństwa, pełny rachunek kosztów, inwentarz prywatności) to dodatki na lepszą ocenę: robisz je tylko, jeśli zostanie czas.
 
 | Tydzień | Daty | Minimum | Plik | Strony |
 | --- | --- | --- | --- | --- |
