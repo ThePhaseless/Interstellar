@@ -42,7 +42,7 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 Autora, wiążące:
 
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
-2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez zmian w `main.tex`. Jak to czytać przy streszczeniach i stronie tytułowej: [streszczenie.md](streszczenie.md), pytanie 6.
+2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez nowych `\include` ani zmian układu w `main.tex`; uzupełnienie `TODO`, streszczeń, słów kluczowych, flagi wydziału i wykazu GSI robi autor normalnie (doprecyzowane 2026-12-11, [streszczenie.md](streszczenie.md)).
 3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([odtwarzanie.md](odtwarzanie.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
 4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.

@@ -54,4 +54,4 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 3. Do promotora: WII czy WZIM, Times czy Latin Modern, 10 czy 12 pt w streszczeniu, 1000 znaków ze spacjami czy bez?
 4. Do promotora: jakie zasady i forma oznaczeń GSI (tekst i kod)? Od ciebie: narzędzia GSI przy pracy (dostawca, wersja, model, daty).
 5. Zgoda na udostępnienie pracy: od razu czy „po roku”?
-6. Decyzja „bez zmian w `main.tex`” z 2026-12-11: czytam ją jako zakaz nowych `\include` i zmian układu, a uzupełnienie `TODO`, streszczeń, flagi wydziału i wykazu GSI jako konieczne. Czy tak?
+6. ~~Jak czytać „bez zmian w `main.tex`”?~~ Ustalone 2026-12-11: zakaz nowych `\include` i zmian układu; `TODO`, streszczenia, flagę wydziału i wykaz GSI uzupełniasz.
