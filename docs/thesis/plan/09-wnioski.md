@@ -50,7 +50,7 @@ Punkty do napisania:
    - warstwy odtwarzane ręcznie: instalacja Proxmoxa, pule ZFS, mapowania PCI i USB, VM Home Assistanta, router; fundament klastra półautomatycznie, fazą 0 Ciliuma i `apply-kubernetes.sh` [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2];
    - rekomendacja KB: S1 i S2 naprawdę, S3 na zapasowych dyskach albo opisowo, S4 tylko analitycznie [wniosek, KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.8]; jeśli tak zostanie, utrata hosta i domu nie ma wyniku pomiaru;
    - przed testem z pracy repo nie ma runbooka DR ani zmierzonej odbudowy [wniosek, KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.7];
-   - znane usterki procedury w `SETUP.md` (`sonarr-0` przy Deploymencie, `immich-postgres-0`, którego nie ma), które test ma potwierdzić albo obalić [plan/07](07-weryfikacja.md) temat 4, [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5];
+   - `SETUP.md` nie ma procedury odtworzenia aplikacji ani bazy z Borga: błędne polecenia (`sonarr-0` przy Deploymencie, `immich-postgres-0`, którego nie ma, zrzut niekopiowany do poda) usunął PR porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)), który też zastąpił `bws secret get` z kluczem zamiast ID funkcją `bws_get`, a procedury sprawdzonej próbą jeszcze nie napisano; test układa ją sam [plan/07](07-weryfikacja.md) temat 4, [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5];
    - wartości docelowej RTO i liczby kroków ręcznych w KB brak; to [plan/04](04-zalozenia-wymagania-technologie.md) N3 i N4.
 3. C3 dostępność. Metoda to Grafana/Mimir, wybrana przez autora 2026-12-08 zamiast sondy spoza klastra; pomiar nie jest już opcjonalny [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 8]. Ograniczenia, które ten sam punkt wymienia:
    - Mimir działa w mierzonym klastrze, więc przy awarii klastra nie ma próbek; luki trzeba liczyć jako niedostępność albo opisać osobno;
@@ -122,7 +122,7 @@ Punkty do napisania:
 3. Pomiar mocy (część 08): Temat 1 punkt 6, zastrzeżenia do wtyczki i luki w danych HA.
 4. Warstwy poza kodem i korzenie zaufania (część 05):
    - ręczne warstwy z B.2: Temat 1 punkt 2;
-   - bez `BWS_ACCESS_TOKEN`, konta Bitwarden SM z oboma projektami, bucketu `tf-state` w OCI z poświadczeniami, passphrase i klucza SSH Borga oraz dostępu administratora do GitHuba, Tailscale, Cloudflare i Hetznera nic się nie odtworzy [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.3];
+   - bez `BWS_ACCESS_TOKEN`, konta Bitwarden SM z oboma projektami (w `interstellar` 17 sekretów ręcznych, które od 2026-12-11 Terraform tylko czyta i przy braku albo pustej wartości zatrzymuje plan [plik [`Terraform/bitwarden.tf`](../../../Terraform/bitwarden.tf)]; dla External Secrets osobne konto maszynowe z samym odczytem obu projektów [plik [`SETUP.md`](../../../SETUP.md)]), bucketu `tf-state` w OCI z poświadczeniami, passphrase i klucza SSH Borga oraz dostępu administratora do GitHuba, Tailscale, Cloudflare i Hetznera nic się nie odtworzy [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.3];
    - passphrase i klucz SSH Borga są tylko w Bitwardenie i w stanie Terraformu, więc bez nich archiwów nie da się odszyfrować; kopia offline: [nieznane] [KB [technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7 „Zależność cykliczna”].
 5. Kopie (część 07): Temat 1 punkt 4. Do tego AdGuard ma jedną replikę i na czas `home-backup` (od 04:30) DNS w LAN przestaje odpowiadać, jeśli klienci nie mają zapasowego resolvera [wniosek, KB [technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7].
 6. Odstępstwa od GitOps i CI (część 06 albo 07): Temat 1 punkt 7.
@@ -162,14 +162,15 @@ Punkty do napisania:
    Powód: [nieznane].
 2. Sonda dostępności spoza klastra, np. na `compute`: usuwa ograniczenia z Temat 1 punkt 3 [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §6 pkt 8]; w repo nie ma ani blackbox-exportera, ani Uptime Kuma.
 3. Kopie danych, które ich nie mają (lista: Temat 1 punkt 4), i trzecia kopia. Dziś nie istnieją ani migawki ZFS w repo (sanoid, zrepl), ani `RecurringJob` i backup target Longhorna, ani `talosctl etcd snapshot` [KB [technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7 „Czego nie ma w kopii”], [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5].
-4. Jeden spójny runbook DR. `SETUP.md` nie obejmuje:
-   - wariantu „stan w OCI istnieje”, `talos_upgrade_gates=false`;
+4. Jeden spójny runbook DR. `SETUP.md` (stan po PR porządków z 2026-12-11, #820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)) nie obejmuje:
+   - wariantu „stan w OCI istnieje”; czy przy zachowanym stanie potrzebna jest jeszcze `-var talos_upgrade_gates=false`, zależy od planu [plan/07](07-weryfikacja.md) temat 3;
    - DNS bez AdGuarda;
    - hosta Proxmoxa, routera, HA;
+   - procedury odtworzenia aplikacji i baz z Borga (zostały tylko przygotowanie zmiennych, `borg list` i tabela rodzin archiwów);
    - kolejności odtwarzania danych względem `Terraform/apps`;
    - pomiaru czasu.
 
-   Do tego dochodzą usterki procedury odtwarzania z Temat 1 punkt 2 [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.7].
+   Zamknięte 2026-12-11 (ten sam PR): budowa od zera bez `-var talos_upgrade_gates=false` (bramka Longhorna działa tylko przed aktualizacją węzła w miejscu [plik [`Terraform/modules/talos-node/main.tf`](../../../Terraform/modules/talos-node/main.tf)]); krok A, który z `terraform init -backend=false` nie mógł działać, zastąpiony stanem lokalnym przez `backend_override.tf` i importem `tailscale_acl.main`; sekrety ręczne bez pustych placeholderów; błędne polecenia odtwarzania usunięte bez zastępstwa [plik [`SETUP.md`](../../../SETUP.md)], [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.7].
 5. Kolejność „NFS przed VM” (`Before=pve-guests.service`) w playbooku: opisuje ją `CLAUDE.md`, ale [`Ansible/setup-proxmox.yaml`](../../../Ansible/setup-proxmox.yaml) jej nie ustawia [wniosek z `git grep`, KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2].
 6. VM Home Assistanta i konfiguracja routera jako kod albo przynajmniej z kopią: dziś obie poza repo [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2].
 7. Ponawianie CI Terraformu po blokadzie stanu w OCI: dziś trzeba ręcznie sprawdzić, czy apply przeszedł [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.4, „Ryzyka w trakcie odbudowy”].

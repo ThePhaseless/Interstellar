@@ -8,6 +8,7 @@
   - testy i pomiary (odbudowa, RTO/RPO, dryf, skan portów, macierz NetworkPolicy, dostępność z Grafany i Mimira): [plan/07](07-weryfikacja.md); koszty: [plan/08](08-koszty.md);
   - tylko stan `main` z commita niżej: bez „od 2026-…”, „do 2026-…”, „wcześniej”.
 - Stan repo, na którym sprawdzono fakty: `main` na [`cf37e42`](https://github.com/ThePhaseless/Interstellar/commit/cf37e42) (2026-12-08); poza `docs/` identyczny z [`20e95910`](https://github.com/ThePhaseless/Interstellar/commit/20e95910) i z [`e51499c`](https://github.com/ThePhaseless/Interstellar/commit/e51499c), na którym stoi KB [wniosek: `git diff --stat <commit> HEAD -- . ':!docs'` pusty dla obu].
+- Aktualizacja 2026-12-11: temat 5 (procedura odtworzenia) i temat 6 (sekrety) opisują stan po PR porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)), sprawdzony na drzewie roboczym gałęzi `repo-cleanup` przed merge; historię zmiany opisuje [plan/06](06-implementacja.md) temat 5 pkt 9–10.
 - Wymagania: [Z100] §7 ust. 1 pkt 1 (omówienie wyników); [U1, U6] architektura, przepływ danych, granice zaufania, decyzje, sprawdzalność względem wymagań; diagramy jako PNG/PDF w [`images/`](../images); [DOD] bez powtarzania części o technologiach, rozdział nie z jednym podrozdziałem, bez `####` [[struktura-pracy.md](../knowledge-base/struktura-pracy.md) §3, §4]; rysunki i listingi razem z implementacją najwyżej ok. 25% pracy [U13].
 - Objętość: patrz [plan/README.md](README.md) §2.
 - Oznaczenia jak w KB: [plik], [commit], [PR] sprawdzone w repo; [wniosek] rozumowanie, nie motyw autora; [nieznane] repo nie mówi. Nazwy cech w hasłach „Cechy”: prywatność, odtwarzalność, dostępność, trwałość, bezpieczeństwo dostępu (kolejność ważności według autora: [plan/02](02-cel-i-zakres.md)).
@@ -323,7 +324,7 @@ Punkty do napisania:
 Cechy (hasła):
 - trwałość: kopia poza domem raz na dobę (RPO do ~24 h dla danych objętych kopią [wniosek KB]), retencja 6 miesięcy, migawki przeciw przejętemu klientowi;
 - prywatność: zdjęcia i pliki opuszczają dom tylko zaszyfrowane; Hetzner w Niemczech (`fsn1`);
-- odtwarzalność: procedura odtwarzania w [`SETUP.md`](../../../SETUP.md), w repo bez śladu pełnego wykonania [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5].
+- odtwarzalność: [`SETUP.md`](../../../SETUP.md), sekcja „Restore from Backups”, ma tylko przygotowanie (sekrety Borga z Bitwardena, klucz SSH), listę archiwów i tabelę rodzin archiwów; przetestowanej procedury odtworzenia danych w repo nie ma i nie ma śladu pełnego wykonania [plik], [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5].
 
 Ograniczenia (hasła):
 - wszystkie repliki Longhorna i etcd na jednym `rpool`;
@@ -350,13 +351,13 @@ Checklista:
 Punkty do napisania:
 
 1. Jedno źródło sekretów: Bitwarden Secrets Manager, dwa projekty [plik [`Terraform/bitwarden.tf`](../../../Terraform/bitwarden.tf)], [KB [technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §8]:
-   - `interstellar`: wpisywane ręcznie (17 pozycji w [`SETUP.md`](../../../SETUP.md)), w Terraformie z `postcondition` na niepustą wartość;
-   - `interstellar-generated`: tworzone przez Terraform (`random_password`, `tls_private_key` → `bitwarden-secrets_secret`, `ignore_changes = [value]`) albo wyciągane z aplikacji (klucze API *arr) [plik [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md)].
+   - `interstellar`: wpisywane ręcznie przed pierwszym `terraform apply` (17 pozycji w [`SETUP.md`](../../../SETUP.md)); Terraform ich nie zapisuje, tylko czyta i zatrzymuje plan, gdy któregoś brak albo jest pusty; jedyna wartość, którą Terraform zapisuje w tym projekcie, to `tf-state-bucket` [plik [`Terraform/bitwarden.tf`](../../../Terraform/bitwarden.tf)];
+   - `interstellar-generated`: tworzone przez Terraform (`random_password`, `tls_private_key`, `random_bytes` → `bitwarden-secrets_secret`), wartość należy do Terraformu; w tym klucze API Sonarra, Radarra i Prowlarra, które aplikacje czytają ze zmiennej środowiskowej z Secretu `arr-api-keys` [plik [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md)], [plik [`Terraform/secrets.tf`](../../../Terraform/secrets.tf)].
 2. Trzech konsumentów:
    - klaster: ESO z `bitwarden-sdk-server`, `ClusterSecretStore` `bitwarden-store` i `bitwarden-store-generated` [plik [`Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml`](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml)]; Reloader restartuje workload po zmianie Secretu;
    - CI: zmienne `BWS_ID_*` (identyfikatory, nie wartości) zapisuje Terraform; jedyny sekret repo wpisany ręcznie: `BW_ACCESS_TOKEN` [plik [`Terraform/github.tf`](../../../Terraform/github.tf)], [plik [`SETUP.md`](../../../SETUP.md)];
    - stacja robocza: `BWS_ACCESS_TOKEN` i [`scripts/setup-env.sh`](../../../scripts/setup-env.sh).
-3. „Jajko i kura”: token ESO (`bitwarden-access-token-kubernetes`, ręczny) zakłada w klastrze Terraform providerem `kubernetes` [commit [`c7e08a1`](https://github.com/ThePhaseless/Interstellar/commit/c7e08a1)].
+3. „Jajko i kura”: token ESO (`bitwarden-access-token-kubernetes`, ręczny) zakłada w klastrze Terraform providerem `kubernetes` [commit [`c7e08a1`](https://github.com/ThePhaseless/Interstellar/commit/c7e08a1)], [plik [`Terraform/kubernetes.tf`](../../../Terraform/kubernetes.tf)]. Token należy do osobnego konta maszynowego z samym odczytem obu projektów; konto Terraformu i CI (`BWS_ACCESS_TOKEN`, `BW_ACCESS_TOKEN`) ma odczyt i zapis; nic w klastrze nie zapisuje do Bitwardena [plik [`SETUP.md`](../../../SETUP.md), „Bitwarden projects and machine accounts”].
 4. Repo publiczne [wniosek: `gh repo view` → `PUBLIC`]; w gicie brak wartości sekretów, pre-commit `detect-private-key` [plik [`.pre-commit-config.yaml`](../../../.pre-commit-config.yaml)]; sekret OIDC Jellyfina jako atrybut write-only, poza stanem [KB [historia/05](../knowledge-base/historia/05-publiczne-wystawienie-i-stan-obecny.md) §9.7].
 5. Korzenie zaufania (bez nich nic się nie odtworzy) [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.3]:
 
@@ -381,7 +382,7 @@ Rysunki i tabele:
 - Tab. korzeni zaufania (punkt 5). Opcjonalnie strzałki sekretów na rysunku przepływu zmiany (temat 7).
 
 Pułapki:
-- Opis wzorców Terraformu (`postcondition`, placeholder): to „jak”, należy do [plan/06](06-implementacja.md) temat 1 pkt 6.
+- Opis wzorców Terraformu (odczyt sekretów ręcznych z `precondition`/`postcondition`, `random_bytes` dla kluczy *arr): to „jak”, należy do [plan/06](06-implementacja.md) temat 1 pkt 6.
 
 Checklista:
 - [ ] Każdy korzeń zaufania ma miejsce przechowywania albo pytanie w „Od ciebie”.
@@ -406,7 +407,7 @@ Punkty do napisania:
 4. Reguła pracy: lokalny `terraform plan` przed pushem jako kontrola dryfu, CI tylko potwierdza [plik [`AGENTS.md`](../../../AGENTS.md), sekcja Workflow].
 5. Zabezpieczenia przed skutkami `prune`:
    - obiekty Ciliuma, przestrzeń `pelican-servers` i CRD pelican-k8s z `Prune=false` (Cilium także `Delete=false`) [KB [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.5], [plik [`AGENTS.md`](../../../AGENTS.md)];
-   - zasada: zasobów Argo CD nie usuwa się i nie tworzy od nowa (incydent utraty danych) [plik [`AGENTS.md`](../../../AGENTS.md), „Critical incident history”];
+   - zasada: zasobów Argo CD nie usuwa się i nie tworzy od nowa, a `app-of-apps` i jej aplikacji nie przemianowuje ani nie przebudowuje [plik [`AGENTS.md`](../../../AGENTS.md), gotchas „NEVER recreate…” i „Never rename or restructure ArgoCD's app-of-apps…”]; incydent utraty danych, z którego wzięła się zasada, opisuje [KB [historia/04](../knowledge-base/historia/04-przebudowa-gitops.md) §9B] (punkt „Critical incident history” usunięty z `AGENTS.md` PR-em porządków z 2026-12-11, #820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a));
    - finalizer na `app-of-apps`: usunięcie tej aplikacji kasuje kaskadowo wszystko poza obiektami z `Delete=false` [wniosek KB [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §2.12].
 6. Zestawienie z OpenGitOps v1.0.0 (brzmienie zasad ze źródła):
    - deklaratywność, wersjonowanie: wszystkie warstwy od VM w górę;
@@ -544,7 +545,7 @@ Do tabeli w pracy albo jako szkielet podsumowania części. Wartości docelowe i
 - Mieszanie projektu z historią: zdania z „od 2026-…” z KB przepisywać bez daty.
 - Liczby z KB (stan `e51499c`, 2026-12-07) bez sprawdzenia na commicie, który opisuje praca.
 - Motywy decyzji z KB oznaczone [wniosek] podane jako motywy autora.
-- Dokumentacja repo miejscami nieaktualna: [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) podaje stan `Terraform/apps` w sekrecie Kubernetesa (tak było do 2026-06-23, [KB [historia/05](../knowledge-base/historia/05-publiczne-wystawienie-i-stan-obecny.md) §9.8]), a [`Terraform/apps/backend.tf`](../../../Terraform/apps/backend.tf) ma `backend "oci"`; ten sam plik podaje dla CI adresy `TF_VAR_*` przez MagicDNS, a [`terraform-apps.yaml`](../../../.github/workflows/terraform-apps.yaml) uruchamia `port-forward-apps.sh`; README podaje inny sprzęt i `nfs-csi`. Cytować kod.
+- Dokumentacja repo miejscami nieaktualna: [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) podaje dla CI adresy `TF_VAR_*` przez MagicDNS, a [`terraform-apps.yaml`](../../../.github/workflows/terraform-apps.yaml) uruchamia `port-forward-apps.sh`; [`README.md`](../../../README.md) podaje inny sprzęt. Zamknięte PR-em porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)): `Terraform/AGENTS.md` podawał stan `Terraform/apps` w sekrecie Kubernetesa (tak było do 2026-06-23, [KB [historia/05](../knowledge-base/historia/05-publiczne-wystawienie-i-stan-obecny.md) §9.8]), dziś podaje `backend "oci"` jak [`Terraform/apps/backend.tf`](../../../Terraform/apps/backend.tf); README nie wspomina już `nfs-csi`. Cytować kod.
 - Rozdział z jednym podrozdziałem albo nagłówki czwartego poziomu [DOD].
 
 ## Checklista przed oddaniem tej części

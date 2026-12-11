@@ -130,7 +130,7 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Czy między 2025-12-17 (commit „disable workflow files” usunął wyzwalacze `push`) a 2026-02-01 uruchamiałeś ręcznie workflow `kubernetes.yaml` albo `terraform.yaml`? Dlaczego przygotowania do Talosa szły na osobnej gałęzi, scalonej dopiero 2026-02-26? (historia/03)
   Odpowiedź:
 
-- [ ] Co usuwał workflow `terraform-destroy.yaml` („Plan Terraform Destroy (Excluding Proxmox)”, commit [`b8daa33`](https://github.com/ThePhaseless/Interstellar/commit/b8daa33), 2026-02-01) i czy było to celowe wygaszenie starej infrastruktury? (historia/04)
+- [ ] Co usuwał workflow `terraform-destroy.yaml` („Plan Terraform Destroy (Excluding Proxmox)”, commit [`b8daa33`](https://github.com/ThePhaseless/Interstellar/commit/b8daa33), 2026-02-01) i czy było to celowe wygaszenie starej infrastruktury? Workflow usunięto w PR porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)); pytanie dotyczy jego pierwotnego celu. (historia/04)
   Odpowiedź:
 
 - [ ] Dlaczego przy migracji na Talosa zmieniłeś provider Proxmoxa z `Telmate/proxmox` na `bpg/proxmox`? (technologie/02)
@@ -148,8 +148,8 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Czy przeniesienie stanu [`Terraform/apps`](../../../Terraform/apps) z sekretu Kubernetesa do OCI (commit [`eefc9d7`](https://github.com/ThePhaseless/Interstellar/commit/eefc9d7), 2026-06-23, „recovery”) nastąpiło po realnej utracie stanu przy odbudowie klastra? Jeśli tak, kiedy i co trzeba było odtworzyć? (technologie/02)
   Odpowiedź:
 
-- [ ] Czy rozbieżność w [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) (backend `kubernetes` dla `apps`, a w kodzie `oci`) ma zostać poprawiona przed oddaniem pracy? Repo jest cytowane jako źródło. (technologie/02)
-  Odpowiedź:
+- [x] Czy rozbieżność w [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) (backend `kubernetes` dla `apps`, a w kodzie `oci`) ma zostać poprawiona przed oddaniem pracy? Repo jest cytowane jako źródło. (technologie/02)
+  Odpowiedź (2026-12-11, z repo, nie od autora): poprawiona w PR porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)). [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) i [`Terraform/apps/README.md`](../../../Terraform/apps/README.md) podają teraz backend `oci` z kluczem `interstellar/servarr.tfstate`. W [`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md) został nieaktualny wpis o adresach providerów w CI (`TF_VAR_*` przez MagicDNS).
 
 - [ ] Czy automatyczne commity „[skip ci] Synced latest changes” z serwera (od commitu [`a0ed77e`](https://github.com/ThePhaseless/Interstellar/commit/a0ed77e), 2025-04-23) były świadomym wyborem, czy obejściem tego, że AdGuard zapisuje ustawienia z UI do pliku? (historia/02)
   Odpowiedź:
@@ -247,7 +247,7 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Jak robiona jest kopia VM Home Assistanta (VMID 102): vzdump, kopia z samego HA, żadna? Czy kiedykolwiek ją odtwarzałeś? (technologie/04, odtwarzanie-i-koszty)
   Odpowiedź:
 
-- [ ] Czy bazę Authentika odtwarza się z `pg_restore` przed czy po `terraform apply` w [`Terraform/apps`](../../../Terraform/apps)? Od tej kolejności zależy, czy aplikacje Authentika zachowają te same ID. (odtwarzanie-i-koszty)
+- [ ] Czy bazę Authentika odtwarza się z `pg_restore` przed czy po `terraform apply` w [`Terraform/apps`](../../../Terraform/apps)? Od tej kolejności zależy, czy aplikacje Authentika zachowają te same ID. Od 2026-12-11 [`SETUP.md`](../../../SETUP.md) nie zawiera już poleceń `pg_restore` (usunięte jako niedziałające, bo zrzutu nikt nie kopiował do poda); przetestowana procedura odtwarzania jest osobnym zadaniem. (odtwarzanie-i-koszty)
   Odpowiedź:
 
 - [ ] W jakiej strefie czasowej działają CronJoby kopii (UTC czy czas lokalny)? (odtwarzanie-i-koszty)
