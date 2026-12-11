@@ -15,7 +15,7 @@ Piszesz najpierw minimum potrzebne do zaliczenia, na termin 31.01.2027. Minimum 
 | Tydzień | Daty | Minimum | Plik | Strony |
 | --- | --- | --- | --- | --- |
 | 1 | 11–14.12 | Cel i zakres: problem, cel, czego praca nie obejmuje ([02](02-cel-i-zakres.md) tematy 1–3) | `wstep.md` (początek) | 1–2 |
-| 2 | 15–21.12 | Wymagania jako lista, wybór technologii z jedną alternatywą i powodem ([04](04-zalozenia-wymagania-technologie.md)). Test odbudowy (wariant i okno przestoju: pytanie do autora) i inwentarz prywatności ([07](07-weryfikacja.md) tematy 1, 3). Lista subskrypcji z cenami | `technologie.md` | 5–6 |
+| 2 | 15–21.12 | Wymagania jako lista, wybór technologii z jedną alternatywą i powodem ([04](04-zalozenia-wymagania-technologie.md)). Inwentarz prywatności. Test odbudowy w dowolnym terminie przed 05.01 (wariant i okno przestoju wybiera autor) ([07](07-weryfikacja.md) tematy 1, 3). Lista subskrypcji z cenami | `technologie.md` | 5–6 |
 | 3 | 22–28.12 | Architektura z 1–2 diagramami ([05](05-projekt.md)) | `projekt.md` | 5–6 |
 | 4 | 29.12–04.01 | Implementacja: obecny tekst zostaje w rozdziale; poprawki nieaktualnych miejsc i przy krokach ręcznych jedno zdanie „dlaczego ręcznie” ([06](06-implementacja.md)) | `implementacja.md` | 5–6 |
 | 5 | 05–11.01 | Weryfikacja: test odbudowy z RTO, inwentarz prywatności, dryf (`terraform plan` bez zmian), dostępność z Mimira (eksport przed upływem 90 dni) ([07](07-weryfikacja.md) tematy 1, 2, 3, 6). Koszty: moc, usługi, koszyk subskrypcji, kryterium ≤ 2 × ([08](08-koszty.md) tematy 1–3, 6, 7). Przegląd literatury krótko we wstępie | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 7–9 |
