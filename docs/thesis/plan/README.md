@@ -15,15 +15,14 @@ Piszesz najpierw minimum potrzebne do zaliczenia, na termin 31.01.2027. Minimum 
 | Tydzień | Daty | Minimum | Plik | Strony |
 | --- | --- | --- | --- | --- |
 | 1 | 11–14.12 | Cel i zakres: problem, cel, czego praca nie obejmuje ([02](02-cel-i-zakres.md) tematy 1–3) | `wstep.md` (początek) | 1–2 |
-| 2 | 15–21.12 | Wymagania jako lista, wybór technologii z jedną alternatywą i powodem ([04](04-zalozenia-wymagania-technologie.md)) | `technologie.md` | 5–6 |
+| 2 | 15–21.12 | Wymagania jako lista, wybór technologii z jedną alternatywą i powodem ([04](04-zalozenia-wymagania-technologie.md)). Test odbudowy (wariant i okno przestoju: pytanie do autora) i inwentarz prywatności ([07](07-weryfikacja.md) tematy 1, 3). Lista subskrypcji z cenami | `technologie.md` | 5–6 |
 | 3 | 22–28.12 | Architektura z 1–2 diagramami ([05](05-projekt.md)) | `projekt.md` | 5–6 |
 | 4 | 29.12–04.01 | Implementacja: obecny tekst zostaje w rozdziale; poprawki nieaktualnych miejsc i przy krokach ręcznych jedno zdanie „dlaczego ręcznie” ([06](06-implementacja.md)) | `implementacja.md` | 5–6 |
-| 5 | 05–11.01 | Weryfikacja na danych, które już są: dostępność z Mimira (eksport przed upływem 90 dni), pomiar mocy, `terraform plan` bez zmian ([07](07-weryfikacja.md) temat 6, [08](08-koszty.md) temat 2). Przegląd literatury krótko we wstępie | `odtwarzanie.md`, `wstep.md` | 4–6 |
+| 5 | 05–11.01 | Weryfikacja: test odbudowy z RTO, inwentarz prywatności, dryf (`terraform plan` bez zmian), dostępność z Mimira (eksport przed upływem 90 dni) ([07](07-weryfikacja.md) tematy 1, 2, 3, 6). Koszty: moc, usługi, koszyk subskrypcji, kryterium ≤ 2 × ([08](08-koszty.md) tematy 1–3, 6, 7). Przegląd literatury krótko we wstępie | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 7–9 |
 | 6 | 12–18.01 | Wnioski odniesione do celu, reszta wstępu, streszczenia PL i EN. Cała wersja do promotora | `podsumowanie.md`, `wstep.md`, `main.tex` | 3–4 |
 | 7 | 19–25.01 | Poprawki, JSA, druk | — | — |
 
-- Test odbudowy od zera ([07](07-weryfikacja.md)) jest poza minimum. Jeśli cel obiecuje odtwarzalność, recenzent o niego zapyta: wtedy albo test, albo cel bez tej obietnicy.
-- `koszty.md`: w minimum najwyżej 1 strona z pomiaru mocy, który już jest; bez kryterium kosztu w celu ten plik może zostać pusty i wypaść z `main.tex` na końcu.
+- Decyzje autora 2026-12-11: cel obiecuje odtwarzalność od zera, więc test odbudowy jest w minimum; prywatność to motyw i cel szczegółowy z miarą (inwentarz przepływu danych); kryterium kosztu zostaje, więc `koszty.md` jest w minimum (2–3 strony) i potrzebuje koszyka subskrypcji.
 - Promotor może wymagać więcej niż [Z100]; zapytaj go przy wysłaniu celu.
 
 ## 1. Zanim zaczniesz pisać

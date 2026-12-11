@@ -166,9 +166,9 @@ Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez 
 2. Które bolączki naprawdę odczuwałeś i co przesądziło o przejściu na IaC? Ogólny motyw „własny serwer zamiast abonamentów” też jest otwarty ([01-wstep.md](01-wstep.md), „Od ciebie”, pytania 4 i 6).
 3. Czy między 2024-02-26 a 2026-02 była jakakolwiek kopia poza repo? ([pytania-do-autora.md](../knowledge-base/pytania-do-autora.md), sekcja „Dane i kopie”)
 4. Czy GSI pomagało ci w planie lub analizie (tak: baza wiedzy, plan, przewodniki) i jakie zasady oznaczania ustaliłeś z promotorem?
-5. Czy cel obiecuje odtwarzalność od zera? Jeśli tak, potrzebny jest test odbudowy spoza minimum; jeśli nie, cel mówi o stanie opisanym w gicie i zgodnym z nim.
-6. Prywatność: motyw i cecha architektury bez pomiaru czy cel szczegółowy z miarą spoza minimum?
-7. Czy w celu zostaje kryterium kosztu (≤ 2 × subskrypcje)? Od tego zależy, czy `koszty.md` zostaje w pracy i w układzie pracy.
+5. ~~Czy cel obiecuje odtwarzalność od zera?~~ Odpowiedź 2026-12-11: tak. Test odbudowy wchodzi do minimum ([07-weryfikacja.md](07-weryfikacja.md), temat 3); RTO jest miarą, nie tylko pojęciem.
+6. ~~Prywatność: motyw czy cel szczegółowy z miarą?~~ Odpowiedź 2026-12-11: oba. Motyw w części 1 i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md), temat 1); kryterium do ustalenia.
+7. ~~Czy w celu zostaje kryterium kosztu?~~ Odpowiedź 2026-12-11: tak. `koszty.md` zostaje; potrzebny koszyk subskrypcji (pytanie 1).
 8. Do promotora: jak przedstawić stos mediów (*arr i qBittorrent) w zakresie; czy przegląd literatury może zostać krótki we wstępie ([Z100] §7) zamiast osobnego rozdziału.
 
 ## Rysunki i tabele
