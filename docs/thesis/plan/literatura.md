@@ -69,7 +69,7 @@ Do akapitu 6 dochodzi `opengitops-v1`, do akapitu 9 `nist-sp800-207` (oba w tabe
    - [technologie.md](technologie.md) cz. 3 akapit 3, definicja niezmiennej infrastruktury: `talos-philosophy` opisuje tylko Talosa; kandydaci `morris-immutable` i `fowler-phoenix` w [03-przeglad-literatury.md](03-przeglad-literatury.md), dziś niesprawdzone;
    - [technologie.md](technologie.md) cz. 3 akapit 5, komunikat o zmianie licencji: blog HashiCorp zwrócił 429, stąd plik LICENSE; manifest OpenTofu jest stroną stronniczą i nie ma wpisu;
    - [odtwarzanie.md](odtwarzanie.md) cz. 1 akapit 1, testowanie niezawodności: z SRE Book przeczytano tylko rozdz. 3–4;
-   - [odtwarzanie.md](odtwarzanie.md) cz. 2 akapit 1, suwerenność danych i inwentarz przepływu danych: nic nie sprawdzono; kandydaci w [03-przeglad-literatury.md](03-przeglad-literatury.md), temat 12;
+   - [odtwarzanie.md](odtwarzanie.md) cz. 2 akapit 1, suwerenność danych i inwentarz przepływu danych: w tej liście brak źródła; kandydaci (RODO, `nist-privacy-framework`) w [03-przeglad-literatury.md](03-przeglad-literatury.md), temat 12, do sprawdzenia;
    - [odtwarzanie.md](odtwarzanie.md) cz. 4 akapit 1, scenariusze testu odtworzenia: nic nie sprawdzono; kandydat SRE Book, rozdz. 17 „Testing for Reliability”, nieprzeczytany;
    - [odtwarzanie.md](odtwarzanie.md) cz. 5 akapit 3, SLA usługi chmurowej: nic nie pobrano;
    - [koszty.md](koszty.md) wszystkie cztery wiersze: TCO (kandydaci `walker-2009`, `kashef-altmann-2012` w [03-przeglad-literatury.md](03-przeglad-literatury.md), dziś niesprawdzone), taryfa URE, cennik Hetzner Storage Box, kurs NBP, cenniki subskrypcji; pobierasz je sam z datą dostępu;

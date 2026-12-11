@@ -1,7 +1,7 @@
 # Przewodnik: chapters/implementacja.md
 
 Rola: jak projekt jest zrobiony w repo: układ, budowa od zera według [`SETUP.md`](../../../SETUP.md), kroki ręczne z powodem, listingi, ewolucja E1–E5, wkład własny. Tekst autora w [`../chapters/implementacja.md`](../chapters/implementacja.md) zostaje w rozdziale; przy akapicie: zostaje / popraw / wytnij. Materiał: [06-implementacja.md](06-implementacja.md) tematy 1–4, 6; temat 5 (problemy) to dodatek, awarie są w `odtwarzanie.md`.
-Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Dziś 1676 słów: skracasz o ok. 450 i dopisujesz części 7–8. Stan kodu: `main` na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c).
+Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: `main` na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c).
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 1: wejście do rozdziału (~50 słów)
@@ -19,7 +19,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 2: wiersze 9–14, Terraform i Ansible, popraw (4 zdania, ~60 słów)
 - Powiedz: dwa rooty (infrastruktura / konfiguracja aplikacji przez API); stan w buckecie OCI; Ansible tylko dla hosta Proxmox; wdrożenie lokalnie albo z GitHub Actions.
-- Fakty: providery w [`backend.tf`](../../../Terraform/backend.tf) i [`apps/versions.tf`](../../../Terraform/apps/versions.tf); bucket `tf-state` w [`oracle.tf`](../../../Terraform/oracle.tf); inwentarz Ansible z tagów Tailscale.
+- Fakty: bucket `tf-state` w [`oracle.tf`](../../../Terraform/oracle.tf); inwentarz Ansible z tagów Tailscale.
 - Nie pisz: definicji playbooka (wiersz 14); że Ansible konfiguruje klaster.
 
 ### Akapit 3: wiersze 16–20, Kubernetes, popraw (4 zdania, ~60 słów)
@@ -29,8 +29,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 - Nie pisz: „system CI/CD ArgoCD oraz Reloader”; warstw (to [projekt.md](projekt.md)).
 
 ### Akapit 4: wiersze 22–25, skrypty i workflow, zostaje, skróć (2 zdania, ~30 słów)
-- Powiedz: skrypty pomocnicze; workflow: plan i apply Terraformu, Ansible, lintery; sekrety CI z Bitwardena.
-- Fakty: 13 skryptów w [`scripts/`](../../../scripts); 5 workflow w [`.github/workflows/`](../../../.github/workflows).
+- Powiedz: 13 skryptów pomocniczych; 5 workflow: plan i apply Terraformu, Ansible, lintery; sekrety CI z Bitwardena.
 
 ### Akapit 5: wiersze 27–38, pliki ważne, skróć do haseł (3 zdania, ~55 słów)
 - Powiedz: mise, uv; jeden sekret lokalnie; pre-commit i lintery; Renovate; instrukcje dla agentów AI tylko z nazwy.
@@ -41,7 +40,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 1: wiersze 46–59, `SETUP.md` i konta, popraw i skróć (2 zdania, ~40 słów)
 - Powiedz: runbook w repo jako źródło kolejności; usługi zewnętrzne jednym zdaniem (zamiast wiersza 50).
-- Fakty: konta w `SETUP.md`, Prerequisites pkt 1, plus GitHub; rejestrator OVH [autor].
+- Fakty: konta w `SETUP.md`, Prerequisites pkt 1, plus GitHub; rejestrator OVH [autor, wiersz 54].
 - Nie pisz: argumentu o prywatności (to wstęp).
 
 ### Akapit 2: wiersze 63–68, host Proxmox, popraw (3 zdania, ~60 słów)
@@ -66,13 +65,13 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 1: wiersze 87–89, system i mise, popraw (3 zdania, ~50 słów)
 - Powiedz: system uniksopodobny; mise deklaruje narzędzia; poza mise i gitem trzy narzędzia systemowe.
-- Fakty: `tailscale`, `openssl`, `gh` poza repo (`SETUP.md`); [`.mise.toml`](../../../.mise.toml).
+- Fakty: `tailscale`, `openssl`, `gh` poza repo (`SETUP.md`).
 - Literatura: [do uzupełnienia] (luka 6: `\cite{mise}` bez wpisu w `bibliography.bib`).
 - Nie pisz: „jedynym wymaganiem” (wiersz 89); historii „wielu prób”.
 
 ### Akapit 2: wiersze 91–93, instalacja i sekrety, popraw (4 zdania, ~80 słów)
 - Powiedz: `mise trust`, `mise install`, `mise run install`; `.env` z tokenem; `source scripts/setup-env.sh` → sekrety tylko w tej powłoce; `GITHUB_TOKEN` z `gh auth token`.
-- Fakty: kolejność i wymóg admina repo dla `GITHUB_TOKEN` w `SETUP.md`; `setup-env.sh` w każdej nowej powłoce.
+- Fakty: wymóg admina repo dla `GITHUB_TOKEN` (`SETUP.md`).
 - Nie pisz: `mise trust & mise install` (wiersz 91, `&` = w tle).
 
 ## Część 5: krok A i co tworzy Terraform (~300 słów; dziś 525 w wierszach 95–132)
@@ -116,12 +115,11 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 1: krok B, Ansible (3 zdania, ~50 słów)
 - Powiedz: `setup-proxmox.yaml` po kroku A; hasła: NFS, energia, alerty dysków na Discord, ZFS, drukarka; po A, bo wymaga VM.
-- Fakty: kolejność A → B w `SETUP.md`; [`setup-proxmox.yaml`](../../../Ansible/setup-proxmox.yaml) (658 linii).
+- Fakty: [`setup-proxmox.yaml`](../../../Ansible/setup-proxmox.yaml) (658 linii).
 - Nie pisz: wszystkich zadań; override `nfs-server` (nie ma go w playbooku).
 
 ### Akapit 2: krok C, przeniesienie stanu (2 zdania, ~30 słów)
 - Powiedz: `rm backend_override.tf` → `backend.auto.hcl` → `init -migrate-state`; dopiero teraz, bo bucket i `oci-namespace` powstały w kroku A.
-- Fakty: `SETUP.md`, krok C.
 
 ### Akapit 3: kroki D–E, kubeconfig, Cilium, bootstrap (3 zdania, ~50 słów)
 - Powiedz: kubeconfig + certyfikaty SDK Bitwardena; faza 0: Cilium ręcznie ze stemplem Argo CD, bo bez CNI węzły są `NotReady`; fazy 1–4 przez `apply-kubernetes.sh`.

@@ -15,12 +15,12 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [wstep.md](wstep.md) | `chapters/wstep.md` | 1300 | 4–5 | opcjonalnie tabela repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
-| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6–7 | 2 listingi, tabela E1–E5 |
-| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1300 | 6–7 | 4 tabele albo wykres |
-| [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 3 | 2 tabele |
-| [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 500 | 2–3 | tabela celów |
+| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
+| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1300 | 6 | 4 tabele albo wykres |
+| [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
+| [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 500 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 7350 | ok. 31–33 | |
+| Razem | | 7350 | 30–32 | |
 
 Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z klasy SGGW plus rysunki i tabele, bez pustych stron przed rozdziałami. Przelicznika nikt nie zmierzył, bo w środowisku planu nie ma LaTeX-a. Zmierz go po pierwszym buildzie na `chapters/implementacja.md` (dziś 1676 słów). Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -31,9 +31,9 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 | 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy eksport z Mimira, dryf przed testem | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) części 3, 5 | `wstep.md` | 1–2 |
 | 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [odtwarzanie.md](odtwarzanie.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
-| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład. Test odbudowy najpóźniej teraz, po nim drugi przebieg dryfu | [implementacja.md](implementacja.md); [odtwarzanie.md](odtwarzanie.md) część 4 | `implementacja.md` | 6–7 |
-| 5 | 05–11.01 | Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 11–12 |
-| 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3–4 |
+| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład. Test odbudowy najpóźniej teraz, po nim drugi przebieg dryfu | [implementacja.md](implementacja.md); [odtwarzanie.md](odtwarzanie.md) część 4 | `implementacja.md` | 6 |
+| 5 | 05–11.01 | Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 10–11 |
+| 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
 | — | do 31.01 | Złożenie w dziekanacie | | | |
 

@@ -47,7 +47,7 @@ Wyznacza, co mierzysz w `odtwarzanie.md` i `koszty.md` i co oceniasz w `podsumow
 ### Akapit 3: jak sprawdzisz (4 zdania, ~70 słów)
 - Powiedz: inwentarz przepływu danych, dryf, test odbudowy (RTO, kroki ręczne), dostępność z metryk za okres z datami, awarie z historii, koszt wobec koszyka; mapa wymaganie → test w `technologie.md`.
 - Fakty: Mimir trzyma 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)); metryki Traefika nie widzą łącza, routera ani DNS ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §6 pkt 8).
-- Literatura: `sre-book` (rozdz. 4) — SLI i SLO, jeśli podajesz próg dostępności.
+- Literatura: `sre-book` (rozdz. 4) — SLI i SLO jako pojęcia (próg ustalasz w `technologie.md`).
 - Nie pisz: wyników; progów (to [technologie.md](technologie.md), część 1, akapit 3).
 
 ### Akapit 4: zakres i wyłączenia (7 zdań, ~120 słów)
