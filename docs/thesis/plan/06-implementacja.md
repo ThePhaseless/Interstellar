@@ -1,5 +1,7 @@
 # Ściąga: Implementacja (część „omówienie wyników”: realizacja projektu)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [implementacja.md](implementacja.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): jak projekt z części 05 jest zrobiony w repo; układ repo i narzędzia (stan dzisiejszy); budowa środowiska od zera krok po kroku; kluczowe fragmenty kodu i konfiguracji; krótko: co każdy okres E1–E5 poprawił względem poprzedniego; problemy i ich rozwiązania; podział: praca autora a gotowe narzędzia.
 - Granice z innymi częściami:
   - architektura (co i dlaczego, warstwy, sieć, tożsamość, dane, przepływ zmiany): opisane w [plan/05](05-projekt.md); tu tylko pliki, polecenia, kolejność;

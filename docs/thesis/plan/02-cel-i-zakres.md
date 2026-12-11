@@ -1,5 +1,7 @@
 # Ściąga: Cel i zakres pracy (element 9 w [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [wstep.md](wstep.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): problem badawczy; cel i cele szczegółowe; cechy „jakości i zaufania chmury” z miarą, punktem odniesienia i progiem; kryterium kosztu; zakres i wyłączenia; zastrzeżenie o stosie mediów; punkt odniesienia dla wniosków ([plan/09](09-wnioski.md)).
 - Granice z innymi częściami (tu tylko odesłanie, bez powtarzania):
   - skąd problem (historia sprzed repo, bolączki, okresy E1–E5): [plan/01](01-wstep.md) tematy 2–3;

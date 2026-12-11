@@ -1,5 +1,7 @@
 # Ściąga: Wstęp (element 8 w [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [wstep.md](wstep.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): kontekst (chmura, abonamenty, repatriacja jako trend); motywacja autora i historia sprzed repo; okresy E1–E5 jako tło; skąd wziął się problem; cel w skrócie z odesłaniem do części 02; układ pracy; opis użycia GSI (wymóg formalny).
 - Granice z innymi częściami (tu tylko odesłanie, bez powtarzania):
   - problem badawczy, cel, cechy „jakości i zaufania chmury”, kryterium kosztu, zakres i wyłączenia: [plan/02](02-cel-i-zakres.md);

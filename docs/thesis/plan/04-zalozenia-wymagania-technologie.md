@@ -1,5 +1,7 @@
 # Ściąga: Założenia metodyczne (wymagania, założenia, technologie, metoda weryfikacji)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [technologie.md](technologie.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): wymagania funkcjonalne i niefunkcjonalne wyprowadzone z cech i kryterium z części 02; założenia i ograniczenia; kryteria wyboru technologii; wybór technologii z alternatywami i powodem odrzucenia; metoda weryfikacji (który pomiar sprawdza które wymaganie).
 - Granice z innymi częściami:
   - cel, cechy do odtworzenia, kryterium kosztu, zakres i wyłączenia: opisane w [plan/02](02-cel-i-zakres.md), sekcja „Ustalenia autora”; tu tylko jako wejście do wymagań;

@@ -1,132 +1,116 @@
-# Plan pracy i ściągi
+# Plan pracy i przewodniki
 
-Ten katalog zbiera plan pisania i ściągi: o czym pisać w każdej części pracy, w jakiej kolejności, gdzie są fakty i co trzeba jeszcze zmierzyć. Ściągi zawierają hasła, pytania i odnośniki. Nie ma w nich tekstu pracy, gotowych tytułów rozdziałów ani sformułowań celu. Pracę piszesz w `../chapters/*.md`.
+Ten katalog zbiera plan pisania: przewodnik do każdego pliku pracy (co napisać, z jakich faktów, ile słów) i materiał źródłowy, z którego przewodniki biorą fakty. Nie ma tu tekstu pracy, gotowych zdań ani tytułów rozdziałów. Pracę piszesz w [`../chapters/`](../chapters).
 
-Na czym opiera się plan:
+## 0. Minimum
 
-- [`../knowledge-base/struktura-pracy.md`](../knowledge-base/struktura-pracy.md): wymagania SGGW, kolejność elementów, literatura i lista pomiarów;
-- reszta [`../knowledge-base/`](../knowledge-base/README.md): historia projektu, technologie, odtwarzanie i koszty;
-- [`../knowledge-base/pytania-do-autora.md`](../knowledge-base/pytania-do-autora.md): pytania, na które odpowiedź znasz tylko ty.
+Piszesz minimum potrzebne do zaliczenia, na termin 31.01.2027: części z [Z100] §7 ust. 1 pkt 1, jedynego wiążącego przepisu o treści pracy, w plikach, które już są w `../chapters/`. Skróty aktów: [struktura-pracy.md](../knowledge-base/struktura-pracy.md), sekcja 1.
 
-## 0. Minimum (decyzja autora 2026-12-11)
+### Przewodniki i budżet
 
-Piszesz najpierw minimum potrzebne do zaliczenia, na termin 31.01.2027. Minimum to części z [Z100] §7 ust. 1 pkt 1, jedynego wiążącego przepisu o treści pracy, w plikach, które już są w `../chapters/`; bez nowych plików i bez zmian w `main.tex`. Objętość około 30 stron [DOD]. Co napisać w każdym pliku i ile słów: [minimum.md](minimum.md). Wszystko inne w tym katalogu (osobny przegląd literatury, dodatek z procedurą, testy bezpieczeństwa, pełny rachunek kosztów, inwentarz prywatności) to dodatki na lepszą ocenę: robisz je tylko, jeśli zostanie czas.
+Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają te same liczby.
 
-| Tydzień | Daty | Minimum | Plik | Strony |
+| Przewodnik | Plik w pracy | Słowa | Strony | Rysunki, tabele, listingi |
 | --- | --- | --- | --- | --- |
-| 1 | 11–14.12 | Cel i zakres: problem, cel, czego praca nie obejmuje ([02](02-cel-i-zakres.md) tematy 1–3) | `wstep.md` (początek) | 1–2 |
-| 2 | 15–21.12 | Wymagania jako lista, wybór technologii z jedną alternatywą i powodem ([04](04-zalozenia-wymagania-technologie.md)). Inwentarz prywatności. Test odbudowy w dowolnym terminie przed 05.01 (wariant i okno przestoju wybiera autor) ([07](07-weryfikacja.md) tematy 1, 3). Lista subskrypcji z cenami | `technologie.md` | 5–6 |
-| 3 | 22–28.12 | Architektura z 1–2 diagramami ([05](05-projekt.md)) | `projekt.md` | 5–6 |
-| 4 | 29.12–04.01 | Implementacja: obecny tekst zostaje w rozdziale; poprawki nieaktualnych miejsc i przy krokach ręcznych jedno zdanie „dlaczego ręcznie” ([06](06-implementacja.md)) | `implementacja.md` | 5–6 |
-| 5 | 05–11.01 | Weryfikacja: test odbudowy z RTO, inwentarz prywatności, dryf (`terraform plan` bez zmian), dostępność z Mimira (eksport przed upływem 90 dni) ([07](07-weryfikacja.md) tematy 1, 2, 3, 6). Koszty: moc, usługi, koszyk subskrypcji, kryterium ≤ 2 × ([08](08-koszty.md) tematy 1–3, 6, 7). Przegląd literatury krótko we wstępie | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 7–9 |
-| 6 | 12–18.01 | Wnioski odniesione do celu, reszta wstępu, streszczenia PL i EN. Cała wersja do promotora | `podsumowanie.md`, `wstep.md`, `main.tex` | 3–4 |
-| 7 | 19–25.01 | Poprawki, JSA, druk | — | — |
+| [wstep.md](wstep.md) | `chapters/wstep.md` | 1300 | 4–5 | opcjonalnie tabela repozytoriów |
+| [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
+| [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
+| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6–7 | 2 listingi, tabela E1–E5 |
+| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1300 | 6–7 | 4 tabele albo wykres |
+| [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 3 | 2 tabele |
+| [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 500 | 2–3 | tabela celów |
+| [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
+| Razem | | 7350 | ok. 31–33 | |
 
-- Decyzje autora 2026-12-11: cel obiecuje odtwarzalność od zera, więc test odbudowy jest w minimum; prywatność to motyw i cel szczegółowy z miarą (inwentarz przepływu danych); kryterium kosztu zostaje, więc `koszty.md` jest w minimum (2–3 strony) i potrzebuje koszyka subskrypcji.
-- Promotor może wymagać więcej niż [Z100]; zapytaj go przy wysłaniu celu.
+Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z klasy SGGW plus rysunki i tabele, bez pustych stron przed rozdziałami. Przelicznika nikt nie zmierzył, bo w środowisku planu nie ma LaTeX-a. Zmierz go po pierwszym buildzie na `chapters/implementacja.md` (dziś 1676 słów). Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
-## 1. Zanim zaczniesz pisać
+### Harmonogram
 
-Te sprawy zmieniają układ pracy albo harmonogram. Uzgodnij je z promotorem (szczegóły w `struktura-pracy.md` §8):
+| Tydzień | Daty | Co | Przewodnik | Plik | Strony |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy eksport z Mimira, dryf przed testem | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) części 3, 5 | `wstep.md` | 1–2 |
+| 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [odtwarzanie.md](odtwarzanie.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
+| 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
+| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład. Test odbudowy najpóźniej teraz, po nim drugi przebieg dryfu | [implementacja.md](implementacja.md); [odtwarzanie.md](odtwarzanie.md) część 4 | `implementacja.md` | 6–7 |
+| 5 | 05–11.01 | Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 11–12 |
+| 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3–4 |
+| 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
+| — | do 31.01 | Złożenie w dziekanacie | | | |
 
-1. **Termin złożenia:** wynika z semestru, w którym kończysz studia: 31 stycznia albo 30 czerwca ([RS] §34 ust. 1). Przedłużyć go może prodziekan, najwyżej o 6 miesięcy, na twój wniosek zaopiniowany przez promotora ([RS] §34 ust. 2). Od tego zależy harmonogram w sekcji 4.
-2. **Układ rozdziałów:** układ z [Z100] §7, w którym przegląd literatury wchodzi do wstępu, czy wzór WII z osobnym przeglądem i „materiałem i metodyką”. Ściągi idą za kolejnością z [DOD] (cel i zakres przed przeglądem literatury), z osobnymi częściami jak we wzorze WII, bo łatwiej połączyć dwie części niż podzielić jedną. We wzorze WII przegląd literatury stoi przed celem i zakresem.
-3. **Stopka wydziału** (WII czy WZIM) i **krój pisma** (Times z [Z100] czy Latin Modern z klasy).
-4. **Czy kod IaC spełnia wymóg**, że oprogramowanie ma być „głównym elementem pracy” ([DOD]).
-5. **Zasady korzystania z GSI** ([Z93] §4 ust. 3).
+### Decyzje
 
-## 2. Części pracy i ściągi
+Autora, wiążące:
 
-Kolejność jak w pracy. Objętości to szacunek; razem dają 36–48 stron. [DOD] podaje około 30 stron, inne uczelnie od 25 do 60 (`struktura-pracy.md` §4). Przy krótszej pracy skracaj najpierw przegląd literatury i implementację. Ta tabela jest jedynym miejscem z objętościami; ściągi do niej odsyłają.
+1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
+2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez zmian w `main.tex`. Jak to czytać przy streszczeniach i stronie tytułowej: [streszczenie.md](streszczenie.md), pytanie 6.
+3. (2026-12-11) Cel obiecuje odtwarzalność od zera, więc test odbudowy (S1 albo S2, [07-weryfikacja.md](07-weryfikacja.md) temat 3) jest w minimum, w dowolnym terminie przed 05.01.2027. Wariant i okno przestoju: [odtwarzanie.md](odtwarzanie.md), pytanie 2.
+4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
+5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
+6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
+7. (2026-12-08) Dostępność z Grafany i Mimira, bez sondy spoza klastra.
+8. (2026-12-08) W tekście pracy bez wersji narzędzi.
 
-| # | Część | Ściąga | Plik w [`chapters/`](../chapters) | Strony |
-| --- | --- | --- | --- | --- |
-| 1 | Wstęp | [01-wstep.md](01-wstep.md) | `wstep.md` | 2–3 |
-| 2 | Cel i zakres | [02-cel-i-zakres.md](02-cel-i-zakres.md) | brak (patrz niżej) | 1–2 |
-| 3 | Przegląd literatury i istniejących rozwiązań | [03-przeglad-literatury.md](03-przeglad-literatury.md) | brak (patrz niżej) | 6–8 |
-| 4 | Założenia metodyczne: wymagania, technologie, metoda weryfikacji | [04-zalozenia-wymagania-technologie.md](04-zalozenia-wymagania-technologie.md) | `technologie.md` | 5–6 |
-| 5 | Projekt | [05-projekt.md](05-projekt.md) | `projekt.md` | 6–8 |
-| 6 | Implementacja | [06-implementacja.md](06-implementacja.md) | `implementacja.md` | 6–8 |
-| 7 | Weryfikacja: odtwarzalność, awarie, kopie, bezpieczeństwo | [07-weryfikacja.md](07-weryfikacja.md) | `odtwarzanie.md` | 5–7 |
-| 8 | Weryfikacja: koszty | [08-koszty.md](08-koszty.md) | `koszty.md` | 3–4 |
-| 9 | Wnioski | [09-wnioski.md](09-wnioski.md) | `podsumowanie.md` | 2 |
-| — | Streszczenia, oświadczenia, wykaz GSI, dodatki, sprawy formalne | [10-streszczenie-i-elementy-formalne.md](10-streszczenie-i-elementy-formalne.md) | `main.tex` | — |
+Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
-Pliki w [`chapters/`](../chapters) pochodzą ze starego szkieletu i nie mają miejsca na cel i zakres ani na przegląd literatury. Możesz dodać `chapters/<nazwa>.md` z linią `\include{chapters/<nazwa>}` w `main.tex` (opis w `../README.md`) albo włączyć te części do wstępu, jak w [Z100]. Nazwy plików nie trafiają do PDF-a.
+- Cel i zakres oraz przegląd literatury są częściami `wstep.md`; [Z100] §7 dopuszcza przegląd we wstępie.
+- Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (tabela i około 180 słów).
+- Użycie GSI przy pisaniu pracy opisujesz we wstępie, udział agentów AI w kodzie w [implementacja.md](implementacja.md), część 8.
+- Awarie z historii: dwie; trzecia tylko kosztem innej części.
+- Przewodniki wiążą; pliki `01`–`10` to materiał źródłowy (§3).
 
-### Granice części: gdzie trafia który fakt
+## 1. Do uzgodnienia z promotorem
 
-Każdy fakt jest opisany w jednej części. W pozostałych częściach wystarczy odesłanie („opisane w części X”).
+1. Układ według [Z100] §7, z celem, zakresem i przeglądem literatury we wstępie (plan go zakłada); wzór [WII] ma osobny przegląd i „materiał i metodykę”.
+2. Stopka wydziału (WII czy WZIM), krój i rozmiar pisma, liczenie 1000 znaków ([streszczenie.md](streszczenie.md), pytanie 3).
+3. Czy kod IaC spełnia wymóg [DOD], że oprogramowanie ma być „głównym elementem pracy”.
+4. Zasady korzystania z GSI ([Z93] §4 ust. 3), także dla kodu pisanego z agentami.
+5. Stos mediów w zakresie pracy ([wstep.md](wstep.md), pytanie 5).
+6. Czy odnośnik do publicznego repozytorium z hashem commita wystarczy zamiast dodatku z pełnym kodem.
+7. Termin: 31.01 albo 30.06 zależnie od semestru ([RS] §34 ust. 1); przedłużenie do 6 miesięcy na wniosek zaopiniowany przez promotora ([RS] §34 ust. 2).
 
-| Część | Co tu trafia | Czego tu nie ma |
+## 2. Granice: gdzie trafia który fakt
+
+Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [implementacja.md](implementacja.md), część 7, opisujesz tylko stan obecny (`main`).
+
+| Przewodnik | Jedyne miejsce dla | Czego tu nie ma |
 | --- | --- | --- |
-| 01 Wstęp | kontekst i motywacja, historia sprzed repo i okresy E1–E5 jako tło, skąd się wziął problem, układ pracy | szczegóły techniczne, definicje |
-| 02 Cel i zakres | problem badawczy, cel, cechy do odtworzenia (prywatność, odtwarzalność, dostępność, trwałość danych; bezpieczeństwo dostępu z architektury), kryterium kosztu (≤ 2 × subskrypcje), zakres i wyłączenia, w tym zastrzeżenie o stosie mediów | opis rozwiązania |
-| 03 Przegląd literatury | definicje (IaC, GitOps, repatriacja, RTO/RPO, 3-2-1, zero trust, TCO, SLI/SLO), podobne rozwiązania, stan prawny potrzebny do zakresu | opis twojego systemu |
-| 04 Założenia | wymagania, wybór technologii z alternatywami i powodem odrzucenia, metoda weryfikacji | jak to wdrożono |
-| 05 Projekt | architektura stanu obecnego: warstwy, sieć, tożsamość, dane, sekrety, przepływ zmian, podział dom / chmura; co i dlaczego, bez szczegółów plików | historia, kroki wdrożenia |
-| 06 Implementacja | jak to zrobiono w repo: układ repo i narzędzia (stan obecny), budowa od zera, fragmenty kodu, krótka ewolucja E1–E5 (co który okres poprawił), napotkane problemy, wkład własny | definicje, uzasadnienia wyboru narzędzi |
-| 07 Weryfikacja | testy i pomiary: odbudowa, kopie, RPO, dryf, bezpieczeństwo, dostępność, prywatność (przepływ danych) | koszty |
-| 08 Koszty | energia (pomiar mocy), sprzęt, usługi, czas, porównanie z subskrypcjami | — |
-| 09 Wnioski | odpowiedź na problem i cel, ograniczenia, dalsze prace | nowe fakty |
+| [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, RTO i RPO, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
+| [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
+| [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i kopie, sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów |
+| [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–H), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
+| [odtwarzanie.md](odtwarzanie.md) | inwentarz prywatności, dryf, test odbudowy z RTO, dostępność, awarie z historii | koszty, historia zmian |
+| [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
+| [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |
+| [streszczenie.md](streszczenie.md) | streszczenia, bibliografia, strony formalne, wykaz GSI, oddanie | — |
 
-Poza częścią 06 opisujesz tylko stan obecny (`main`). Historia trafia do wstępu i do podrozdziału o ewolucji w części 06.
+## 3. Materiał źródłowy
 
-## 3. W jakiej kolejności pisać
+- [01-wstep.md](01-wstep.md), [02-cel-i-zakres.md](02-cel-i-zakres.md), [03-przeglad-literatury.md](03-przeglad-literatury.md) → `wstep.md`; [04-zalozenia-wymagania-technologie.md](04-zalozenia-wymagania-technologie.md) → `technologie.md`; [05-projekt.md](05-projekt.md) → `projekt.md`; [06-implementacja.md](06-implementacja.md) → `implementacja.md`; [07-weryfikacja.md](07-weryfikacja.md) → `odtwarzanie.md`; [08-koszty.md](08-koszty.md) → `koszty.md`; [09-wnioski.md](09-wnioski.md) → `podsumowanie.md`; [10-streszczenie-i-elementy-formalne.md](10-streszczenie-i-elementy-formalne.md) → `streszczenie.md`. To pełne ściągi sprzed decyzji o minimum: fakty z dowodami, polecenia pomiarów, szablony tabel. Ich objętości, harmonogram i układ części (osobny cel, osobny przegląd, nowe `\include`) nie obowiązują; przy sprzeczności wiąże przewodnik i §0. Tematy, które przewodnik nazywa dodatkami, robisz tylko, jeśli zostanie czas.
+- [literatura.md](literatura.md): źródła z kluczami, statusem lektury, lukami i wpisami BibTeX.
+- [`../knowledge-base/`](../knowledge-base/README.md): historia projektu, oś czasu, komponenty, odtwarzanie i koszty, wymagania SGGW; pytania, na które odpowiedź znasz tylko ty: [pytania-do-autora.md](../knowledge-base/pytania-do-autora.md).
 
-Kolejność pisania różni się od kolejności w pracy. Najpierw idą części, do których masz już materiał, a wstęp i streszczenie na końcu, bo opisują całość.
+## 4. Pomiary z terminem
 
-1. **Decyzje z sekcji 1** oraz odpowiedzi na pytania z sekcji „Najpierw” w `pytania-do-autora.md`.
-2. **Zabezpiecz dane, które wymagają czasu** (`07-weryfikacja.md`, `08-koszty.md`):
-   - pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W (`08-koszty.md` temat 2);
-   - dostępność z Grafany/Mimira, bez sondy spoza klastra (decyzja autora 2026-12-08, pomiar obowiązkowy): Mimir trzyma 90 dni, więc eksport przed ich upływem (`07-weryfikacja.md` temat 6);
-   - zbieranie faktur i cen.
-3. **Cel i zakres** (`02`), w wersji roboczej. Wyznacza, co mierzysz i co opisujesz.
-4. **Założenia: wymagania i technologie** (`04`). Każde wymaganie dostaje test w `07` albo `08`.
-5. **Projekt i implementacja** (`05`, `06`). Baza wiedzy ma do nich najwięcej materiału.
-6. **Testy odtworzenia i bezpieczeństwa** (`07`), a potem ich opis.
-7. **Przegląd literatury** (`03`). Lektury można czytać równolegle z krokami 3–6.
-8. **Koszty** (`08`); dane o mocy już są, brakuje faktur i cen.
-9. **Wnioski** (`09`), potem **wstęp** (`01`), na końcu **streszczenia** (`10`).
-10. **Sprawy formalne** (`10`): GSI, dodatki, JSA, druk.
+Kolejność ma znaczenie, bo test odbudowy niszczy część danych.
 
-## 4. Harmonogram
+1. Pierwszy eksport dostępności z Mimira przed testem odbudowy: w S2 ginie PVC `mimir-data` [wniosek]. Pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc najstarsze dane znikną około 2027-02-15 [wniosek]. Drugi eksport, za cały okres, w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 5).
+2. Dryf, pierwszy przebieg, przed testem ([odtwarzanie.md](odtwarzanie.md), część 3).
+3. Test odbudowy w dowolnym terminie przed 05.01.2027, potem drugi przebieg dryfu ([odtwarzanie.md](odtwarzanie.md), część 4).
+4. Inwentarz prywatności z 24 h ruchu wychodzącego ([odtwarzanie.md](odtwarzanie.md), część 2).
+5. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
+6. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
 
-Dwa warianty, zależnie od terminu z sekcji 1. Każdy wariant kończy się zapasem na uwagi promotora i badanie w JSA, które prowadzi promotor ([RA] §4).
+## 5. Zasady wspólne
 
-### Termin 31.01.2027 (około 7 tygodni)
-
-Plan jest napięty: wymaga pisania kilku części równolegle i ma tylko tydzień zapasu.
-
-| Tydzień | Daty | Co zrobić |
-| --- | --- | --- |
-| 1 | 08–14.12 | Decyzje z sekcji 1. Odpowiedzi na pytania „Najpierw”. Inwentarz prywatności i pierwszy eksport dostępności z Mimira (`07` tematy 1, 6). Test dryfu na obecnym klastrze, przed odbudową (`07`). Cel i zakres w wersji roboczej |
-| 2 | 15–21.12 | Wymagania i technologie (`04`). Test odbudowy z gita, a na odbudowanym klastrze test odtworzenia z Borga (`07`). Faktury i ceny |
-| 3 | 22–28.12 | Projekt (`05`) z diagramami. Testy bezpieczeństwa (`07`) |
-| 4 | 29.12–04.01 | Implementacja (`06`). Lektury do przeglądu |
-| 5 | 05–11.01 | Weryfikacja (`07`). Przegląd literatury (`03`). Eksport dostępności z Mimira za cały okres pomiaru; okna testów odbudowy poza wynikiem (`07` temat 6) |
-| 6 | 12–18.01 | Koszty (`08`). Wnioski, wstęp, streszczenia. **Cała wersja do promotora** |
-| 7 | 19–25.01 | Poprawki. JSA. Druk i płyta |
-| — | do 31.01 | Złożenie w dziekanacie |
-
-### Termin 30.06.2027 (około 29 tygodni)
-
-| Okres | Co zrobić |
-| --- | --- |
-| grudzień | Decyzje z sekcji 1. Odpowiedzi na pytania. Pierwszy eksport dostępności z Mimira, potem co miesiąc (`07` temat 6) |
-| styczeń | Cel i zakres, wymagania i technologie (`02`, `04`). Lektury |
-| luty | Projekt i implementacja (`05`, `06`). Część pracy do promotora do pierwszej oceny |
-| marzec | Test dryfu przed odbudową, potem test odbudowy z gita, na odbudowanym klastrze odtworzenie z Borga, na końcu testy bezpieczeństwa. Weryfikacja (`07`) |
-| kwiecień | Przegląd literatury (`03`). Koszty (`08`) |
-| maj | Wnioski, wstęp, streszczenia. **Cała wersja do promotora** do połowy maja |
-| czerwiec | Poprawki do około 15.06. JSA. Druk. Złożenie do 30.06 |
-
-## 5. Zasady wspólne dla wszystkich części
-
-- Każdy wybór technologii ma uzasadnienie i porównanie z alternatywami. Powszechnych narzędzi nie opisuje się jak w dokumentacji.
-- Każde wymaganie ma test, a każdy wynik ma interpretację.
-- W pracy musi być jasne, co zrobiłeś sam, a co jest cudzym narzędziem albo kodem.
-- Rysunki i listingi to najwyżej około 25% pracy. Pełny kod trafia do załącznika.
-- Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) lepiej unikać.
-- Treści, które powstały z pomocą GSI, oznacza się według [PO9] (`struktura-pracy.md` §7).
-- Ustalenie autora 2026-12-08: bez wersji narzędzi w tekście pracy. Wersja w ściągach to tło dla ciebie, gdy tłumaczy ograniczenie (np. błąd poprawiony w konkretnym wydaniu); do tekstu nie trafia.
+- Każdy wybór technologii ma uzasadnienie i jedną alternatywę. Powszechnych narzędzi nie opisuje się jak w dokumentacji.
+- Każde wymaganie ma test albo jawne „bez testu”, a każdy wynik ma interpretację.
+- W pracy widać, co zrobiłeś sam, a co jest cudzym narzędziem albo kodem.
+- Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
+- Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
+- Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).
+- Jedna forma osoby w całej pracy.
+- Bez wersji narzędzi w tekście (ustalenie z 2026-12-08). Wersja w materiałach to tło, gdy tłumaczy ograniczenie.
+- Każde twierdzenie o narzędziu ma cytowanie; klucze są w [literatura.md](literatura.md), wpisy przenosisz do `bibliography.bib`.
+- Niczego nie powtarzasz między plikami, tylko odsyłasz (§2).
+- Stan opisu to jeden commit `main`, ten, na którym robisz test odbudowy. Zapisz jego hash i datę.
+- Oznaczenia w przewodnikach: [wniosek] to rozumowanie bazy wiedzy, nie fakt i nie twój motyw; [nieznane] znaczy, że nie mówi tego ani repo, ani twoja relacja; [autor, data] to twoja relacja bez dowodu w repo; [pomiar, data] to wartość do powtórzenia. Każdy fakt ma źródło: commit, plik repozytorium albo wiersz bazy wiedzy, który podaje dowód.

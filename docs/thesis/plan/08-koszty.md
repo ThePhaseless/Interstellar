@@ -1,5 +1,7 @@
 # Ściąga: Weryfikacja: koszty (część „omówienie wyników”: analiza kosztów)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [koszty.md](koszty.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): roczny koszt utrzymania środowiska domowego; sprawdzenie kryterium autora „koszt utrzymania ≤ 2 × suma subskrypcji o podobnym efekcie”; wrażliwość wyniku na moc, cenę prądu i wycenę czasu; koszty pominięte.
 - Granice z innymi częściami:
   - sformułowanie kryterium, mnożnik 2 i jego uzasadnienie, co wchodzi do kosztu: decyzje w [plan/02](02-cel-i-zakres.md) („Ustalenia autora”); tu tylko rachunek i wynik;

@@ -1,5 +1,7 @@
 # Ściąga: Przegląd literatury i istniejących rozwiązań
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [wstep.md](wstep.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): definicje pojęć używanych dalej, każda ze źródłem; kto definiuje i czym definicje się różnią; podobne rozwiązania z kryteriami porównania; stan prawny potrzebny do zakresu; tylko to, co ma dalsze użycie.
 - Granice z innymi częściami [plan/README.md](README.md) §2, „Granice części”:
   - tu: definicje (chmura, repatriacja, IaC, GitOps, RTO/RPO, 3-2-1, zero trust, TCO, SLI/SLO, prywatność i ochrona danych, dostępność, integralność danych), podobne rozwiązania, stan prawny (ochrona danych, przenoszenie danych z chmury, prawo autorskie przy stosie mediów);

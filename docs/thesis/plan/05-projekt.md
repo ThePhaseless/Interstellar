@@ -1,5 +1,7 @@
 # Ściąga: Projekt (część „omówienie wyników”: projekt systemu)
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [projekt.md](projekt.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): architektura stanu obecnego; składniki i co każda warstwa daje następnej; droga żądania, zmiany i danych; granice zaufania; decyzje o złożeniu systemu; jak projekt realizuje cechy z [plan/02](02-cel-i-zakres.md) („Ustalenia autora”: prywatność, odtwarzalność, dostępność, trwałość danych, bezpieczeństwo dostępu) i gdzie ich nie spełnia; podstawa do sprawdzenia zgodności z wymaganiami.
 - Granice z innymi częściami:
   - wybór narzędzi, alternatywy, powody odrzucenia: [plan/04](04-zalozenia-wymagania-technologie.md) tematy 6–7; tu tylko decyzje o złożeniu systemu (temat 9);

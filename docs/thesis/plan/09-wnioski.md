@@ -1,5 +1,7 @@
 # Ściąga: Wnioski (element 13 w [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2])
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [podsumowanie.md](podsumowanie.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): odpowiedź na problem i cel; który element celu jest spełniony i na podstawie którego wyniku; ograniczenia; dalsze prace; zalecenia praktyczne.
 - Granice z innymi częściami ([plan/README.md](README.md) §2, „Granice części”):
   - wnioski nie wnoszą nowych faktów. Każdy fakt z tej ściągi musi najpierw stać w części, którą wskazuje kolumna „gdzie opisany”; tutaj idzie tylko odesłanie i ocena;

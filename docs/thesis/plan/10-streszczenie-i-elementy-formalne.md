@@ -1,5 +1,7 @@
 # Ściąga: Streszczenia i elementy formalne (elementy 1–7 i 14–18 w [KB [struktura-pracy.md](../knowledge-base/struktura-pracy.md) §2])
 
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [streszczenie.md](streszczenie.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](README.md), §0.
+
 - Rola tej części (hasła): strona tytułowa, oświadczenia, streszczenia PL i EN ze słowami kluczowymi, wykaz narzędzi GSI i oznaczenia, bibliografia od strony formalnej, dodatki, oddanie pracy (JSA, dziekanat, terminy).
 - Granice z innymi częściami:
   - treść streszczenia to skrót całej pracy: problem i cel z [plan/02](02-cel-i-zakres.md), wyniki z [plan/07](07-weryfikacja.md) i [plan/08](08-koszty.md), wnioski z [plan/09](09-wnioski.md); tu tylko wymagania i lista tego, co ma objąć;
