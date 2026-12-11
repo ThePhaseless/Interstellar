@@ -25,7 +25,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 3: bibliografia (0 słów, czynności)
 
-- Fakty: wpisy BibTeX dla kluczy, które cytujesz, kopiujesz z [literatura.md](literatura.md), „Wpisy BibTeX”, z datą dostępu 2026.12.11; pięć martwych kluczy usuwasz według „Do usunięcia z bibliography.bib”; `mise` nie ma wpisu (luka 6); dziś `bibliography.bib` ma same kursy i dokumentację.
+- Fakty: zrobione 2026-12-11: `../bibliography.bib` ma wszystkie zweryfikowane wpisy z [literatura.md](literatura.md) (bez sekcji „Luki”) i wpis `mise`; pięć starych wpisów usunięte. Nieużyte wpisy nie trafiają do bibliografii, bo BibTeX drukuje tylko cytowane.
 - Nie pisz: klucza, którego nie przeczytałeś; wpisu bez daty dostępu przy stronie WWW.
 - Decyzja: brzmienie 3-2-1 i Gröber 2024 (luki 1 i 4 w `literatura.md`).
 

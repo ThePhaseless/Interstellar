@@ -1,42 +1,346 @@
 % Przykłady wszystkich typów pozycji: SGGW-thesis.bib w repozytorium wzoru
 % https://github.com/lchmiel/SGGW-Thesis-LaTeX
+% Wpisy z docs/thesis/plan/literatura.md (zweryfikowane 2026-12-11); cytujesz dopiero po przeczytaniu.
 
-@misc{devops-directive-terraform,
-  key = {DevOpsDirectiveTerraform},
-  author = {{DevOps Directive}},
-  title = {{Terraform: Beginner to Pro}},
-  howpublished = {Kurs internetowy},
-  note = {\url{https://courses.devopsdirective.com/terraform-beginner-to-pro} [Dostęp: 2026.11.06]},
+% Z pliku 03, bez zmian
+@article{roslan-2026,
+  key = {Roslan2026},
+  author = {Roslan, Amzari Mohd and Ali, Fazlina Mohd and Qamar, Faizan and Zaabar, Liyana Safra and Yunus, Nur Arzilawati Md},
+  title = {{From Cloud to On-Premises: A Systematic Review of Cloud Repatriation Drivers, Strategies, and Governance Challenges}},
+  journal = {International Journal of Advanced Computer Science and Applications},
+  volume = {17},
+  number = {7},
+  pages = {410--423},
+  year = {2026},
+  doi = {10.14569/IJACSA.2026.0170737},
 }
 
-@misc{devops-directive-kubernetes,
-  key = {DevOpsDirectiveKubernetes},
-  author = {{DevOps Directive}},
-  title = {{Kubernetes: Beginner to Pro}},
-  howpublished = {Kurs internetowy},
-  note = {\url{https://courses.devopsdirective.com/kubernetes-beginner-to-pro} [Dostęp: 2026.11.06]},
+@article{rahman-2019,
+  key = {Rahman2019},
+  author = {Rahman, Akond and Mahdavi-Hezaveh, Rezvan and Williams, Laurie},
+  title = {{A systematic mapping study of infrastructure as code research}},
+  journal = {Information and Software Technology},
+  volume = {108},
+  pages = {65--77},
+  year = {2019},
+  doi = {10.1016/j.infsof.2018.12.004},
 }
 
-@misc{kubernetes-docs,
-  key = {KubernetesDocs},
+@book{morris-iac-3,
+  key = {Morris2025},
+  author = {Morris, Kief},
+  title = {{Infrastructure as Code}},
+  edition = {3},
+  publisher = {O'Reilly Media},
+  address = {Sebastopol, CA},
+  year = {2025},
+  note = {ISBN 978-1-098-15035-8},
+}
+
+@misc{opengitops-v1,
+  key = {OpenGitOps2021},
+  author = {{OpenGitOps}},
+  title = {{GitOps Principles v1.0.0}},
+  howpublished = {specyfikacja, tag v1.0.0, 8.10.2021},
+  year = {2021},
+  note = {\url{https://opengitops.dev/} [Dostęp: 2026.12.08]},
+}
+
+@techreport{nist-sp800-34,
+  key = {Swanson2010},
+  author = {Swanson, Marianne and Bowen, Pauline and Phillips, Amy Wohl and Gallup, Dean and Lynes, David},
+  title = {{Contingency Planning Guide for Federal Information Systems}},
+  institution = {National Institute of Standards and Technology},
+  type = {NIST Special Publication},
+  number = {800-34 Rev. 1},
+  address = {Gaithersburg, MD},
+  year = {2010},
+  doi = {10.6028/NIST.SP.800-34r1},
+}
+
+@misc{ruggiero-2012,
+  key = {Ruggiero2012},
+  author = {Ruggiero, Paul and Heckathorn, Matthew A.},
+  title = {{Data Backup Options}},
+  howpublished = {US-CERT, Carnegie Mellon University},
+  year = {2012},
+  note = {\url{https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf} [Dostęp: 2026.12.08]},
+}
+
+@techreport{nist-sp800-207,
+  key = {Rose2020},
+  author = {Rose, Scott and Borchert, Oliver and Mitchell, Stu and Connelly, Sean},
+  title = {{Zero Trust Architecture}},
+  institution = {National Institute of Standards and Technology},
+  type = {NIST Special Publication},
+  number = {800-207},
+  address = {Gaithersburg, MD},
+  year = {2020},
+  doi = {10.6028/NIST.SP.800-207},
+}
+
+@book{sre-book,
+  key = {Beyer2016},
+  editor = {Beyer, Betsy and Jones, Chris and Petoff, Jennifer and Murphy, Niall Richard},
+  title = {{Site Reliability Engineering: How Google Runs Production Systems}},
+  publisher = {O'Reilly Media},
+  address = {Sebastopol, CA},
+  year = {2016},
+  note = {ISBN 978-1-491-92912-4; wersja online: \url{https://sre.google/sre-book/table-of-contents/} [Dostęp: 2026.12.08]},
+}
+
+@misc{bhamm-lab,
+  key = {BhammLab},
+  author = {{blake-hamm}},
+  title = {{bhamm-lab}},
+  howpublished = {repozytorium GitHub, licencja BSD-3-Clause},
+  note = {\url{https://github.com/blake-hamm/bhamm-lab} [Dostęp: 2026.12.08]},
+}
+
+@misc{onedr0p-home-ops,
+  key = {Onedr0pHomeOps},
+  author = {{onedr0p}},
+  title = {{home-ops}},
+  howpublished = {repozytorium GitHub, licencja WTFPL},
+  note = {\url{https://github.com/onedr0p/home-ops} [Dostęp: 2026.12.08]},
+}
+
+@mastersthesis{pw-nazarewski-2018,
+  key = {Nazarewski2018},
+  author = {Nazarewski, Krzysztof},
+  title = {{Implementacja i testy wydajności środowiska Kubernetes na maszynach bezdyskowych}},
+  type = {Praca inżynierska},
+  school = {Politechnika Warszawska, Wydział Elektryczny},
+  address = {Warszawa},
+  year = {2018},
+  note = {\url{https://github.com/nazarewk/diskless-kubernetes-docs} [Dostęp: 2026.12.08]},
+}
+
+% Nowe: pojęcia
+@inproceedings{grober-2023,
+  key = {Grober2023},
+  author = {Gr{\"o}ber, Lea and Mrowczynski, Rafael and Vijay, Nimisha and Muller, Daphne A. and Dabrowski, Adrian and Krombholz, Katharina},
+  title = {{To Cloud or not to Cloud: A Qualitative Study on Self-Hosters' Motivation, Operation, and Security Mindset}},
+  booktitle = {32nd USENIX Security Symposium (USENIX Security 23)},
+  publisher = {USENIX Association},
+  address = {Anaheim, CA},
+  pages = {2491--2508},
+  year = {2023},
+  note = {\url{https://www.usenix.org/conference/usenixsecurity23/presentation/grober} [Dostęp: 2026.12.11]},
+}
+
+@article{zajaczkowska-2025,
+  key = {Zajaczkowska2025},
+  author = {Zaj{\k{a}}czkowska, Patrycja},
+  title = {{Modern Application Lifecycle Management Approaches}},
+  journal = {Studia Informatica. Systems and Information Technology},
+  volume = {32},
+  number = {1},
+  pages = {31--45},
+  year = {2025},
+  doi = {10.34739/si.2025.32.03},
+}
+
+@misc{krogh-dpbestflow,
+  key = {KroghDpBestflow},
+  author = {Krogh, Peter},
+  title = {{Backup Overview}},
+  howpublished = {dpBestflow, American Society of Media Photographers; kopia w Internet Archive z 20.11.2009},
+  note = {\url{https://web.archive.org/web/20091120012807/http://dpbestflow.org:80/backup/backup-overview} [Dostęp: 2026.12.11]},
+}
+
+@book{sre-workbook,
+  key = {Beyer2018},
+  editor = {Beyer, Betsy and Murphy, Niall Richard and Rensin, David K. and Kawahara, Kent and Thorne, Stephen},
+  title = {{The Site Reliability Workbook: Practical Ways to Implement SRE}},
+  publisher = {O'Reilly Media},
+  address = {Sebastopol, CA},
+  year = {2018},
+  note = {ISBN 978-1-492-02950-2; wersja online na licencji CC BY-NC-ND 4.0: \url{https://sre.google/workbook/table-of-contents/} [Dostęp: 2026.12.11]},
+}
+
+% Nowe: dokumentacja narzędzi
+@misc{kubernetes-overview,
+  key = {KubernetesOverview},
   author = {{The Kubernetes Authors}},
-  title = {{Kubernetes Documentation: Tutorials}},
+  title = {{Overview}},
   howpublished = {Dokumentacja internetowa},
-  note = {\url{https://kubernetes.io/docs/tutorials/} [Dostęp: 2026.11.06]},
+  note = {\url{https://kubernetes.io/docs/concepts/overview/} [Dostęp: 2026.12.11]},
 }
 
-@misc{github-actions-quickstart,
-  key = {GitHubActionsQuickstart},
-  author = {{GitHub}},
-  title = {{Quickstart for GitHub Actions}},
-  howpublished = {Dokumentacja internetowa},
-  note = {\url{https://docs.github.com/en/actions/quickstart} [Dostęp: 2026.11.06]},
+@misc{proxmox-intro,
+  key = {ProxmoxIntro},
+  author = {{Proxmox Server Solutions GmbH}},
+  title = {{Proxmox VE Administration Guide: Introduction}},
+  howpublished = {Dokumentacja internetowa, wersja 9.3.1},
+  year = {2026},
+  note = {\url{https://pve.proxmox.com/pve-docs/chapter-pve-intro.html} [Dostęp: 2026.12.11]},
 }
 
-@misc{ansible-getting-started,
-  key = {AnsibleGettingStarted},
-  author = {{Red Hat}},
-  title = {{Getting Started with Ansible}},
+@misc{talos-what,
+  key = {TalosWhat},
+  author = {{Sidero Labs}},
+  title = {{What is Talos Linux?}},
+  howpublished = {Dokumentacja internetowa, Talos v1.14},
+  note = {\url{https://docs.siderolabs.com/talos/v1.14/overview/what-is-talos} [Dostęp: 2026.12.11]},
+}
+
+@misc{talos-philosophy,
+  key = {TalosPhilosophy},
+  author = {{Sidero Labs}},
+  title = {{Philosophy}},
+  howpublished = {Dokumentacja internetowa, Talos v1.14},
+  note = {\url{https://docs.siderolabs.com/talos/v1.14/learn-more/philosophy} [Dostęp: 2026.12.11]},
+}
+
+@misc{k3s-docs,
+  key = {K3sDocs},
+  author = {{K3s Project Authors}},
+  title = {{K3s - Lightweight Kubernetes}},
   howpublished = {Dokumentacja internetowa},
-  note = {\url{https://docs.ansible.com/ansible/latest/getting_started/index.html} [Dostęp: 2026.11.06]},
+  note = {\url{https://docs.k3s.io/} [Dostęp: 2026.12.11]},
+}
+
+@misc{cilium-kpr,
+  key = {CiliumKPR},
+  author = {{Cilium Authors}},
+  title = {{Kubernetes Without kube-proxy}},
+  howpublished = {Dokumentacja internetowa, Cilium 1.20},
+  note = {\url{https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/} [Dostęp: 2026.12.11]},
+}
+
+@misc{cilium-intro,
+  key = {CiliumIntro},
+  author = {{Cilium Authors}},
+  title = {{Introduction to Cilium \& Hubble}},
+  howpublished = {Dokumentacja internetowa, Cilium 1.20},
+  note = {\url{https://docs.cilium.io/en/stable/overview/intro/} [Dostęp: 2026.12.11]},
+}
+
+@misc{cilium-l2,
+  key = {CiliumL2},
+  author = {{Cilium Authors}},
+  title = {{L2 Announcements / L2 Aware LB (Beta)}},
+  howpublished = {Dokumentacja internetowa, Cilium 1.20},
+  note = {\url{https://docs.cilium.io/en/stable/network/l2-announcements/} [Dostęp: 2026.12.11]},
+}
+
+@misc{terraform-intro,
+  key = {TerraformIntro},
+  author = {{HashiCorp}},
+  title = {{What is Terraform?}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://developer.hashicorp.com/terraform/intro} [Dostęp: 2026.12.11]},
+}
+
+@misc{terraform-license,
+  key = {TerraformLicense},
+  author = {{HashiCorp}},
+  title = {{Terraform: LICENSE (Business Source License 1.1)}},
+  howpublished = {Plik licencji w repozytorium hashicorp/terraform},
+  note = {\url{https://raw.githubusercontent.com/hashicorp/terraform/main/LICENSE} [Dostęp: 2026.12.11]},
+}
+
+@misc{opentofu-backends,
+  key = {OpenTofuBackends},
+  author = {{OpenTofu}},
+  title = {{Backend Configuration}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://opentofu.org/docs/language/settings/backends/configuration/} [Dostęp: 2026.12.11]},
+}
+
+@misc{argocd-docs,
+  key = {ArgoCDDocs},
+  author = {{Argo Project}},
+  title = {{Argo CD - Declarative GitOps CD for Kubernetes}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://argo-cd.readthedocs.io/en/stable/} [Dostęp: 2026.12.11]},
+}
+
+@misc{argocd-auto-sync,
+  key = {ArgoCDAutoSync},
+  author = {{Argo Project}},
+  title = {{Automated Sync Policy}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/} [Dostęp: 2026.12.11]},
+}
+
+@misc{eso-docs,
+  key = {ESODocs},
+  author = {{The external-secrets Authors}},
+  title = {{External Secrets Operator: Introduction}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://external-secrets.io/latest/} [Dostęp: 2026.12.11]},
+}
+
+@misc{eso-bitwarden,
+  key = {ESOBitwarden},
+  author = {{The external-secrets Authors}},
+  title = {{Bitwarden Secrets Manager Provider}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://external-secrets.io/latest/provider/bitwarden-secrets-manager/} [Dostęp: 2026.12.11]},
+}
+
+@misc{bitwarden-sm,
+  key = {BitwardenSM},
+  author = {{Bitwarden, Inc.}},
+  title = {{Secrets Manager Overview}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://bitwarden.com/help/secrets-manager-overview/} [Dostęp: 2026.12.11]},
+}
+
+@misc{sops-docs,
+  key = {SOPSDocs},
+  author = {{SOPS Authors}},
+  title = {{SOPS: Secrets OPerationS}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://getsops.io/docs/} [Dostęp: 2026.12.11]},
+}
+
+@misc{borg-docs,
+  key = {BorgDocs},
+  author = {{The Borg Collective}},
+  title = {{Borg Documentation: What is BorgBackup?}},
+  howpublished = {Dokumentacja internetowa, wersja 1.4.5},
+  note = {\url{https://borgbackup.readthedocs.io/en/stable/} [Dostęp: 2026.12.11]},
+}
+
+@misc{longhorn-concepts,
+  key = {LonghornConcepts},
+  author = {{The Longhorn Authors}},
+  title = {{Architecture and Concepts}},
+  howpublished = {Dokumentacja internetowa, Longhorn 1.13.0},
+  note = {\url{https://longhorn.io/docs/1.13.0/concepts/} [Dostęp: 2026.12.11]},
+}
+
+@misc{tailscale-how,
+  key = {Pennarun2020},
+  author = {Pennarun, Avery},
+  title = {{How Tailscale works}},
+  howpublished = {Blog Tailscale, 20.03.2020},
+  year = {2020},
+  note = {\url{https://tailscale.com/blog/how-tailscale-works} [Dostęp: 2026.12.11]},
+}
+
+@misc{tailscale-acl,
+  key = {TailscaleACL},
+  author = {{Tailscale Inc.}},
+  title = {{Manage permissions using ACLs}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://tailscale.com/docs/features/access-control/acls} [Dostęp: 2026.12.11]},
+}
+
+@misc{authentik-proxy,
+  key = {AuthentikProxy},
+  author = {{Authentik Security Inc.}},
+  title = {{Proxy provider}},
+  howpublished = {Dokumentacja internetowa},
+  note = {\url{https://docs.goauthentik.io/add-secure-apps/providers/proxy/} [Dostęp: 2026.12.11]},
+}
+
+@misc{mise,
+  key = {mise},
+  title = {{mise-en-place}},
+  howpublished = {Dokumentacja projektu},
+  note = {\url{https://mise.jdx.dev/} [Dostęp: 2026.12.11]},
 }
