@@ -26,6 +26,6 @@ resource "kubernetes_secret_v1" "bitwarden_access_token_kubernetes" {
   }
 
   data = {
-    token = bitwarden-secrets_secret.bitwarden_access_token_kubernetes.value
+    token = data.bitwarden-secrets_secret.manual["bitwarden-access-token-kubernetes"].value
   }
 }

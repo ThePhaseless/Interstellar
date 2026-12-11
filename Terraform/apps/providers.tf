@@ -27,7 +27,9 @@ provider "authentik" {
   token = data.bitwarden-secrets_secret.authentik_bootstrap_token.value
 }
 
+# On a fresh server the provider runs Jellyfin's startup wizard and creates this admin.
 provider "jellyfin" {
   endpoint = var.jellyfin_provider_url
-  api_key  = data.bitwarden-secrets_secret.jellyfin_api_key.value
+  username = "admin"
+  password = data.bitwarden-secrets_secret.jellyfin_admin_password.value
 }

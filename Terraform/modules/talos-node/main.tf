@@ -13,27 +13,23 @@ terraform {
   }
 }
 
-# Polls until no attached Longhorn volume is degraded or rebuilding. The header is ignored by
-# the API; it is here so that a new image updates this resource, which re-runs the poll.
-resource "restful_operation" "longhorn_healthy" {
-  count = var.upgrade_gate ? 1 : 0
+# Waits until no attached Longhorn volume is degraded or rebuilding. talos_machine runs it before
+# every in-place update (new image, machine config or endpoint), never on create, so a cluster
+# built from nothing does not need the Kubernetes API yet.
+action "restful_action" "longhorn_healthy" {
+  config {
+    path   = "/apis/longhorn.io/v1beta2/namespaces/longhorn-system/volumes"
+    method = "GET"
 
-  path   = "/apis/longhorn.io/v1beta2/namespaces/longhorn-system/volumes"
-  method = "GET"
-  header = {
-    "X-Talos-Installer-Image" = var.image
-  }
-
-  poll = {
-    status_locator = "body.items.#(status.state==\"attached\")#|#(status.robustness!=\"healthy\")#|#"
-    status = {
-      success = "0"
-      # A count outside this list fails the apply rather than waiting.
-      pending = [for n in range(1, 100) : tostring(n)]
+    poll = {
+      status_locator = "body.items.#(status.state==\"attached\")#|#(status.robustness!=\"healthy\")#|#"
+      status = {
+        success = "0"
+        # A count outside this list fails the apply rather than waiting.
+        pending = [for n in range(1, 100) : tostring(n)]
+      }
     }
   }
-
-  output_attrs = ["kind"]
 }
 
 resource "talos_machine" "this" {
@@ -47,5 +43,11 @@ resource "talos_machine" "this" {
   kubeconfig_wo                   = var.drain_kubeconfig
   ignore_kubernetes_upgrade_drift = true
 
-  depends_on = [restful_operation.longhorn_healthy]
+  lifecycle {
+    action_trigger {
+      events    = [before_update]
+      condition = var.upgrade_gate
+      actions   = [action.restful_action.longhorn_healthy]
+    }
+  }
 }

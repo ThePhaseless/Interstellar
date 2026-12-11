@@ -36,6 +36,6 @@ variable "drain_kubeconfig" {
 }
 
 variable "upgrade_gate" {
-  description = "Wait for every attached Longhorn volume to be healthy before a new image is installed; needs a reachable Kubernetes API"
+  description = "Wait for every attached Longhorn volume to be healthy before each in-place update of talos_machine; needs a reachable Kubernetes API with Longhorn installed"
   type        = bool
 }

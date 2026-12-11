@@ -116,10 +116,10 @@ variable "talos_version" {
   default = "v1.14.7"
 }
 
-# Gates need a running Kubernetes API with Longhorn, so building a cluster from nothing
-# needs -var talos_upgrade_gates=false.
+# The gates run only before an in-place talos_machine update, never on create. Set false only when
+# the Kubernetes API or Longhorn cannot answer, such as recovering a cluster that is down (AGENTS.md).
 variable "talos_upgrade_gates" {
-  description = "Before each node installs a new Talos image, wait until every attached Longhorn volume is healthy"
+  description = "Before each in-place update of a node's talos_machine (image, machine config or endpoint), wait until every attached Longhorn volume is healthy"
   type        = bool
   default     = true
 }

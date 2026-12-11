@@ -2,17 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - rbac.yaml
   - default-serviceaccounts.yaml
   - media-pv.yaml
   - externalsecrets.yaml
   - media-runtime-config.yaml
-
-generatorOptions:
-  disableNameSuffixHash: true
-
-configMapGenerator:
-  - name: arr-scripts
-    namespace: media
-    files:
-      - scripts/extract-api-key.sh

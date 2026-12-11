@@ -9,107 +9,43 @@ data "bitwarden-secrets_list_secrets" "all" {}
 locals {
   secret_key_to_id = { for s in data.bitwarden-secrets_list_secrets.all.secrets : s.key => s.id }
 
-  bitwarden_project_id = try(
-    [for p in data.bitwarden-secrets_projects.all.projects : p.id if p.name == "interstellar"][0],
-    data.bitwarden-secrets_projects.all.projects[0].id
-  )
+  bitwarden_project_id           = [for p in data.bitwarden-secrets_projects.all.projects : p.id if p.name == "interstellar"][0]
   bitwarden_generated_project_id = [for p in data.bitwarden-secrets_projects.all.projects : p.id if p.name == "interstellar-generated"][0]
+
+  manual_secret_keys = toset([
+    "bitwarden-access-token-kubernetes",
+    "cloudflare-api-token",
+    "discord-webhook-url",
+    "gh-app-id",
+    "gh-app-private-key",
+    "google-oauth-client-id",
+    "google-oauth-client-secret",
+    "hcloud-token",
+    "oci-config",
+    "oci-private-key",
+    "owner-email",
+    "proxmox-api-token",
+    "proxmox-token-id",
+    "proxmox-user",
+    "tailscale-oauth-client-id",
+    "tailscale-oauth-secret",
+    "tailscale-tailnet",
+  ])
 }
 
-resource "bitwarden-secrets_secret" "tailscale_oauth_client_id" {
-  key        = "tailscale-oauth-client-id"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Tailnet management OAuth client ID (Main Key)."
+# Created by hand in project "interstellar" before the first apply (SETUP.md); Terraform only reads them.
+data "bitwarden-secrets_secret" "manual" {
+  for_each = local.manual_secret_keys
+  id       = local.secret_key_to_id[each.key]
+
   lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'tailscale-oauth-client-id' is empty. Please fill it in Bitwarden."
+    precondition {
+      condition     = contains(keys(local.secret_key_to_id), each.key)
+      error_message = "Secret '${each.key}' is missing. Create it in Bitwarden project 'interstellar' (see SETUP.md)."
     }
-  }
-}
-
-resource "bitwarden-secrets_secret" "tailscale_oauth_secret" {
-  key        = "tailscale-oauth-secret"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Tailnet management OAuth client secret (Main Key)."
-  lifecycle {
-    ignore_changes = [value]
     postcondition {
       condition     = self.value != ""
-      error_message = "Secret 'tailscale-oauth-secret' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "tailscale_tailnet" {
-  key        = "tailscale-tailnet"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Tailnet name (e.g. user.ts.net)."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'tailscale-tailnet' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "cloudflare_api_token" {
-  key        = "cloudflare-api-token"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Cloudflare API token with DNS edit permissions."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'cloudflare-api-token' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "oci_config" {
-  key        = "oci-config"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "OCI SDK configuration file content."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'oci-config' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "oci_private_key" {
-  key        = "oci-private-key"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "OCI API private key (.pem)."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'oci-private-key' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "hcloud_token" {
-  key        = "hcloud-token"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Hetzner Cloud API token."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'hcloud-token' is empty. Please fill it in Bitwarden."
+      error_message = "Secret '${each.key}' is empty. Fill it in Bitwarden project 'interstellar' (see SETUP.md)."
     }
   }
 }
@@ -126,74 +62,6 @@ resource "bitwarden-secrets_secret" "tf_state_bucket" {
       error_message = "Secret 'tf-state-bucket' is empty. Please fill it in Bitwarden."
     }
   }
-}
-
-resource "bitwarden-secrets_secret" "proxmox_user" {
-  key        = "proxmox-user"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Proxmox user for API authentication."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'proxmox-user' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "proxmox_token_id" {
-  key        = "proxmox-token-id"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Proxmox API token ID."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'proxmox-token-id' is empty. Please fill it in Bitwarden."
-    }
-  }
-}
-
-resource "bitwarden-secrets_secret" "proxmox_api_token" {
-  key        = "proxmox-api-token"
-  value      = ""
-  project_id = local.bitwarden_project_id
-  note       = "Proxmox API token secret."
-  lifecycle {
-    ignore_changes = [value]
-    postcondition {
-      condition     = self.value != ""
-      error_message = "Secret 'proxmox-api-token' is empty. Please fill it in Bitwarden."
-    }
-  }
-
-}
-
-resource "bitwarden-secrets_secret" "gh_app_id" {
-  key        = "gh-app-id"
-  value      = "placeholder"
-  project_id = local.bitwarden_project_id
-  note       = "GitHub App ID for CI authentication."
-  lifecycle {
-    ignore_changes = [value]
-  }
-}
-
-resource "bitwarden-secrets_secret" "gh_app_private_key" {
-  key        = "gh-app-private-key"
-  value      = "placeholder"
-  project_id = local.bitwarden_project_id
-  note       = "GitHub App private key (PEM) for CI authentication."
-  lifecycle {
-    ignore_changes = [value]
-  }
-}
-
-data "bitwarden-secrets_secret" "cluster_vip" {
-  count = contains(keys(local.secret_key_to_id), "cluster-vip") ? 1 : 0
-  id    = local.secret_key_to_id["cluster-vip"]
 }
 
 resource "bitwarden-secrets_secret" "talosconfig" {
@@ -218,11 +86,146 @@ resource "bitwarden-secrets_secret" "cluster_vip" {
 }
 
 locals {
-  tailscale_tailnet = bitwarden-secrets_secret.tailscale_tailnet.value
+  tailscale_tailnet = data.bitwarden-secrets_secret.manual["tailscale-tailnet"].value
 
-  oci_tenancy_ocid = regex("tenancy=([^\n]+)", bitwarden-secrets_secret.oci_config.value)[0]
-  oci_user_ocid    = regex("user=([^\n]+)", bitwarden-secrets_secret.oci_config.value)[0]
-  oci_region       = regex("region=([^\n]+)", bitwarden-secrets_secret.oci_config.value)[0]
+  oci_tenancy_ocid = regex("tenancy=([^\n]+)", data.bitwarden-secrets_secret.manual["oci-config"].value)[0]
+  oci_user_ocid    = regex("user=([^\n]+)", data.bitwarden-secrets_secret.manual["oci-config"].value)[0]
+  oci_region       = regex("region=([^\n]+)", data.bitwarden-secrets_secret.manual["oci-config"].value)[0]
+}
 
-  cluster_vip = length(data.bitwarden-secrets_secret.cluster_vip) > 0 ? data.bitwarden-secrets_secret.cluster_vip[0].value : var.cluster_vip
+# Forget these addresses without deleting the Bitwarden secrets; data.bitwarden-secrets_secret.manual reads them.
+removed {
+  from = bitwarden-secrets_secret.tailscale_oauth_client_id
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.tailscale_oauth_secret
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.tailscale_tailnet
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.cloudflare_api_token
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.oci_config
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.oci_private_key
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.hcloud_token
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.proxmox_user
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.proxmox_token_id
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.proxmox_api_token
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.gh_app_id
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.gh_app_private_key
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.discord_webhook_url
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.owner_email
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.bitwarden_access_token_kubernetes
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.google_oauth_client_id
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = bitwarden-secrets_secret.google_oauth_client_secret
+
+  lifecycle {
+    destroy = false
+  }
 }

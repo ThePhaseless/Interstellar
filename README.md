@@ -136,7 +136,6 @@ Interstellar/
 ├── .github/workflows/       # CI/CD pipelines
 │   ├── terraform.yaml       # Infrastructure deployment
 │   ├── terraform-apps.yaml  # App-level configuration
-│   ├── terraform-destroy.yaml
 │   ├── ansible.yaml         # Host configuration
 │   ├── ansible-lint.yaml    # Playbook linting
 │   └── kubernetes-lint.yaml # Manifest linting
@@ -173,12 +172,7 @@ All setup and bootstrap instructions live in [SETUP.md](SETUP.md). Local tool ve
 
 ## 💾 Storage Configuration
 
-NFS endpoint values are configured once in [Kubernetes/nfs-storage-config.yaml](Kubernetes/nfs-storage-config.yaml).
-
-- `data.server`: NFS server IP/hostname
-- `data.path`: NFS export path
-
-Top-level Kustomize replacements apply these values to both the static media PV and the `nfs-csi` StorageClass.
+The NFS server address is set once in [Kubernetes/apps/common/nfs-storage-config.yaml](Kubernetes/apps/common/nfs-storage-config.yaml) (`data.server`). A Kustomize replacement in the root `Kubernetes/kustomization.yaml` copies it into every NFS PersistentVolume.
 
 ## 🔒 Security Model
 

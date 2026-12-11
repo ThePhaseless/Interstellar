@@ -1,5 +1,5 @@
 provider "oci" {
-  # Authentication handled by environment variables
+  # ~/.oci/config (written by scripts/setup-env.sh locally and by CI) is enough to authenticate.
 }
 
 data "oci_identity_availability_domains" "ads" {

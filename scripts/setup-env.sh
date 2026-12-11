@@ -187,7 +187,6 @@ main() {
     fetch_batch \
         "tailscale-oauth-client-id" "TF_VAR_tailscale_oauth_client_id" \
         "tailscale-oauth-secret" "TF_VAR_tailscale_oauth_secret" \
-        "cloudflare-api-token" "CLOUDFLARE_API_TOKEN" \
         "hcloud-token" "HCLOUD_TOKEN" \
         "discord-webhook-url" "DISCORD_WEBHOOK_URL"
 
@@ -204,8 +203,6 @@ main() {
     if [[ -n "${HCLOUD_TOKEN:-}" ]]; then
         export TF_VAR_hcloud_token="$HCLOUD_TOKEN"
     fi
-
-    export KUBE_CONFIG_PATH="${KUBE_CONFIG_PATH:-$HOME/.kube/config}"
 
     # talos_machine refreshes through the endpoint saved in state, so local runs must
     # save the same Tailscale IPs CI uses or CI's next refresh cannot reach the nodes.

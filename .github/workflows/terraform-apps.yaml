@@ -138,7 +138,6 @@ jobs:
           echo "Generated kubeconfig via talosctl with API endpoint https://${TS_TALOS_HOST}:6443"
 
           chmod 600 "$HOME/.kube/config"
-          echo "KUBE_CONFIG_PATH=$HOME/.kube/config" >> $GITHUB_ENV
 
           echo "Waiting for Kubernetes API to become reachable..."
           for i in {1..30}; do
@@ -389,7 +388,6 @@ jobs:
           echo "Generated kubeconfig via talosctl with API endpoint https://${TS_TALOS_HOST}:6443"
 
           chmod 600 "$HOME/.kube/config"
-          echo "KUBE_CONFIG_PATH=$HOME/.kube/config" >> $GITHUB_ENV
 
           echo "Waiting for Kubernetes API to become reachable..."
           for i in {1..30}; do
