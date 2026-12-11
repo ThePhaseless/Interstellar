@@ -23,7 +23,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W
 - Fakty: N1 co zostaje w chmurze ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2), miara: inwentarz przepływu; N5, miara N1 i N3 bez odbudowy od zera: decyzje 2026-12-11 ([README.md](README.md), §0); N4 metryki z 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)).
 - Literatura: [do uzupełnienia] (luka 6: podział na wymagania funkcjonalne i niefunkcjonalne, podręcznik).
 - Nie pisz: wartości docelowych bez decyzji; N3 jako obietnicy odbudowy (sprawdza je dryf i awarie w `odtwarzanie.md`).
-- Decyzja: próg N1 przed pomiarem (pytanie 2); próg N4: SLO 99% (autor, 2026-12-11).
+- Progi (autor, 2026-12-11): N1 — żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie, DNS) dozwolone, ale spisane; N4 — SLO 99%.
 
 ## Część 2: założenia i ograniczenia (~100 słów)
 
@@ -106,7 +106,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 ## Pytania do autora
 
 1. Czy w tekście zaznaczasz, że wymagania spisano po budowie?
-2. Jakie kryterium zaliczenia inwentarza (N1) ustalasz przed pomiarem? Albo jawne „bez wartości docelowej”. (SLO N4 = 99%, ustalone 2026-12-11.)
+2. ~~Progi N1 i N4~~ ustalone 2026-12-11: N1 bez jawnych treści u obcych (metadane spisane), N4 SLO 99%.
 3. Jakie były twoje motywy: Kubernetes zamiast compose, Proxmox (i jaka alternatywa), powrót z OpenTofu, moment przejścia na Cilium, Bitwarden zamiast SOPS, Hetzner zamiast S3, tożsamość zamiast IP, logowanie tylko przez Google?
 4. Czy F2, F3, F5 i N2 to wymagania bez testu, czy cechy opisane tylko w projekcie?
 5. Ilu użytkowników poza tobą korzysta z usług?
@@ -119,7 +119,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 | F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |
 | F4 | `terraform plan` bez zmian; `app-of-apps` Synced i Healthy | 3 | [07](07-weryfikacja.md), temat 2 |
 | F5 | brak w minimum; żadna awaria nie zapisuje odtworzenia z kopii | 5 | opis w `projekt.md`; [07](07-weryfikacja.md), temat 8 |
-| N1 | inwentarz: kto widzi jawnie, kto szyfrogram | 2 | [07](07-weryfikacja.md), temat 1 |
+| N1 | inwentarz: kto widzi jawnie, kto szyfrogram; zaliczone, gdy żadnych treści jawnie u obcych | 2 | [07](07-weryfikacja.md), temat 1 |
 | N3 | dryf; awarie: naprawa w kodzie czy ręcznie | 3, 5 | [07](07-weryfikacja.md), tematy 2, 8 |
 | N4 | dostępność wobec SLO 99%, luki w danych | 4 | Mimir, 90 dni |
 | N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](08-koszty.md), tematy 1–3, 6, 7 |

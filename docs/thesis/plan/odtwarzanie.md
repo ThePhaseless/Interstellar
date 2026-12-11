@@ -26,7 +26,7 @@ Sprawdza N1. Źródło: [07-weryfikacja.md](07-weryfikacja.md), temat 1.
 - Powiedz: co jawnie i do kogo; co jako szyfrogram; ruch spoza inwentarza; wynik wobec kryterium N1.
 - Fakty: jawnie: Google (logowanie), Gravatar ([`authentik.tf`](../../../Terraform/apps/authentik.tf)), Discord, Cloudflare DNS ([`adguard.tf`](../../../Terraform/apps/adguard.tf)), relay poczty w OCI; hasło Borga w stanie w OCI + klucz u Hetznera = kto ma oba, odszyfruje kopie [wniosek]; repo publiczne bez sekretów; Hubble nie widzi hosta `carbon` [wniosek].
 - Nie pisz: „dane nie opuszczają domu”; nazw hostów i adresu domowego.
-- Decyzja: kryterium N1 ([technologie.md](technologie.md), pytanie 2).
+- Kryterium N1 (autor, 2026-12-11): żadne treści jawnie u obcych; metadane (Google przy logowaniu, Cloudflare przy DNS) dozwolone, spisane, w ograniczeniach.
 
 ## Część 3: dryf (~300 słów + tabela)
 
