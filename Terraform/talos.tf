@@ -215,7 +215,7 @@ data "talos_machine_configuration" "controlplane" {
 
         apiServer = {
           certSANs = [
-            local.cluster_vip,
+            var.cluster_vip,
             "kubernetes.${var.cluster_domain}",
             each.key,
             "${each.key}.${var.tailscale_magicdns_domain}"
@@ -332,21 +332,6 @@ module "talos_3" {
   depends_on = [proxmox_virtual_environment_vm.talos, module.talos_2]
 }
 
-moved {
-  from = talos_machine.controlplane["talos-1"]
-  to   = module.talos_1.talos_machine.this
-}
-
-moved {
-  from = talos_machine.controlplane["talos-2"]
-  to   = module.talos_2.talos_machine.this
-}
-
-moved {
-  from = talos_machine.controlplane["talos-3"]
-  to   = module.talos_3.talos_machine.this
-}
-
 resource "talos_cluster" "cluster" {
   client_configuration = talos_machine_secrets.cluster.client_configuration
   node                 = local.talos_node_ips[local.talos_bootstrap_node_name]
@@ -355,22 +340,6 @@ resource "talos_cluster" "cluster" {
   kubernetes_version   = var.kubernetes_version
 
   depends_on = [module.talos_1, module.talos_2, module.talos_3]
-}
-
-removed {
-  from = talos_machine_configuration_apply.controlplane
-
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = talos_machine_bootstrap.cluster
-
-  lifecycle {
-    destroy = false
-  }
 }
 
 output "talos_schematic_id" {

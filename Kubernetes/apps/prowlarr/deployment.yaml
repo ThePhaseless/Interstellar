@@ -4,7 +4,6 @@ metadata:
   name: prowlarr
   namespace: media
   annotations:
-    ignore-check.kube-linter.io/latest-tag: "bitnami/kubectl versioned tags are not currently published; keep latest for this helper sidecar."
     reloader.stakater.com/auto: "true"
   labels:
     app: prowlarr
@@ -22,8 +21,6 @@ spec:
         prometheus.io/scrape: "true"
         prometheus.io/port: "9709"
     spec:
-      serviceAccountName: arr-configurator
-
       initContainers:
         - name: set-external-auth
           image: busybox:1.38@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
@@ -49,6 +46,12 @@ spec:
           envFrom:
             - configMapRef:
                 name: media-runtime-config
+          env:
+            - name: PROWLARR__AUTH__APIKEY
+              valueFrom:
+                secretKeyRef:
+                  name: arr-api-keys
+                  key: prowlarr-api-key
           ports:
             - name: http
               containerPort: 9696
@@ -72,30 +75,6 @@ spec:
               path: /ping
               port: http
             initialDelaySeconds: 30
-
-        - name: api-extractor
-          image: bitnami/kubectl:latest@sha256:0f8dfc72d1fd8731347148ad1cb821c5053af1defea41d1500b37e5af9d61316
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/bin/bash",
-              "/scripts/extract-api-key.sh",
-              "prowlarr",
-              "/config/config.xml",
-            ]
-          volumeMounts:
-            - name: config
-              mountPath: /config
-              readOnly: true
-            - name: scripts
-              mountPath: /scripts
-          resources:
-            requests:
-              cpu: 5m
-              memory: 32Mi
-            limits:
-              cpu: 50m
-              memory: 64Mi
 
         - name: exportarr
           image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
@@ -131,6 +110,3 @@ spec:
         - name: config
           persistentVolumeClaim:
             claimName: prowlarr-config
-        - name: scripts
-          configMap:
-            name: arr-scripts

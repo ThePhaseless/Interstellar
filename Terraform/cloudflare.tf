@@ -1,5 +1,5 @@
 provider "cloudflare" {
-  api_token = bitwarden-secrets_secret.cloudflare_api_token.value != "" ? bitwarden-secrets_secret.cloudflare_api_token.value : "0000000000000000000000000000000000000000"
+  api_token = data.bitwarden-secrets_secret.manual["cloudflare-api-token"].value
 }
 
 data "cloudflare_zone" "main" {

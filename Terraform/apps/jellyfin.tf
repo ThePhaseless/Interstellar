@@ -60,8 +60,9 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
   plugin_id  = jellyfin_plugin.jellyfin_security.id
   depends_on = [jellyfin_restart.jellyfin_security]
 
-  # Password login stays on as the emergency path for when Authentik is down.
-  # The local admin account must therefore carry a long, unique password.
+  # Password login stays on as the emergency path for when Authentik is down,
+  # and the Jellyfin provider logs in as admin with it (providers.tf). The local
+  # admin account must therefore carry a long, unique password and no second factor.
   block_empty_password_login     = true
   disable_password_login         = false
   allow_admin_password_login     = true
@@ -76,7 +77,7 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
       display_name                = "Authentik"
       preset                      = "authentik"
       discovery_url               = "https://auth.${var.authentik_domain}/application/o/jellyfin/.well-known/openid-configuration"
-      client_id                   = data.bitwarden-secrets_secret.jellyfin_oauth_client_id.value
+      client_id                   = authentik_provider_oauth2.jellyfin.client_id
       scopes                      = ["openid", "profile", "email", "groups"]
       allowed_groups              = ["watchers", "vips", "admins"]
       admin_groups                = ["admins"]
@@ -98,7 +99,7 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
 
   # Write-only: never stored in state. Bump the version to resend a rotated secret.
   oidc_client_secrets_wo = {
-    authentik = data.bitwarden-secrets_secret.jellyfin_oauth_client_secret.value
+    authentik = authentik_provider_oauth2.jellyfin.client_secret
   }
   oidc_client_secrets_wo_version = 1
 }
@@ -129,8 +130,7 @@ resource "jellyfin_system_configuration" "this" {
   enable_legacy_authorization = false
 }
 
-# Separate from the key the provider itself authenticates with, so revoking
-# one does not lock Terraform out of Jellyfin.
+# Sonarr and Radarr's Jellyfin connections (servarr.tf) authenticate with this key.
 resource "jellyfin_api_key" "servarr" {
   app_name = "Servarr"
 

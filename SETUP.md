@@ -4,33 +4,46 @@
 
 ### GitHub Repository Secret
 
-| Secret            | Description                     |
-| ----------------- | ------------------------------- |
-| `BW_ACCESS_TOKEN` | Bitwarden machine account token |
+| Secret            | Description                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `BW_ACCESS_TOKEN` | Token of the Terraform machine account (read and write on both Bitwarden projects). CI plans and applies with it. |
+
+`PROXMOX_VE_API_TOKEN` is written by Terraform (`Terraform/github.tf`), and the `BWS_ID_*` repository variables hold Bitwarden secret IDs that Terraform writes.
+
+### Bitwarden projects and machine accounts
+
+1. Create the projects `interstellar` (secrets you create by hand) and `interstellar-generated` (secrets Terraform writes). Terraform looks both up by exact name.
+2. Create a machine account for Terraform and CI with read and write on both projects. Its token goes into `.env` as `BWS_ACCESS_TOKEN` and into the GitHub secret `BW_ACCESS_TOKEN`.
+3. Create a separate machine account for External Secrets with read-only access on both projects. Its token is the value of `bitwarden-access-token-kubernetes`. Nothing in the cluster writes to Bitwarden.
+4. Set `organizationID` and `projectID` in `Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml` (project `interstellar`) and `bitwarden-store-generated.yaml` (project `interstellar-generated`); they are hard-coded there.
 
 ### Bitwarden Secrets (Manual)
 
-Terraform creates placeholder entries for these — fill them in Bitwarden before first `terraform apply`:
+Create each of these in project `interstellar` before the first `terraform apply`. Terraform only reads them, and stops with an error naming any key that is missing or empty.
 
-| Key                                 | Description                                | Notes                                                                      |
-| ----------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
-| `oci-config`                        | Full `~/.oci/config` content (without key) | -                                                                          |
-| `oci-private-key`                   | OCI API private key (PEM)                  | -                                                                          |
-| `tailscale-oauth-client-id`         | Tailscale OAuth client ID                  | Scopes: `devices:core`, `keys:auth_keys` (Write) — Tags: `tag:ci`          |
-| `tailscale-oauth-secret`            | Tailscale OAuth client secret              | -                                                                          |
-| `tailscale-tailnet`                 | Tailscale tailnet name                     | -                                                                          |
-| `cloudflare-api-token`              | Cloudflare API token                       | `Zone:DNS:Edit`, `Zone:Zone:Read`                                          |
-| `proxmox-user`                      | Proxmox user (e.g. `root@pam`)             | -                                                                          |
-| `proxmox-token-id`                  | Proxmox API token ID                       | -                                                                          |
-| `proxmox-api-token`                 | Proxmox API token secret                   | -                                                                          |
-| `hcloud-token`                      | Hetzner Cloud API token                    | For Storage Box (off-site backups)                                         |
-| `discord-webhook-url`               | Discord webhook for alerts                 | -                                                                          |
-| `owner-email`                       | Owner email for Authentik admin group      | -                                                                          |
-| `gh-app-id`                         | GitHub App ID for CI                       | -                                                                          |
-| `gh-app-private-key`                | GitHub App private key (PEM)               | -                                                                          |
-| `bitwarden-access-token-kubernetes` | BWS token for External Secrets Operator    | Can equal `BWS_ACCESS_TOKEN`                                               |
-| `google-oauth-client-id`            | Google OAuth Client ID                     | [Create in GCP Console](https://console.cloud.google.com/apis/credentials) |
-| `google-oauth-client-secret`        | Google OAuth Client Secret                 | Same as above                                                              |
+| Key                                 | Description                                                                                   | Notes                                                                                                                                                                                               |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oci-config`                        | The `[DEFAULT]` profile of `~/.oci/config` with `user`, `fingerprint`, `tenancy` and `region` | The scripts rewrite `key_file`. The user must be in the tenancy's `Administrators` group, because Terraform creates a compartment.                                                                  |
+| `oci-private-key`                   | The matching OCI API key (PEM)                                                                | -                                                                                                                                                                                                   |
+| `tailscale-oauth-client-id`         | Tailscale OAuth client ID                                                                     | Write scopes `devices:core`, `auth_keys`, `dns`, `oauth_keys` and `policy_file`, tag `tag:ci`. The scope list is in `Terraform/tailscale.tf`.                                                       |
+| `tailscale-oauth-secret`            | Secret of that OAuth client                                                                   | -                                                                                                                                                                                                   |
+| `tailscale-tailnet`                 | Tailnet name as shown in the admin console                                                    | -                                                                                                                                                                                                   |
+| `cloudflare-api-token`              | Cloudflare API token                                                                          | `Zone:Zone:Read` and `Zone:DNS:Edit` on the zone                                                                                                                                                    |
+| `proxmox-user`                      | Proxmox user, for example `root@pam`                                                          | -                                                                                                                                                                                                   |
+| `proxmox-token-id`                  | Proxmox API token name                                                                        | -                                                                                                                                                                                                   |
+| `proxmox-api-token`                 | Proxmox API token secret                                                                      | Create the token with Privilege Separation off. The user needs `VM.*`, `Datastore.Allocate*`, `Datastore.Audit`, `Mapping.Use`, `SDN.Use`, `SDN.Audit` and `Sys.Audit`; `root@pam` has all of them. |
+| `hcloud-token`                      | Hetzner Cloud project token, Read & Write                                                     | For the Storage Box (off-site backups)                                                                                                                                                              |
+| `discord-webhook-url`               | Discord channel webhook URL                                                                   | The plain URL, without `/slack`                                                                                                                                                                     |
+| `owner-email`                       | The owner's Google account email                                                              | It becomes the Authentik admin.                                                                                                                                                                     |
+| `gh-app-id`                         | The GitHub App's Client ID                                                                    | CI passes it as `client-id` to `actions/create-github-app-token`.                                                                                                                                   |
+| `gh-app-private-key`                | A private key generated for that App (PEM)                                                    | -                                                                                                                                                                                                   |
+| `bitwarden-access-token-kubernetes` | Access token of the read-only External Secrets machine account                                | Never reuse `BWS_ACCESS_TOKEN`.                                                                                                                                                                     |
+| `google-oauth-client-id`            | Google OAuth Client ID                                                                        | [Create in GCP Console](https://console.cloud.google.com/apis/credentials)                                                                                                                          |
+| `google-oauth-client-secret`        | Google OAuth Client Secret                                                                    | Same as above                                                                                                                                                                                       |
+
+On a fresh tailnet, first add `"tagOwners": {"tag:ci": ["autogroup:admin"]}` to the tailnet policy in the admin console. Tags exist only once `tagOwners` defines them (https://tailscale.com/docs/features/tags), and the OAuth client needs `tag:ci`. Terraform later replaces the whole policy with `Tailscale/policy.hujson`.
+
+Create the GitHub App on the repository owner's account with repository permissions Secrets: Read and write, Variables: Read and write, Metadata: Read, and install it on the repository.
 
 **Google OAuth redirect URIs:**
 
@@ -39,7 +52,7 @@ Terraform creates placeholder entries for these — fill them in Bitwarden befor
 
 ### Auto-generated Secrets
 
-Everything else is generated by `terraform apply` and stored in `bitwarden-store-generated`. See [Terraform/secrets.tf](Terraform/secrets.tf) and [Terraform/bitwarden.tf](Terraform/bitwarden.tf) for the full list.
+`terraform apply` generates everything else into project `interstellar-generated`, including the Sonarr, Radarr and Prowlarr API keys (the apps read them from the Secret `arr-api-keys`) and `jellyfin-admin-password`, the password of the Jellyfin admin `admin`, which the Jellyfin provider creates the first time the apps root runs (plan or apply). The one value Terraform writes into `interstellar` is `tf-state-bucket` (`tf-state`). See [Terraform/secrets.tf](Terraform/secrets.tf) and [Terraform/bitwarden.tf](Terraform/bitwarden.tf).
 
 ## 🚀 Bootstrap
 
@@ -47,7 +60,7 @@ Everything else is generated by `terraform apply` and stored in `bitwarden-store
 
 1. Domain in Cloudflare, Oracle Cloud account, Proxmox VE 8+ (IOMMU), Bitwarden SM, Tailscale, Hetzner Cloud, Google Cloud OAuth
 2. **mise** installed and activated in your shell (for zsh: `eval "$(mise activate zsh)"`; replace `zsh` with your shell as needed)
-3. System CLIs not managed by this repo: `tailscale` and `openssl`
+3. System CLIs not managed by this repo: `tailscale`, `openssl` and `gh`
 
 Mise installs the pinned repo toolchain (`terraform`, `bws`, `kubectl`, `kustomize`, `helm`, `jq`, `talosctl`, `tflint`, `kube-linter`, `yq`, `uv`), and `mise run install` syncs the Python-based tools from `uv.lock` into `.venv`.
 
@@ -69,6 +82,7 @@ echo 'BWS_ACCESS_TOKEN="<your-token>"' > .env
 
 # Load Bitwarden-backed secrets into the current shell when needed
 source scripts/setup-env.sh
+export GITHUB_TOKEN="$(gh auth token)"  # the GitHub provider writes Actions variables; needs admin on the repository
 ```
 
 With mise shell activation enabled, entering the repo auto-loads `.env` and activates `.venv`. `scripts/setup-env.sh` remains a manual step because it exports dynamic Bitwarden and Terraform variables into the current shell.
@@ -79,9 +93,17 @@ With mise shell activation enabled, entering the repo auto-loads `.env` and acti
 
 ```bash
 cd Terraform
-terraform init -backend=false
+cat > backend_override.tf <<'EOF'
+terraform {
+  backend "local" {}
+}
+EOF
+terraform init
+terraform import tailscale_acl.main acl
 terraform apply
 ```
+
+The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. `backend_override.tf` is gitignored and keeps state local until step C.
 
 #### B. Ansible
 
@@ -94,6 +116,11 @@ ansible-playbook setup-proxmox.yaml
 
 ```bash
 cd ../Terraform
+rm backend_override.tf
+cat > backend.auto.hcl <<EOF
+bucket    = "tf-state"
+namespace = "$(bws secret list --output json --color no | tr -cd '[:print:]\t\n' | jq -r '.[] | select(.key=="oci-namespace") | .value')"
+EOF
 terraform init -migrate-state -backend-config=backend.auto.hcl  # type "yes"
 ```
 
@@ -101,8 +128,11 @@ terraform init -migrate-state -backend-config=backend.auto.hcl  # type "yes"
 
 ```bash
 cd ..
-./scripts/generate-bitwarden-tls.sh
+./scripts/setup-kubeconfig.sh
+bash scripts/generate-bitwarden-tls.sh
 ```
+
+`setup-kubeconfig.sh` writes `~/.talos/config` and `~/.kube/config` from the `talosconfig` secret. The TLS script needs them, because it stores its certificates in the cluster with `kubectl`.
 
 #### E. Kubernetes bootstrap
 
@@ -151,19 +181,22 @@ kubectl -n external-secrets wait --for=condition=ready pod -l app.kubernetes.io/
 ../scripts/apply-kubernetes.sh apps
 ```
 
+On a fresh volume, AdGuard's init container writes a minimal config, so AdGuard skips its install wizard and step G configures it.
+
 #### G. Configure apps via Terraform
 
 ```bash
-./scripts/port-forward-apps.sh &
-export KUBE_CONFIG_PATH=~/.kube/config
+../scripts/port-forward-apps.sh &
 cd ../Terraform/apps
-terraform init && terraform apply
+terraform init -backend-config=../backend.auto.hcl && terraform apply
 ```
+
+`../backend.auto.hcl` is the file step C wrote; its `bucket` and `namespace` override the values hard-coded in `backend.tf`. On a fresh Jellyfin, the provider completes the startup wizard and creates the admin `admin` with the `jellyfin-admin-password` secret the first time the apps root runs (plan or apply).
 
 #### H. Bootstrap ArgoCD
 
 ```bash
-cd ../Kubernetes
+cd ../../Kubernetes
 ../scripts/apply-kubernetes.sh bootstrap/argocd
 ```
 
@@ -185,10 +218,11 @@ Retrieve secrets from Bitwarden:
 
 ```bash
 source scripts/setup-env.sh
-BORG_REPO=$(bws secret get borg-repo-url --output json | jq -r .value)
-BORG_PASSPHRASE=$(bws secret get borg-passphrase --output json | jq -r .value)
-BORG_SERVER_HOST=$(bws secret get borg-server-host --output json | jq -r .value)
-BORG_SSH_KEY=$(bws secret get borg-ssh-private-key --output json | jq -r .value)
+bws_get() { bws secret list --output json --color no | tr -cd '[:print:]\t\n' | jq -r --arg k "$1" '.[] | select(.key==$k) | .value'; }
+BORG_REPO=$(bws_get borg-repo-url)
+BORG_PASSPHRASE=$(bws_get borg-passphrase)
+BORG_SERVER_HOST=$(bws_get borg-server-host)
+BORG_SSH_KEY=$(bws_get borg-ssh-private-key)
 ```
 
 Set up SSH:
@@ -217,34 +251,6 @@ borg list "$BORG_REPO" | grep '^sonarr-'
 borg list "$BORG_REPO" | grep '^jellyfin-'
 ```
 
-### Restore a single app
-
-Extract to a local directory, then copy into the PVC:
-
-```bash
-mkdir -p /tmp/restore
-borg extract "$BORG_REPO::sonarr-2026-06-01T04:00:00" --strip-components=1 -C /tmp/restore
-
-# Scale app down, copy data into PVC, scale back up
-kubectl -n media scale deployment sonarr --replicas=0
-kubectl -n media cp /tmp/restore/sonarr sonarr-0:/config
-kubectl -n media scale deployment sonarr --replicas=1
-```
-
-### Restore a database (Immich/Authentik)
-
-Database dumps are stored in the `utilities-*` archives at `/db-dump/` and `/authentik-dump/`:
-
-```bash
-borg extract "$BORG_REPO::utilities-2026-06-01T03:00:00" db-dump/immich.dump authentik-dump/authentik.dump
-
-# Restore Immich
-kubectl -n utilities exec -it immich-postgres-0 -- pg_restore -U immich -d immich --clean /tmp/immich.dump
-
-# Restore Authentik
-kubectl -n authentik exec -it authentik-postgresql-0 -- pg_restore -U authentik -d authentik --clean /tmp/authentik.dump
-```
-
 ### Archive families
 
 | Archive prefix | Contents |
@@ -254,6 +260,7 @@ kubectl -n authentik exec -it authentik-postgresql-0 -- pg_restore -U authentik 
 | `prowlarr-*` | Prowlarr config |
 | `bazarr-*` | Bazarr config |
 | `qbittorrent-*` | qBittorrent config |
+| `pelican-*` | Pelican panel data |
 | `seerr-*` | Seerr config |
 | `jellyfin-*` | Jellyfin config |
 | `utilities-*` | Immich photos, personal library, Immich DB dump, Authentik DB dump |

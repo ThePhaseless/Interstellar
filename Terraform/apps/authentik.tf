@@ -674,20 +674,6 @@ resource "authentik_application" "jellyfin" {
   meta_icon         = "${local.icon_base}/jellyfin.svg"
 }
 
-resource "bitwarden-secrets_secret" "jellyfin_oauth_client_id" {
-  key        = "authentik-jellyfin-client-id"
-  value      = authentik_provider_oauth2.jellyfin.client_id
-  project_id = local.bitwarden_generated_project_id
-  note       = "Jellyfin OIDC client ID (via Authentik). Managed by Terraform."
-}
-
-resource "bitwarden-secrets_secret" "jellyfin_oauth_client_secret" {
-  key        = "authentik-jellyfin-client-secret"
-  value      = authentik_provider_oauth2.jellyfin.client_secret
-  project_id = local.bitwarden_generated_project_id
-  note       = "Jellyfin OIDC client secret (via Authentik). Managed by Terraform."
-}
-
 resource "authentik_policy_binding" "jellyfin_access" {
   target = authentik_application.jellyfin.uuid
   policy = authentik_policy_expression.watchers_vips_or_admins.id

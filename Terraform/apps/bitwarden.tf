@@ -9,9 +9,7 @@ data "bitwarden-secrets_projects" "all" {}
 
 locals {
   secret_key_to_id               = { for s in data.bitwarden-secrets_list_secrets.all.secrets : s.key => s.id }
-  bitwarden_generated_project_id = try(one([for p in data.bitwarden-secrets_projects.all.projects : p.id if p.name == "interstellar-generated"]), null)
-
-  _placeholder_values = toset(["changeme", "change_me", "placeholder", "your-api-key", "default", "secret", "password", "username", "admin"])
+  bitwarden_generated_project_id = [for p in data.bitwarden-secrets_projects.all.projects : p.id if p.name == "interstellar-generated"][0]
 }
 
 data "bitwarden-secrets_secret" "sonarr_api_key" {
@@ -19,8 +17,8 @@ data "bitwarden-secrets_secret" "sonarr_api_key" {
 
   lifecycle {
     postcondition {
-      condition     = length(self.value) > 0 && !contains(local._placeholder_values, lower(self.value)) && can(regex("^[0-9a-f]{32}$", self.value))
-      error_message = "Sonarr API key '${var.bitwarden_sonarr_api_key_name}' is empty, a placeholder, or not a valid 32-character hex API key."
+      condition     = can(regex("^[0-9a-f]{32}$", self.value))
+      error_message = "Sonarr API key '${var.bitwarden_sonarr_api_key_name}' is not a 32-character lowercase hex API key."
     }
   }
 }
@@ -30,8 +28,8 @@ data "bitwarden-secrets_secret" "radarr_api_key" {
 
   lifecycle {
     postcondition {
-      condition     = length(self.value) > 0 && !contains(local._placeholder_values, lower(self.value)) && can(regex("^[0-9a-f]{32}$", self.value))
-      error_message = "Radarr API key '${var.bitwarden_radarr_api_key_name}' is empty, a placeholder, or not a valid 32-character hex API key."
+      condition     = can(regex("^[0-9a-f]{32}$", self.value))
+      error_message = "Radarr API key '${var.bitwarden_radarr_api_key_name}' is not a 32-character lowercase hex API key."
     }
   }
 }
@@ -41,33 +39,18 @@ data "bitwarden-secrets_secret" "prowlarr_api_key" {
 
   lifecycle {
     postcondition {
-      condition     = length(self.value) > 0 && !contains(local._placeholder_values, lower(self.value)) && can(regex("^[0-9a-f]{32}$", self.value))
-      error_message = "Prowlarr API key '${var.bitwarden_prowlarr_api_key_name}' is empty, a placeholder, or not a valid 32-character hex API key."
+      condition     = can(regex("^[0-9a-f]{32}$", self.value))
+      error_message = "Prowlarr API key '${var.bitwarden_prowlarr_api_key_name}' is not a 32-character lowercase hex API key."
     }
   }
 }
 
-data "bitwarden-secrets_secret" "jellyfin_api_key" {
-  id = local.secret_key_to_id["jellyfin-api-key"]
-
-  lifecycle {
-    postcondition {
-      condition     = length(self.value) > 0 && !contains(local._placeholder_values, lower(self.value))
-      error_message = "Jellyfin API key 'jellyfin-api-key' is empty or still set to a placeholder value."
-    }
-  }
+data "bitwarden-secrets_secret" "jellyfin_admin_password" {
+  id = local.secret_key_to_id["jellyfin-admin-password"]
 }
 
 data "bitwarden-secrets_secret" "adguard_admin_password" {
   id = local.secret_key_to_id["adguard-admin-password"]
-}
-
-data "bitwarden-secrets_secret" "jellyfin_oauth_client_id" {
-  id = local.secret_key_to_id["authentik-jellyfin-client-id"]
-}
-
-data "bitwarden-secrets_secret" "jellyfin_oauth_client_secret" {
-  id = local.secret_key_to_id["authentik-jellyfin-client-secret"]
 }
 
 data "bitwarden-secrets_secret" "authentik_bootstrap_token" {

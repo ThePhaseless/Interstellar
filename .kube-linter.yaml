@@ -9,8 +9,6 @@ checks:
     - "unset-memory-requirements"
     # We intentionally use both ttlSecondsAfterFinished and history limits for defense-in-depth
     - "job-ttl-seconds-after-finished"
-    # ServiceAccount in common/ kustomize base - linter can't resolve cross-references
-    - "non-existent-service-account"
     # talos-kmsg-shipper needs privileged for /dev/kmsg (see its securityContext); justify any
     # other privileged pod there too, since this exclusion is global.
     - "privileged-container"
