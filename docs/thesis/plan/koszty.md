@@ -32,20 +32,25 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. C
 
 ### Akapit 1: usługi homelabu i odpowiedniki z ceną (6 zdań, ~120 słów)
 - Powiedz: który koszyk i dlaczego; dobór planu do ilości danych; `K_sub` miesięcznie i rocznie. Tabela: usługa, odpowiednik, plan, cena brutto, źródło z datą, efekt tak / częściowo.
-- Fakty: ceny odpowiedników z dostępem 2026-11-27 ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), sekcja 3); pary usługa ↔ odpowiednik [wniosek] (tamże, sekcja 4.1); usługi, które zostały w chmurze, poza koszykiem.
+- Fakty: koszyk A (autor, 2026-12-11), ceny brutto z dostępem 2026-12-11, kurs NBP z 2026-12-08:
+  - Immich i copyparty → Google AI Plus 2 TB (Google One): 46,99 zł/mies., 469,99 zł/rok ([Telepolis, 2026-06-09](https://www.telepolis.pl/tech/aplikacje/google-ai-plus-nowa-cena-400-gb-danych)); sprawdź na [one.google.com](https://one.google.com/about/plans?hl=pl&gl=PL) z polskiego IP, bo strona pokazuje cennik kraju, z którego wchodzisz. Zajęte dziś: 49,66 GB zdjęć (15 536 plików) + 2,1 GB plików, mieści się też w 400 GB (239,99 zł/rok); 2 TB to wybór autora z zapasem na wzrost i trzeba to powiedzieć.
+  - AdGuard Home → NextDNS Pro: 19,90 € = 88,32 zł/rok ([nextdns.io/pricing](https://nextdns.io/pricing)); wersja darmowa nie wystarcza przy ok. 950 tys. zapytań/mies.
+  - Pelican (Valheim) → G-Portal Valheim, 10 slotów, Central Europe: 141,68 € = 628,81 zł/rok (69,87 €/180 dni × 365/180; [g-portal.com](https://www.g-portal.com/pl/serwery-gier/hosting-serwerow-valheim)); strona nie podaje RAM ani VAT.
+  - `K_sub` = 1187,12 zł/rok (ok. 98,93 zł/mies.) [wniosek].
+  - Poza koszykiem, efekt częściowy: Netflix Standardowy 660 zł, Home Assistant Link (Nabu Casa) 409,42 zł, Mullvad 266,29 zł (razem 1335,71 zł/rok); jedno zdanie jako wariant szerszy.
+  - Pary usługa ↔ odpowiednik [wniosek] ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), sekcja 4.1); usługi, które zostały w chmurze, poza koszykiem.
 - Nie pisz: tej samej subskrypcji dwa razy (Google One 2 TB to zdjęcia i dysk).
-- Decyzja: koszyk z odpowiedników dziś czy z abonamentów, które naprawdę zastąpiłeś (pytanie 1).
 
 ## Część 5: sprawdzenie kryterium (~120 słów + tabela)
 
 ### Akapit 1: zestawienie i odpowiedź tak / nie (6 zdań, ~120 słów)
 - Powiedz: `K_utrz`, `K_sub`, r; tak / nie z warunkami; który składnik decyduje. Tabela: składnik, kwota roczna, źródło.
-- Fakty: bez czasu `K_e + K_k` = 1181,4–1306,5 zł/rok, kryterium zachodzi od ok. 49–54 zł/mies. koszyka; z czasem potrzeba ok. 365–430 zł/mies. [wniosek] ([08-koszty.md](08-koszty.md), temat 7).
+- Fakty: bez czasu `K_e + K_k` = 1181,4–1306,5 zł/rok, kryterium zachodzi od ok. 49–54 zł/mies. koszyka; z czasem potrzeba ok. 365–430 zł/mies. [wniosek] ([08-koszty.md](08-koszty.md), temat 7). Z koszykiem A (1187,12 zł/rok, próg 2× = 2374,24 zł): r ≈ 1,00–1,10 bez czasu, kryterium zachodzi; z czasem nie zachodzi [wniosek].
 - Nie pisz: wyniku bez faktury jako ostatecznego; „opłaca się” bez wartości r.
 
 ## Pytania do autora
 
-1. Jakie subskrypcje miałeś albo masz, z cenami, i czy koszyk to one, czy dzisiejsze odpowiedniki usług z homelabu?
+1. Rozstrzygnięte 2026-12-11: koszyk A z dzisiejszych odpowiedników (część 4).
 2. Czas i amortyzacja: liczysz w kwocie czy osobno (wynik dla 0 h plus próg godzin), i jaką stawkę ze źródłem przyjmujesz?
 3. Co mówi faktura za prąd: sprzedawca, OSD, taryfa, cena brutto kWh, roczne zużycie gospodarstwa?
 4. Co jeszcze wisi na wtyczce `gabinet_serwer`; czy sprawdzisz ją watomierzem?

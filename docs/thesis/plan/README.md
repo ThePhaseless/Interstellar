@@ -49,6 +49,7 @@ Autora, wiążące:
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
 7. (2026-12-08) Dostępność z Grafany i Mimira, bez sondy spoza klastra.
 8. (2026-12-08) W tekście pracy bez wersji narzędzi.
+9. (2026-12-11) Koszyk subskrypcji: dzisiejsze mocne odpowiedniki usług z homelabu (Google AI Plus 2 TB, NextDNS Pro, G-Portal Valheim), 1187,12 zł/rok, próg 2374,24 zł ([koszty.md](koszty.md), część 4). Słabe odpowiedniki (Netflix, Home Assistant Link, Mullvad) tylko jednym zdaniem jako wariant szerszy.
 
 Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
