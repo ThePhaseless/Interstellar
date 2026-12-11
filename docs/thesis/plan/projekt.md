@@ -1,104 +1,398 @@
 # Przewodnik: chapters/projekt.md
 
-Rola: architektura stanu obecnego (`main`), tylko „co i jak połączone”; „dlaczego” w `technologie.md`, „jak zbudowane” w `implementacja.md`. Jedyny opis F2, F3, N2 i podziału dom / chmura (miara N1 w `weryfikacja.md`); F4, F5, N3 tylko jako mechanizm. Materiał: [05-projekt.md](zrodla/05-projekt.md) tematy 2–7; reszta to dodatki.
-Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań, plus 2 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście.
-Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
+Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz cztery wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), F5 (codzienna kopia poza domem), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany) i N3 (zmiany tylko przez repo) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md`. Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
+Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 56), plus 2 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, F5, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
+Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
 ## Część 1: warstwy od sprzętu do aplikacji (~250 słów + rysunek 1)
 
 ### Akapit 1: układ warstw (3 zdania, ~55 słów)
-- Powiedz: host → pamięć hosta → VM z Talosem → Kubernetes + platforma → aplikacje; co każda daje następnej; rysunek 1.
-- Fakty: szkic w [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §1.1.
-- Nie pisz: historii dojścia do układu (to [implementacja.md](implementacja.md), część 7).
+
+**Po co:** czytelnik dostaje mapę całego systemu, zanim przeczyta szczegóły w akapitach 2–4; akapit jest zarazem opisem rysunku 1. Warstwa = poziom, który korzysta tylko z tego, co daje poziom pod nim.
+
+**Treść do przekazania:**
+- Pięć warstw od dołu: host `carbon` z Proxmox VE → pamięć hosta (pule ZFS, udziały NFS) → trzy maszyny wirtualne z Talos Linux → Kubernetes z komponentami platformy → aplikacje w przestrzeniach nazw.
+- Co niższe warstwy dają wyższym: host → maszyny wirtualne (KVM) i przekazane urządzenia (GPU, USB); pamięć hosta → dyski VM (na puli `rpool`) i udziały plikowe NFS dla podów; VM → węzły klastra.
+- Co platforma daje aplikacjom: sieć, wolumeny, sekrety, wejście z internetu z logowaniem, metryki i logi.
+- Wszystko na jednym komputerze fizycznym, więc awaria hosta zatrzymuje wszystkie warstwy naraz [wniosek].
+
+**Rozkład na zdania:**
+1. Wyliczenie pięciu warstw od dołu, z odesłaniem do rysunku 1.
+2. Co host, pamięć hosta i VM dają warstwom wyżej.
+3. Co platforma daje aplikacjom, plus fakt: całość na jednym hoście.
+
+**Nie pisz:** historii dojścia do tego układu (Docker Compose, k3s w LXC), bo to `implementacja.md`, część 7; wersji narzędzi, bo decyzja 8 w README planu; szczegółów warstw, bo to akapity 2–4.
+
+**Cytuj:** nic.
+
+**Dowody:** [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (sekcja 1.1, szkic Mermaid), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.1, jeden host), [proxmox.tf](../../../Terraform/proxmox.tf), [talos.tf](../../../Terraform/talos.tf), [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml)
 
 ### Akapit 2: host, pule ZFS, NFS (4 zdania, ~70 słów)
-- Powiedz: jeden host `carbon` z Proxmoxem, sprzęt jednym zdaniem; pule: HDD na dane masowe, lustro NVMe na system i dyski VM, NVMe na pobieranie; host serwuje NFS, statyczne PV.
-- Fakty: `Storage` RAIDZ1 5 HDD, `rpool` 2 × NVMe, `SSDStage` ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), A.1); PV ([`media-pv.yaml`](../../../Kubernetes/apps/common/media-pv.yaml)); `/srv/downloads` = mergerfs NVMe + HDD ([komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §2.4).
-- Nie pisz: parametrów ZFS, oszczędzania prądu.
-- Decyzja: który sprzęt jest prawdziwy (pytanie 1); opis sprzętu tylko tutaj.
+
+**Po co:** czytelnik wie, na czym fizycznie wszystko działa i gdzie leżą duże dane, zanim zobaczy klaster. To jedyne miejsce w pracy z opisem sprzętu. NFS = udostępnianie katalogu po sieci; statyczny PV = wolumen Kubernetesa wpisany ręcznie w manifest i wskazujący stały katalog na hoście (zamiast tworzonego automatycznie).
+
+**Treść do przekazania:**
+- Host `carbon`, hypervisor Proxmox VE; konfiguracja hosta: Ansible (NFS, mergerfs, strojenie ZFS); instalacja Proxmoxa i założenie pul: ręcznie, poza repo.
+- Sprzęt: pewne w obu źródłach → karta graficzna Intel Arc B580 (przekazana do VM talos-1), 5 dysków HDD po 3 TB. Do tego (pomiar na hoście 2026-12-12): procesor AMD Ryzen 9 3950X, 64 GB RAM.
+- Trzy pule ZFS:
+  - `Storage`: RAIDZ1 z 5 HDD (znosi awarię jednego dysku [wniosek]), ok. 10,77 TiB; media, zdjęcia, pobrane pliki.
+  - `rpool`: lustro z 2 dysków NVMe; system Proxmoxa, dyski wszystkich VM (więc też etcd i dane Longhorna), katalog `/SSDStorage` z plikami osobistymi.
+  - `SSDStage`: osobny NVMe 238 GiB, pierwsze miejsce zapisu pobieranych plików.
+- Serwer NFS na hoście, montowany w wersji 4.2: dostęp tylko dla trzech węzłów Talosa (192.168.1.110–112) i samego hosta (testowe montowanie przy konfiguracji). Statyczne wolumeny w klastrze, główne: `media-pvc` → `/Storage/Media` (8 Ti), `immich-upload` → `/Storage/Photos` (500 Gi), `personal-pvc` → `/SSDStorage` (256 Gi), `downloads-pool-pvc` → `/srv/downloads` (4 Ti); poza nimi `pagewire-scans` (skany, w katalogu mediów).
+- `/srv/downloads` = mergerfs, czyli jeden katalog z dwóch dysków: zapis najpierw na NVMe (`/SSDStage/Downloads`), przy braku miejsca na HDD (`/Storage/Downloads`); plik raz przeniesiony na HDD nie wraca na NVMe.
+
+**Rozkład na zdania:**
+1. Host i hypervisor, sprzęt jednym wyliczeniem: AMD Ryzen 9 3950X, 64 GB RAM, Intel Arc B580, NVMe, 5 × HDD 3 TB.
+2. Trzy pule: nazwa → nośnik → co trzyma.
+3. NFS z hosta i statyczne wolumeny: jakie katalogi dostają pody.
+4. Katalog pobierania jako połączenie NVMe i HDD, kolejność zapisu.
+
+**Nie pisz:** parametrów ZFS (`zfs_txg_timeout`, `atime`, `compression`) ani oszczędzania prądu (hd-idle, odpinanie urządzeń), bo to szczegół implementacji, nie architektura; wersji Proxmoxa (decyzja 8) ani sprzętu z `README.md` repo (Intel i5-12600K, 32 GB): jest nieaktualny.
+
+**Cytuj:** nic.
+
+**Dowody:** [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (A.1), [bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [4367315](https://github.com/ThePhaseless/Interstellar/commit/4367315), [0258e6e](https://github.com/ThePhaseless/Interstellar/commit/0258e6e) (NVMe 238 GiB), [README.md](../../../README.md), [media-pv.yaml](../../../Kubernetes/apps/common/media-pv.yaml), [pagewire/pvc.yaml](../../../Kubernetes/apps/pagewire/pvc.yaml), [vars/proxmox.yaml](../../../Ansible/vars/proxmox.yaml), [setup-proxmox.yaml](../../../Ansible/setup-proxmox.yaml), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (2.2–2.4)
 
 ### Akapit 3: VM, Talos, sieć klastra (4 zdania, ~70 słów)
-- Powiedz: 3 VM, każda control plane + worker; VIP API; GPU i drukarka przypięte do węzłów; bez CNI i kube-proxy, sieć daje Cilium; etcd i Longhorn na `rpool`.
-- Fakty: `talos-1..3`, GPU na 1, drukarka na 2, VIP ([`variables.tf`](../../../Terraform/variables.tf)); `cni.name = "none"` ([`talos.tf`](../../../Terraform/talos.tf)); `rpool` ([`a3383c1`](https://github.com/ThePhaseless/Interstellar/commit/a3383c1)); kworum przeżywa utratę VM, nie hosta [wniosek].
-- Nie pisz: wersji, vCPU.
-- Decyzja: motyw trzech control plane na jednym hoście (pytanie 2).
+
+**Po co:** czytelnik wie, z jakich węzłów składa się klaster i skąd bierze się w nim sieć. Control plane = węzeł, który zarządza klastrem i trzyma kopię etcd (bazy stanu klastra); worker = węzeł, który uruchamia aplikacje. CNI = wtyczka, która daje podom sieć; kube-proxy = domyślny składnik kierujący ruch do usług.
+
+**Treść do przekazania:**
+- 3 VM: talos-1 (VMID 110, 192.168.1.110), talos-2 (111, .111), talos-3 (112, .112); każda jest jednocześnie control plane i workerem (`allowSchedulingOnControlPlanes = true`); wspólny adres API Kubernetesa (VIP) 192.168.1.100.
+- Przypięte urządzenia: GPU Arc B580 tylko na talos-1 (Jellyfin, Immich ML), drukarka USB Samsung SCX-4300 tylko na talos-2 (Pagewire); drukarkę przekazuje Ansible, nie Terraform.
+- Talos: bez CNI i bez kube-proxy (`cni.name = "none"`, `proxy.disabled = true`); sieć podów i usług: dopiero Cilium → bez Ciliuma nic w klastrze, łącznie z Argo CD.
+- Co daje Cilium: sieć podów 10.244.0.0/16 z routingiem natywnym, zastępstwo kube-proxy, egzekwowanie NetworkPolicy, adresy LoadBalancer z LAN ogłaszane przez ARP (pula ogólna 192.168.1.11–12 i .14–20, osobna pula z jednym adresem .13 tylko dla serwerów gier).
+- etcd i dyski danych Longhorna: to samo lustro `rpool` (zapisane w commicie `a3383c1`).
+- 3 członki etcd → kworum przeżywa utratę jednej VM, ale nie hosta [wniosek].
+
+**Rozkład na zdania:**
+1. Trzy VM, każda w obu rolach, jeden wspólny adres API.
+2. Urządzenia przypięte do węzłów i skutek: aplikacje z GPU działają tylko na talos-1.
+3. Talos bez własnej sieci podów, sieć daje Cilium; co dokładnie daje.
+4. etcd i Longhorn na jednym lustrze, kworum przeżywa VM, nie hosta.
+
+**Nie pisz:** wersji Talosa, Kubernetesa, Ciliuma (decyzja 8); liczby vCPU (4/6/6) i RAM węzłów; ręcznej instalacji Ciliuma w fazie 0, bo to `implementacja.md`, część 6; powodów wyboru Talosa i Ciliuma, bo to `technologie.md`, część 3, akapity 3–4.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 2, motyw trzech węzłów control plane na jednym hoście. Opcje z bazy wiedzy: aktualizacje węzeł po węźle bez przerwy, nauka HA, repliki Longhorna na trzech VM, inny. Bez odpowiedzi zdanie 1 podaje tylko fakt, bez „dlaczego”.
+
+**Dowody:** [variables.tf](../../../Terraform/variables.tf), [talos.tf](../../../Terraform/talos.tf), [proxmox.tf](../../../Terraform/proxmox.tf), [cilium/kustomization.yaml](../../../Kubernetes/bootstrap/cilium/kustomization.yaml), [pools.yaml](../../../Kubernetes/bootstrap/cilium-lb/pools.yaml), [a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: drukarka Pagewire), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (A.2)
 
 ### Akapit 4: platforma i aplikacje (3 zdania, ~55 słów)
-- Powiedz: komponenty według tego, co dają (sieć, dane, sekrety, wejście, administracja, urządzenia, obserwowalność); przestrzenie nazw aplikacji.
-- Fakty: [`bootstrap/kustomization.yaml`](../../../Kubernetes/bootstrap/kustomization.yaml); [`namespaces.yaml`](../../../Kubernetes/apps/namespaces.yaml); role: [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §2.
-- Nie pisz: opisu narzędzi (to [technologie.md](technologie.md)); aplikacji spoza zakresu ([wstep.md](wstep.md), pytanie 5).
+
+**Po co:** czytelnik widzi, co klaster daje aplikacjom i gdzie te aplikacje mieszkają. Przestrzeń nazw = wydzielona część klastra z własnymi regułami dostępu i ruchu.
+
+**Treść do przekazania:**
+- 15 komponentów platformy według tego, co dają:
+  - sieć: Cilium, `cilium-lb` (adresy LoadBalancer), `coredns-override`;
+  - dane: Longhorn (wolumeny replikowane między VM);
+  - sekrety: External Secrets Operator (pobiera sekrety z Bitwardena);
+  - wejście: Traefik (proxy i TLS), CrowdSec (bany, WAF), Authentik (logowanie);
+  - administracja: operator Tailscale, Argo CD;
+  - urządzenia: `intel-gpu-operator` (GPU), `generic-device-plugin` (USB);
+  - utrzymanie: Reloader (restart po zmianie sekretu), metrics-server; poza tą piętnastką descheduler (w `kube-system`, wdrażany z katalogu aplikacji);
+  - obserwowalność: Grafana, Loki (logi), Mimir (metryki), Alloy, Promtail, kube-state-metrics, node-exporter, `talos-kmsg-shipper` (log jądra).
+- Aplikacje w 6 przestrzeniach nazw: `media` (Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent i pomocnicze), `utilities` (Immich, copyparty, c-oop, clips-sftp, Postfix, cloudflare-ddns, borgbackup), `home` (AdGuard Home), `printing` (Pagewire), `pelican` (panel gier Pelican i pelican-k8s), `pelican-servers` (serwery gier tworzone przez panel).
+- Pod Security w przestrzeniach aplikacji: `baseline` poza `printing` (`privileged`); przestrzenie infrastruktury (np. `traefik`, `crowdsec`, `longhorn-system`, `observability`) też `privileged`, więc nie pisz „privileged tylko w `printing`” bez dopowiedzenia „wśród aplikacji”.
+- Co aplikacja bierze od platformy: wolumen Longhorna albo udział NFS, sekret przez ESO, trasę przez Traefika z logowaniem, w dwóch przypadkach GPU albo USB.
+
+**Rozkład na zdania:**
+1. Komponenty platformy jako wyliczenie grup (sieć, dane, sekrety, wejście, administracja, urządzenia, obserwowalność) z nazwami najważniejszych.
+2. Przestrzenie nazw aplikacji z przykładami.
+3. Co typowa aplikacja bierze od platformy.
+
+**Nie pisz:** opisu narzędzi i powodów ich wyboru, bo to `technologie.md`, część 3; stosu mediów (*arr, qBittorrent) i usług pobocznych (c-oop, Pagewire) szerzej niż nazwa, dopóki promotor nie rozstrzygnie zakresu (`wstep.md`, pytanie 5, i `technologie.md`, pytanie 7; Pelican jest w koszyku kosztu jako para z G-Portal, więc go to nie dotyczy [wniosek z decyzji 9]); MetalLB, bo nie jest wdrożony.
+
+**Cytuj:** nic.
+
+**Dowody:** [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [observability/kustomization.yaml](../../../Kubernetes/bootstrap/observability/kustomization.yaml), [apps/kustomization.yaml](../../../Kubernetes/apps/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml), [descheduler](../../../Kubernetes/apps/descheduler/kustomization.yaml), [traefik/namespace.yaml](../../../Kubernetes/bootstrap/traefik/namespace.yaml) (przykład przestrzeni infrastruktury z `privileged`), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (sekcja 2)
 
 ## Część 2: przepływ zmiany git → CI / Argo CD → klaster (~250 słów + rysunek 2)
 
 ### Akapit 1: jedno źródło, dwa modele (3 zdania, ~55 słów)
-- Powiedz: publiczne repo, gałąź `main`; pull dla Kubernetesa, push (CI) dla Terraformu i Ansible; rysunek 2.
-- Fakty: `targetRevision: main` ([`app-of-apps.yaml`](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml)); repo publiczne (`gh repo view`, 2026-12-11); pull i push ([technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md) §11).
-- Literatura: `opengitops-v1` (zasada 3) — model pull, odesłanie do wstępu.
-- Nie pisz: definicji GitOps i IaC.
+
+**Po co:** czytelnik wie, skąd system bierze konfigurację i że zmiana ma dwie drogi; to opis rysunku 2. Pull = agent w klastrze sam pobiera stan z gita i go stosuje; push = proces z zewnątrz (CI) wysyła zmianę do systemu.
+
+**Treść do przekazania:**
+- Jedno źródło stanu: publiczne repozytorium na GitHubie, gałąź `main` (widoczność PUBLIC, `gh repo view`, 2026-12-11).
+- Kubernetes w modelu pull: Argo CD w klastrze śledzi katalog `Kubernetes/` na `main`.
+- Terraform (VM, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub) i Ansible (host) w modelu push: zmianę stosuje GitHub Actions po pushu.
+- Skutek [wniosek]: przy pull klaster nie wystawia nikomu poświadczeń do wdrażania aplikacji; przy push CI potrzebuje dostępu do tailnetu i sekretów.
+
+**Rozkład na zdania:**
+1. Jedno publiczne repozytorium i jedna gałąź jako źródło stanu.
+2. Dwa modele: pull dla Kubernetesa (kto pobiera), push dla Terraformu i Ansible (kto wysyła), z cytatem OpenGitOps przy pull.
+3. Odesłanie do rysunku 2 i co na nim widać (dwie gałęzie przepływu).
+
+**Nie pisz:** definicji GitOps i IaC, bo to `wstep.md`, część 3; kroków CI i linterów, bo to `implementacja.md`.
+
+**Cytuj:** `opengitops-v1`, zasada 3 („Software agents automatically pull the desired state declarations from the source.”): model pull; definicja jest we wstępie, tu tylko odesłanie.
+
+**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [terraform.yaml](../../../.github/workflows/terraform.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [02-iac-gitops-ci.md](../knowledge-base/technologie/02-iac-gitops-ci.md) (sekcja 11), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3)
 
 ### Akapit 2: pull, Argo CD (4 zdania, ~70 słów)
-- Powiedz: jedna `app-of-apps`; usuwanie zasobów spoza gita i cofanie ręcznych zmian (F4); wyjątki: sieć, dane gier.
-- Fakty: `prune`, `selfHeal` ([`app-of-apps.yaml`](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml)); `Prune=false` na Cilium ([`cilium/kustomization.yaml`](../../../Kubernetes/bootstrap/cilium/kustomization.yaml)) i `pelican-servers`; usunięcie Ciliuma = brak sieci ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas).
-- Nie pisz: fazy 0 bootstrapu (to [implementacja.md](implementacja.md), część 6).
+
+**Po co:** pokazuje mechanizm F4 (stan w repo, dryf wykrywany i cofany) dla Kubernetesa i dwa celowe wyjątki. Prune = usuwanie z klastra obiektów, których nie ma już w gicie; selfHeal = cofanie ręcznej zmiany w klastrze do stanu z gita.
+
+**Treść do przekazania:**
+- Jedna aplikacja Argo CD `app-of-apps` → cały katalog `Kubernetes/` (platforma, aplikacje, sam Argo CD i Cilium); renderowanie: Kustomize z Helmem.
+- `prune: true`, `selfHeal: true`, `PruneLast`, do 5 ponowień.
+- Odpytywanie repo: domyślny cykl Argo CD, bez webhooka GitHuba i bez własnego odstępu w repo [wniosek].
+- Wyjątek sieć: obiekty Ciliuma i `cilium-lb` z `Prune=false,Delete=false`; usunięcie DaemonSetu Ciliuma wyłącza sieć na każdym węźle.
+- Wyjątek dane gier: przestrzeń `pelican-servers` i definicje zasobów (CRD) pelican-k8s z `Prune=false`; usunięcie przestrzeni kasuje każdy wolumen gry, usunięcie CRD kasuje każdy serwer gry.
+
+**Rozkład na zdania:**
+1. Jedna aplikacja nadrzędna obejmuje cały katalog klastra.
+2. Usuwanie obiektów spoza gita i cofanie ręcznych zmian (F4), odpytywanie repo.
+3. Wyjątek sieć: obiekty Ciliuma nigdy nie są usuwane, z powodem.
+4. Wyjątek dane gier: przestrzeń serwerów i ich definicje nie są usuwane, z powodem.
+
+**Nie pisz:** fazy 0 (ręczne wgranie Ciliuma) i kolejności bootstrapu, bo to `implementacja.md`, część 6; stanu Synced/Healthy jako wyniku, bo to `weryfikacja.md`, część 3.
+
+**Cytuj:** nic.
+
+**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [cilium/kustomization.yaml](../../../Kubernetes/bootstrap/cilium/kustomization.yaml), [cilium-lb/kustomization.yaml](../../../Kubernetes/bootstrap/cilium-lb/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml), [pelican-k8s/kustomization.yaml](../../../Kubernetes/apps/pelican-k8s/kustomization.yaml), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: pruning Ciliuma), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3, 2.12)
 
 ### Akapit 3: push, Terraform i Ansible (4 zdania, ~75 słów)
-- Powiedz: plan w PR, apply na `main` tylko przy zmianach; lokalny plan przed pushem, CI potwierdza; osobny root konfiguracji aplikacji przez API; Ansible przez tailnet; dryf widać tylko przy planie.
-- Fakty: apply przy `has_changes` ([`terraform.yaml`](../../../.github/workflows/terraform.yaml)); [`terraform-apps.yaml`](../../../.github/workflows/terraform-apps.yaml); [`ansible.yaml`](../../../.github/workflows/ansible.yaml); reguła lokalnego planu ([`CLAUDE.md`](../../../CLAUDE.md), Workflow).
-- Nie pisz: kroków CI; wyników planu (to [weryfikacja.md](weryfikacja.md), część 3).
+
+**Po co:** druga droga zmiany, dla wszystkiego poza klastrem; czytelnik widzi, że tu dryf nie jest pilnowany ciągle. Root Terraformu = osobny katalog z własnym stanem i własnym planem.
+
+**Treść do przekazania:**
+- Root `Terraform/`: workflow `terraform.yaml`; na PR tylko plan, na `main` (push albo ręczne uruchomienie) `apply -auto-approve`, i to tylko gdy plan ma zmiany (`has_changes`).
+- Reguła pracy: najpierw lokalny `terraform plan` i `apply`, CI tylko potwierdza; lokalny plan wykrywa dryf, zanim CI zastosuje zmianę na żywej infrastrukturze.
+- Drugi root `Terraform/apps/`: konfiguruje działające już aplikacje przez ich API (Authentik, Sonarr/Radarr/Prowlarr, Jellyfin, AdGuard, CrowdSec); osobny workflow `terraform-apps.yaml`, który najpierw otwiera połączenia do aplikacji (`scripts/port-forward-apps.sh`). Stan obu rootów w Oracle Cloud Object Storage.
+- Ansible: workflow `ansible.yaml` po pushu w plikach playbooka hosta (albo ręcznie), łączy się z `carbon` przez tailnet (SSH).
+- Dryf Terraformu i Ansible widać tylko przy uruchomieniu planu; nic go nie sprawdza ciągle [wniosek].
+
+**Rozkład na zdania:**
+1. Infrastruktura: plan w PR, apply na `main` tylko przy zmianach.
+2. Reguła lokalnego planu przed pushem, CI jako potwierdzenie.
+3. Osobny root dla konfiguracji aplikacji przez API i host przez Ansible po tailnecie.
+4. Granica modelu push: dryf widać tylko przy planie.
+
+**Nie pisz:** kroków CI (lint, token GitHub App, pobieranie sekretów), bo to `implementacja.md`; wyników planu, bo to `weryfikacja.md`, część 3.
+
+**Cytuj:** nic.
+
+**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml), [terraform-apps.yaml](../../../.github/workflows/terraform-apps.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [Terraform/apps](../../../Terraform/apps/backend.tf), [backend.tf](../../../Terraform/backend.tf), [CLAUDE.md](../../../CLAUDE.md) (sekcja Workflow, lokalny plan)
 
 ### Akapit 4: aktualizacje i słabe miejsce (3 zdania, ~50 słów)
-- Powiedz: Renovate; drobne aktualizacje scalane same, Cilium, Kubernetes i bouncer czekają na człowieka; nieudany CI na `main` nikt nie ponawia.
-- Fakty: [`renovate.json5`](../../../renovate.json5); reguły ([technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md) §8); blokada stanu OCI ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas).
-- Nie pisz: konkretnej aktualizacji z datą.
+
+**Po co:** czytelnik wie, kto proponuje aktualizacje, które wchodzą bez człowieka i gdzie łańcuch może stanąć po cichu. Automerge = PR scalany bez zatwierdzenia człowieka.
+
+**Treść do przekazania:**
+- Renovate: PR z aktualizacjami obrazów, chartów Helm, providerów Terraform i akcji GitHub.
+- Wspólny preset autora poza tym repo (`ThePhaseless/renovate-config`): aktualizacje non-major w jednej grupie z automerge, najwcześniej 3 dni po wydaniu (baza wiedzy, odczyt presetu 2026-11-27).
+- Na człowieka czekają (`automerge: false` w repo): minor i major Kubernetesa (każdy minor Talosa ogranicza wersję Kubernetesa), minor i major Ciliuma (CNI przetacza się po każdym węźle), wtyczka bouncera CrowdSec dla Traefika (gdy się nie załaduje, padają wszystkie trasy).
+- Słabe miejsce: przebieg na `main` (krok planu) vs blokada stanu Terraformu w OCI trzymana przez inny przebieg, np. plan z PR (błąd `412`/`404`) → przebieg pada bez apply, brak automatycznego ponowienia → scalona zmiana niezastosowana.
+
+**Rozkład na zdania:**
+1. Kto proponuje aktualizacje i które scalają się same.
+2. Trzy rodzaje aktualizacji, które czekają na człowieka, każdy z powodem w kilku słowach.
+3. Nieudany apply na `main` bez ponowienia.
+
+**Nie pisz:** konkretnej aktualizacji z datą (np. Talos i Kubernetes z 2026-12-01, PR #788), bo to historia, nie stan; reguł Pagewire i chartów OCI, bo to szczegół; liczby PR Renovate, bo to historia.
+
+**Cytuj:** nic.
+
+**Dowody:** [renovate.json5](../../../renovate.json5), [02-iac-gitops-ci.md](../knowledge-base/technologie/02-iac-gitops-ci.md) (sekcja 8), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: Terraform CI na `main`)
 
 ## Część 3: sieć i dostęp (~250 słów)
 
 ### Akapit 1: z internetu do Traefika (4 zdania, ~70 słów)
-- Powiedz: DNS → dynamiczne domowe IP; router 80/443 → adres Traefika ogłaszany przez Cilium; TLS kończy się na Traefiku; LAN tą samą drogą.
-- Fakty: `proxied = false` ([`cloudflare.tf`](../../../Terraform/cloudflare.tf)), bo proxy podmieniłoby IP klienta ([`5d7f26e`](https://github.com/ThePhaseless/Interstellar/commit/5d7f26e)); `192.168.1.11` ([`traefik/kustomization.yaml`](../../../Kubernetes/bootstrap/traefik/kustomization.yaml)); hairpin NAT, przekierowania routera tylko w opisie ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas).
-- Nie pisz: ruchu gier (dodatek); HTTP/3.
+
+**Po co:** czytelnik zna drogę żądania od nazwy domeny do bramy usług w klastrze. Hairpin NAT = router zawraca do LAN ruch z LAN skierowany na własny publiczny adres; split-horizon = osobna odpowiedź DNS dla klientów w domu.
+
+**Treść do przekazania:**
+- DNS: strefa `nerine.dev` w Cloudflare; rekordy A dla domeny głównej i `*.nerine.dev` → domowe publiczne IP, które jest dynamiczne; aktualny adres wpisuje Deployment `cloudflare-ddns` w klastrze, Terraform tylko zakłada rekordy (`ignore_changes = [content]`).
+- `proxied = false`: ruch nie idzie przez proxy Cloudflare, bo proxy podmieniłoby IP klienta, na którym działa CrowdSec (powód zapisany w commicie `5d7f26e`).
+- Router (Mercusys, 192.168.1.1): TCP 80 i 443 → 192.168.1.11; ta konfiguracja tylko w dokumentacji repo, nie w kodzie.
+- 192.168.1.11 = adres LoadBalancer Traefika; przydziela go Cilium i ogłasza w LAN przez ARP; `externalTrafficPolicy: Local` zachowuje prawdziwe IP klienta.
+- TLS kończy się na Traefiku: jeden certyfikat Let's Encrypt dla `nerine.dev` i `*.nerine.dev`, wydany przez DNS-01 w Cloudflare (rekord CAA w strefie pozwala wydawać tylko Let's Encrypt); port 80 tylko przekierowuje na HTTPS; dalej w klastrze zwykły HTTP.
+- LAN tą samą drogą: brak split-horizon, więc klient w domu dostaje publiczne IP i wraca przez hairpin NAT routera (działa dla TCP i UDP, pomiar 2026-12-02). Skutki: aplikacje widzą klientów z LAN jako domowe IP publiczne; bez łącza internetowego LAN nie dojdzie do usług po nazwie.
+
+**Rozkład na zdania:**
+1. Nazwa → dynamiczne domowe IP, kto je aktualizuje, bez proxy Cloudflare z powodem.
+2. Router → adres Traefika ogłaszany przez Cilium; konfiguracja routera poza kodem.
+3. Gdzie kończy się szyfrowanie i czym idzie ruch dalej.
+4. Klienci z LAN tą samą drogą (hairpin) i skutek przy braku łącza.
+
+**Nie pisz:** ruchu gier (192.168.1.13, porty 25565–25600, DSR), bo to dodatek poza minimum; HTTP/3 (wyłączone z powodu wolniejszego uploadu), bo to szczegół; historii split-horizon, bo to `implementacja.md`, część 7; publicznego adresu IP.
+
+**Cytuj:** nic.
+
+**Dowody:** [cloudflare.tf](../../../Terraform/cloudflare.tf), [5d7f26e](https://github.com/ThePhaseless/Interstellar/commit/5d7f26e), [cloudflare-ddns](../../../Kubernetes/apps/cloudflare-ddns/deployment.yaml), [traefik/kustomization.yaml](../../../Kubernetes/bootstrap/traefik/kustomization.yaml), [pools.yaml](../../../Kubernetes/bootstrap/cilium-lb/pools.yaml), [5765f4f](https://github.com/ThePhaseless/Interstellar/commit/5765f4f), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: porty 80/443, brak split-horizon, Cilium LB, TLS)
 
 ### Akapit 2: filtr i tożsamość, F2 (5 zdań, ~90 słów)
-- Powiedz: każda trasa: CrowdSec + limit; logowanie: forward-auth Authentika, tylko Google, grupy; bez polityki = zamknięte; wyjątki Jellyfin, Immich, c-oop; LAN i pody omijają bouncer.
-- Fakty: łańcuchy ([`middlewares.yaml`](../../../Kubernetes/bootstrap/traefik/middlewares.yaml)); `clientTrustedIPs` ([`crowdsec-middleware.yaml`](../../../Kubernetes/bootstrap/traefik/crowdsec-middleware.yaml)); Google, grupy ([`authentik.tf`](../../../Terraform/apps/authentik.tf)); odmowa bez polityki ([`Terraform/AGENTS.md`](../../../Terraform/AGENTS.md)).
-- Literatura: `nist-sp800-207` (§2.1, s. 7: ograniczenie do usług niepublicznych) — odesłanie do definicji w `technologie.md`.
-- Nie pisz: tabeli tras (dodatek).
-- Decyzja: rejestracja dowolnym kontem Google (pytanie 3).
+
+**Po co:** tu pokazujesz, jak system spełnia F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne). Bouncer CrowdSec = wtyczka Traefika, która odrzuca adresy z banem; forward-auth = Traefik przed przepuszczeniem żądania pyta Authentika, czy użytkownik ma sesję.
+
+**Treść do przekazania:**
+- Filtr na każdej trasie HTTPS: łańcuch `public-chain` (Jellyfin: `streaming-chain`, ten sam skład) = bouncer CrowdSec (bany z LAPI) z AppSec (WAF, sprawdza treść żądania) + `inFlightReq` 500 (limit jednoczesnych żądań, nie limit częstotliwości).
+- Logowanie: osobny middleware `authentik` (forward-auth do Authentika), dokładany do trasy obok filtra; bez sesji przeglądarka → `auth.nerine.dev`.
+- Jedyna metoda logowania: konto Google (przepływ `google-only-authentication`, bez pól na login i hasło).
+- Dostęp według grup: `admins`, `vips`, `watchers`, `writers`, `photos`, `gamers`; polityki typu `vips-or-admins`.
+- Aplikacja bez przypisanej polityki → zamknięta dla wszystkich, adminów też (`core_default_app_access = False`); jedyna aplikacja otwarta dla każdego konta: copyparty (polityka `any-user`).
+- Rejestracja: przepływ `google-source-enrollment` → konto typu `internal` dla każdego, kto zaloguje się kontem Google; brak w repo polityki ograniczającej ten przepływ [wniosek]; nowe konto bez grup → tylko copyparty; powiadomienie na Discordzie dla adminów o nowym koncie.
+- Wyjątki bez forward-auth: Jellyfin (`watch.nerine.dev`) i Immich (`photos.nerine.dev`) logują własnym OIDC przez Authentika (Jellyfin zostawia też logowanie hasłem jako drogę awaryjną, gdy Authentik nie działa); c-oop (`c-oop.nerine.dev`) publiczny bez logowania (aplikacja bez kont, nic nie przechowuje), z limitem 150 jednoczesnych żądań na adres.
+- Wyjątek w ramach forward-auth: copyparty (`files.nerine.dev`) wpuszcza bez logowania do odczytu katalogu `/public` (`skip_path_regex` dostawcy `public-proxy`); reszta tej usługi za logowaniem. Pozostałe wyjątki F2 z `technologie.md`: strona logowania (`auth.nerine.dev`) i domena główna (przekierowanie do listy aplikacji).
+- LAN (`192.168.1.0/24`) i sieć podów (`10.244.0.0/16`) omijają bouncer i WAF (`clientTrustedIPs`), ale nie logowanie.
+
+**Rozkład na zdania:**
+1. Filtr na każdej trasie: bany, WAF, limit jednoczesnych żądań.
+2. Logowanie przez Authentika, tylko kontem Google.
+3. Dostęp według grup i zasada „bez polityki = zamknięte”.
+4. Wyjątki od forward-auth z powodem: dwie aplikacje z własnym logowaniem, jedna publiczna, publiczny katalog w usłudze plików.
+5. Kto omija filtr (LAN, pody), z odesłaniem do definicji zero trust w `technologie.md` i ograniczenia z NIST.
+
+**Nie pisz:** tabeli wszystkich tras i trybów dostępu, bo to dodatek; rejestracji kontem Google jako zamierzonej, dopóki nie odpowiesz na pytanie 3; definicji zero trust, bo to `technologie.md`, część 3, akapit 9.
+
+**Cytuj:** `nist-sp800-207`, §2.1, s. 7 („…not to anonymous public or consumer-facing business processes.”): zasady zero trust z NIST dotyczą zasobów niepublicznych, więc publiczny c-oop leży poza ich zakresem [wniosek]; definicja jest w `technologie.md`, tu odesłanie.
+
+**Decyzja przed pisaniem:** pytanie 3, rejestracja dowolnym kontem Google. A: zamierzona (nowe konto widzi tylko copyparty, admin dostaje powiadomienie) → opisujesz jako cechę z uzasadnieniem. B: luka → opisujesz jako ograniczenie albo zamykasz ją polityką na przepływie rejestracji przed commitem stanu.
+
+**Dowody:** [middlewares.yaml](../../../Kubernetes/bootstrap/traefik/middlewares.yaml), [crowdsec-middleware.yaml](../../../Kubernetes/bootstrap/traefik/crowdsec-middleware.yaml), [authentik.tf](../../../Terraform/apps/authentik.tf), [Terraform/AGENTS.md](../../../Terraform/AGENTS.md) (aplikacja bez polityki), [jellyfin/ingress.yaml](../../../Kubernetes/apps/jellyfin/ingress.yaml), [immich/ingress.yaml](../../../Kubernetes/apps/immich/ingress.yaml), [immich/deployment.yaml](../../../Kubernetes/apps/immich/deployment.yaml), [jellyfin.tf](../../../Terraform/apps/jellyfin.tf), [c-oop/ingress.yaml](../../../Kubernetes/apps/c-oop/ingress.yaml), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)
 
 ### Akapit 3: administracja i ruch w klastrze, F3 (5 zdań, ~90 słów)
-- Powiedz: administracja tylko przez tailnet; reguły jako kod: właściciel, CI, goście; `kubectl` przez operatora Tailscale; panele za Authentikiem; domyślna odmowa w przestrzeniach aplikacji.
-- Fakty: [`policy.hujson`](../../../Tailscale/policy.hujson); proxy API ([`tailscale-operator/kustomization.yaml`](../../../Kubernetes/bootstrap/tailscale-operator/kustomization.yaml)); [`networkpolicies/`](../../../Kubernetes/apps/networkpolicies/kustomization.yaml), powód: płaska sieć podów, *arr bez uwierzytelniania ([`a7d5281`](https://github.com/ThePhaseless/Interstellar/commit/a7d5281)).
-- Nie pisz: macierzy NetworkPolicy; skanu portów (dodatek); motywu „tożsamość zamiast IP” (to [technologie.md](technologie.md), część 3, akapit 9).
+
+**Po co:** tu pokazujesz, jak system spełnia F3 (administracja tylko przez sieć prywatną) i jak ogranicza ruch wewnątrz klastra. Tailnet = prywatna sieć Tailscale z urządzeniami autora i infrastrukturą; ACL = reguły, kto z kim może się łączyć; NetworkPolicy = reguły ruchu między podami.
+
+**Treść do przekazania:**
+- Porty administracyjne spoza domu tylko przez tailnet: SSH i panel Proxmoxa (22, 8006), API Kubernetesa (6443), API Talosa (50000); w LAN API Kubernetesa dostępne też pod VIP 192.168.1.100. Przekierowania routera z internetu: tylko 80/443 i porty gier [wniosek: konfiguracja routera tylko opisana].
+- Reguły tailnetu jako kod (`Tailscale/policy.hujson`, wgrywa Terraform):
+  - właściciel (`autogroup:owner`) → wszystko;
+  - CI (`tag:ci`) → Proxmox 22 i 8006, węzły 6443 i 50000, DNS (53);
+  - goście z udostępnionym dostępem (`autogroup:shared`) → tylko serwer Minecraft (25565, 8100) i DNS (53);
+  - funnel (publikacja urządzenia w internecie przez Tailscale) zablokowany dla infrastruktury.
+- `kubectl` przez proxy API operatora Tailscale: właściciel tailnetu dostaje w klastrze grupę `system:masters` (pełne uprawnienia), bez wpisywania adresów e-mail w klaster.
+- Panele WWW (Argo CD, Longhorn, Grafana, panel Traefika, qBittorrent) nie są w tailnecie: idą publiczną drogą za Authentikiem; dostęp zależy od tożsamości, nie od adresu źródłowego.
+- W klastrze domyślna odmowa ruchu przychodzącego (`default-deny-ingress`) w `media`, `utilities`, `home`, `printing`, `pelican`, a w `pelican-servers` z charta pelican-k8s; potem tylko zezwolenia (Traefik do interfejsów WWW, pary aplikacji *arr, DNS do AdGuarda, nadawcy do Postfixa).
+- Powód (commit `a7d5281`): płaska sieć podów; API qBittorrenta było otwarte dla każdego poda (da się w nim ustawić program uruchamiany po pobraniu), a Sonarr, Radarr i Prowlarr ufają nagłówkowi z proxy (`AuthenticationMethod=External`), więc żądanie wprost z innego poda nie potrzebowało hasła.
+- Ruch wychodzący ograniczony tylko w `pelican` i dla podów gier; przestrzenie infrastruktury bez domyślnej odmowy.
+
+**Rozkład na zdania:**
+1. Administracja tylko przez tailnet: które porty i usługi.
+2. Reguły tailnetu jako kod: trzy grupy (właściciel, CI, goście) i co każda może.
+3. Dostęp do API klastra przez operatora Tailscale z uprawnieniami właściciela.
+4. Panele WWW za logowaniem, nie w tailnecie.
+5. Domyślna odmowa ruchu w przestrzeniach aplikacji i jej powód.
+
+**Nie pisz:** macierzy NetworkPolicy i skanu portów, bo to dodatek; motywu „tożsamość zamiast IP”, bo to `technologie.md`, część 3, akapit 9; historii ograniczeń po adresie IP, bo to `implementacja.md`, część 7.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 6 w `technologie.md`: czy panele WWW za Authentikiem, a nie w tailnecie, to świadomy wyjątek od F3. A: tak → F3 obejmuje tylko API i SSH, zdanie 4 opisuje panele jako część F2. B: nie → zdanie 4 opisuje to jako odstępstwo od F3.
+
+**Dowody:** [policy.hujson](../../../Tailscale/policy.hujson), [tailscale.tf](../../../Terraform/tailscale.tf), [tailscale-operator/kustomization.yaml](../../../Kubernetes/bootstrap/tailscale-operator/kustomization.yaml), [networkpolicies](../../../Kubernetes/apps/networkpolicies/kustomization.yaml), [media.yaml](../../../Kubernetes/apps/networkpolicies/media.yaml), [pelican.yaml](../../../Kubernetes/apps/networkpolicies/pelican.yaml), [pelican-k8s/values.yaml](../../../Kubernetes/apps/pelican-k8s/values.yaml), [a7d5281](https://github.com/ThePhaseless/Interstellar/commit/a7d5281), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: porty 80/443)
 
 ## Część 4: dane, kopie i sekrety (~250 słów)
 
 ### Akapit 1: gdzie leżą dane, podział dom / chmura, N1 (5 zdań, ~85 słów)
-- Powiedz: dane masowe na ZFS przez NFS; stan aplikacji na Longhornie w `rpool`; repliki ≠ ochrona hosta; co zostaje w chmurze i dlaczego, jednym zdaniem; pary usługa ↔ odpowiednik w `koszty.md`; inwentarz w `weryfikacja.md`.
-- Fakty: repliki nie chronią przed utratą hosta [wniosek] ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.1); usługi poza domem i zasada podziału [wniosek] ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2); tabela kategorii ([05-projekt.md](zrodla/05-projekt.md), temat 5).
-- Nie pisz: replik jako kopii; oceny prywatności (to [weryfikacja.md](weryfikacja.md), część 2).
+
+**Po co:** czytelnik wie, gdzie fizycznie leżą dane i co zostało poza domem; to „częściowa” strona częściowej repatriacji. N1 = dane w domu, każdy przepływ na zewnątrz spisany; samą miarę (inwentarz) robisz w `weryfikacja.md`, część 2.
+
+**Treść do przekazania:**
+- Dane masowe (media, zdjęcia, pobrane pliki) na `Storage` (HDD), pliki osobiste na `/SSDStorage` (`rpool`); do podów przez NFS.
+- Stan aplikacji (konfiguracje, bazy Postgres Immicha i Authentika, dane Grafany, Loki, Mimira) na wolumenach Longhorna, czyli na dyskach VM w `rpool`.
+- Repliki Longhorna: inne VM, ale to samo lustro NVMe → ochrona przed utratą jednej VM, nie hosta ani `rpool` [wniosek].
+- W chmurze zostaje: logowanie (Google), publiczny DNS (Cloudflare), certyfikat (Let's Encrypt), sieć administracyjna (Tailscale), sekrety (Bitwarden Secrets Manager), stan Terraformu i VPS (Oracle Cloud), poczta wychodząca (OCI Email Delivery), kopie (Hetzner Storage Box), repozytorium i CI (GitHub), powiadomienia (Discord).
+- Zasada podziału [wniosek bazy wiedzy, nie twój zapisany motyw]: w chmurze to, co musi przeżyć awarię domu (stan, sekrety, kopie, repo), albo czego łącze domowe nie da (autorytatywny DNS, reputacja adresu do poczty). Motyw zapisany w repo mają tylko `proxied = false` i poczta („No self-hosting”).
+- Pary usługa domowa ↔ odpowiednik chmurowy (tylko odesłanie, ceny w `koszty.md`, część 4): Immich i copyparty ↔ Google AI Plus 2 TB, AdGuard Home ↔ NextDNS Pro, Pelican (Valheim) ↔ G-Portal Valheim.
+
+**Rozkład na zdania:**
+1. Dane masowe i pliki osobiste: pule ZFS przez NFS.
+2. Stan aplikacji na Longhornie w `rpool`.
+3. Co repliki chronią, a czego nie.
+4. Co zostało w chmurze: wyliczenie usług z rolą w nawiasie.
+5. Zasada podziału w kilku słowach i odesłania: pary do `koszty.md`, ocena prywatności do `weryfikacja.md`.
+
+**Nie pisz:** replik jako kopii zapasowej, bo nią nie są; liczby replik Longhorna, bo repo ma sprzeczne zapisy (`defaultReplicaCount: 2`, komentarz o 3 replikach), a liczba 3 to [wniosek]; podaj ją dopiero po `kubectl get storageclass longhorn -o yaml`; oceny prywatności (kto co widzi), bo to `weryfikacja.md`, część 2; cen, bo to `koszty.md`; zasady podziału jako twojego motywu, dopóki jej nie potwierdzisz.
+
+**Cytuj:** nic.
+
+**Dowody:** [media-pv.yaml](../../../Kubernetes/apps/common/media-pv.yaml), [longhorn/kustomization.yaml](../../../Kubernetes/bootstrap/longhorn/kustomization.yaml), [storageclass.yaml](../../../Kubernetes/bootstrap/longhorn/storageclass.yaml), [a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.1), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (4.2), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (2.41–2.48), [email-provider-research.md](../../email-provider-research.md), [cloudflare.tf](../../../Terraform/cloudflare.tf)
 
 ### Akapit 2: co jest kopiowane, F5 (5 zdań, ~90 słów)
-- Powiedz: co noc Borg (deduplikacja, kompresja, szyfrowanie u klienta) do Hetznera w Niemczech; Postgres jako zrzut; retencja; migawki skrzynki poza zasięgiem klucza klienta; bez kopii: media, pobierane; ocena 3-2-1.
-- Fakty: 9 CronJobów, `pg_dump` ([`cronjob.yaml`](../../../Kubernetes/apps/borgbackup/cronjob.yaml)); retencja 7/4/6 ([`borg-backup.sh`](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh)); migawki ([`hetzner.tf`](../../../Terraform/hetzner.tf), [`b6b0e81`](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81)); „raczej 2-2-1”, media 1 TB wobec ok. 10,77 TiB [wniosek] ([technologie/04](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) §7).
-- Literatura: `krogh-dpbestflow` — odesłanie do wstępu.
-- Nie pisz: czasu odbudowy (poza pracą, [README.md](README.md), §0); RPO i odtwarzania z kopii jako wyniku.
-- Decyzja: które dane celowo bez kopii (pytanie 4).
+
+**Po co:** pokazuje mechanizm F5 (codzienna kopia danych poza domem), bez wyników: minimum nie ma próbnego odtworzenia z kopii. Reguła 3-2-1 = trzy kopie, na dwóch rodzajach nośników, jedna poza domem; definicja jest we wstępie.
+
+**Treść do przekazania:**
+- Borg (deduplikacja, kompresja zstd, szyfrowanie po stronie klienta w trybie `repokey`, więc Hetzner widzi tylko szyfrogram) → jedno repozytorium na Hetzner Storage Box BX11 (1 TB), lokalizacja `fsn1` (Niemcy), przez SSH.
+- 9 CronJobów co noc, 03:00–04:45 (bez ustawionej strefy czasowej, więc UTC [wniosek]):
+  - 03:00: zdjęcia Immich (bez miniatur i transkodów), pliki osobiste (bez historii `.hist` i katalogu `public/` poza `public/safe`), zrzuty `pg_dump` baz Immich i Authentik;
+  - 03:30–03:50: Mimir, Grafana, Loki, Traefik (certyfikaty), CrowdSec;
+  - 04:00: konfiguracje aplikacji mediów (PVC z etykietą `backup.interstellar/enabled=true`);
+  - 04:30: AdGuard (zatrzymywany na czas kopii); 04:45: panel Pelican.
+- Spójność: Postgres przez zrzut logiczny, AdGuard zatrzymany, reszta kopiowana na żywo (stan jak po nagłym wyłączeniu).
+- Retencja: 7 dziennych, 4 tygodniowe, 6 miesięcznych archiwów, potem `borg compact`.
+- Migawki Storage Boxa co tydzień (niedziela 06:00, najwyżej 10, okno ok. 10 tygodni); powód (commit `b6b0e81`): klucz SSH poda ma prawo zapisu do repozytorium, ale migawek nim nie usunie, więc chronią przed przejętym klientem. Skrzynka ma `delete_protection` i `prevent_destroy`.
+- Alert Grafany „Backup Not Succeeding”: każdy z 9 CronJobów bez udanego przebiegu przez ponad 36 h.
+- Bez kopii poza domem: biblioteka mediów (`/Storage/Media`; pula ok. 10,77 TiB wobec 1 TB skrzynki), pobierane pliki (w repo opisane jako „re-downloadable”), światy gier (wolumeny w `pelican-servers`), Pagewire, clips-sftp, panel CrowdSec; brak migawek ZFS na hoście i kopii Longhorna.
+- Ocena 3-2-1 [wniosek bazy wiedzy]: „raczej 2-2-1”: dane w domu + repozytorium Borg u Hetznera; migawki Hetznera to wersje tego samego repozytorium, a repliki Longhorna leżą na tych samych dyskach, więc żadne nie jest trzecią kopią.
+
+**Rozkład na zdania:**
+1. Co noc, jakie narzędzie i dokąd, z trzema cechami (deduplikacja, kompresja, szyfrowanie po stronie klienta).
+2. Co wchodzi do kopii: zdjęcia, pliki, bazy jako zrzut, konfiguracje aplikacji.
+3. Retencja oraz migawki po stronie Hetznera z powodem.
+4. Co celowo bez kopii i dlaczego (wersja z odpowiedzi na pytanie 4).
+5. Ocena względem 3-2-1 z odesłaniem do wstępu.
+
+**Nie pisz:** czasu odbudowy ani RTO, bo odtwarzalność wypadła z pracy (decyzja 3 w README planu); RPO i odtworzenia z kopii jako wyniku, bo żaden test tego nie mierzy; godzin każdego CronJoba, wystarczy „co noc”.
+
+**Cytuj:** `krogh-dpbestflow`: reguła 3-2-1 („1 copy should be stored offsite (or at least offline).”); definicja jest we wstępie, tu odesłanie.
+
+**Decyzja przed pisaniem:** pytanie 4, które dane są celowo bez kopii poza domem. Bez odpowiedzi zdanie 4 wymienia brak kopii jako fakt, bez „celowo”.
+
+**Dowody:** [borgbackup/cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [observability/backup-cronjob.yaml](../../../Kubernetes/bootstrap/observability/backup-cronjob.yaml), [media-backup](../../../Kubernetes/apps/media-backup/cronjob.yaml), [home-backup](../../../Kubernetes/apps/home-backup/cronjob.yaml), [pelican-backup](../../../Kubernetes/apps/pelican-backup/cronjob.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [variables.tf](../../../Terraform/variables.tf), [b6b0e81](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81), [grafana-alerting.yaml](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [ssd-download-pool.md](../../ssd-download-pool.md), [04-dane-kopie-sekrety-monitoring.md](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) (sekcja 7)
 
 ### Akapit 3: sekrety, N2 (4 zdania, ~75 słów)
-- Powiedz: Bitwarden poza repo, projekty ręczny i generowany; odbiorcy: ESO, CI, stacja robocza; token klastra tylko do odczytu; repo bez wartości, hook na klucze prywatne.
-- Fakty: [`bitwarden.tf`](../../../Terraform/bitwarden.tf); [`bitwarden-store.yaml`](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml); konta maszynowe ([`SETUP.md`](../../../SETUP.md)); `detect-private-key` ([`.pre-commit-config.yaml`](../../../.pre-commit-config.yaml)).
-- Nie pisz: listy sekretów (to [implementacja.md](implementacja.md), część 3); motywu wyboru (to [technologie.md](technologie.md)).
-- Decyzja: miejsce `BWS_ACCESS_TOKEN` i hasła Borga (pytanie 5).
+
+**Po co:** tu pokazujesz, jak system spełnia N2 (sekrety poza repo, jedno źródło). Repo jest publiczne, więc żadna wartość sekretu nie może trafić do gita.
+
+**Treść do przekazania:**
+- Jedno źródło: Bitwarden Secrets Manager, dwa projekty:
+  - `interstellar`: 17 sekretów wpisywanych ręcznie przed pierwszym `terraform apply` (np. klucz API Oracle Cloud, klient OAuth Google, klient OAuth Tailscale); Terraform je tylko czyta i zatrzymuje plan, gdy któregoś brak albo jest pusty;
+  - `interstellar-generated`: sekrety tworzone przez Terraform (hasła, klucze SSH, klucze API).
+- Trzech odbiorców: klaster (External Secrets Operator przez `bitwarden-sdk-server`, magazyny `bitwarden-store` i `bitwarden-store-generated`; Reloader restartuje aplikację po zmianie sekretu), CI (sekret repo `BW_ACCESS_TOKEN`; zmienne `BWS_ID_*` to tylko identyfikatory sekretów, nie wartości), stacja robocza (`BWS_ACCESS_TOKEN` w `.env`, `scripts/setup-env.sh`).
+- Dwa konta maszynowe: jedno wspólne dla Terraformu i CI (odczyt i zapis obu projektów), drugie dla klastra (tylko odczyt) → nic w klastrze nie zapisuje do Bitwardena. Token klastra (`bitwarden-access-token-kubernetes`) zakłada w klastrze Terraform („jajko i kura”: ESO potrzebuje tokenu, zanim pobierze jakikolwiek sekret).
+- Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` → blokada commita z kluczem prywatnym.
+- Sekrety generowane: także w stanie Terraformu w Oracle Cloud.
+
+**Rozkład na zdania:**
+1. Jedno źródło sekretów i dwa projekty: ręczne i generowane.
+2. Trzech odbiorców i jak każdy dostaje sekret.
+3. Uprawnienia kont: klaster tylko czyta.
+4. Publiczne repo bez wartości sekretów i hook, który to pilnuje.
+
+**Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 5, gdzie poza infrastrukturą leżą `BWS_ACCESS_TOKEN` i hasło Borga i czy w ogóle o tym piszesz. A: piszesz o tym jednym członem w zdaniu 4 (gdzie leży kopia poza infrastrukturą albo że jej nie ma). B: pomijasz w pracy. Jeśli kopii nie ma i chcesz to pokazać jako ograniczenie w `podsumowanie.md`, wybierz A, bo podsumowanie bierze tylko ograniczenia opisane wcześniej.
+
+**Dowody:** [bitwarden.tf](../../../Terraform/bitwarden.tf), [secrets.tf](../../../Terraform/secrets.tf), [hetzner.tf](../../../Terraform/hetzner.tf), [kubernetes.tf](../../../Terraform/kubernetes.tf), [github.tf](../../../Terraform/github.tf), [bitwarden-store.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml), [bitwarden-store-generated.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store-generated.yaml), [SETUP.md](../../../SETUP.md) (Bitwarden projects and machine accounts), [setup-env.sh](../../../scripts/setup-env.sh), [.pre-commit-config.yaml](../../../.pre-commit-config.yaml), [c7e08a1](https://github.com/ThePhaseless/Interstellar/commit/c7e08a1)
 
 ## Pytania do autora
 
-1. Jaki sprzęt ma dziś `carbon`: ten z README (i5-12600K, 32 GB) czy ten z commitów (Ryzen 9 3950X, 64 GB, Arc B580)?
-2. Dlaczego trzy węzły control plane na jednym hoście?
-3. Czy rejestracja dowolnym kontem Google jest zamierzona, czy to luka?
-4. Które dane są celowo bez kopii poza domem: media, światy gier, Pagewire, clips-sftp?
-5. Gdzie leżą `BWS_ACCESS_TOKEN` i hasło Borga, czy klucz Borga jest wyeksportowany, i czy wspominasz o tym w pracy?
+Stan na 2026-12-11: żadne nie ma odpowiedzi.
+
+1. Rozstrzygnięte 2026-12-12 pomiarem na hoście (`lscpu`, `free -g` na `carbon`): AMD Ryzen 9 3950X, 62 GiB widocznej pamięci (64 GB). README repo jest nieaktualne. Pierwotne pytanie: jaki sprzęt ma dziś `carbon`? README podaje Intel Core i5-12600K, 32 GB DDR4, „1TB NVMe”; plan migracji (commit `bc91666`: AMD Ryzen 9 3950X, płyta MS-7C37, ok. 63 GiB RAM) i specyfikacja zasilania (commit `4367315`: Ryzen 9 3950X, 64 GB DDR4, 2 × NVMe 1 TB w lustrze) podają AMD; osobny NVMe 238 GiB opisuje commit `0258e6e`. Za AMD przemawia też dzisiejsze repo: `Ansible/setup-proxmox.yaml` ustawia w jądrze `amd_iommu=on`. Wspólne: Intel Arc B580, 5 × HDD 3 TB.
+2. Dlaczego trzy węzły control plane na jednym hoście: aktualizacje węzeł po węźle bez przerwy, nauka HA, repliki Longhorna na trzech VM, coś innego?
+3. Czy rejestracja dowolnym kontem Google jest zamierzona, czy to luka? Stan w repo: przepływ `google-source-enrollment` bez polityki; nowe konto widzi tylko copyparty, admini dostają powiadomienie na Discordzie. [autor uzupełnia: czy konto Google ma włączone 2FA]
+4. Które dane są celowo bez kopii poza domem: media, światy gier, Pagewire, clips-sftp? (Pobierane pliki repo opisuje jako „re-downloadable”.)
+5. Gdzie leżą `BWS_ACCESS_TOKEN` i hasło Borga, czy klucz Borga jest wyeksportowany, i czy wspominasz o tym w pracy? Repo pokazuje: token w `.env` stacji roboczej i w sekrecie GitHub `BW_ACCESS_TOKEN`; hasło Borga generuje Terraform (`random_password`), leży w Bitwardenie i w stanie Terraformu w Oracle Cloud; `borg key export` w repo nie ma, a przy `repokey` klucz leży w samym repozytorium na Hetznerze. [autor uzupełnia: kopia poza infrastrukturą, jeśli jest]
 
 ## Rysunki i tabele
 
-- Rysunek 1, warstwy (szkic: [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §1.1): od dołu `carbon`, pule ZFS, NFS + mergerfs, trzy VM (GPU, USB), platforma, przestrzenie aplikacji; strzałki `rpool` → dyski VM, pule → NFS → PV. Bez sprzętu i wersji.
-- Rysunek 2, przepływ zmiany (kroki: [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) §1.3): autor + Renovate → PR → `main`; Argo CD → klaster (pull, ciągle); CI → Terraform, Terraform-apps, Ansible (push); Bitwarden → CI i ESO.
+Oba rysunki jako PNG albo PDF w `docs/thesis/images/`, z podpisem; bez modelu CPU, bez wersji narzędzi, bez ścieżek plików.
+
+- Rysunek 1, warstwy (szkic: Mermaid w bazie wiedzy, `komponenty-platforma.md`, sekcja 1.1, podgrafy HOST i K8S). Pięć pasów od dołu:
+  1. `carbon`, Proxmox VE.
+  2. Pule: `Storage` (RAIDZ1, 5 HDD: media, zdjęcia, pobrane), `rpool` (lustro NVMe: system, dyski VM, `/SSDStorage`), `SSDStage` (NVMe: pobierane); obok serwer NFS i mergerfs (`/srv/downloads` = `SSDStage` + `Storage`).
+  3. Trzy VM: talos-1 (GPU), talos-2 (drukarka USB), talos-3; każda control plane + worker.
+  4. Platforma: Cilium, Longhorn, External Secrets, Traefik + CrowdSec + Authentik, Argo CD, operator Tailscale, obserwowalność.
+  5. Przestrzenie: `media`, `utilities`, `home`, `printing`, `pelican`, `pelican-servers`.
+  Strzałki: `rpool` → dyski VM (system + Longhorn); pule → NFS → 4 statyczne wolumeny → pody; GPU → talos-1; USB → talos-2.
+- Rysunek 2, przepływ zmiany (kroki: `komponenty-platforma.md`, sekcja 1.3). Lewo: autor (commit, lokalny `terraform plan` i `apply`) i Renovate (PR) → PR → `main` na GitHubie. Gałąź pull, ciągła: Argo CD w klastrze odpytuje `main` → klaster (prune, selfHeal). Gałąź push, po zdarzeniu: GitHub Actions → `terraform.yaml` (Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub), `terraform-apps.yaml` (Authentik, *arr, Jellyfin, AdGuard, CrowdSec), `ansible.yaml` → `carbon` przez tailnet. Z boku: Bitwarden → CI (odczyt i zapis) i → External Secrets w klastrze (tylko odczyt); stan Terraformu → Oracle Cloud Object Storage.

@@ -1,125 +1,424 @@
 # Przewodnik: chapters/technologie.md
 
-Rola: założenia metodyczne: wymagania z cech celu (cel w `wstep.md`), założenia, wybór technologii z jedną alternatywą i powodem, tabela wymaganie → sprawdzenie. Tylko „dlaczego to, a nie tamto”. Materiał: [04-zalozenia-wymagania-technologie.md](zrodla/04-zalozenia-wymagania-technologie.md) (tematy 2–4, 6–7, 9); macierz kryteriów, licencje i wybór aplikacji to dodatki.
+Rola: ten rozdział to „założenia metodyczne”, obowiązkowy element pracy inżynierskiej SGGW: zamienia cechy celu i kryterium kosztu na 10 wymagań (F1–F5, N1–N5), podaje granice projektu i uzasadnia 8 wyborów technologii, każdy z jedną alternatywą. Kończy się mapą „wymaganie → pomiar”, z której korzystają weryfikacja i koszty; jak system zbudowano, mówią projekt i implementacja, a plik `chapters/technologie.md` jest dziś pusty.
 Budżet: około 1300 słów (250 + 100 + 800 + 150), 70–75 zdań, plus tabela.
-Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W części 3 pierwszy klucz z wiersza narzędzia, reszta tylko pod konkretne zdanie (luka 9).
+Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskrypcji). Najpierw, w tygodniu 1 (11–14.12): wersja robocza celu i zakresu we wstępie (część 2), bo wymagania wychodzą z cech celu, i pierwszy przebieg dryfu. Przed częścią 1 odpowiedz na pytanie 1 (a przed akapitem 2 na pytania 6 i 7), przed częścią 3 na pytanie 3, przed częścią 4 na pytanie 4.
 
 ## Część 1: wymagania (~250 słów)
 
 ### Akapit 1: skąd wymagania (2 zdania, ~35 słów)
-- Powiedz: wymagania ← cechy z celu (prywatność → dostępność i trwałość danych; bezpieczeństwo dostępu z podejścia) + kryterium kosztu.
-- Fakty: repo bez dokumentu wymagań; jedyny cel spisany przed budową: plan migracji „immutable, API-driven”, „GitOps with ArgoCD” ([`bc91666`](https://github.com/ThePhaseless/Interstellar/commit/bc91666)).
-- Nie pisz: definicji cech ani celu (odesłanie do `wstep.md`).
-- Decyzja: czy przyznajesz, że wymagania spisano po budowie (pytanie 1).
+
+**Po co:** czytelnik widzi, że wymagania nie są wymyślone, tylko wynikają z celu pracy. Wytyczne SGGW (zarządzenie rektora [Z100], §7 ust. 1 pkt 1) wymagają w pracy inżynierskiej „założeń metodycznych”, a poradnik [DOD] mówi, że założenia „nie są częścią opcjonalną”; wymagania są ich pierwszą częścią.
+
+**Treść do przekazania:**
+- Cechy celu (decyzja 3 z 2026-12-11; kolejność ważności z relacji autora z 2026-12-08, po wypadnięciu odtwarzalności): prywatność (najważniejsza) → dostępność i trwałość danych → bezpieczeństwo dostępu.
+- Kryterium kosztu: koszt utrzymania ≤ 2 × suma subskrypcji o podobnym efekcie.
+- Odtwarzalność od zera: poza celem (decyzja 2026-12-11), więc bez wymagania.
+- Dokument wymagań w repo: brak.
+- Jedyny cel spisany przed budową: plan migracji z 2025-12-17, „K3s running on Proxmox LXC containers” i „Manual configuration and deployments” → „TalosOS on Proxmox VMs (immutable, API-driven Kubernetes OS)” i „GitOps with ArgoCD for application deployment”.
+- Wymagania F i N: spisane po budowie, ze stanu systemu [wniosek].
+
+**Rozkład na zdania:**
+1. Skąd się biorą wymagania: z cech celu (trzy nazwy) i z kryterium kosztu, bez definicji.
+2. Kiedy je spisano: po budowie, a jedyny wcześniejszy zapis to plan migracji z grudnia 2025 (zależnie od decyzji niżej).
+
+**Nie pisz:** definicji cech ani treści celu, bo są we wstępie (część 2); odtwarzalności jako cechy, bo wypadła z celu.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 1. Opcja A: piszesz wprost, że wymagania odtworzono po budowie (recenzent i tak zobaczy to po datach). Opcja B: pomijasz to; wtedy zdanie 2 mówi tylko, że wymagania wynikają z celu.
+
+**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [cechy w słowach autora](zrodla/02-cel-i-zakres.md), [decyzje 2026-12-11](README.md), [wymóg Z100 i DOD](../knowledge-base/struktura-pracy.md)
 
 ### Akapit 2: wymagania funkcjonalne (1 + 5 zdań, ~105 słów)
-- Powiedz: F1 zamienniki usług chmurowych w domu pod jedną domeną; F2 usługi z internetu tylko po zalogowaniu, wyjątki jawne; F3 administracja tylko przez sieć prywatną; F4 stan w repo, dryf wykrywany i cofany; F5 codzienna kopia danych poza domem.
-- Fakty: F2 każda trasa za Authentikiem od 2026-08-21 ([`cf4cbd6`](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)); F3 porty administracyjne tylko w ACL ([`policy.hujson`](../../../Tailscale/policy.hujson)); F4 `prune`/`selfHeal` ([`app-of-apps.yaml`](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml)); F5 CronJob `0 3 * * *` ([`cronjob.yaml`](../../../Kubernetes/apps/borgbackup/cronjob.yaml)).
-- Nie pisz: jak zrealizowano (to [projekt.md](projekt.md)); nazw narzędzi w wymaganiu.
-- Decyzja: usługi w F1 według zakresu ([wstep.md](wstep.md), pytanie 5).
+
+**Po co:** wymaganie funkcjonalne = co system robi (funkcja dla użytkownika). Czytelnik dostaje pięć funkcji z identyfikatorami, do których wracają tabela w części 4 i weryfikacja.
+
+**Treść do przekazania:**
+- F1, zamienniki usług chmurowych w domu, pod jedną domeną `nerine.dev`: zdjęcia (zamiast Zdjęć Google), pliki (zamiast Google Drive), DNS z blokowaniem reklam (zamiast NextDNS), serwer gry (zamiast G-Portal). Te same cztery funkcje co w koszyku kosztu, ale trzy subskrypcje: zdjęcia i pliki pokrywa jedna (Google AI Plus 2 TB). Z cechy: prywatność; z kryterium kosztu.
+- F2, z internetu tylko po zalogowaniu, wyjątki jawne. Wyjątki: strona logowania, domena główna (przekierowanie do listy aplikacji), publiczna aplikacja `c-oop`, anonimowy odczyt `/public` w usłudze plików, ruch samych serwerów gier (`192.168.1.13`, porty 25565–25600 TCP i UDP, prosto do poda gry, bez Traefika i Authentika). Od 2026-08-21: dostęp przez WWW zależy tylko od logowania, żadna trasa nie jest ograniczona po adresie IP. Z cechy: bezpieczeństwo dostępu.
+- F3, administracja (API Kubernetesa, API Talosa, Proxmox, SSH) tylko z sieci prywatnej: tailnet, w domu także LAN; router przekazuje z internetu tylko 80/443 i porty gier. Reguły tailnetu: plik polityki w repo. Konto CI: Proxmox (SSH 22, panel 8006), API Kubernetesa 6443, API Talosa 50000, DNS. Wyjątek do wyjaśnienia: panele WWW (Argo CD, Longhorn, Grafana) drogą publiczną za logowaniem, nie przez tailnet (pytanie 6). Z cechy: bezpieczeństwo dostępu.
+- F4, stan systemu opisany w repo, dryf wykrywany i cofany. Dryf: stan działający ≠ stan w kodzie. Argo CD: `prune` (usuwa z klastra to, czego nie ma w gicie), `selfHeal` (cofa ręczne zmiany). Źródło wymagania: człon „Infrastructure as Code” z tytułu, który sprawdza dryf (decyzja 3 z 2026-12-11).
+- F5, codzienna kopia danych poza domem: kopie codziennie między 03:00 a 04:45 do magazynu u zewnętrznego dostawcy (CronJoby bez `timeZone`, więc godziny w strefie kube-controller-managera [do sprawdzenia]); alert, gdy od ostatniej udanej kopii minęło ponad 36 h. Z cechy: trwałość danych.
+
+**Rozkład na zdania:**
+1. Wprowadzenie: co to wymaganie funkcjonalne i że jest ich pięć, F1–F5.
+2. F1: zamienniki w domu, wyliczenie czterech funkcji (zdjęcia, pliki, DNS, gra), bez nazw programów.
+3. F2: dostęp z internetu tylko po zalogowaniu, wyjątki jawne.
+4. F3: administracja tylko z sieci prywatnej (tailnet, LAN), nie z internetu.
+5. F4: stan w repo, dryf wykrywany i cofany.
+6. F5: codzienna kopia danych poza domem.
+
+**Nie pisz:** nazw narzędzi w treści wymagania (Immich, Authentik, Tailscale, Borg), bo wymaganie mówi „co”, a narzędzie to część 3; jak to zrealizowano (droga żądania, lista CronJobów), bo to projekt; usług spoza zakresu (media, Home Assistant), dopóki promotor ich nie potwierdzi.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** zakres F1 (pytanie 7, do promotora). Opcja A: tylko cztery pary z koszyka (zdjęcia, pliki, DNS, gra). Opcja B: także media (Jellyfin i *arr), Home Assistant, `c-oop`, Pagewire; wtedy F1 rośnie, a przy mediach potrzebne jest zastrzeżenie prawne we wstępie.
+
+**Dowody:** [F1 i koszyk](koszty.md), [co przeniesiono do domu](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [F2, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [F2, c-oop bez logowania](../../../Kubernetes/apps/c-oop/ingress.yaml), [F2, `skip_path_regex` copyparty](../../../Terraform/apps/authentik.tf), [F2, ruch gier bez Authentika](../knowledge-base/komponenty-platforma.md), [F2, ruch gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [F3, ACL Tailscale](../../../Tailscale/policy.hujson), [F3, przekierowania routera](../knowledge-base/odtwarzanie-i-koszty.md), [F4, app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [F4, decyzja 3](README.md), [F5, pora kopii i brak `timeZone`](../knowledge-base/odtwarzanie-i-koszty.md), [F5, alert 36 h](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml)
 
 ### Akapit 3: wymagania niefunkcjonalne (1 + 5 zdań, ~110 słów)
-- Powiedz: N1 dane w domu, każdy przepływ na zewnątrz spisany; N2 sekrety poza repo, jedno źródło; N3 zmiany i naprawy tylko przez repo, kroki poza kodem spisane; N4 dostępność; N5 koszt ≤ 2 × subskrypcje o podobnym efekcie.
-- Fakty: N1 co zostaje w chmurze ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2), miara: inwentarz przepływu; N5, miara N1 i N3 bez odbudowy od zera: decyzje 2026-12-11 ([README.md](README.md), §0); N4 metryki z 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)).
-- Literatura: [do uzupełnienia] (luka 6: podział na wymagania funkcjonalne i niefunkcjonalne, podręcznik).
-- Nie pisz: wartości docelowych bez decyzji; N3 jako obietnicy odbudowy (sprawdza je dryf i awarie w `weryfikacja.md`).
-- Progi (autor, 2026-12-11): N1 — żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie, DNS) dozwolone, ale spisane; N4 — SLO 99%.
+
+**Po co:** wymaganie niefunkcjonalne = jaki system ma być (jak dobrze, jak bezpiecznie, za ile), nie co robi. Tu każde dostaje próg ustalony przed pomiarem, żeby weryfikacja mogła odpowiedzieć „spełnione” albo „nie”.
+
+**Treść do przekazania:**
+- N1, prywatność. Próg (autor, 2026-12-11): zero treści (pliki, zdjęcia, bazy danych) jawnie u podmiotów zewnętrznych. Metadane dozwolone, ale spisane:
+  - Google: logowanie (jedyna metoda logowania = konto Google);
+  - Cloudflare, dwie role: zapytania DNS domowników (AdGuard Home przekazuje je do Cloudflare `1.1.1.1` po DoH), publiczne rekordy DNS domeny (bez proxy, więc ruch do usług nie przechodzi przez Cloudflare);
+  - Hetzner: kopie jako szyfrogram (szyfrowanie po stronie domu).
+  - Reszta podmiotów poza domem (baza wiedzy, lista „co zostało w chmurze”): poczta (skrzynki z domeną u hostowanego dostawcy [autor uzupełnia: u kogo, weryfikacja.md pytanie 7], wysyłka przez OCI Email Delivery), OCI (VPS, bucket ze stanem Terraformu), Tailscale, Bitwarden, GitHub, Discord (powiadomienia). Kto co widzi: wynik inwentarza, nie treść wymagania.
+  - Miara: inwentarz przepływu danych.
+- N2, sekrety poza repozytorium, jedno źródło (Bitwarden Secrets Manager). Powód wagi: repo publiczne.
+- N3, zmiany i naprawy tylko przez repo, kroki poza kodem spisane. Sprawdzenie: dryf i dwie awarie z historii, nie test odbudowy.
+- N4, dostępność. Próg (autor, 2026-12-11): SLO 99%. SLO: docelowy % czasu albo żądań z działającą usługą; 99% w 30 dniach ≈ 7,2 h dopuszczalnej przerwy [wniosek, rachunek]. Dane: Grafana i Mimir, bez sondy spoza klastra (decyzja 2026-12-08).
+- N5, koszt roczny ≤ 2 × koszyk subskrypcji = 2374,24 zł/rok. Tło, nie do tekstu (skład koszyka jest w koszty.md, część 4): koszyk A = Google AI Plus 2 TB 469,99 zł + NextDNS Pro 88,32 zł + G-Portal Valheim 628,81 zł = 1187,12 zł/rok.
+
+**Rozkład na zdania:**
+1. Wprowadzenie: co to wymaganie niefunkcjonalne i że jest ich pięć, N1–N5, każde z progiem albo bez.
+2. N1: treści tylko w domu, metadane spisane; próg „zero treści jawnie u obcych”.
+3. N2: sekrety poza repo, jedno źródło.
+4. N3: zmiany i naprawy przez repo, kroki ręczne spisane.
+5. N4: dostępność, próg SLO 99%.
+6. N5: koszt, próg 2 × koszyk, kwota roczna.
+
+**Nie pisz:** RTO, RPO ani liczby kroków ręcznych, bo odtwarzalność wypadła z celu (decyzja 2026-12-11); N3 jako obietnicy odbudowy od zera; składu koszyka z cenami, bo to rozdział o kosztach (część 4); uzasadnienia mnożnika 2; wyników (inwentarz, dryf, dostępność), bo to weryfikacja; wycieków sekretów z historii repo, bo to wynik, a N2 nie ma pomiaru w minimum.
+
+**Cytuj:** podział na wymagania funkcjonalne i niefunkcjonalne potrzebuje podręcznika inżynierii oprogramowania; żadnego nie sprawdzono (luka 6 w literatura.md). Do czasu lektury: nic.
+
+**Dowody:** [decyzje 2026-12-11: N1, N4, N5, koszyk](README.md), [ceny koszyka](koszty.md), [N1, logowanie Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [N1, DNS domowników do Cloudflare](../../../Terraform/apps/adguard.tf), [N1, rekordy bez proxy, commit 5d7f26e](https://github.com/ThePhaseless/Interstellar/commit/5d7f26e), [N1, co zostaje w chmurze, poczta](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [N1, pytanie o skrzynki](weryfikacja.md), [N1, szyfrowanie kopii](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [N4, retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [luka 6](literatura.md)
 
 ## Część 2: założenia i ograniczenia (~100 słów)
 
 ### Akapit 1: granice projektu (6 zdań, ~100 słów)
-- Powiedz: jeden host fizyczny; jedno łącze z dynamicznym IP; router poza kodem; zaufani użytkownicy; korzenie zaufania u dostawców; budżet = N5.
-- Fakty: trzy węzły na jednym lustrze NVMe ([`a3383c1`](https://github.com/ThePhaseless/Interstellar/commit/a3383c1)), repliki chronią przed utratą VM, nie hosta [wniosek]; łącze i router tylko w opisie ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas); „trusted users” ([`cb3c984`](https://github.com/ThePhaseless/Interstellar/commit/cb3c984)); korzenie zaufania ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.3).
-- Nie pisz: historii CGNAT (to [implementacja.md](implementacja.md), część 7); szczegółów sieci (to [projekt.md](projekt.md)).
-- Decyzja: liczba użytkowników poza tobą (pytanie 5).
+
+**Po co:** czytelnik wie, czego system z założenia nie chroni i czego nie da się od niego wymagać. Dzięki temu ocena we wnioskach nie wygląda na wymówkę: granice są podane z góry.
+
+**Treść do przekazania:**
+- Jeden host fizyczny: serwer `carbon` z Proxmoxem; trzy węzły Kubernetesa = trzy VM na nim; etcd i wszystkie repliki wolumenów Longhorna na jednym lustrze NVMe (`rpool`). Skutek: repliki chronią przed utratą jednej VM, nie hosta [wniosek].
+- Jedno łącze domowe, publiczny i zmienny adres IP; rekordy DNS aktualizuje `cloudflare-ddns`. Skutek: awaria łącza = niedostępność, której metryki z klastra nie widzą.
+- Router domowy poza kodem: przekierowania portów, pula DHCP, restart co poniedziałek o 03:00, wszystko tylko opisane w dokumentacji repo.
+- Użytkownicy zaufani: serwery gier bez limitów zasobów, bo „one node and trusted users” (2026-12-01). Liczba: [autor uzupełnia: ilu użytkowników poza tobą, pytanie 5].
+- Korzenie zaufania u dostawców: token Bitwardena (`BWS_ACCESS_TOKEN`), konto Bitwarden, bucket ze stanem Terraformu w Oracle Cloud, hasło repozytorium Borga i klucz SSH do magazynu kopii, konto GitHub. Bez nich: ani konfiguracji, ani kopii.
+- Budżet = próg N5, 2374,24 zł/rok.
+
+**Rozkład na zdania:**
+1. Jeden host fizyczny i co z tego wynika (repliki nie chronią przed jego utratą).
+2. Jedno łącze z dynamicznym IP i skutek dla dostępności.
+3. Router poza kodem.
+4. Zaufani użytkownicy, z liczbą, jeśli ją podasz.
+5. Korzenie zaufania u zewnętrznych dostawców, wyliczenie.
+6. Budżet równy progowi N5.
+
+**Nie pisz:** historii CGNAT i dawnego wejścia przez VPS, bo to implementacja (część 7); szczegółów sieci, adresów IP i modelu routera, bo to projekt; scenariuszy katastrofy domu jako testu, bo odbudowa wypadła z pracy.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 5 (liczba użytkowników). Bez odpowiedzi zdanie 4 mówi tylko „zaufani użytkownicy”, bez liczby.
+
+**Dowody:** [jedno lustro NVMe, commit a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [granica jednego hosta, korzenie zaufania](../knowledge-base/odtwarzanie-i-koszty.md), [łącze, router, DDNS (Key Gotchas)](../../../CLAUDE.md), [zaufani użytkownicy, commit cb3c984](https://github.com/ThePhaseless/Interstellar/commit/cb3c984)
 
 ## Część 3: wybór technologii (~800 słów)
 
-Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] tylko po twoim potwierdzeniu (pytanie 3).
+Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie [wniosek] to rozumowanie bazy wiedzy, nie twój motyw: w tekście podajesz je jako swój powód dopiero po potwierdzeniu (pytanie 3). Cytowanie: w każdym akapicie pierwszy klucz z „Cytuj”, reszta tylko pod konkretne zdanie (luka 9). Strony narzędzi research przeczytał tylko w podanej sekcji, więc przed cytowaniem przeczytaj je sam.
 
 ### Akapit 1: kryteria (3 zdania, ~50 słów)
-- Powiedz: deklaratywność (N3, F4), koszt i licencja (N5), nakład utrzymania przy jednej osobie, prywatność (N1); część narzędzi odziedziczona.
-- Nie pisz: macierzy komponent × kryterium (dodatek).
+
+**Po co:** zanim padną nazwy narzędzi, czytelnik zna miarę, którą je oceniasz. Każde kryterium wynika z wymagania, więc wybór da się sprawdzić.
+
+**Treść do przekazania:**
+- Kryteria i ich źródło: deklaratywność, czyli stan opisany w gicie i odtwarzany przez narzędzie (← F4, N3); koszt i licencja (← N5); nakład utrzymania przy jednej osobie; prywatność (← N1).
+- Narzędzia odziedziczone, nie wybierane na nowo [wniosek]: Traefik od czasów docker-compose (2024), Cloudflare od pierwszego commita, Jellyfin, Sonarr i AdGuard Home od 2024-01-15.
+- Licencja przegrała co najmniej raz: Terraform mimo dwóch prób OpenTofu (akapit 5).
+
+**Rozkład na zdania:**
+1. Wyliczenie czterech kryteriów.
+2. Z którego wymagania wynika każde kryterium (ID w nawiasach).
+3. Zastrzeżenie: część narzędzi odziedziczona, nie wybrana na nowo.
+
+**Nie pisz:** macierzy komponent × kryterium ani tabeli licencji, bo to dodatek poza minimum; listy narzędzi odziedziczonych dłuższej niż dwa przykłady.
+
+**Cytuj:** nic.
+
+**Dowody:** [kryteria i narzędzia odziedziczone](zrodla/04-zalozenia-wymagania-technologie.md), [daty komponentów](../knowledge-base/komponenty-platforma.md)
 
 ### Akapit 2: hypervisor, Proxmox VE (5 zdań, ~95 słów)
-- Powiedz: VM Talosa i Home Assistanta, NFS na ZFS na tym samym hoście → alternatywa: Talos bez hypervisora → powód.
-- Fakty: VM z [`proxmox.tf`](../../../Terraform/proxmox.tf), host z [`setup-proxmox.yaml`](../../../Ansible/setup-proxmox.yaml); bez hypervisora trzy węzły = trzy maszyny, a NFS, ZFS i HA i tak potrzebują hosta [wniosek].
-- Literatura: `proxmox-intro` (Introduction) — KVM i LXC na jednym hoście; hypervisor typu 1: [do uzupełnienia] (luka 6).
-- Nie pisz: licencji Broadcomu i ESXi jako faktu (źródła nie pobrano).
+
+**Po co:** hypervisor = program dzielący jeden fizyczny serwer na maszyny wirtualne (VM). Czytelnik dowiaduje się, dlaczego między sprzętem a Kubernetesem jest ta warstwa.
+
+**Treść do przekazania:**
+- Na hoście `carbon`: trzy VM z Talosem (węzły Kubernetesa, jedna z przekazaną kartą graficzną Intel Arc), VM Home Assistanta, pule ZFS, serwer NFS dla mediów i plików.
+- Kto co tworzy: VM Talosa → Terraform; host (NFS, oszczędzanie energii, powiadomienia o dyskach) → Ansible; VM Home Assistanta i pule ZFS → ręcznie.
+- Proxmox VE: dwie techniki wirtualizacji na jednym hoście, KVM (pełne VM) i LXC (kontenery systemowe); licencja AGPLv3, subskrypcja opcjonalna.
+- Alternatywa: Talos wprost na sprzęcie, bez hypervisora. Skutek: trzy węzły = trzy fizyczne maszyny, a NFS, ZFS i Home Assistant i tak potrzebują osobnego hosta [wniosek].
+- Twój motyw: [autor uzupełnia: kiedy i dlaczego przeszedłeś na Proxmoxa, pytanie 3].
+
+**Rozkład na zdania:**
+1. Co musi działać na jednym serwerze (wyliczenie: węzły klastra, Home Assistant, magazyn plików).
+2. Wybór: Proxmox, z jedną cechą (KVM i LXC na jednym hoście, otwarta licencja).
+3. Alternatywa: Talos bez hypervisora.
+4. Powód odrzucenia alternatywy (twój motyw albo [wniosek] po potwierdzeniu).
+5. Skutek dla kodu: VM z Terraformu, host z Ansible.
+
+**Nie pisz:** licencji Broadcomu i ESXi jako faktu, bo źródła nie pobrano; XCP-ng jako drugiej alternatywy; „hypervisor typu 1” bez źródła (luka 6); sprzętu i rozmiarów VM, bo to projekt.
+
+**Cytuj:** `proxmox-intro` (Introduction): KVM i LXC na jednym hoście. Hypervisor typu 1: brak źródła (luka 6).
+
+**Dowody:** [VM Talosa](../../../Terraform/proxmox.tf), [konfiguracja hosta](../../../Ansible/setup-proxmox.yaml), [co jest ręczne](../knowledge-base/odtwarzanie-i-koszty.md), [karta Intel Arc na talos-1 (Key Gotchas)](../../../CLAUDE.md), [licencja Proxmoxa](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [proxmox-intro](literatura.md)
 
 ### Akapit 3: orkiestracja i system węzłów, Kubernetes na Talosie (5 zdań, ~95 słów)
-- Powiedz: Kubernetes jako deklaratywna platforma (punkt wyjścia: compose z E2); Talos: system tylko pod Kubernetesa, sterowany API z Terraformu → alternatywa: k3s w LXC (stan E3) → ręczna konfiguracja a niezmienny system.
-- Fakty: plan migracji „K3s … LXC; Manual configuration” → „immutable, API-driven” ([`bc91666`](https://github.com/ThePhaseless/Interstellar/commit/bc91666)); węzły z [`talos.tf`](../../../Terraform/talos.tf); słaba izolacja uprzywilejowanego LXC [wniosek].
-- Literatura: `kubernetes-overview` (§ „What Kubernetes is not”) — pętle sterowania; `talos-what` (§ „API managed”), `talos-philosophy` (§ „Immutable”) — Talos; alternatywa `k3s-docs`; ogólna definicja niezmiennej infrastruktury: [do uzupełnienia] (luka 6).
-- Nie pisz: rozszerzeń obrazów i VIP API (to [implementacja.md](implementacja.md)).
+
+**Po co:** czytelnik dowiaduje się, dlaczego aplikacje działają w Kubernetesie (a nie w docker-compose) i dlaczego węzły to Talos (a nie zwykły Linux). Oba wybory służą deklaratywności: stan opisany w kodzie, system sam do niego dąży.
+
+**Treść do przekazania:**
+- Kubernetes: niezależne pętle sterowania, stan bieżący → stan pożądany (cytat z `kubernetes-overview`, tylko przez cytowanie).
+- Punkt wyjścia: docker-compose na jednym hoście domowym (od 2024-01; koniec compose w domu 2025-09-01).
+- Stan poprzedni: kontener LXC `nickel` na Proxmoxie od 2025-07-26 (uprzywilejowany), w nim k3s instalowany Ansible'em od 2025-08-02, manifesty z CI od 2025-09-12; na `main` do scalenia migracji 2026-02-26. Kiedy nowy klaster przejął ruch: [nieznane]. „Ręczna konfiguracja” to tylko słowa planu migracji, nie opis z repo.
+- Plan migracji z 2025-12-17: „K3s running on Proxmox LXC containers”, „Manual configuration and deployments” → „TalosOS on Proxmox VMs (immutable, API-driven Kubernetes OS)”.
+- Talos: system tylko pod Kubernetesa; bez powłoki i SSH; start z niezmiennego obrazu SquashFS; jedno deklaratywne API (gRPC); tu sterowany z Terraformu.
+- Alternatywa: k3s w LXC. Powód z planu: ręczna konfiguracja → niezmienny system sterowany API. Słaba izolacja uprzywilejowanego LXC: [wniosek].
+- Kubernetes zamiast compose: [autor uzupełnia: co latem 2025 przesądziło, pytanie 3].
+
+**Rozkład na zdania:**
+1. Kubernetes jako warstwa deklaratywna (pętle sterowania), z punktem wyjścia: compose na jednym hoście.
+2. Twój motyw przejścia z compose (albo jawne „motyw nie zapisany”).
+3. Talos: czym jest (system tylko pod Kubernetesa, niezmienny, sterowany API).
+4. Alternatywa: k3s w LXC, czyli stan sprzed migracji.
+5. Powód: plan migracji (w jego słowach ręczna konfiguracja → niezmienny system sterowany API).
+
+**Nie pisz:** rozszerzeń obrazów Talosa i adresu VIP dla API, bo to implementacja; okresów E1–E5 z datami, bo to implementacja (część 7), tu wystarczy „stan poprzedni”; definicji niezmiennej infrastruktury bez źródła (luka 6).
+
+**Cytuj:** `kubernetes-overview` (§ „What Kubernetes is not”): pętle sterowania; `talos-what` (§ „API managed”): jedno deklaratywne API; `talos-philosophy` (§ „Immutable”, § „Minimal”): obraz SquashFS, brak SSH; `k3s-docs` tylko przy zdaniu o alternatywie.
+
+**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [węzły Talosa](../../../Terraform/talos.tf), [okresy i k3s w LXC](../knowledge-base/os-czasu.md), [daty LXC i k3s](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [cytaty](literatura.md)
 
 ### Akapit 4: sieć klastra, Cilium (5 zdań, ~95 słów)
-- Powiedz: CNI + zastąpienie kube-proxy + NetworkPolicy → alternatywa: Flannel + kube-proxy + kube-network-policies → powód z tabeli „Before/After”.
-- Fakty: PR [#791](https://github.com/ThePhaseless/Interstellar/pull/791) (2026-12-01): SNAT → DSR z prawdziwym IP klienta, Hubble; kube-network-policies ok. 8,4 GiB logów dziennie ([`e7ae5da`](https://github.com/ThePhaseless/Interstellar/commit/e7ae5da)); IP gracza po UDP dla serwerów gier [wniosek].
-- Literatura: `cilium-kpr` (§ „Client Source IP Preservation”) — adres klienta; `cilium-intro` (§ „Why Cilium & Hubble?”) — tożsamość zamiast IP.
-- Nie pisz: przebiegu migracji (to [implementacja.md](implementacja.md), część 7).
+
+**Po co:** CNI = wtyczka dająca podom sieć; kube-proxy = kierowanie ruchu do usług; NetworkPolicy = reguły, kto z kim rozmawia. Czytelnik dowiaduje się, dlaczego jedno narzędzie robi dziś wszystkie trzy rzeczy.
+
+**Treść do przekazania:**
+- Cilium od 2026-12-01: sieć podów (routing natywny), zastępstwo kube-proxy (usługi), egzekwowanie NetworkPolicy według tożsamości poda zamiast adresu IP; do tego przydział i ogłaszanie adresów LoadBalancer w sieci domowej.
+- Alternatywa = stan 2026-02-01 → 2026-12-01: Flannel (VXLAN) + kube-proxy (iptables) + kube-network-policies; adresy LoadBalancer dawał wtedy MetalLB, usunięty tego samego dnia co migracja (commit 6781fa7).
+- Tabela „Before/After” z PR #791:
+  - usługa LoadBalancer z `externalTrafficPolicy: Cluster`: SNAT i utrata adresu klienta → DSR, prawdziwy adres klienta dla TCP i UDP;
+  - NetworkPolicy: kube-network-policies z zalewem logów → egzekwowanie według tożsamości;
+  - widoczność ruchu: brak → Hubble.
+- Kogo dotyczy DSR: usługa serwerów gier (Pelican) ma `externalTrafficPolicy: Cluster`; Traefik ma `Local`, więc adres klienta widział już wcześniej. Serwery gier weszły tego samego dnia; że prawdziwy adres gracza po UDP był powodem, to [wniosek].
+- Koszt logów: kube-network-policies = dwie linie na pakiet, ok. 8,4 GiB dziennie, 97% danych w Loki (zapis z 2026-08-30). Od 2026-10-13 Promtail odrzucał te linie, więc w chwili migracji koszt był już opanowany [wniosek].
+- Moment i motyw: [autor uzupełnia: dlaczego akurat 2026-12, pytanie 3].
+
+**Rozkład na zdania:**
+1. Trzy role warstwy sieci w klastrze (sieć podów, usługi, polityki).
+2. Wybór: Cilium robi wszystkie trzy, polityki według tożsamości.
+3. Alternatywa: poprzedni zestaw trzech narzędzi.
+4. Powód z porównania: prawdziwy adres klienta (DSR) i widoczność ruchu.
+5. Twój motyw momentu zmiany albo jawne „motyw nie zapisany”.
+
+**Nie pisz:** przebiegu migracji, bo to implementacja (część 7); wersji Ciliuma; kosztu logów jako głównego powodu, bo w chwili migracji był już obcięty; że CrowdSec potrzebował Ciliuma, bo Traefik miał adres klienta wcześniej; Calico jako drugiej alternatywy.
+
+**Cytuj:** `cilium-kpr` (§ „Client Source IP Preservation”): zachowanie adresu klienta; `cilium-intro` (§ „Why Cilium & Hubble?”): tożsamość zamiast adresu IP; `cilium-l2` tylko, jeśli piszesz o adresach LoadBalancer.
+
+**Dowody:** [PR #791, tabela Before/After](https://github.com/ThePhaseless/Interstellar/pull/791), [commit migracji 1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1), [MetalLB usunięty, commit 6781fa7](https://github.com/ThePhaseless/Interstellar/commit/6781fa7), [8,4 GiB dziennie, commit 12996b0](https://github.com/ThePhaseless/Interstellar/commit/12996b0), [Promtail odrzuca logi, commit ee96fc0](https://github.com/ThePhaseless/Interstellar/commit/ee96fc0), [serwery gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [Traefik, `Local`](../../../Kubernetes/bootstrap/traefik/kustomization.yaml), [Cilium dziś (Key Gotchas)](../../../CLAUDE.md), [wniosek o grach](../knowledge-base/komponenty-platforma.md)
 
 ### Akapit 5: IaC, Terraform (5 zdań, ~95 słów)
-- Powiedz: jedno narzędzie dla VM, Talosa, chmur, sekretów i aplikacji → alternatywa: OpenTofu → dwie próby, dwa powroty; licencja nie przeważyła.
-- Fakty: [`6930efc`](https://github.com/ThePhaseless/Interstellar/commit/6930efc) → [`75e604b`](https://github.com/ThePhaseless/Interstellar/commit/75e604b) (2025-07-26); [`afad10b`](https://github.com/ThePhaseless/Interstellar/commit/afad10b) → [`06e540f`](https://github.com/ThePhaseless/Interstellar/commit/06e540f) (2026-02-01); backend `oci` ([`backend.tf`](../../../Terraform/backend.tf)), jego brak w OpenTofu jako powód [wniosek].
-- Literatura: `terraform-intro` (§ „Track your infrastructure”) — stan i plan; `terraform-license` (nagłówek pliku) — zmiana licencji; alternatywa `opentofu-backends` (luka 8); komunikat o licencji: [do uzupełnienia] (luka 6).
-- Nie pisz: dwóch rootów i kolejności apply (to [implementacja.md](implementacja.md)).
+
+**Po co:** IaC (Infrastructure as Code) = opis infrastruktury w plikach z kodem (definicja we wstępie). Czytelnik dowiaduje się, dlaczego całość opisuje jedno narzędzie i dlaczego nie jego otwarty odpowiednik.
+
+**Treść do przekazania:**
+- Zakres jednego narzędzia: VM na Proxmoxie, konfiguracja Talosa, zasoby w chmurach (Oracle Cloud, Cloudflare, Hetzner, Tailscale, GitHub), sekrety w Bitwardenie; w drugim katalogu `Terraform/apps` ustawienia aplikacji (Authentik, *arr, Jellyfin, AdGuard, CrowdSec).
+- Cechy Terraformu: plik stanu (zapis tego, co już istnieje), plan przed każdą zmianą. Stan: bucket w Oracle Cloud, backend `oci`.
+- Licencja: Terraform od 2023-08-10 na BUSL 1.1 (nieotwarta); OpenTofu = otwarty fork (MPL-2.0).
+- Próba 1, 2025-07-26: pierwsze pliki Terraform z plikiem blokady wygenerowanym przez `tofu init` (15:27 UTC) → 13 minut później „migrate back to terraform”.
+- Próba 2, 2026-02-01: „migrate to opentofu” o 17:40, katalog `OpenTofu/` z `backend "oci"` → „migrate to terraform” o 23:36.
+- Lista wbudowanych backendów OpenTofu (stan 2026-12-11): bez `oci`. Brak `oci` jako powód drugiego powrotu: [wniosek]. Licencja nie przeważyła.
+- Twój motyw: [autor uzupełnia: skąd pliki z 2025-07-26 i dlaczego dwa powroty, pytanie 3].
+
+**Rozkład na zdania:**
+1. Co obejmuje jedno narzędzie (wyliczenie warstw, bez providerów).
+2. Wybór: Terraform, z cechą (stan i plan przed zmianą).
+3. Alternatywa: OpenTofu jako otwarty fork po zmianie licencji.
+4. Dwie próby i dwa powroty (daty).
+5. Powód powrotu: brak backendu `oci` w OpenTofu (jako [wniosek] albo twój motyw); licencja nie przeważyła.
+
+**Nie pisz:** definicji IaC, bo jest we wstępie (część 3); dwóch rootów i kolejności `apply`, bo to implementacja; wersji Terraformu, od której jest backend `oci`; manifestu OpenTofu jako źródła, bo to strona stronnicza.
+
+**Cytuj:** `terraform-intro` (§ „Track your infrastructure”): stan jako źródło prawdy; `terraform-license` (nagłówek pliku LICENSE): BUSL; `opentofu-backends` tylko przy zdaniu 5 (lista bez `oci`, luka 8). Komunikat HashiCorp o zmianie licencji: brak źródła (luka 6).
+
+**Dowody:** [stan w OCI](../../../Terraform/backend.tf), [próba 1, commit 6930efc](https://github.com/ThePhaseless/Interstellar/commit/6930efc), [powrót 1, commit 75e604b](https://github.com/ThePhaseless/Interstellar/commit/75e604b), [próba 2, commit afad10b](https://github.com/ThePhaseless/Interstellar/commit/afad10b), [powrót 2, commit 06e540f](https://github.com/ThePhaseless/Interstellar/commit/06e540f), [licencje Terraform i OpenTofu](../knowledge-base/technologie/02-iac-gitops-ci.md), [luki 6 i 8](literatura.md)
 
 ### Akapit 6: dostarczanie, Argo CD (5 zdań, ~90 słów)
-- Powiedz: klaster pobiera stan z gita (pull) → alternatywa: push z CI (`kubectl apply`, stan E3) → zapisany cel GitOps, ciągłe wykrywanie dryfu.
-- Fakty: „Will eventually be automated by ArgoCD on Git push”, ten sam commit usuwa workflow `kubernetes.yaml` ([`bc91666`](https://github.com/ThePhaseless/Interstellar/commit/bc91666)); `prune`/`selfHeal` ([`app-of-apps.yaml`](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml)); CI bez kubeconfigu [wniosek].
-- Literatura: `argocd-docs` (§ „Architecture”) — kontroler porównuje stan z gitem; `argocd-auto-sync` (§ „Automated Sync Policy”) — CI bez dostępu do klastra; `opengitops-v1` (zasada 3) — odesłanie do wstępu.
-- Nie pisz: Fluxa jako drugiej alternatywy.
+
+**Po co:** czytelnik dowiaduje się, jak zmiana z gita trafia do klastra. Pull = program w klastrze sam pobiera stan z gita; push = zewnętrzny CI wypycha zmiany.
+
+**Treść do przekazania:**
+- Argo CD: kontroler w klastrze, stałe porównanie stanu bieżącego z gitem i uzgadnianie. Aplikacja nadrzędna `app-of-apps`: gałąź `main`, automatyczna synchronizacja, `prune`, `selfHeal`.
+- Usuwanie i samonaprawa w Argo CD: domyślnie wyłączone → tu włączone świadomie.
+- Alternatywa = stan poprzedni, push z CI: od 2025-09-12 workflow GitHub Actions `kubernetes.yaml` z `kubectl apply` na klastrze.
+- Plan migracji z 2025-12-17: cel „GitOps with ArgoCD”, zapis „Will eventually be automated by ArgoCD on Git push”; w tym samym commicie usunięty workflow `kubernetes.yaml`.
+- Powód: dryf wykrywany i cofany stale (F4); wg dokumentacji Argo CD potok CI nie potrzebuje dostępu do API serwera Argo CD. Dziś żaden workflow nie wgrywa manifestów (brak `kubectl apply`), ale CI ma dostęp do klastra: `terraform-apps.yaml` robi kubeconfig przez `talosctl` i `kubectl port-forward`, a ACL daje `tag:ci` port 6443.
+- Twój motyw wyboru Argo CD: [autor uzupełnia: pytanie 3].
+
+**Rozkład na zdania:**
+1. Model pull: kontroler w klastrze porównuje stan z gitem.
+2. Wybór: Argo CD z automatyczną synchronizacją, usuwaniem i samonaprawą.
+3. Alternatywa: push z CI, stan sprzed migracji.
+4. Powód zapisany w planie migracji.
+5. Korzyść: dryf cofany stale, CI nie wgrywa manifestów; odesłanie do definicji GitOps we wstępie.
+
+**Nie pisz:** że CI nie ma dostępu do klastra, bo `terraform-apps.yaml` go ma; Fluxa jako drugiej alternatywy; Terraformu w CI jako modelu push, bo to projekt (część 2); definicji GitOps, bo jest we wstępie.
+
+**Cytuj:** `argocd-docs` (§ „Architecture”): kontroler porównuje stan z gitem; `argocd-auto-sync` (§ „Automated Sync Policy”): CI bez potrzeby dostępu do API serwera Argo CD, usuwanie i samonaprawa domyślnie wyłączone; `opengitops-v1` (zasada 3) tylko jako odesłanie.
+
+**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [push z CI, commit 06ecf16](https://github.com/ThePhaseless/Interstellar/commit/06ecf16), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [kubeconfig w CI](../../../.github/workflows/terraform-apps.yaml), [cytaty](literatura.md)
 
 ### Akapit 7: sekrety, Bitwarden SM + ESO (5 zdań, ~95 słów)
-- Powiedz: jedno źródło poza repo dla Terraformu, CI i klastra → alternatywa: SOPS → powód (pytanie 3).
-- Fakty: CI przez `bitwarden/sm-action` ([`terraform.yaml`](../../../.github/workflows/terraform.yaml)); magazyny ESO ([`bitwarden-store.yaml`](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml)); Terraform losuje hasła do Bitwardena ([`secrets.tf`](../../../Terraform/secrets.tf)); brak zaszyfrowanych blobów w publicznym repo [wniosek].
-- Literatura: `eso-bitwarden` (§ Prerequisites) — dostawca ESO; `bitwarden-sm` — szyfrowanie po stronie klienta; alternatywa `sops-docs`.
-- Nie pisz: listy sekretów i kont maszynowych (to [implementacja.md](implementacja.md)).
+
+**Po co:** sekrety = hasła, tokeny, klucze. Czytelnik dowiaduje się, skąd biorą je Terraform, CI i klaster, skoro w publicznym repo ich nie ma (N2).
+
+**Treść do przekazania:**
+- Jedno źródło, trzech odbiorców: Terraform (provider Bitwardena), CI (akcja `bitwarden/sm-action` w workflow Terraform), klaster (External Secrets Operator, ESO = operator kopiujący sekrety do Kubernetesa).
+- Dwa projekty w Bitwardenie: `interstellar` (sekrety wpisane ręcznie przed pierwszym `apply`, Terraform tylko czyta) i `interstellar-generated` (hasła i klucze losowane i zapisywane przez Terraform).
+- W klastrze: dwa magazyny ESO, `bitwarden-store` i `bitwarden-store-generated`; ESO z osobnym kontem tylko do odczytu.
+- Szyfrowanie i odszyfrowanie sekretów: po stronie klienta.
+- Alternatywa: SOPS, czyli sekrety zaszyfrowane w plikach w repo. Przy publicznym repo: zaszyfrowane pliki widoczne dla wszystkich [wniosek].
+- Twój motyw: [autor uzupełnia: dlaczego Bitwarden, a nie SOPS; czy liczyło się, że używasz Bitwardena jako menedżera haseł, pytanie 3].
+
+**Rozkład na zdania:**
+1. Problem: trzech odbiorców sekretów, a repo publiczne.
+2. Wybór: jedno źródło, Bitwarden, z ESO w klastrze.
+3. Cecha: szyfrowanie po stronie klienta, podział na sekrety ręczne i generowane.
+4. Alternatywa: SOPS.
+5. Powód odrzucenia (twój motyw albo [wniosek] po potwierdzeniu).
+
+**Nie pisz:** listy sekretów i nazw kont maszynowych, bo to implementacja; wycieków sekretów z historii repo, bo to wynik, a N2 nie ma pomiaru.
+
+**Cytuj:** `eso-bitwarden` (§ Prerequisites): oficjalny dostawca ESO; `bitwarden-sm`: szyfrowanie po stronie klienta; `sops-docs` tylko przy zdaniu o alternatywie.
+
+**Dowody:** [CI z sm-action](../../../.github/workflows/terraform.yaml), [magazyn ESO](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml), [magazyn ESO, generowane](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store-generated.yaml), [sekrety generowane](../../../Terraform/secrets.tf), [projekty i sekrety ręczne](../../../Terraform/bitwarden.tf), [konto ESO tylko do odczytu](../../../SETUP.md), [cytaty](literatura.md)
 
 ### Akapit 8: kopie, Borg + Hetzner Storage Box (5 zdań, ~90 słów)
-- Powiedz: kopia plikowa z deduplikacją i szyfrowaniem poza domem → alternatywa: kopie Longhorna (próba z MinIO cofnięta) → różnica deduplikacji.
-- Fakty: próba MinIO cofnięta ([`59a11a8`](https://github.com/ThePhaseless/Interstellar/commit/59a11a8)), powód z commita przeczy dokumentacji (luka 7); Storage Box od [`2b33dec`](https://github.com/ThePhaseless/Interstellar/commit/2b33dec); szyfrowanie `repokey` ([`borg-backup.sh`](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh)).
-- Literatura: `borg-docs` (§ „What is BorgBackup?”) — deduplikacja, szyfrowanie po stronie klienta; alternatywa `longhorn-concepts` (§ 3.1); `krogh-dpbestflow` — odesłanie do wstępu.
-- Nie pisz: powodu z commita `59a11a8` („full volume data”); archiwów, retencji, oceny 3-2-1 (to [projekt.md](projekt.md)).
+
+**Po co:** czytelnik dowiaduje się, czym realizujesz F5 (kopia poza domem) i dlaczego kopia jest plikowa, a nie z mechanizmu wolumenów klastra. Deduplikacja = powtarzające się fragmenty zapisane raz.
+
+**Treść do przekazania:**
+- Borg: kopia plikowa; deduplikacja fragmentów w całym repozytorium; kompresja; szyfrowanie po stronie klienta (tryb `repokey`: klucz w repozytorium, chroniony hasłem).
+- Cel: Hetzner Storage Box BX11 (1 TB), od 2026-02-24. Hetzner widzi tylko szyfrogram (← N1).
+- Alternatywa: natywne kopie Longhorna do magazynu S3. Próba z MinIO jako celem cofnięta 2026-06-03 („staying on borgbackup”).
+- Powód z tego commita („Longhorn … store full volume data per backup”): sprzeczny z dokumentacją Longhorna (kopie przyrostowe), nie do użycia. Różnica potwierdzona w dokumentacji: Longhorn deduplikuje stałe bloki 2 MB w obrębie jednego wolumenu, Borg fragmenty w całym repozytorium.
+- Twój motyw: [autor uzupełnia: dlaczego Borg z Hetznerem, a nie restic albo Kopia do S3, pytanie 3].
+
+**Rozkład na zdania:**
+1. Wymaganie: kopia poza domem (F5) i dostawca bez wglądu w dane (N1).
+2. Wybór: Borg z magazynem u Hetznera, z cechami (deduplikacja, szyfrowanie u klienta).
+3. Alternatywa: kopie Longhorna, próba cofnięta.
+4. Różnica w deduplikacji (całe repozytorium kontra jeden wolumen).
+5. Twój motyw wyboru dostawcy albo jawne „motyw nie zapisany”.
+
+**Nie pisz:** powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór, retencji i oceny 3-2-1, bo to projekt (część 4); ceny magazynu, bo to koszty.
+
+**Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
+
+**Dowody:** [szyfrowanie repokey](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [Storage Box](../../../Terraform/hetzner.tf), [Storage Box od 2026-02-24, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [MinIO cofnięte, commit 59a11a8](https://github.com/ThePhaseless/Interstellar/commit/59a11a8), [luka 7](literatura.md)
 
 ### Akapit 9: dostęp, Tailscale + Authentik (5 zdań, ~95 słów)
-- Powiedz: administracja przez tailnet, usługi publicznie za logowaniem → alternatywa: tylko LAN i tailnet (ograniczenie po IP do 2026-08) → dostęp według tożsamości; definicja zero trust tutaj, w `projekt.md` odesłanie.
-- Fakty: „Access is enforced by Authentik alone”, koszt: `argocd login` tylko przez port-forward ([`cf4cbd6`](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)); logowanie tylko Google ([`2b33dec`](https://github.com/ThePhaseless/Interstellar/commit/2b33dec)); ACL jako kod ([`policy.hujson`](../../../Tailscale/policy.hujson)).
-- Literatura: `nist-sp800-207` (§2, s. 4; §2.1, s. 6) — zero trust; `tailscale-acl` — domyślna odmowa; `authentik-proxy` — forward-auth.
-- Nie pisz: drogi żądania przez Traefika (to [projekt.md](projekt.md)); Authelii i WireGuarda jako alternatyw.
+
+**Po co:** jedyne w pracy miejsce na definicję zero trust (dostęp według tożsamości, przy każdym żądaniu, nie według sieci źródłowej). Czytelnik widzi, jak dwa narzędzia realizują F2 i F3.
+
+**Treść do przekazania:**
+- Zero trust (NIST SP 800-207): decyzje o dostępie „per-request”, najmniejsze uprawnienia, sieć traktowana jak skompromitowana; komunikacja zabezpieczona niezależnie od położenia w sieci.
+- Kanał administracyjny: tailnet Tailscale (sieć prywatna na WireGuardzie), reguły ACL w pliku w repo, domyślnie wszystko zabronione.
+- Kanał usług: publicznie, na domowym IP; każda usługa WWW za Authentikiem (forward-auth przed aplikacją albo jej własne logowanie OIDC), z wyjątkami z F2 (m.in. `c-oop`, ruch serwerów gier).
+- Logowanie do Authentika: tylko konto Google (od 2026-02-24).
+- Alternatywa = stan do 2026-08-21: część tras (qBittorrent, Argo CD, Longhorn, Grafana, panel Traefika) tylko z adresów LAN i Tailscale. Commit z 2026-08-21: „Access is enforced by Authentik alone”. Koszt: `argocd login` z wiersza poleceń tylko przez port-forward.
+- Twój motyw: [autor uzupełnia: dlaczego tożsamość zamiast adresu IP i dlaczego tylko konto Google, pytanie 3].
+
+**Rozkład na zdania:**
+1. Definicja zero trust ze źródłem.
+2. Wybór dla administracji: tailnet z ACL w kodzie.
+3. Wybór dla usług: publicznie, każda usługa WWW za logowaniem przez Authentika (konto Google), wyjątki jak w F2.
+4. Alternatywa: ograniczenie po adresie IP (LAN i tailnet), stan do sierpnia 2026.
+5. Powód i koszt zmiany (twój motyw; `argocd login` przez port-forward).
+
+**Nie pisz:** drogi żądania przez Traefika i CrowdSec, bo to projekt (część 3); ograniczenia NIST z s. 7 (usługi konsumenckie), bo to projekt (część 3 akapit 2); Authelii i własnego WireGuarda jako alternatyw.
+
+**Cytuj:** `nist-sp800-207` (§2, s. 4; §2.1, s. 6): definicja zero trust; `tailscale-acl`: domyślna odmowa, polityka w pliku; `authentik-proxy`: forward-auth dla aplikacji bez OIDC.
+
+**Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md)
 
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 
 ### Akapit 1: zasada (5 zdań, ~80 słów)
-- Powiedz: inwentarz przepływu danych; dryf w dwóch przebiegach jako sprawdzenie IaC; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
-- Fakty: inwentarz, dryf i kryterium kosztu w minimum, odtwarzalność poza celem ([README.md](README.md), §0); dostępność z Grafany i Mimira zamiast sondy [autor, 2026-12-08].
-- Literatura: `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”) — SLI z żądań (opcjonalnie).
-- Nie pisz: poleceń, dat i kolejności testów (to [weryfikacja.md](weryfikacja.md), część 1).
+
+**Po co:** czytelnik dostaje mapę: który pomiar sprawdza które wymaganie. Wytyczne wymagają, żeby każdy test w weryfikacji wracał do wymagania z tego rozdziału, a każde wymaganie miało test albo jawne „bez testu”.
+
+**Treść do przekazania:**
+- N1 → inwentarz przepływu danych: dla każdej kategorii danych kto poza domem czyta jawnie, kto widzi szyfrogram, kto metadane; plus ruch wychodzący z podów przez 24 h (Hubble).
+- F4 i N3 → dryf w dwóch przebiegach (tydzień 1, tydzień 5): kod 0 z `terraform plan -detailed-exitcode` w obu katalogach Terraform, `app-of-apps` w Argo CD Synced i Healthy. To sprawdzenie członu IaC z tytułu.
+- N3 → dwie awarie z historii: naprawa przez kod czy ręcznie.
+- N4 i F1 → dostępność z Grafany i Mimira wobec SLO 99%, okres od pierwszej próbki (2026-11-17) do eksportu w tygodniu 5.
+- N5 → koszt roczny wobec 2374,24 zł, w rozdziale o kosztach.
+
+**Rozkład na zdania:**
+1. Zasada: każde wymaganie ma pomiar albo jawne „bez testu”, a mapa jest w tabeli.
+2. N1: inwentarz przepływu danych.
+3. F4 i N3: dryf dwa razy plus awarie z historii.
+4. N4 i F1: dostępność z metryk wobec SLO.
+5. N5: koszt wobec progu, w osobnym rozdziale.
+
+**Nie pisz:** poleceń, dat przebiegów i kolejności testów, bo to weryfikacja (część 1); testu odbudowy, RTO i liczby kroków ręcznych, bo wypadły z pracy; wyników.
+
+**Cytuj:** opcjonalnie `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”): dostępność jako stosunek dobrych żądań do wszystkich.
+
+**Dowody:** [decyzje i harmonogram pomiarów](README.md), [inwentarz](zrodla/07-weryfikacja.md), [CI z `-detailed-exitcode`](../../../.github/workflows/terraform.yaml), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [weryfikacja, przewodnik](weryfikacja.md)
 
 ### Akapit 2: czego metoda nie sprawdza (4 zdania, ~70 słów)
-- Powiedz: F2, F3, F5, N2 bez pomiaru, F5 bez próbnego odtworzenia z Borga; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
-- Fakty: brak śladu próbnego odtworzenia z kopii ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.5).
-- Nie pisz: obietnicy testu, którego nie zrobisz.
-- Decyzja: F2, F3, F5, N2 jako wymagania bez testu czy cechy projektu (pytanie 4).
+
+**Po co:** recenzent szuka luk w weryfikacji; lepiej, żeby znalazł je nazwane przez ciebie. Każda luka wraca potem jako ograniczenie we wnioskach.
+
+**Treść do przekazania:**
+- Bez pomiaru w minimum: F2, F3, F5, N2 (pytanie 4); opisuje je tylko projekt.
+- F5 bez próbnego odtworzenia z Borga: w repo brak śladu odtworzenia danych na próbę; procedura przywracania usunięta z `SETUP.md` 2026-12-11 jako niewykonalna.
+- Ślepe pole metryk z klastra: łącze, router, DNS; brak próbek, gdy klaster leży.
+- Krótki okres danych: od 2026-11-17 do eksportu w tygodniu 5; retencja Mimira 90 dni → eksport przed 2027-02-15.
+
+**Rozkład na zdania:**
+1. Wymagania bez pomiaru (F2, F3, F5, N2) i dlaczego (minimum).
+2. F5: brak próbnego odtworzenia kopii.
+3. Ślepe pole metryk: łącze, router, DNS, awaria całego klastra.
+4. Krótki okres danych, z datami.
+
+**Nie pisz:** obietnicy testu, którego nie zrobisz; odtwarzalności od zera, bo wypadła z celu i jest ograniczeniem w podsumowaniu.
+
+**Cytuj:** nic.
+
+**Decyzja przed pisaniem:** pytanie 4. Opcja A: F2, F3, F5, N2 zostają wymaganiami z jawnym „bez testu” (zdanie 1 jak wyżej). Opcja B: przenosisz je do projektu jako cechy systemu; wtedy w części 1 zostaje sześć wymagań, a zdanie 1 tu dostaje inną lukę.
+
+**Dowody:** [brak próbnego odtworzenia, procedura usunięta](../knowledge-base/odtwarzanie-i-koszty.md), [pierwsza próbka i termin eksportu](README.md), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [ślepe pole metryk](../knowledge-base/struktura-pracy.md)
 
 ## Pytania do autora
 
-1. Czy w tekście zaznaczasz, że wymagania spisano po budowie?
-2. ~~Progi N1 i N4~~ ustalone 2026-12-11: N1 bez jawnych treści u obcych (metadane spisane), N4 SLO 99%.
-3. Jakie były twoje motywy: Kubernetes zamiast compose, Proxmox (i jaka alternatywa), powrót z OpenTofu, moment przejścia na Cilium, Bitwarden zamiast SOPS, Hetzner zamiast S3, tożsamość zamiast IP, logowanie tylko przez Google?
-4. Czy F2, F3, F5 i N2 to wymagania bez testu, czy cechy opisane tylko w projekcie?
-5. Ilu użytkowników poza tobą korzysta z usług?
+1. Czy w tekście zaznaczasz, że wymagania spisano po budowie? (blokuje część 1 akapit 1)
+2. Odpowiedziane 2026-12-11: N1 = żadne treści jawnie u podmiotów zewnętrznych, metadane (logowanie Google, DNS w Cloudflare) dozwolone i spisane; N4 = SLO 99%.
+3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
+4. Czy F2, F3, F5 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? (blokuje część 4 akapit 2 i tabelę)
+5. Ilu użytkowników poza tobą korzysta z usług? (część 2)
+6. Czy panele WWW (Argo CD, Longhorn, Grafana) za Authentikiem, a nie tylko w tailnecie, to świadomy wyjątek od F3? Jeśli tak, F3 obejmuje tylko API i SSH, a panele podlegają F2.
+7. Do promotora (to samo co pytanie 5 we wstępie): czy media (Jellyfin, *arr, qBittorrent), Home Assistant, `c-oop` i Pagewire wchodzą do F1? Pytanie 5 we wstępie pyta też o Pelicana; F1 zakłada serwer gry w zakresie, bo koszyk (decyzja 9) ma G-Portal. (blokuje część 1 akapit 2)
 
-## Tabela wymaganie → sprawdzenie (część 4, hasła)
+## Rysunki i tabele
 
-| ID | Sprawdzenie | Część `weryfikacja.md` | Źródło |
-| --- | --- | --- | --- |
-| F1 | dostępność per usługa | 4 | Mimir ([07](zrodla/07-weryfikacja.md), temat 6) |
-| F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |
-| F4 | `terraform plan` bez zmian; `app-of-apps` Synced i Healthy | 3 | [07](zrodla/07-weryfikacja.md), temat 2 |
-| F5 | brak w minimum; żadna awaria nie zapisuje odtworzenia z kopii | 5 | opis w `projekt.md`; [07](zrodla/07-weryfikacja.md), temat 8 |
-| N1 | inwentarz: kto widzi jawnie, kto szyfrogram; zaliczone, gdy żadnych treści jawnie u obcych | 2 | [07](zrodla/07-weryfikacja.md), temat 1 |
-| N3 | dryf; awarie: naprawa w kodzie czy ręcznie | 3, 5 | [07](zrodla/07-weryfikacja.md), tematy 2, 8 |
-| N4 | dostępność wobec SLO 99%, luki w danych | 4 | Mimir, 90 dni |
-| N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](zrodla/08-koszty.md), tematy 1–3, 6, 7 |
+Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (hasło), próg, sprawdzenie, gdzie wynik. Wartości znane dziś:
+
+| ID | Wymaganie (hasło) | Próg | Sprawdzenie | Gdzie wynik |
+| --- | --- | --- | --- | --- |
+| F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira | weryfikacja, część 4 |
+| F2 | z internetu tylko po zalogowaniu | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
+| F3 | administracja tylko z sieci prywatnej (tailnet, LAN) | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
+| F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 3 |
+| F5 | codzienna kopia poza domem | brak | bez testu; żadna awaria z historii nie zapisuje odtworzenia z kopii | opis w projekcie; weryfikacja, część 5 |
+| N1 | prywatność | zero treści jawnie u podmiotów zewnętrznych; metadane spisane | inwentarz przepływu danych, ruch wychodzący z 24 h | weryfikacja, część 2 |
+| N2 | sekrety poza repo, jedno źródło | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
+| N3 | zmiany i naprawy przez repo | jak F4; naprawa awarii w kodzie | dryf; dwie awarie z historii | weryfikacja, części 3 i 5 |
+| N4 | dostępność | SLO 99% | Grafana i Mimir, od 2026-11-17 do eksportu w tygodniu 5 | weryfikacja, część 4 |
+| N5 | koszt | ≤ 2374,24 zł/rok (2 × 1187,12 zł) | koszt roczny wobec 2 × koszyk | koszty, część 5 |
+
+Wiersze F2, F3, F5, N2 zmieniają się po odpowiedzi na pytanie 4; wiersz F1 po pytaniu 7.
