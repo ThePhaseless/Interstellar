@@ -92,13 +92,13 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 
 ### Akapit 1: zasada (5 zdań, ~80 słów)
-- Powiedz: test odbudowy (S1 albo S2) z RTO i krokami ręcznymi; inwentarz przepływu danych; dryf przed testem i po nim; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
+- Powiedz: test odbudowy S2 z RTO i krokami ręcznymi; inwentarz przepływu danych; dryf przed testem i po nim; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
 - Fakty: test odbudowy, inwentarz i kryterium kosztu w minimum ([README.md](README.md), §0); S1/S2 ([07-weryfikacja.md](07-weryfikacja.md), temat 3); dostępność z Grafany i Mimira zamiast sondy [autor, 2026-12-08].
 - Literatura: `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”) — SLI z żądań (opcjonalnie).
 - Nie pisz: poleceń, dat i kolejności testów (to [odtwarzanie.md](odtwarzanie.md), część 1).
 
 ### Akapit 2: czego metoda nie sprawdza (4 zdania, ~70 słów)
-- Powiedz: F2, F3, N2 bez pomiaru; F5 bez próbnego odtworzenia, chyba że test S2 je obejmie; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
+- Powiedz: F2, F3, N2 bez pomiaru; F5 sprawdza odtworzenie z Borga w teście S2; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
 - Fakty: brak śladu próbnego odtworzenia z kopii ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.5).
 - Nie pisz: obietnicy testu, którego nie zrobisz.
 - Decyzja: F2, F3, N2 jako wymagania bez testu czy cechy projektu (pytanie 4).
@@ -118,8 +118,8 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 | F1 | dostępność per usługa | 5 | Mimir ([07](07-weryfikacja.md), temat 6) |
 | F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |
 | F4 | `terraform plan` bez zmian; `app-of-apps` Synced | 3 | [07](07-weryfikacja.md), temat 2 |
-| F5 | odtworzenie z Borga w teście S2 (jeśli wchodzi); inaczej brak testu | 4 | [07](07-weryfikacja.md), temat 3 |
+| F5 | odtworzenie z Borga w teście S2 | 4 | [07](07-weryfikacja.md), temat 3 |
 | N1 | inwentarz: kto widzi jawnie, kto szyfrogram | 2 | [07](07-weryfikacja.md), temat 1 |
-| N3 | test S1/S2: RTO, kroki ręczne; dryf; awarie | 3, 4, 6 | [07](07-weryfikacja.md), tematy 2, 3, 8 |
+| N3 | test S2: RTO, kroki ręczne; dryf; awarie | 3, 4, 6 | [07](07-weryfikacja.md), tematy 2, 3, 8 |
 | N4 | dostępność, luki w danych | 5 | Mimir, 90 dni |
 | N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](08-koszty.md), tematy 1–3, 6, 7 |

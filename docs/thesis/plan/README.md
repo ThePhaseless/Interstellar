@@ -43,7 +43,7 @@ Autora, wiążące:
 
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
 2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez zmian w `main.tex`. Jak to czytać przy streszczeniach i stronie tytułowej: [streszczenie.md](streszczenie.md), pytanie 6.
-3. (2026-12-11) Cel obiecuje odtwarzalność od zera, więc test odbudowy (S1 albo S2, [07-weryfikacja.md](07-weryfikacja.md) temat 3) jest w minimum, w dowolnym terminie przed 05.01.2027. Wariant i okno przestoju: [odtwarzanie.md](odtwarzanie.md), pytanie 2.
+3. (2026-12-11) Cel obiecuje odtwarzalność od zera, więc test odbudowy jest w minimum, w dowolnym terminie przed 05.01.2027. Wariant S2: cały klaster z odtworzeniem danych z Borga ([07-weryfikacja.md](07-weryfikacja.md) temat 3; decyzja 2026-12-11). Okno przestoju: [odtwarzanie.md](odtwarzanie.md), pytanie 2.
 4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.

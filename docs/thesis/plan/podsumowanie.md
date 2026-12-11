@@ -13,9 +13,9 @@ Wiersze tabeli przepisz słowo w słowo z celów w `wstep.md`; progi z [technolo
 - Nie pisz: streszczenia rozdziałów; „w pełni osiągnięty”, gdy któryś wiersz ma „nie zmierzono”.
 
 ### Akapit 2: odtwarzalność od zera (3 zdania, ~55 słów)
-- Powiedz: wariant (S1 / S2) i data → RTO + kroki ręczne → ocena wobec progu → główne źródło kroków ręcznych.
+- Powiedz: wariant S2 i data → RTO + kroki ręczne → ocena wobec progu → główne źródło kroków ręcznych.
 - Fakty: wynik z [odtwarzanie.md](odtwarzanie.md), część 4.
-- Nie pisz: „odtwarzalna od zera” po S1 bez zastrzeżenia (jeden węzeł, nie klaster).
+- Nie pisz: „odtwarzalna od zera” bez wyniku testu S2.
 
 ### Akapit 3: zgodność z gitem (2 zdania, ~35 słów)
 - Powiedz: plan Terraformu bez zmian + `app-of-apps` Synced, przed testem i po nim → ocena F4.

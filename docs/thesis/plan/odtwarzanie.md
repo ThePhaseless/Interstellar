@@ -1,7 +1,7 @@
 # Przewodnik: chapters/odtwarzanie.md
 
 Rola: weryfikacja minimum: inwentarz prywatności, dryf, test odbudowy od zera z RTO, dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza minimum: próbne odtworzenie z Borga poza testem, RPO, bezpieczeństwo ([07-weryfikacja.md](07-weryfikacja.md), tematy 4, 5, 7). Materiał: [07-weryfikacja.md](07-weryfikacja.md), tematy 0–3, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6–B.8.
-Budżet: około 1300 słów (80 + 220 + 200 + 380 + 240 + 180), około 75 zdań, plus tabele. Każdy akapit musi być prawdziwy przy S1 i przy S2; zdania tylko dla S2 są oznaczone.
+Budżet: około 1300 słów (80 + 220 + 200 + 380 + 240 + 180), około 75 zdań, plus tabele. Wariant testu: S2 (cały klaster, z odtworzeniem danych z Borga), decyzja autora 2026-12-11.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 1: przebieg pomiarów (~80 słów)
@@ -54,11 +54,11 @@ Sprawdza F4, N3. Dwa przebiegi: przed testem odbudowy i po nim.
 Sprawdza N3 (RTO, kroki ręczne); F5 tylko w S2 z odtworzeniem danych; F4 przez drugi dryf. Źródło: [07-weryfikacja.md](07-weryfikacja.md), temat 3; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.8.
 
 ### Akapit 1: scenariusz i warunki (5 zdań, ~95 słów)
-- Powiedz: S1 (jeden węzeł) albo S2 (cały klaster) i dlaczego; co zostaje (pule, stan w OCI, Bitwarden); warunki wstępne; data i okno przestoju.
+- Powiedz: S2 (cały klaster) i dlaczego; co zostaje (pule, stan w OCI, Bitwarden); warunki wstępne; data i okno przestoju.
 - Fakty: rekomendacja S2 [wniosek] (B.8); tylko S2: tracisz PVC bez kopii Borga (`pagewire-data`, serwery gier i in.), a procedurę przywracania z Borga trzeba napisać, bo `SETUP.md` jej nie ma [wniosek]; czy `apply` przy zachowanym stanie powtórzy bootstrap etcd [nieznane].
 - Literatura: `nist-sp800-34` (§3.2.1, s. 17) — definicja RTO, odesłanie do wstępu; scenariusze testu: [do uzupełnienia] (luka 6).
 - Nie pisz: warunków jako procedury krok po kroku.
-- Decyzja: S1 czy S2, okno przestoju, odtworzenie z Borga (pytanie 2).
+- Decyzja: okno przestoju (pytanie 2); wariant S2 z Borgiem ustalony 2026-12-11.
 
 ### Akapit 2: przebieg (6 zdań, ~105 słów)
 - Powiedz: zniszczenie → zwolnienie nazw w Tailscale → `apply` → Cilium → fazy 1–4 → `Terraform/apps` → Argo CD Synced/Healthy → (S2) dane → walidacja; każdy krok ręczny zapisany na bieżąco.
@@ -122,7 +122,7 @@ Sprawdza N3, N4; F5 tylko negatywnie: żadna awaria nie zapisuje odtworzenia z k
 ## Pytania do autora
 
 1. Dryf: czy przed pomiarem naprawiasz `pelican-sync` i `adguard_config.main`, czy mierzysz stan obecny i opisujesz kod 2?
-2. Test odbudowy: S1 czy S2, w jakim oknie przestoju przed 05.01.2027, i czy obejmuje odtworzenie danych z Borga (bez niego F5 zostaje bez testu)?
+2. Test odbudowy S2 (ustalone 2026-12-11): w jakim oknie przestoju przed 05.01.2027?
 3. Czy dodajesz trzecią awarię: CrowdSec 2026-12-02 → 12-06 ([`f2d78ea`](https://github.com/ThePhaseless/Interstellar/commit/f2d78ea), scenariusze z logów milczały 3,5 dnia) albo CI 2026-12-01 ([`10dc12a`](https://github.com/ThePhaseless/Interstellar/commit/10dc12a), apply nie ponowiony)?
 4. Które usługi pokazujesz w tabeli dostępności?
 5. Co zginęło przy odtworzeniu `app-of-apps` przed 2026-03-07 i kiedy ([`4f47a7b`](https://github.com/ThePhaseless/Interstellar/commit/4f47a7b) zapisuje tylko regułę)?
