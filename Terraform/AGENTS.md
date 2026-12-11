@@ -12,7 +12,7 @@ Each directory is a separate Terraform root with its own backend and state.
 - **Main** (`Terraform/`): OCI Object Storage — `backend "oci"` with key `interstellar/terraform.tfstate`
 - **Apps** (`Terraform/apps/`): OCI Object Storage — `backend "oci"` with key `interstellar/servarr.tfstate`; `apps/backend.tf` hard-codes bucket and namespace, and `terraform init -backend-config=../backend.auto.hcl` overrides them
 
-A fresh deploy starts on local state through a gitignored `backend_override.tf` (`backend "local" {}`), then moves to OCI with `terraform init -migrate-state -backend-config=backend.auto.hcl`; the steps are in `SETUP.md` (Bootstrap A and C).
+A fresh deploy starts on local state through `backend_override.tf`, a gitignored copy of `backend_override.tf.example` (`backend "local" {}`), then moves to OCI with `terraform init -migrate-state -backend-config=backend.auto.hcl`; the steps are in `SETUP.md` (Bootstrap A and C).
 
 ## Secrets Management
 

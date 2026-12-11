@@ -93,17 +93,13 @@ With mise shell activation enabled, entering the repo auto-loads `.env` and acti
 
 ```bash
 cd Terraform
-cat > backend_override.tf <<'EOF'
-terraform {
-  backend "local" {}
-}
-EOF
+cp backend_override.tf.example backend_override.tf
 terraform init
 terraform import tailscale_acl.main acl
 terraform apply
 ```
 
-The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. `backend_override.tf` is gitignored and keeps state local until step C.
+The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. The copy `backend_override.tf` is gitignored and keeps state local until step C.
 
 #### B. Ansible
 
