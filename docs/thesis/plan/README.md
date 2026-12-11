@@ -12,15 +12,15 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 
 | Przewodnik | Plik w pracy | Słowa | Strony | Rysunki, tabele, listingi |
 | --- | --- | --- | --- | --- |
-| [wstep.md](wstep.md) | `chapters/wstep.md` | 1300 | 4–5 | opcjonalnie tabela repozytoriów |
+| [wstep.md](wstep.md) | `chapters/wstep.md` | 1210 | 4–5 | opcjonalnie tabela repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
 | [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
-| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1300 | 6 | 4 tabele albo wykres |
+| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1020 | 5 | 3 tabele albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
-| [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 500 | 2 | tabela celów |
+| [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 7350 | 30–32 | |
+| Razem | | 6925 | 29–31 | |
 
 Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z klasy SGGW plus rysunki i tabele, bez pustych stron przed rozdziałami. Przelicznika nikt nie zmierzył, bo w środowisku planu nie ma LaTeX-a. Zmierz go po pierwszym buildzie na `chapters/implementacja.md` (dziś 1676 słów). Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -28,11 +28,11 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 
 | Tydzień | Daty | Co | Przewodnik | Plik | Strony |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy eksport z Mimira, dryf przed testem | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) części 3, 5 | `wstep.md` | 1–2 |
+| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy eksport z Mimira, pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) części 3, 4 | `wstep.md` | 1–2 |
 | 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [odtwarzanie.md](odtwarzanie.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
-| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład. Test odbudowy najpóźniej teraz, po nim drugi przebieg dryfu | [implementacja.md](implementacja.md); [odtwarzanie.md](odtwarzanie.md) część 4 | `implementacja.md` | 6 |
-| 5 | 05–11.01 | Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 10–11 |
+| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
+| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira za cały okres. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 9–10 |
 | 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
 | — | do 31.01 | Złożenie w dziekanacie | | | |
@@ -43,7 +43,7 @@ Autora, wiążące:
 
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
 2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez zmian w `main.tex`. Jak to czytać przy streszczeniach i stronie tytułowej: [streszczenie.md](streszczenie.md), pytanie 6.
-3. (2026-12-11) Cel obiecuje odtwarzalność od zera, więc test odbudowy jest w minimum, w dowolnym terminie przed 05.01.2027. Wariant S2: cały klaster z odtworzeniem danych z Borga ([07-weryfikacja.md](07-weryfikacja.md) temat 3; decyzja 2026-12-11). Okno przestoju: [odtwarzanie.md](odtwarzanie.md), pytanie 2.
+3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([odtwarzanie.md](odtwarzanie.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
 4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
@@ -74,11 +74,11 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 | Przewodnik | Jedyne miejsce dla | Czego tu nie ma |
 | --- | --- | --- |
-| [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, RTO i RPO, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
+| [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
 | [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
 | [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i kopie, sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów |
 | [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–H), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
-| [odtwarzanie.md](odtwarzanie.md) | inwentarz prywatności, dryf, test odbudowy z RTO, dostępność, awarie z historii | koszty, historia zmian |
+| [odtwarzanie.md](odtwarzanie.md) | inwentarz prywatności, dryf jako sprawdzenie IaC, dostępność, awarie z historii | koszty, historia zmian |
 | [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
 | [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |
 | [streszczenie.md](streszczenie.md) | streszczenia, bibliografia, strony formalne, wykaz GSI, oddanie | — |
@@ -91,14 +91,13 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 ## 4. Pomiary z terminem
 
-Kolejność ma znaczenie, bo test odbudowy niszczy część danych.
+Kolejność ma znaczenie, bo retencja Mimira zaciera najstarsze dane.
 
-1. Pierwszy eksport dostępności z Mimira przed testem odbudowy: w S2 ginie PVC `mimir-data` [wniosek]. Pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc najstarsze dane znikną około 2027-02-15 [wniosek]. Drugi eksport, za cały okres, w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 5).
-2. Dryf, pierwszy przebieg, przed testem ([odtwarzanie.md](odtwarzanie.md), część 3).
-3. Test odbudowy w dowolnym terminie przed 05.01.2027, potem drugi przebieg dryfu ([odtwarzanie.md](odtwarzanie.md), część 4).
-4. Inwentarz prywatności z 24 h ruchu wychodzącego ([odtwarzanie.md](odtwarzanie.md), część 2).
-5. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
-6. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
+1. Pierwszy eksport dostępności z Mimira w tygodniu 1: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc najstarsze dane znikną około 2027-02-15 [wniosek]. Drugi eksport, za cały okres, w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 4).
+2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 3).
+3. Inwentarz prywatności z 24 h ruchu wychodzącego ([odtwarzanie.md](odtwarzanie.md), część 2).
+4. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
+5. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
 
 ## 5. Zasady wspólne
 
@@ -112,5 +111,5 @@ Kolejność ma znaczenie, bo test odbudowy niszczy część danych.
 - Bez wersji narzędzi w tekście (ustalenie z 2026-12-08). Wersja w materiałach to tło, gdy tłumaczy ograniczenie.
 - Każde twierdzenie o narzędziu ma cytowanie; klucze są w [literatura.md](literatura.md), wpisy przenosisz do `bibliography.bib`.
 - Niczego nie powtarzasz między plikami, tylko odsyłasz (§2).
-- Stan opisu to jeden commit `main`, ten, na którym robisz test odbudowy. Zapisz jego hash i datę.
+- Stan opisu to jeden commit `main`, ten, na którym robisz pierwszy przebieg dryfu. Zapisz jego hash i datę.
 - Oznaczenia w przewodnikach: [wniosek] to rozumowanie bazy wiedzy, nie fakt i nie twój motyw; [nieznane] znaczy, że nie mówi tego ani repo, ani twoja relacja; [autor, data] to twoja relacja bez dowodu w repo; [pomiar, data] to wartość do powtórzenia. Każdy fakt ma źródło: commit, plik repozytorium albo wiersz bazy wiedzy, który podaje dowód.

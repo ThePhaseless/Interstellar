@@ -7,7 +7,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W
 ## Część 1: wymagania (~250 słów)
 
 ### Akapit 1: skąd wymagania (2 zdania, ~35 słów)
-- Powiedz: wymagania ← cechy z celu (prywatność → odtwarzalność → dostępność i trwałość danych; bezpieczeństwo dostępu z podejścia) + kryterium kosztu.
+- Powiedz: wymagania ← cechy z celu (prywatność → dostępność i trwałość danych; bezpieczeństwo dostępu z podejścia) + kryterium kosztu.
 - Fakty: repo bez dokumentu wymagań; jedyny cel spisany przed budową: plan migracji „immutable, API-driven”, „GitOps with ArgoCD” ([`bc91666`](https://github.com/ThePhaseless/Interstellar/commit/bc91666)).
 - Nie pisz: definicji cech ani celu (odesłanie do `wstep.md`).
 - Decyzja: czy przyznajesz, że wymagania spisano po budowie (pytanie 1).
@@ -19,11 +19,11 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W
 - Decyzja: usługi w F1 według zakresu ([wstep.md](wstep.md), pytanie 5).
 
 ### Akapit 3: wymagania niefunkcjonalne (1 + 5 zdań, ~110 słów)
-- Powiedz: N1 dane w domu, każdy przepływ na zewnątrz spisany; N2 sekrety poza repo, jedno źródło; N3 odbudowa od zera (RTO, kroki ręczne); N4 dostępność; N5 koszt ≤ 2 × subskrypcje o podobnym efekcie.
-- Fakty: N1 co zostaje w chmurze ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2), miara: inwentarz przepływu; N3, N5 i miara N1: decyzje 2026-12-11 ([README.md](README.md), §0); N4 metryki z 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)).
+- Powiedz: N1 dane w domu, każdy przepływ na zewnątrz spisany; N2 sekrety poza repo, jedno źródło; N3 zmiany i naprawy tylko przez repo, kroki poza kodem spisane; N4 dostępność; N5 koszt ≤ 2 × subskrypcje o podobnym efekcie.
+- Fakty: N1 co zostaje w chmurze ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2), miara: inwentarz przepływu; N5, miara N1 i N3 bez odbudowy od zera: decyzje 2026-12-11 ([README.md](README.md), §0); N4 metryki z 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)).
 - Literatura: [do uzupełnienia] (luka 6: podział na wymagania funkcjonalne i niefunkcjonalne, podręcznik).
-- Nie pisz: wartości docelowych bez decyzji; RTO jako wymagania spełnionego (wynik w `odtwarzanie.md`).
-- Decyzja: progi N1, N3, N4 przed pomiarem (pytanie 2).
+- Nie pisz: wartości docelowych bez decyzji; N3 jako obietnicy odbudowy (sprawdza je dryf i awarie w `odtwarzanie.md`).
+- Decyzja: progi N1, N4 przed pomiarem (pytanie 2).
 
 ## Część 2: założenia i ograniczenia (~100 słów)
 
@@ -92,34 +92,34 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 
 ### Akapit 1: zasada (5 zdań, ~80 słów)
-- Powiedz: test odbudowy S2 z RTO i krokami ręcznymi; inwentarz przepływu danych; dryf przed testem i po nim; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
-- Fakty: test odbudowy, inwentarz i kryterium kosztu w minimum ([README.md](README.md), §0); S1/S2 ([07-weryfikacja.md](07-weryfikacja.md), temat 3); dostępność z Grafany i Mimira zamiast sondy [autor, 2026-12-08].
+- Powiedz: inwentarz przepływu danych; dryf w dwóch przebiegach jako sprawdzenie IaC; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
+- Fakty: inwentarz, dryf i kryterium kosztu w minimum, odtwarzalność poza celem ([README.md](README.md), §0); dostępność z Grafany i Mimira zamiast sondy [autor, 2026-12-08].
 - Literatura: `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”) — SLI z żądań (opcjonalnie).
 - Nie pisz: poleceń, dat i kolejności testów (to [odtwarzanie.md](odtwarzanie.md), część 1).
 
 ### Akapit 2: czego metoda nie sprawdza (4 zdania, ~70 słów)
-- Powiedz: F2, F3, N2 bez pomiaru; F5 sprawdza odtworzenie z Borga w teście S2; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
+- Powiedz: F2, F3, F5, N2 bez pomiaru, F5 bez próbnego odtworzenia z Borga; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
 - Fakty: brak śladu próbnego odtworzenia z kopii ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.5).
 - Nie pisz: obietnicy testu, którego nie zrobisz.
-- Decyzja: F2, F3, N2 jako wymagania bez testu czy cechy projektu (pytanie 4).
+- Decyzja: F2, F3, F5, N2 jako wymagania bez testu czy cechy projektu (pytanie 4).
 
 ## Pytania do autora
 
 1. Czy w tekście zaznaczasz, że wymagania spisano po budowie?
-2. Jakie progi ustalasz przed pomiarem: RTO i liczba kroków ręcznych (N3), SLO (N4), kryterium zaliczenia inwentarza (N1)? Albo jawne „bez wartości docelowej”.
+2. Jakie progi ustalasz przed pomiarem: SLO (N4), kryterium zaliczenia inwentarza (N1)? Albo jawne „bez wartości docelowej”.
 3. Jakie były twoje motywy: Kubernetes zamiast compose, Proxmox (i jaka alternatywa), powrót z OpenTofu, moment przejścia na Cilium, Bitwarden zamiast SOPS, Hetzner zamiast S3, tożsamość zamiast IP, logowanie tylko przez Google?
-4. Czy F2, F3 i N2 to wymagania bez testu, czy cechy opisane tylko w projekcie?
+4. Czy F2, F3, F5 i N2 to wymagania bez testu, czy cechy opisane tylko w projekcie?
 5. Ilu użytkowników poza tobą korzysta z usług?
 
 ## Tabela wymaganie → sprawdzenie (część 4, hasła)
 
 | ID | Sprawdzenie | Część `odtwarzanie.md` | Źródło |
 | --- | --- | --- | --- |
-| F1 | dostępność per usługa | 5 | Mimir ([07](07-weryfikacja.md), temat 6) |
+| F1 | dostępność per usługa | 4 | Mimir ([07](07-weryfikacja.md), temat 6) |
 | F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |
-| F4 | `terraform plan` bez zmian; `app-of-apps` Synced | 3 | [07](07-weryfikacja.md), temat 2 |
-| F5 | odtworzenie z Borga w teście S2 | 4 | [07](07-weryfikacja.md), temat 3 |
+| F4 | `terraform plan` bez zmian; `app-of-apps` Synced i Healthy | 3 | [07](07-weryfikacja.md), temat 2 |
+| F5 | brak w minimum; żadna awaria nie zapisuje odtworzenia z kopii | 5 | opis w `projekt.md`; [07](07-weryfikacja.md), temat 8 |
 | N1 | inwentarz: kto widzi jawnie, kto szyfrogram | 2 | [07](07-weryfikacja.md), temat 1 |
-| N3 | test S2: RTO, kroki ręczne; dryf; awarie | 3, 4, 6 | [07](07-weryfikacja.md), tematy 2, 3, 8 |
-| N4 | dostępność, luki w danych | 5 | Mimir, 90 dni |
+| N3 | dryf; awarie: naprawa w kodzie czy ręcznie | 3, 5 | [07](07-weryfikacja.md), tematy 2, 8 |
+| N4 | dostępność, luki w danych | 4 | Mimir, 90 dni |
 | N5 | koszt roczny wobec 2 × koszyk | `koszty.md` | [08](08-koszty.md), tematy 1–3, 6, 7 |

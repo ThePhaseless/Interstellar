@@ -7,10 +7,10 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 ## Część 1: wejście do rozdziału (~50 słów)
 
 ### Akapit 1: wiersz 3, popraw (3 zdania, ~50 słów)
-- Powiedz: powód IaC (odbudowa ręczna) → odtwarzalność, mniej wiedzy w głowie; pełny kod w publicznym repo na podanym commicie; odesłania do wstępu i `projekt.md`.
+- Powiedz: powód IaC (odbudowa ręczna) → konfiguracja w kodzie, mniej wiedzy w głowie; pełny kod w publicznym repo na podanym commicie; odesłania do wstępu i `projekt.md`.
 - Fakty: chmura (Oracle, Cloudflare, Hetzner, Tailscale) w tym samym roocie [`Terraform/`](../../../Terraform).
 - Literatura: `morris-iac-3` (s. 2) — tylko odesłanie do definicji we wstępie.
-- Nie pisz: „w stosunkowo niewielkim czasie” bez liczby (RTO: [odtwarzanie.md](odtwarzanie.md), część 4).
+- Nie pisz: „w stosunkowo niewielkim czasie” (czasu odbudowy praca nie mierzy, [README.md](README.md), §0).
 
 ## Część 2: układ repozytorium (~230 słów; dziś 473 w wierszach 5–43)
 
@@ -129,7 +129,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 ### Akapit 4: kroki F–H, aplikacje i Argo CD (2–3 zdania, ~40 słów)
 - Powiedz: F aplikacje → G `Terraform/apps` przez port-forward → H Argo CD; dalej tylko git; fazy ręczne jako świadome odstępstwo od GitOps.
 - Fakty: Argo CD tylko przez OIDC, sekret klienta z kroku G ([`argocd-cm.yaml`](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml)); to powód kolejności [wniosek].
-- Nie pisz: walidacji, RTO, liczby kroków ręcznych (to [odtwarzanie.md](odtwarzanie.md), część 4).
+- Nie pisz: walidacji, czasu odbudowy, liczby kroków ręcznych jako wyniku (poza pracą, [README.md](README.md), §0).
 
 ## Część 7: ewolucja E1–E5 (~180 słów + tabela; dziś brak)
 
@@ -149,7 +149,7 @@ Jedyne miejsce na historię repo (wstęp kończy się przed nim). Okres: słabo�
 - Nie pisz: motywów przejść jako faktów ([technologie.md](technologie.md), pytanie 3).
 
 ### Akapit 4: co z tego zostało (2 zdania, ~30 słów)
-- Powiedz: każdy okres usuwał słabość poprzedniego; to, co nadal ręczne, wraca jako kroki ręczne w części 6 i w teście odbudowy.
+- Powiedz: każdy okres usuwał słabość poprzedniego; to, co nadal ręczne, wraca jako kroki ręczne w części 6.
 - Nie pisz: historii commit po commicie.
 
 ## Część 8: wkład własny, cudze narzędzia, agenci AI (~100 słów; dziś brak)
@@ -160,7 +160,7 @@ Jedyne miejsce na historię repo (wstęp kończy się przed nim). Okres: słabo�
 - Nie pisz: „wszystko zrobiłem sam”; providera `ThePhaseless/jellyfin` i presetu Renovate jako własnych bez potwierdzenia [wniosek].
 
 ### Akapit 2: co cudze i udział agentów AI (2–3 zdania, ~45 słów)
-- Powiedz: platforma i aplikacje gotowe; wkład = wybór, połączenie, konfiguracja, automatyzacja odbudowy; agenci AI w części commitów, jawnie.
+- Powiedz: platforma i aplikacje gotowe; wkład = wybór, połączenie, konfiguracja, automatyzacja budowy; agenci AI w części commitów, jawnie.
 - Fakty: lista cudzych narzędzi ([06-implementacja.md](06-implementacja.md), temat 6 pkt 3); na 2266 commitach `main`: 27 z `Co-Authored-By: Claude` (2026-08-13 → 2026-10-27), 67 z `Claude-Session`, 3 z `Co-authored-by: Copilot`; pliki obu listingów bez takich trailerów (`git log --grep`, 2026-12-11); brak trailera nie dowodzi braku udziału [wniosek].
 - Nie pisz: GSI przy pisaniu pracy (to [wstep.md](wstep.md), część 1, akapit 4).
 - Decyzja: oznaczenie kodu powstałego z GSI (pytanie 3).

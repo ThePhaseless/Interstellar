@@ -1,7 +1,7 @@
 # Przewodnik: chapters/wstep.md
 
 Rola: tło i problem, cel i zakres, krótki przegląd pojęć i podobnych rozwiązań, opis użycia GSI; w minimum ten plik mieści też cel i zakres oraz przegląd literatury ([README.md](README.md), §0). Materiał: [01-wstep.md](01-wstep.md), [02-cel-i-zakres.md](02-cel-i-zakres.md), [03-przeglad-literatury.md](03-przeglad-literatury.md) (tematy 2, 4–7, 11); reszta to dodatki.
-Budżet: około 1300 słów (350 + 350 + 600), 70–75 zdań. Część 2 piszesz pierwszą jako wersję roboczą, resztę w tygodniu 6.
+Budżet: około 1210 słów (350 + 350 + 510), 65–70 zdań. Część 2 piszesz pierwszą jako wersję roboczą, resztę w tygodniu 6.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 1: tło, problem, układ, GSI (~350 słów)
@@ -40,25 +40,25 @@ Wyznacza, co mierzysz w `odtwarzanie.md` i `koszty.md` i co oceniasz w `podsumow
 - Nie pisz: problemu i celu jednym zdaniem.
 
 ### Akapit 2: cel główny i szczegółowe (7 zdań, ~120 słów; cel 1 zdanie wyróżnione, 3–5 punktów)
-- Powiedz: cel jako zadanie z potrzeby; cechy w kolejności autora: prywatność → odtwarzalność od zera → dostępność i trwałość danych → bezpieczeństwo dostępu; koszt ≤ 2 × subskrypcje o podobnym efekcie; cel szczegółowy tylko z wynikiem w `odtwarzanie.md` albo `koszty.md`.
-- Fakty: cechy i kryterium w słowach autora ([02-cel-i-zakres.md](02-cel-i-zakres.md), „Ustalenia autora (2026-12-08)”); test odbudowy, prywatność z miarą, kryterium kosztu: decyzje 2026-12-11 ([README.md](README.md), §0).
+- Powiedz: cel jako zadanie z potrzeby; cechy w kolejności autora: prywatność → dostępność i trwałość danych → bezpieczeństwo dostępu; koszt ≤ 2 × subskrypcje o podobnym efekcie; cel szczegółowy tylko z wynikiem w `odtwarzanie.md` albo `koszty.md`.
+- Fakty: cechy i kryterium w słowach autora ([02-cel-i-zakres.md](02-cel-i-zakres.md), „Ustalenia autora (2026-12-08)”); prywatność z miarą, kryterium kosztu, IaC z tytułu sprawdzane dryfem, odtwarzalność poza celem: decyzje 2026-12-11 ([README.md](README.md), §0).
 - Nie pisz: celu przepisanego z notatki roboczej; cechy bez pomiaru (trwałość, bezpieczeństwo dostępu) jako spełnionej.
 
 ### Akapit 3: jak sprawdzisz (4 zdania, ~70 słów)
-- Powiedz: inwentarz przepływu danych, dryf, test odbudowy (RTO, kroki ręczne), dostępność z metryk za okres z datami, awarie z historii, koszt wobec koszyka; mapa wymaganie → test w `technologie.md`.
+- Powiedz: inwentarz przepływu danych, dryf (`terraform plan` bez zmian, Argo CD Synced/Healthy) jako sprawdzenie IaC z tytułu, dostępność z metryk za okres z datami, awarie z historii, koszt wobec koszyka; mapa wymaganie → test w `technologie.md`.
 - Fakty: Mimir trzyma 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)); metryki Traefika nie widzą łącza, routera ani DNS ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §6 pkt 8).
 - Literatura: `sre-book` (rozdz. 4) — SLI i SLO jako pojęcia (próg ustalasz w `technologie.md`).
 - Nie pisz: wyników; progów (to [technologie.md](technologie.md), część 1, akapit 3).
 
 ### Akapit 4: zakres i wyłączenia (7 zdań, ~120 słów)
-- Powiedz: stan `main` z commitem i datą (commit testu odbudowy, [README.md](README.md), §5); od hosta po aplikacje; dom / chmura jako hasło; poza zakresem z powodem: HA sprzętowa, router, katastrofa domu, media bez kopii poza domem, VM Home Assistanta; jedno zdanie o stosie mediów.
+- Powiedz: stan `main` z commitem i datą (commit pierwszego przebiegu dryfu, [README.md](README.md), §5); od hosta po aplikacje; dom / chmura jako hasło; poza zakresem z powodem: HA sprzętowa, router, katastrofa domu, media bez kopii poza domem, VM Home Assistanta; jedno zdanie o stosie mediów.
 - Fakty: jeden host, etcd i Longhorn na jednym lustrze NVMe `rpool` ([`a3383c1`](https://github.com/ThePhaseless/Interstellar/commit/a3383c1)); router poza repo ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas); bez kopii poza domem: media (Storage Box 1 TB wobec ok. 10,77 TiB), VM HA, `/etc/pve` ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.5).
 - Nie pisz: listy komponentów (to [projekt.md](projekt.md)); wyłączenia z [wniosek] jako twojej decyzji.
 - Decyzja: stos mediów i usługi w zakresie (pytanie 5); ta odpowiedź ustala też F1 w `technologie.md`.
 
-## Część 3: przegląd pojęć i podobnych rozwiązań (~600 słów)
+## Część 3: przegląd pojęć i podobnych rozwiązań (~510 słów)
 
-Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez opisu własnego systemu. Bibliografia całej pracy: 15 pozycji z tabeli „Minimum” plus jeden klucz dokumentacji na akapit technologii ([literatura.md](literatura.md), luka 9).
+Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez opisu własnego systemu. Bibliografia całej pracy: 14 używanych pozycji z tabeli „Minimum” plus jeden klucz dokumentacji na akapit technologii ([literatura.md](literatura.md), luka 9).
 
 ### Akapit 1: repatriacja, pełna i częściowa (5 zdań, ~90 słów)
 - Powiedz: definicja; częściowa a pełna; motywy firm: koszt, kontrola, prywatność, uzależnienie od dostawcy; zastrzeżenie: dane dotyczą firm.
@@ -75,23 +75,18 @@ Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez 
 - Literatura: `opengitops-v1` (zasady 1, 3, 4) — zasady GitOps.
 - Nie pisz: opisu Argo CD.
 
-### Akapit 4: RTO i RPO (5 zdań, ~90 słów)
-- Powiedz: RTO jako czas przywrócenia, RPO jako utrata danych w czasie; ciągłość działania; RTO mierzysz testem odbudowy.
-- Literatura: `nist-sp800-34` (§3.2.1, s. 17) — definicje RTO i RPO.
-- Nie pisz: wartości dla własnego systemu; RPO jako miary (poza minimum, tylko para pojęć).
-
-### Akapit 5: reguła 3-2-1 (4–5 zdań, ~80 słów)
+### Akapit 4: reguła 3-2-1 (4–5 zdań, ~80 słów)
 - Powiedz: 3 kopie, 2 nośniki, 1 poza miejscem; czyje brzmienie sprawdzasz; łącznik z brakiem kopii z części 1.
 - Literatura: `krogh-dpbestflow`, `ruggiero-2012` (s. 1 i 5) — reguła 3-2-1; brzmienia różnią się w punkcie „2” (luka 1).
 - Nie pisz: oceny własnych kopii (to [projekt.md](projekt.md), część 4).
 
-### Akapit 6: podobne rozwiązania (5 zdań, ~90 słów)
+### Akapit 5: podobne rozwiązania (5 zdań, ~90 słów)
 - Powiedz: 2 repozytoria; kryteria: IaC, GitOps, system węzłów, sekrety, kopia poza domem, dostęp z internetu.
 - Fakty (tylko z README, sprawdzone 2026-12-11): bhamm-lab: Proxmox, Talos, OpenTofu, Argo CD, kopia do R2, „Regular disaster recovery testing”; onedr0p/home-ops: Talos, Flux, External Secrets + 1Password, kopia do R2, część usług w chmurze.
 - Literatura: `bhamm-lab`, `onedr0p-home-ops` (README) — opis repozytoriów; opcjonalnie `pw-nazarewski-2018` (streszczenie) — praca dyplomowa o klastrze z IaC.
 - Nie pisz: gwiazdek; więcej, niż mówi README.
 
-### Akapit 7: co wyróżnia ten projekt (3–4 zdania, ~60 słów)
+### Akapit 6: co wyróżnia ten projekt (3–4 zdania, ~60 słów)
 - Powiedz: wejście na domowym IP przez Traefika i Authentika zamiast tunelu; Bitwarden + ESO; repatriacja i koszt jako cel; co inni robią lepiej (regularne testy odtworzenia w bhamm-lab).
 - Fakty: wejście 80/443 ([`CLAUDE.md`](../../../CLAUDE.md), Key Gotchas); „repatriacji i kosztu nie ma w żadnym repo” to [wniosek] ([03-przeglad-literatury.md](03-przeglad-literatury.md), temat 11), sprawdź w README obu repozytoriów.
 - Nie pisz: opisu architektury; „lepsze” bez kryterium.
@@ -106,4 +101,4 @@ Każde pojęcie: definicja ze źródła, jedno zdanie, gdzie wraca w pracy. Bez 
 
 ## Rysunki i tabele
 
-- Opcjonalnie tabela dwóch repozytoriów według kryteriów z części 3, akapit 6.
+- Opcjonalnie tabela dwóch repozytoriów według kryteriów z części 3, akapit 5.
