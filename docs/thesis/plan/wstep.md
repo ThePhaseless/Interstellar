@@ -169,12 +169,13 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 - Twoja notatka robocza z 2026-12-08, nie tekst pracy: „zrobić na własnych zasobach odtworzenie jakości i zaufania chmury kosztem utrzymania (czyli prąd, czas, remote storage na backupy) jak najbliższy odpowiednikom”.
 - Twój szkic w `chapters/wstep.md`: „odzyskanie kontroli nad danymi”, w czasie przeszłym („było”).
 - Cechy w twojej kolejności z 2026-12-08: prywatność → dostępność i trwałość danych → bezpieczeństwo dostępu; do tego kryterium kosztu. Odtwarzalność od zera (wtedy na drugim miejscu) wypadła z celu decyzją 3 z 2026-12-11.
-- Cele szczegółowe z wynikiem (cecha → wymaganie → gdzie wynik):
+- Kolejność jak w twoim szkicu w `chapters/wstep.md` (2026-12-12): prywatność → dostępność → trwałość danych → bezpieczeństwo dostępu → koszt → IaC.
+- Cele szczegółowe (cecha → wymaganie → gdzie wynik):
   - prywatność → N1 → `weryfikacja.md`, część 2: inwentarz przepływu danych (kto poza domem widzi treść jawnie, kto szyfrogram, kto tylko metadane);
   - dostępność → N4 → `weryfikacja.md`, część 4: metryki z Mimira;
-  - opis infrastruktury kodem (IaC z tytułu) → F4, N3 → `weryfikacja.md`, część 3: dryf w dwóch przebiegach;
-  - koszt → N5 → `koszty.md`: koszt utrzymania wobec koszyka subskrypcji o podobnym efekcie.
-- Bez wyniku w minimum: trwałość danych (próbne odtworzenie z Borga jest poza minimum) i bezpieczeństwo dostępu (według ciebie „daje już podejście”, czyli architektura; test poza minimum). Opisuje je `projekt.md` jako cechy projektu, nie jako zmierzone.
+  - trwałość danych i bezpieczeństwo dostępu → bez wyniku w minimum: próbne odtworzenie z Borga jest poza minimum, a bezpieczeństwo według ciebie „daje już podejście” (architektura, test poza minimum); opisuje je `projekt.md` jako cechy projektu, nie jako zmierzone;
+  - koszt → N5 → `koszty.md`: koszt utrzymania wobec koszyka subskrypcji o podobnym efekcie;
+  - opis infrastruktury kodem (IaC z tytułu) → F4, N3 → `weryfikacja.md`, część 3: dryf w dwóch przebiegach.
 - Progi, dla ciebie, nie do tego akapitu: N1: żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie kontem Google, DNS w Cloudflare) dozwolone, ale spisane; N4: SLO 99%; N5: koszt ≤ 2 × koszyk A, czyli 2 × 1187,12 = 2374,24 zł/rok.
 
 **Rozkład na zdania:**
@@ -182,9 +183,9 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 2. Cel główny, jedno zdanie wyróżnione: jakie środowisko, opisane czym, ma dać jakie cechy chmury i przy jakim koszcie; forma zadania, nie opisu zrobionej pracy.
 3. Cel szczegółowy (punkt listy): prywatność.
 4. Cel szczegółowy: dostępność.
-5. Cel szczegółowy: zgodność stanu z kodem (IaC).
+5. Trwałość danych i bezpieczeństwo dostępu: cechy projektu bez osobnego pomiaru w tej pracy.
 6. Cel szczegółowy: koszt w granicy dwukrotności subskrypcji.
-7. Trwałość danych i bezpieczeństwo dostępu: cechy projektu bez osobnego pomiaru w tej pracy.
+7. Cel szczegółowy: zgodność stanu z kodem (IaC).
 
 **Nie pisz:**
 - celu przepisanego z notatki roboczej ani w czasie przeszłym jak w szkicu, bo cel to zadanie z potrzeby, nie opis zrobionej pracy ([U1]);
@@ -200,21 +201,33 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 
 **Po co:** czytelnik widzi metodę przed wynikami: którymi sprawdzeniami odpowiesz na pytanie z akapitu 1, za jaki okres i wobec czego. Procedury są w `weryfikacja.md` i `koszty.md`, tu tylko ich nazwy.
 
-**Treść do przekazania:**
-- Prywatność: inwentarz przepływu danych; każda kategoria danych → kto poza domem ją widzi (jawnie, jako szyfrogram, tylko metadane); sprawdzony na zapisie 24 h ruchu wychodzącego z Hubble (podgląd ruchu w Cilium).
-- IaC: dryf w dwóch przebiegach, tydzień 1 (11–14.12) i tydzień 5 (05–11.01): `terraform plan -detailed-exitcode` w obu katalogach Terraformu, kod wyjścia 0 = brak zmian; w Argo CD `app-of-apps` Synced i Healthy; żadnego `apply`.
-- Dostępność: z Mimira, odpowiedzi Traefika bez błędów 5xx oraz gotowość podów i węzłów; okres od pierwszej próbki (2026-11-17 [pomiar, 2026-12-11]) do eksportu w tygodniu 5; Mimir trzyma 90 dni, więc eksport przed 2027-02-15 [wniosek].
-- SLI i SLO (SRE Book, rozdz. 4): SLI = „a carefully defined quantitative measure of some aspect of the level of service that is provided”; SLO = „a target value or range of values for a service level that is measured by an SLI”.
-- Awarie z historii, dwie: kubelet na wszystkich węzłach 2026-08-19; konflikt adresu IP z DHCP 2026-09-21/22.
-- Koszt: koszt utrzymania (prąd, magazyn kopii, czas) podzielony przez koszt koszyka subskrypcji.
+**Treść do przekazania** (kolejność jak w twoim szkicu: prywatność → dostępność → koszt → IaC; trwałość i bezpieczeństwo nie mają tu sprawdzenia, mówi o tym akapit 2):
+- Prywatność, czyli inwentarz przepływu danych:
+  - spisujesz rodzaje danych: zdjęcia, pliki, bazy, logowania, zapytania DNS, maile, powiadomienia, kopie zapasowe;
+  - przy każdym: która firma spoza domu go dostaje i w jakiej postaci: jawnie (może przeczytać treść), szyfrogram (ma dane, ale ich nie odczyta, np. Hetzner z archiwami Borga) albo tylko metadane (wie, że coś się dzieje, np. Google widzi logowanie, Cloudflare widzi odpytywane domeny);
+  - lista powstaje z konfiguracji w repo; kompletność sprawdzasz zapisem 24 h połączeń wychodzących z podów w Hubble (podgląd ruchu w Cilium): każdy adres spoza listy to znalezisko;
+  - wynik: tabela kategoria → firma → postać; kryterium N1 (próg w `technologie.md`).
+- Dostępność, z metryk w Mimirze (baza metryk w klastrze):
+  - SLI (miara) 1: udział odpowiedzi Traefika bez błędu 5xx, osobno dla każdej usługi;
+  - SLI 2: gotowość podów aplikacji i węzłów (stan Ready);
+  - okres: od pierwszej próbki 2026-11-17 [pomiar, 2026-12-11] do eksportu w tygodniu 5 (05–11.01); Mimir trzyma 90 dni, więc eksport przed 2027-02-15 [wniosek];
+  - wynik: procent dostępności na usługę wobec SLO (cel liczbowy; próg w `technologie.md`).
+- Pojęcia SLI i SLO (SRE Book, rozdz. 4): SLI = „a carefully defined quantitative measure of some aspect of the level of service that is provided”; SLO = „a target value or range of values for a service level that is measured by an SLI”.
+- Awarie z historii, dwie, opisane z commitów (nie pomiar przestoju): kubelet na wszystkich węzłach 2026-08-19 (zmiana konfiguracji położyła wszystkie trzy węzły naraz); konflikt adresu IP z DHCP routera 2026-09-21/22 (dekoder TV dostał adres talos-3). Pokazują, jak system wraca po awarii i co było naprawione kodem, a co ręcznie.
+- Koszt: koszt utrzymania (prąd, magazyn kopii, czas) podzielony przez roczny koszt koszyka subskrypcji o podobnym efekcie; wynik to jedna liczba r.
+- IaC, czyli dryf (czy prawdziwa infrastruktura zgadza się z kodem):
+  - dwa przebiegi: tydzień 1 (11–14.12) i tydzień 5 (05–11.01), żeby pokazać, że zgodność trwa, a nie jest jednorazowa;
+  - `terraform plan -detailed-exitcode` w obu katalogach Terraformu (`Terraform/` i `Terraform/apps/`): kod wyjścia 0 = brak zmian, 2 = różnica, 1 = błąd;
+  - w Argo CD aplikacja `app-of-apps` ma stan Synced (klaster = git) i Healthy (wszystko działa);
+  - żadnego `apply` w trakcie: to pomiar, nie naprawa.
 - Mapa wymaganie → sprawdzenie: tabela w `technologie.md`, część 4.
-- Tło dla ciebie: Mimir w tym samym klastrze; metryki Traefika ślepe na łącze, router i DNS.
+- Tło dla ciebie: Mimir działa w tym samym klastrze, więc gdy leży klaster, leży też pomiar; metryki Traefika nie widzą łącza, routera ani DNS (awaria przed Traefikiem nie trafia do liczb).
 
 **Rozkład na zdania:**
-1. Prywatność i IaC: inwentarz przepływu danych i dryf w dwóch przebiegach (nazwy metod, bez poleceń).
-2. Dostępność: z metryk w klastrze, za okres z datą początku i końca, jako SLI wobec SLO.
-3. Dwie awarie z historii i koszt wobec koszyka subskrypcji.
-4. Odesłanie: każde wymaganie ma sprawdzenie w tabeli w rozdziale o technologiach.
+1. Prywatność: inwentarz przepływu danych sprawdzony zapisem ruchu (nazwa metody, bez poleceń).
+2. Dostępność: z metryk w klastrze, za okres z datą początku i końca, jako SLI wobec SLO; do tego dwie awarie z historii.
+3. Koszt: koszt utrzymania wobec koszyka subskrypcji.
+4. IaC: dryf w dwóch przebiegach; odesłanie do tabeli wymaganie → sprawdzenie w rozdziale o technologiach.
 
 **Nie pisz:** wyników; progów (99%, 2×), bo to `technologie.md`, część 1, akapit 3; poleceń i nazw katalogów, bo to `weryfikacja.md`; ograniczeń pomiaru dostępności, bo to `weryfikacja.md`, część 4, akapit 4; testu odbudowy (decyzja 3).
 

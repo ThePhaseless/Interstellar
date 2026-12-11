@@ -15,7 +15,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 **Treść do przekazania:**
 - Cel główny: [autor uzupełnia: brzmienie celu głównego z `chapters/wstep.md`, część 2, akapit 2]. Robocza notatka autora z 2026-12-08 (nie tekst pracy): odtworzyć na własnych zasobach jakość i zaufanie chmury kosztem utrzymania (prąd, czas, zdalny magazyn kopii) jak najbliższym odpowiednikom.
 - Problem badawczy: [autor uzupełnia: pytanie ze wstępu, część 2, akapit 1]; odpowiedź pada tymi samymi słowami.
-- Ocena musi objąć oba człony tytułu: „częściowa repatriacja” (zdjęcia, pliki, DNS z blokowaniem reklam, serwer gry przeniesione do domu; kopie, DNS domeny, logowanie Google, Tailscale zostały w chmurze) i „Infrastructure as Code” (sprawdzane dryfem, akapit 2).
+- Ocena musi objąć oba człony tytułu: „częściowa repatriacja” (zdjęcia, pliki, DNS z blokowaniem reklam, serwer gry przeniesione do domu; kopie, DNS domeny, logowanie Google, Tailscale zostały w chmurze) i „Infrastructure as Code” (sprawdzane dryfem, akapit 6).
 - Ocena ogólna: [autor uzupełnia po akapitach 2–6: osiągnięty, częściowo, nie]. Reguła: dwa wiersze tabeli z „nie zmierzono” (trwałość danych, bezpieczeństwo dostępu) → ocena ogólna + zastrzeżenie o dwóch cechach bez pomiaru, nigdy pełne „osiągnięty” [wniosek].
 
 **Rozkład na zdania:**
@@ -28,29 +28,29 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Dowody:** [main.tex](../main.tex) (\title), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md) („Ustalenia autora (2026-12-08)”), [README.md](README.md) (§0, decyzja 3), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§2, wiersz 13)
 
-### Akapit 2: zgodność z gitem (2 zdania, ~35 słów)
+### Akapit 2: prywatność (2 zdania, ~40 słów)
 
-**Po co:** odpowiedź na człon tytułu „Infrastructure as Code”: czy działający system zgadza się z kodem w repozytorium. Jedyne sprawdzenie IaC w pracy (test odbudowy od zera poza celem, decyzja autora z 2026-12-11).
+**Po co:** odpowiedź na najważniejszą cechę celu: kto poza domem widzi dane i w jakiej postaci. Ocena wobec kryterium N1 ustalonego przed pomiarem.
 
 **Treść do przekazania:**
-- Wymagania: F4 (stan w repo, dryf wykrywany i cofany) i N3 (zmiany i naprawy tylko przez repo, kroki poza kodem spisane).
-- Dryf = różnica między stanem żywym a kodem. Miara: `terraform plan -detailed-exitcode` w obu rootach, `Terraform/` i `Terraform/apps/` (kod 0 = brak zmian, 2 = są zmiany, 1 = błąd), oraz aplikacja `app-of-apps` w Argo CD w stanie Synced i Healthy.
-- Dwa przebiegi: tydzień 1 (11–14.12.2026) i tydzień 5 (05–11.01.2027); commit pierwszego przebiegu = stan opisany w całej pracy. [autor uzupełnia: hash i data commita każdego przebiegu, kody wyjścia obu rootów i stan Argo CD w każdym].
-- Reguła oceny: kod 0 w obu rootach i Synced/Healthy w obu przebiegach → F4 spełnione; kod 2 z wyjaśnioną przyczyną → dryf wykryty, mechanizm z F4 działa, ale stan nie jest czysty [wniosek].
-- Znane przed pomiarem: plan `Terraform/apps` z 2026-12-11 (sprzed zmian PR #820) nie był czysty: błąd providera Authentika na tokenie `pelican-sync` (`date_joined`) i stała zmiana `adguard_config.main`. PR #820 przypiął provider Authentika do wersji serwera; czy błąd zniknął: [nieznane]. Zmiany AdGuarda PR nie naprawia.
-- Granica: zgodność z kodem ≠ dowód odbudowy od zera; poza zasięgiem dryfu: host Proxmox, router, VM Home Assistanta.
+- Kryterium N1 (autor, 2026-12-11): żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie, DNS) dozwolone, ale spisane.
+- Trzy kategorie z inwentarza: jawne (podmiot czyta treść), szyfrogram (podmiot trzyma dane bez klucza), metadane (kto, kiedy, jaka nazwa).
+- Przepływy znane z repo, kategoria do potwierdzenia pomiarem 24 h ruchu wychodzącego: Google (jedyna metoda logowania do Authentika, commit `2b33dec` z 2026-02-24 na gałęzi migracyjnej, na `main` od 2026-02-26; resolver 8.8.8.8 dla podów); Cloudflare (upstream DNS AdGuarda `https://1.1.1.1/dns-query`, resolver 1.1.1.1 dla podów i publiczne rekordy `nerine.dev` z `proxied = false`, więc ruch HTTP omija Cloudflare); Hetzner Storage Box (kopie Borg w trybie `repokey`, czyli szyfrogram); Tailscale (serwer koordynacji jako usługa); Gravatar (awatary w Authentiku), Discord (powiadomienia), relay poczty w OCI.
+- Hasło Borga (stan Terraformu w OCI) + klucz repozytorium (u Hetznera) = możliwość odszyfrowania kopii [wniosek].
+- Wynik: [autor uzupełnia: tabela z `weryfikacja.md`, część 2: co jawnie i do kogo, ruch spoza inwentarza].
+- Reguła oceny: N1 spełnione, gdy w kolumnie „jawne” są tylko metadane, a każde ma nazwany podmiot.
 
 **Rozkład na zdania:**
-1. Wynik obu przebiegów: kody wyjścia dwóch rootów + stan Argo CD, z datami.
-2. Ocena F4 i członu IaC z tytułu, z jednym zastrzeżeniem: zgodność to nie odbudowa.
+1. Kto widzi co: wyliczenie trzech kategorii z nazwami podmiotów.
+2. Ocena wobec N1 + które metadane zostają u stron trzecich.
 
-**Nie pisz:** dryfu jako dowodu odbudowy, bo odbudowy nie testujesz; poleceń i flag, bo są w `weryfikacja.md`, część 3; „brak dryfu” bez kodu wyjścia.
+**Nie pisz:** „prywatność spełniona” bez kryterium; [wniosek] o haśle Borga jako wyniku pomiaru; „dane nie opuszczają domu”, bo kopie i metadane wychodzą.
 
-**Cytuj:** nic (definicja dryfu z `zajaczkowska-2025` jest we wstępie i w weryfikacji).
+**Cytuj:** nic.
 
-**Decyzja przed pisaniem:** naprawiasz `pelican-sync` i `adguard_config.main` przed pomiarem czy raportujesz kod 2 z przyczyną (pytanie 1 w przewodniku `weryfikacja.md`). Od tego zależy, czy akapit mówi „spełnione”, czy „dryf wykryty i wyjaśniony”.
+**Decyzja przed pisaniem:** powiadomienia na Discordzie (nazwy kont, tytuły mediów) i maile przez relay w OCI: „treści” czy metadane w sensie N1 (pytanie 5 w przewodniku `weryfikacja.md`). Od tego zależy, czy N1 jest spełnione.
 
-**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode`), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4), [weryfikacja.md](weryfikacja.md) (część 3), [README.md](README.md) (§0, decyzja 3)
+**Dowody:** [authentik.tf](../../../Terraform/apps/authentik.tf) (Google, Gravatar), [`2b33dec`](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [adguard.tf](../../../Terraform/apps/adguard.tf), [cloudflare.tf](../../../Terraform/cloudflare.tf), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: resolvery podów 1.1.1.1 i 8.8.8.8), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (§4.2), [weryfikacja.md](weryfikacja.md) (część 2), [technologie.md](technologie.md) (część 1, akapit 3)
 
 ### Akapit 3: dostępność i awarie (3 zdania, ~70 słów)
 
@@ -77,29 +77,23 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Dowody:** [mimir.yaml](../../../Kubernetes/bootstrap/observability/config/mimir.yaml) (`compactor_blocks_retention_period: 90d`), [alloy.alloy](../../../Kubernetes/bootstrap/observability/config/alloy.alloy), [`ed3641f`](https://github.com/ThePhaseless/Interstellar/commit/ed3641f), [`59abe12`](https://github.com/ThePhaseless/Interstellar/commit/59abe12), [`9903e08`](https://github.com/ThePhaseless/Interstellar/commit/9903e08), [`67466a5`](https://github.com/ThePhaseless/Interstellar/commit/67466a5), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: kubelet, pula DHCP), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.6), [technologie.md](technologie.md) (pytanie 2)
 
-### Akapit 4: prywatność (2 zdania, ~40 słów)
+### Akapit 4: cechy bez wyniku (1–2 zdania, ~20 słów)
 
-**Po co:** odpowiedź na najważniejszą cechę celu: kto poza domem widzi dane i w jakiej postaci. Ocena wobec kryterium N1 ustalonego przed pomiarem.
+**Po co:** uczciwie zamyka tabelę: dwie cechy z celu nie mają pomiaru w tej pracy, więc dostają „nie zmierzono” z powodem zamiast oceny.
 
 **Treść do przekazania:**
-- Kryterium N1 (autor, 2026-12-11): żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie, DNS) dozwolone, ale spisane.
-- Trzy kategorie z inwentarza: jawne (podmiot czyta treść), szyfrogram (podmiot trzyma dane bez klucza), metadane (kto, kiedy, jaka nazwa).
-- Przepływy znane z repo, kategoria do potwierdzenia pomiarem 24 h ruchu wychodzącego: Google (jedyna metoda logowania do Authentika, commit `2b33dec` z 2026-02-24 na gałęzi migracyjnej, na `main` od 2026-02-26; resolver 8.8.8.8 dla podów); Cloudflare (upstream DNS AdGuarda `https://1.1.1.1/dns-query`, resolver 1.1.1.1 dla podów i publiczne rekordy `nerine.dev` z `proxied = false`, więc ruch HTTP omija Cloudflare); Hetzner Storage Box (kopie Borg w trybie `repokey`, czyli szyfrogram); Tailscale (serwer koordynacji jako usługa); Gravatar (awatary w Authentiku), Discord (powiadomienia), relay poczty w OCI.
-- Hasło Borga (stan Terraformu w OCI) + klucz repozytorium (u Hetznera) = możliwość odszyfrowania kopii [wniosek].
-- Wynik: [autor uzupełnia: tabela z `weryfikacja.md`, część 2: co jawnie i do kogo, ruch spoza inwentarza].
-- Reguła oceny: N1 spełnione, gdy w kolumnie „jawne” są tylko metadane, a każde ma nazwany podmiot.
+- Trwałość danych (F5, codzienna kopia poza domem): kopie są (CronJob `borgbackup` o 03:00 i osiem kolejnych, do 04:45); brak śladu próbnego odtworzenia z Borga w repo; procedura odtwarzania z `SETUP.md` usunięta 2026-12-11 jako niedziałająca.
+- Bezpieczeństwo dostępu (F2, F3, N2): tylko opis architektury w `projekt.md` (część 3: F2, F3; część 4: N2), bez skanu portów i testu żądań bez sesji.
 
 **Rozkład na zdania:**
-1. Kto widzi co: wyliczenie trzech kategorii z nazwami podmiotów.
-2. Ocena wobec N1 + które metadane zostają u stron trzecich.
+1. Dwie cechy + „nie zmierzono” + powód każdej.
+2. (opcjonalnie) Gdzie w pracy jest ich opis.
 
-**Nie pisz:** „prywatność spełniona” bez kryterium; [wniosek] o haśle Borga jako wyniku pomiaru; „dane nie opuszczają domu”, bo kopie i metadane wychodzą.
+**Nie pisz:** „2-2-1” ani RPO ok. 24 h jako wyniku, bo to [wniosek] z harmonogramu, nie pomiar; „bezpieczne”, bo nic tego nie mierzy.
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** powiadomienia na Discordzie (nazwy kont, tytuły mediów) i maile przez relay w OCI: „treści” czy metadane w sensie N1 (pytanie 5 w przewodniku `weryfikacja.md`). Od tego zależy, czy N1 jest spełnione.
-
-**Dowody:** [authentik.tf](../../../Terraform/apps/authentik.tf) (Google, Gravatar), [`2b33dec`](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [adguard.tf](../../../Terraform/apps/adguard.tf), [cloudflare.tf](../../../Terraform/cloudflare.tf), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: resolvery podów 1.1.1.1 i 8.8.8.8), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (§4.2), [weryfikacja.md](weryfikacja.md) (część 2), [technologie.md](technologie.md) (część 1, akapit 3)
+**Dowody:** [cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [`171f04b`](https://github.com/ThePhaseless/Interstellar/commit/171f04b), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5), [technologie.md](technologie.md) (część 4, akapit 2; tabela wymaganie → sprawdzenie)
 
 ### Akapit 5: koszt (2 zdania, ~40 słów)
 
@@ -125,23 +119,29 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Dowody:** [koszty.md](koszty.md) (części 4–5, pytanie 2), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (C.1, C.3), [08-koszty.md](zrodla/08-koszty.md) (tematy 5, 7), [README.md](README.md) (§0, decyzja 9)
 
-### Akapit 6: cechy bez wyniku (1–2 zdania, ~20 słów)
+### Akapit 6: zgodność z gitem (2 zdania, ~35 słów)
 
-**Po co:** uczciwie zamyka tabelę: dwie cechy z celu nie mają pomiaru w tej pracy, więc dostają „nie zmierzono” z powodem zamiast oceny.
+**Po co:** odpowiedź na człon tytułu „Infrastructure as Code”: czy działający system zgadza się z kodem w repozytorium. Jedyne sprawdzenie IaC w pracy (test odbudowy od zera poza celem, decyzja autora z 2026-12-11).
 
 **Treść do przekazania:**
-- Trwałość danych (F5, codzienna kopia poza domem): kopie są (CronJob `borgbackup` o 03:00 i osiem kolejnych, do 04:45); brak śladu próbnego odtworzenia z Borga w repo; procedura odtwarzania z `SETUP.md` usunięta 2026-12-11 jako niedziałająca.
-- Bezpieczeństwo dostępu (F2, F3, N2): tylko opis architektury w `projekt.md` (część 3: F2, F3; część 4: N2), bez skanu portów i testu żądań bez sesji.
+- Wymagania: F4 (stan w repo, dryf wykrywany i cofany) i N3 (zmiany i naprawy tylko przez repo, kroki poza kodem spisane).
+- Dryf = różnica między stanem żywym a kodem. Miara: `terraform plan -detailed-exitcode` w obu rootach, `Terraform/` i `Terraform/apps/` (kod 0 = brak zmian, 2 = są zmiany, 1 = błąd), oraz aplikacja `app-of-apps` w Argo CD w stanie Synced i Healthy.
+- Dwa przebiegi: tydzień 1 (11–14.12.2026) i tydzień 5 (05–11.01.2027); commit pierwszego przebiegu = stan opisany w całej pracy. [autor uzupełnia: hash i data commita każdego przebiegu, kody wyjścia obu rootów i stan Argo CD w każdym].
+- Reguła oceny: kod 0 w obu rootach i Synced/Healthy w obu przebiegach → F4 spełnione; kod 2 z wyjaśnioną przyczyną → dryf wykryty, mechanizm z F4 działa, ale stan nie jest czysty [wniosek].
+- Znane przed pomiarem: plan `Terraform/apps` z 2026-12-11 (sprzed zmian PR #820) nie był czysty: błąd providera Authentika na tokenie `pelican-sync` (`date_joined`) i stała zmiana `adguard_config.main`. PR #820 przypiął provider Authentika do wersji serwera; czy błąd zniknął: [nieznane]. Zmiany AdGuarda PR nie naprawia.
+- Granica: zgodność z kodem ≠ dowód odbudowy od zera; poza zasięgiem dryfu: host Proxmox, router, VM Home Assistanta.
 
 **Rozkład na zdania:**
-1. Dwie cechy + „nie zmierzono” + powód każdej.
-2. (opcjonalnie) Gdzie w pracy jest ich opis.
+1. Wynik obu przebiegów: kody wyjścia dwóch rootów + stan Argo CD, z datami.
+2. Ocena F4 i członu IaC z tytułu, z jednym zastrzeżeniem: zgodność to nie odbudowa.
 
-**Nie pisz:** „2-2-1” ani RPO ok. 24 h jako wyniku, bo to [wniosek] z harmonogramu, nie pomiar; „bezpieczne”, bo nic tego nie mierzy.
+**Nie pisz:** dryfu jako dowodu odbudowy, bo odbudowy nie testujesz; poleceń i flag, bo są w `weryfikacja.md`, część 3; „brak dryfu” bez kodu wyjścia.
 
-**Cytuj:** nic.
+**Cytuj:** nic (definicja dryfu z `zajaczkowska-2025` jest we wstępie i w weryfikacji).
 
-**Dowody:** [cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [`171f04b`](https://github.com/ThePhaseless/Interstellar/commit/171f04b), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5), [technologie.md](technologie.md) (część 4, akapit 2; tabela wymaganie → sprawdzenie)
+**Decyzja przed pisaniem:** naprawiasz `pelican-sync` i `adguard_config.main` przed pomiarem czy raportujesz kod 2 z przyczyną (pytanie 1 w przewodniku `weryfikacja.md`). Od tego zależy, czy akapit mówi „spełnione”, czy „dryf wykryty i wyjaśniony”.
+
+**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode`), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4), [weryfikacja.md](weryfikacja.md) (część 3), [README.md](README.md) (§0, decyzja 3)
 
 ## Część 2: ograniczenia (~100 słów)
 
@@ -199,7 +199,7 @@ Tylko ograniczenia, które już stoją w `technologie.md`, `projekt.md` albo `we
 - Brak testu odbudowy od zera: decyzja autora z 2026-12-11 (odtwarzalność poza celem); dryf pokazuje tylko zgodność stanu z kodem.
 - Brak sondy spoza klastra: decyzja autora z 2026-12-08 (dostępność z Grafany i Mimira); monitoring w mierzonym klastrze → awaria klastra = luka w danych zamiast zapisanej niedostępności; poza wzrokiem Traefika: łącze, router, DNS.
 - Krótki okres pomiaru dostępności: ok. 7–8 tygodni od pierwszej próbki 2026-11-17 [wniosek].
-- F2, F3, F5 i N2 bez pomiaru (akapit 6 części 1).
+- F2, F3, F5 i N2 bez pomiaru (akapit 4 części 1).
 
 **Rozkład na zdania:**
 1. Dwie decyzje o metodzie (bez odbudowy, bez sondy zewnętrznej) i co każda zostawia niesprawdzone.
@@ -283,9 +283,9 @@ Tabela w części 1, jeden wiersz na cel szczegółowy; słowa w kolumnie „Cel
 
 | Cel szczegółowy | Wynik | Gdzie w pracy | Osiągnięty? |
 | --- | --- | --- | --- |
-| zgodność z gitem (F4, N3) | kody wyjścia `Terraform/` i `Terraform/apps/` + `app-of-apps` Synced/Healthy, 2 przebiegi z datami [autor uzupełnia] | `weryfikacja.md`, część 3 | tak, gdy kod 0 i Synced/Healthy w obu |
-| dostępność (N4, F1) | % dolny i górny za okres od 2026-11-17 do eksportu, liczba luk [autor uzupełnia] | `weryfikacja.md`, części 4–5 | tak, gdy dolny ≥ 99% |
 | prywatność (N1) | jawne / szyfrogram / metadane, z podmiotami [autor uzupełnia] | `weryfikacja.md`, część 2 | tak, gdy jawne tylko metadane |
-| koszt ≤ 2 × subskrypcje (N5) | r wobec 2; `K_sub` 1187,12 zł, próg 2374,24 zł [autor uzupełnia: `K_utrz`] | `koszty.md`, część 5 | zależy od wyceny czasu |
+| dostępność (N4, F1) | % dolny i górny za okres od 2026-11-17 do eksportu, liczba luk [autor uzupełnia] | `weryfikacja.md`, części 4–5 | tak, gdy dolny ≥ 99% |
 | trwałość danych (F5) | nie zmierzono: brak próbnego odtworzenia z Borga | `weryfikacja.md`, `projekt.md` | nie oceniono |
 | bezpieczeństwo dostępu (F2, F3, N2) | nie zmierzono: tylko opis | `projekt.md`, części 3–4 | nie oceniono |
+| koszt ≤ 2 × subskrypcje (N5) | r wobec 2; `K_sub` 1187,12 zł, próg 2374,24 zł [autor uzupełnia: `K_utrz`] | `koszty.md`, część 5 | zależy od wyceny czasu |
+| zgodność z gitem (F4, N3) | kody wyjścia `Terraform/` i `Terraform/apps/` + `app-of-apps` Synced/Healthy, 2 przebiegi z datami [autor uzupełnia] | `weryfikacja.md`, część 3 | tak, gdy kod 0 i Synced/Healthy w obu |
