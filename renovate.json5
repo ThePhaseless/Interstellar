@@ -84,5 +84,15 @@
       groupName: 'cilium',
       automerge: false,
     },
+    {
+      description: 'An OCI chart in kustomize helmCharts cannot be pinned: kustomize passes version to helm as a constraint and names the chart directory after name, so a digest in either breaks the build, and the failed pin errors the whole group',
+      matchManagers: [
+        'kustomize',
+      ],
+      matchDepTypes: [
+        'HelmChart',
+      ],
+      pinDigests: false,
+    },
   ],
 }
