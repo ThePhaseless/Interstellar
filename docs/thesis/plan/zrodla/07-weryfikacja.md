@@ -1,6 +1,6 @@
 # Ściąga: Weryfikacja (część „omówienie wyników”: testy i pomiary, bez kosztów)
 
-> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [odtwarzanie.md](../odtwarzanie.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](../README.md), §0.
+> Materiał źródłowy sprzed decyzji o minimum. Piszesz według przewodnika [weryfikacja.md](../weryfikacja.md). Objętości, harmonogram i układ części z tego pliku nie obowiązują; przy sprzeczności wiąże przewodnik i [README.md](../README.md), §0.
 
 - Rola tej części (hasła): czy system ma cechy z celu pracy; każdy test: cecha i wymaganie, metoda, wynik, interpretacja; kolejność tematów według ważności cech u autora: prywatność, odtwarzalność, trwałość danych, dostępność, na końcu bezpieczeństwo dostępu.
 - Granice z innymi częściami:

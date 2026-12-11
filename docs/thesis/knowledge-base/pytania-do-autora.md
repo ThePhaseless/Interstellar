@@ -1,6 +1,6 @@
 # Pytania do autora
 
-Na te pytania repo nie odpowiada: brakuje w nim motywów decyzji, cen, faktur i wydarzeń spoza gita. Odpowiedzi trafią do pracy, głównie do rozdziałów 1 (wstęp), 5 (odtwarzanie po awarii) i 6 (analiza kosztów). Lista łączy sekcje „Pytania do autora” z 11 plików bazy wiedzy; przy każdym pytaniu w nawiasie są pliki, z których pochodzi.
+Na te pytania repo nie odpowiada: brakuje w nim motywów decyzji, cen, faktur i wydarzeń spoza gita. Odpowiedzi trafią do pracy, głównie do rozdziałów 1 (wstęp), 5 (weryfikacja) i 6 (analiza kosztów). Lista łączy sekcje „Pytania do autora” z 11 plików bazy wiedzy; przy każdym pytaniu w nawiasie są pliki, z których pochodzi.
 
 Plik jest publiczny. W odpowiedziach nie wpisuj haseł, tokenów, danych osobowych ani domowego adresu IP.
 

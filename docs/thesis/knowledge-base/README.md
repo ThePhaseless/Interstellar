@@ -23,7 +23,7 @@ Stan na 2026-12-07: gałąź `main` w commicie [`e51499c`](https://github.com/Th
 | [struktura-pracy.md](struktura-pracy.md) | Wymagania SGGW, kolejność elementów pracy, co zawiera każda część, literatura do tematu, pomiary do wykonania, sprawy do ustalenia z promotorem | wszystkie |
 | [pytania-do-autora.md](pytania-do-autora.md) | Pytania, na które repo nie odpowiada, do uzupełnienia przez autora | wszystkie |
 
-Numery rozdziałów: 1 wstęp, 2 technologie, 3 projekt, 4 implementacja, 5 odtwarzanie po awarii, 6 analiza kosztów, 7 podsumowanie. Podsumowanie korzysta ze wszystkich plików. Te numery pochodzą ze starego szkieletu rozdziałów (także w `pytania-do-autora.md`). Plan w `../plan/README.md` dzieli pracę na 9 części i numeruje je inaczej.
+Numery rozdziałów: 1 wstęp, 2 technologie, 3 projekt, 4 implementacja, 5 weryfikacja, 6 analiza kosztów, 7 podsumowanie. Podsumowanie korzysta ze wszystkich plików. Te numery pochodzą ze starego szkieletu rozdziałów (także w `pytania-do-autora.md`). Plan w `../plan/README.md` dzieli pracę na 9 części i numeruje je inaczej.
 
 ## Jak czytać oznaczenia
 

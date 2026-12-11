@@ -1,6 +1,6 @@
 # Przewodnik: chapters/projekt.md
 
-Rola: architektura stanu obecnego (`main`), tylko „co i jak połączone”; „dlaczego” w `technologie.md`, „jak zbudowane” w `implementacja.md`. Jedyny opis F2, F3, N2 i podziału dom / chmura (miara N1 w `odtwarzanie.md`); F4, F5, N3 tylko jako mechanizm. Materiał: [05-projekt.md](zrodla/05-projekt.md) tematy 2–7; reszta to dodatki.
+Rola: architektura stanu obecnego (`main`), tylko „co i jak połączone”; „dlaczego” w `technologie.md`, „jak zbudowane” w `implementacja.md`. Jedyny opis F2, F3, N2 i podziału dom / chmura (miara N1 w `weryfikacja.md`); F4, F5, N3 tylko jako mechanizm. Materiał: [05-projekt.md](zrodla/05-projekt.md) tematy 2–7; reszta to dodatki.
 Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań, plus 2 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
@@ -44,7 +44,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 ### Akapit 3: push, Terraform i Ansible (4 zdania, ~75 słów)
 - Powiedz: plan w PR, apply na `main` tylko przy zmianach; lokalny plan przed pushem, CI potwierdza; osobny root konfiguracji aplikacji przez API; Ansible przez tailnet; dryf widać tylko przy planie.
 - Fakty: apply przy `has_changes` ([`terraform.yaml`](../../../.github/workflows/terraform.yaml)); [`terraform-apps.yaml`](../../../.github/workflows/terraform-apps.yaml); [`ansible.yaml`](../../../.github/workflows/ansible.yaml); reguła lokalnego planu ([`CLAUDE.md`](../../../CLAUDE.md), Workflow).
-- Nie pisz: kroków CI; wyników planu (to [odtwarzanie.md](odtwarzanie.md), część 3).
+- Nie pisz: kroków CI; wyników planu (to [weryfikacja.md](weryfikacja.md), część 3).
 
 ### Akapit 4: aktualizacje i słabe miejsce (3 zdania, ~50 słów)
 - Powiedz: Renovate; drobne aktualizacje scalane same, Cilium, Kubernetes i bouncer czekają na człowieka; nieudany CI na `main` nikt nie ponawia.
@@ -73,9 +73,9 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 ## Część 4: dane, kopie i sekrety (~250 słów)
 
 ### Akapit 1: gdzie leżą dane, podział dom / chmura, N1 (5 zdań, ~85 słów)
-- Powiedz: dane masowe na ZFS przez NFS; stan aplikacji na Longhornie w `rpool`; repliki ≠ ochrona hosta; co zostaje w chmurze i dlaczego, jednym zdaniem; pary usługa ↔ odpowiednik w `koszty.md`; inwentarz w `odtwarzanie.md`.
+- Powiedz: dane masowe na ZFS przez NFS; stan aplikacji na Longhornie w `rpool`; repliki ≠ ochrona hosta; co zostaje w chmurze i dlaczego, jednym zdaniem; pary usługa ↔ odpowiednik w `koszty.md`; inwentarz w `weryfikacja.md`.
 - Fakty: repliki nie chronią przed utratą hosta [wniosek] ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), B.1); usługi poza domem i zasada podziału [wniosek] ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2); tabela kategorii ([05-projekt.md](zrodla/05-projekt.md), temat 5).
-- Nie pisz: replik jako kopii; oceny prywatności (to [odtwarzanie.md](odtwarzanie.md), część 2).
+- Nie pisz: replik jako kopii; oceny prywatności (to [weryfikacja.md](weryfikacja.md), część 2).
 
 ### Akapit 2: co jest kopiowane, F5 (5 zdań, ~90 słów)
 - Powiedz: co noc Borg (deduplikacja, kompresja, szyfrowanie u klienta) do Hetznera w Niemczech; Postgres jako zrzut; retencja; migawki skrzynki poza zasięgiem klucza klienta; bez kopii: media, pobierane; ocena 3-2-1.

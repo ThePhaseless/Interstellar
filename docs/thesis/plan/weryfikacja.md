@@ -1,4 +1,4 @@
-# Przewodnik: chapters/odtwarzanie.md
+# Przewodnik: chapters/weryfikacja.md
 
 Rola: weryfikacja minimum: inwentarz prywatności, dryf (sprawdzenie IaC z tytułu), dostępność z Mimira, awarie z historii; każdy wynik wraca do ID wymagania z tabeli w [technologie.md](technologie.md). Poza minimum: próbne odtworzenie z Borga, RPO, bezpieczeństwo ([07-weryfikacja.md](zrodla/07-weryfikacja.md), tematy 4, 5, 7). Poza pracą: odbudowa od zera ([07-weryfikacja.md](zrodla/07-weryfikacja.md), temat 3; decyzja 2026-12-11, [README.md](README.md), §0). Materiał: [07-weryfikacja.md](zrodla/07-weryfikacja.md), tematy 0–2, 6, 8; [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) B.2, B.6.
 Budżet: około 1020 słów (80 + 220 + 300 + 240 + 180), około 55 zdań, plus tabele.

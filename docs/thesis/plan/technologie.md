@@ -22,7 +22,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu. W
 - Powiedz: N1 dane w domu, każdy przepływ na zewnątrz spisany; N2 sekrety poza repo, jedno źródło; N3 zmiany i naprawy tylko przez repo, kroki poza kodem spisane; N4 dostępność; N5 koszt ≤ 2 × subskrypcje o podobnym efekcie.
 - Fakty: N1 co zostaje w chmurze ([technologie/05](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) §4.2), miara: inwentarz przepływu; N5, miara N1 i N3 bez odbudowy od zera: decyzje 2026-12-11 ([README.md](README.md), §0); N4 metryki z 90 dni ([`mimir.yaml`](../../../Kubernetes/bootstrap/observability/config/mimir.yaml)).
 - Literatura: [do uzupełnienia] (luka 6: podział na wymagania funkcjonalne i niefunkcjonalne, podręcznik).
-- Nie pisz: wartości docelowych bez decyzji; N3 jako obietnicy odbudowy (sprawdza je dryf i awarie w `odtwarzanie.md`).
+- Nie pisz: wartości docelowych bez decyzji; N3 jako obietnicy odbudowy (sprawdza je dryf i awarie w `weryfikacja.md`).
 - Progi (autor, 2026-12-11): N1 — żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie, DNS) dozwolone, ale spisane; N4 — SLO 99%.
 
 ## Część 2: założenia i ograniczenia (~100 słów)
@@ -95,7 +95,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 - Powiedz: inwentarz przepływu danych; dryf w dwóch przebiegach jako sprawdzenie IaC; dostępność z metryk; awarie z historii; koszt w `koszty.md`; każdy wynik → ID wymagania.
 - Fakty: inwentarz, dryf i kryterium kosztu w minimum, odtwarzalność poza celem ([README.md](README.md), §0); dostępność z Grafany i Mimira zamiast sondy [autor, 2026-12-08].
 - Literatura: `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”) — SLI z żądań (opcjonalnie).
-- Nie pisz: poleceń, dat i kolejności testów (to [odtwarzanie.md](odtwarzanie.md), część 1).
+- Nie pisz: poleceń, dat i kolejności testów (to [weryfikacja.md](weryfikacja.md), część 1).
 
 ### Akapit 2: czego metoda nie sprawdza (4 zdania, ~70 słów)
 - Powiedz: F2, F3, F5, N2 bez pomiaru, F5 bez próbnego odtworzenia z Borga; metryki nie widzą łącza i routera; tylko 90 dni wstecz.
@@ -113,7 +113,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. [wniosek] t
 
 ## Tabela wymaganie → sprawdzenie (część 4, hasła)
 
-| ID | Sprawdzenie | Część `odtwarzanie.md` | Źródło |
+| ID | Sprawdzenie | Część `weryfikacja.md` | Źródło |
 | --- | --- | --- | --- |
 | F1 | dostępność per usługa | 4 | Mimir ([07](zrodla/07-weryfikacja.md), temat 6) |
 | F2, F3, N2 | brak w minimum | — | opis w `projekt.md` |

@@ -35,7 +35,7 @@ Elementy 1–7 i 17–18 określają wzory stron w [Z100] zał. 1–2. Kolejnoś
 | 9 | Cel i zakres pracy | tak [Z100] §7 | brak osobnego pliku |
 | 10 | Przegląd literatury i istniejących rozwiązań. W [Z100] wchodzi w wstęp („wstęp z elementami przeglądu literatury”); wzór [WII] i [DOD] wydzielają go jako osobną część | tak, [DOD] nazywa go „wymaganym” | brak osobnego pliku |
 | 11 | Założenia metodyczne: wymagania, przyjęte założenia, technologie i metody, ze wszystkimi wyborami uzasadnionymi | tak [Z100] §7; [DOD]: założenia przed rozwiązaniem „nie są częścią opcjonalną” | częściowo [`chapters/technologie.md`](../chapters/technologie.md) |
-| 12 | Omówienie wyników. Przy pracy projektowej to projekt, implementacja i weryfikacja | tak [Z100] §7 | `projekt.md`, `implementacja.md`, `odtwarzanie.md`, `koszty.md` |
+| 12 | Omówienie wyników. Przy pracy projektowej to projekt, implementacja i weryfikacja | tak [Z100] §7 | `projekt.md`, `implementacja.md`, `weryfikacja.md`, `koszty.md` |
 | 13 | Wnioski, wprost odniesione do celu | tak [Z100] §7, [DOD] | [`chapters/podsumowanie.md`](../chapters/podsumowanie.md) |
 | 14 | Bibliografia (w spisie treści bez numeru) | tak [Z100]; wpis do spisu treści to zwyczaj | `\bibliography{bibliography}` |
 | 15 | Osobny wykaz „Narzędzia generatywnej sztucznej inteligencji” | tylko gdy użyto GSI ([PO9] §6) | zakomentowane `\bibliographygsi` |
@@ -151,7 +151,7 @@ Odpowiedzi autora potrzebne do tych pomiarów są w `pytania-do-autora.md`, gł�
 
 ## 9. Rozbieżności obecnych plików z wymaganiami
 
-- [`chapters/`](../chapters) ma 7 plików odziedziczonych po starym szkielecie: wstep, technologie, projekt, implementacja, odtwarzanie, koszty, podsumowanie. Nie ma osobnego miejsca na cel i zakres ani na przegląd literatury i istniejących rozwiązań, które [Z100] i [DOD] wymieniają jako osobne elementy. Nowy rozdział to nowy plik `chapters/<nazwa>.md` i linia `\include{chapters/<nazwa>}` w `main.tex` (opis w [`docs/thesis/README.md`](../README.md)).
+- [`chapters/`](../chapters) ma 7 plików odziedziczonych po starym szkielecie: wstep, technologie, projekt, implementacja, weryfikacja, koszty, podsumowanie. Nie ma osobnego miejsca na cel i zakres ani na przegląd literatury i istniejących rozwiązań, które [Z100] i [DOD] wymieniają jako osobne elementy. Nowy rozdział to nowy plik `chapters/<nazwa>.md` i linia `\include{chapters/<nazwa>}` w `main.tex` (opis w [`docs/thesis/README.md`](../README.md)).
 - `main.tex` nie wywołuje `\startchapterfromoddpage` (`SGGW-thesis.cls:234`) po spisie treści, a upstream `main.tex` je wywołuje. Wzór [WII] wymaga, żeby wstęp zaczynał się na stronie nieparzystej.
 
 ## Źródła o strukturze prac z innych uczelni

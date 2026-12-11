@@ -8,7 +8,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ### Akapit 1: treść streszczenia PL (5 zdań, ~130 słów)
 - Powiedz: problem jak we wstępie → cel główny skrócony: IaC + częściowa repatriacja; prywatność, dostępność, koszt ≤ 2 × subskrypcje → co powstało: warstwy, repo, GitOps, najwyżej 2–3 nazwy → weryfikacja z 1–2 liczbami (dostępność, r z kosztów) → wniosek z `podsumowanie.md`.
-- Fakty: wiersz 70 (dziś `TODO`); limit dla każdego streszczenia osobno ([Z100] zał. 2); liczby powstają w [odtwarzanie.md](odtwarzanie.md) i [koszty.md](koszty.md).
+- Fakty: wiersz 70 (dziś `TODO`); limit dla każdego streszczenia osobno ([Z100] zał. 2); liczby powstają w [weryfikacja.md](weryfikacja.md) i [koszty.md](koszty.md).
 - Nie pisz: liczb przed pomiarem; zdań przepisanych ze wstępu albo wniosków.
 - Decyzja: 1000 znaków ze spacjami czy bez (pytanie 3); do tego czasu licz ze spacjami (`wc -m`) [wniosek].
 

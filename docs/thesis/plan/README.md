@@ -16,7 +16,7 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
 | [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
-| [odtwarzanie.md](odtwarzanie.md) | `chapters/odtwarzanie.md` | 1020 | 5 | 3 tabele albo wykres |
+| [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1020 | 5 | 3 tabele albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
@@ -28,11 +28,11 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 
 | Tydzień | Daty | Co | Przewodnik | Plik | Strony |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [odtwarzanie.md](odtwarzanie.md) część 3 | `wstep.md` | 1–2 |
-| 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [odtwarzanie.md](odtwarzanie.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
+| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [weryfikacja.md](weryfikacja.md) część 3 | `wstep.md` | 1–2 |
+| 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [weryfikacja.md](weryfikacja.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
 | 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
-| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [odtwarzanie.md](odtwarzanie.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `odtwarzanie.md`, `koszty.md`, `wstep.md` | 9–10 |
+| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [weryfikacja.md](weryfikacja.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `weryfikacja.md`, `koszty.md`, `wstep.md` | 9–10 |
 | 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
 | — | do 31.01 | Złożenie w dziekanacie | | | |
@@ -42,8 +42,8 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 Autora, wiążące:
 
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
-2. (2026-12-11) Pliki w `../chapters/` zostają: bez nowych plików i bez nowych `\include` ani zmian układu w `main.tex`; uzupełnienie `TODO`, streszczeń, słów kluczowych, flagi wydziału i wykazu GSI robi autor normalnie (doprecyzowane 2026-12-11, [streszczenie.md](streszczenie.md)).
-3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([odtwarzanie.md](odtwarzanie.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
+2. (2026-12-11) Pliki w `../chapters/` zostają, z jedną zmianą: `odtwarzanie.md` nazywa się teraz `weryfikacja.md` (także w `\include` w `main.tex`), bo odtwarzalność wypadła z celu (decyzja 3); układ wolno zmieniać, jeśli coś jeszcze nie pasuje. Uzupełnienie `TODO`, streszczeń, słów kluczowych, flagi wydziału i wykazu GSI robi autor normalnie (doprecyzowane 2026-12-11, [streszczenie.md](streszczenie.md)).
+3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([weryfikacja.md](weryfikacja.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
 4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](zrodla/07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
@@ -79,14 +79,14 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 | [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
 | [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i kopie, sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów |
 | [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–H), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
-| [odtwarzanie.md](odtwarzanie.md) | inwentarz prywatności, dryf jako sprawdzenie IaC, dostępność, awarie z historii | koszty, historia zmian |
+| [weryfikacja.md](weryfikacja.md) | inwentarz prywatności, dryf jako sprawdzenie IaC, dostępność, awarie z historii | koszty, historia zmian |
 | [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
 | [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |
 | [streszczenie.md](streszczenie.md) | streszczenia, bibliografia, strony formalne, wykaz GSI, oddanie | — |
 
 ## 3. Materiał źródłowy
 
-- [01-wstep.md](zrodla/01-wstep.md), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md) → `wstep.md`; [04-zalozenia-wymagania-technologie.md](zrodla/04-zalozenia-wymagania-technologie.md) → `technologie.md`; [05-projekt.md](zrodla/05-projekt.md) → `projekt.md`; [06-implementacja.md](zrodla/06-implementacja.md) → `implementacja.md`; [07-weryfikacja.md](zrodla/07-weryfikacja.md) → `odtwarzanie.md`; [08-koszty.md](zrodla/08-koszty.md) → `koszty.md`; [09-wnioski.md](zrodla/09-wnioski.md) → `podsumowanie.md`; [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) → `streszczenie.md`. To pełne ściągi sprzed decyzji o minimum: fakty z dowodami, polecenia pomiarów, szablony tabel. Ich objętości, harmonogram i układ części (osobny cel, osobny przegląd, nowe `\include`) nie obowiązują; przy sprzeczności wiąże przewodnik i §0. Tematy, które przewodnik nazywa dodatkami, robisz tylko, jeśli zostanie czas.
+- [01-wstep.md](zrodla/01-wstep.md), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md) → `wstep.md`; [04-zalozenia-wymagania-technologie.md](zrodla/04-zalozenia-wymagania-technologie.md) → `technologie.md`; [05-projekt.md](zrodla/05-projekt.md) → `projekt.md`; [06-implementacja.md](zrodla/06-implementacja.md) → `implementacja.md`; [07-weryfikacja.md](zrodla/07-weryfikacja.md) → `weryfikacja.md`; [08-koszty.md](zrodla/08-koszty.md) → `koszty.md`; [09-wnioski.md](zrodla/09-wnioski.md) → `podsumowanie.md`; [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) → `streszczenie.md`. To pełne ściągi sprzed decyzji o minimum: fakty z dowodami, polecenia pomiarów, szablony tabel. Ich objętości, harmonogram i układ części (osobny cel, osobny przegląd, nowe `\include`) nie obowiązują; przy sprzeczności wiąże przewodnik i §0. Tematy, które przewodnik nazywa dodatkami, robisz tylko, jeśli zostanie czas.
 - [literatura.md](literatura.md): źródła z kluczami, statusem lektury, lukami i wpisami BibTeX.
 - [`../knowledge-base/`](../knowledge-base/README.md): historia projektu, oś czasu, komponenty, odtwarzanie i koszty, wymagania SGGW; pytania, na które odpowiedź znasz tylko ty: [pytania-do-autora.md](../knowledge-base/pytania-do-autora.md).
 
@@ -94,9 +94,9 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 Twardy termin ma tylko eksport z Mimira.
 
-1. Eksport dostępności z Mimira za cały okres w tygodniu 5, przed 2027-02-15: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc wtedy zaczną znikać najstarsze dane [wniosek] ([odtwarzanie.md](odtwarzanie.md), część 4).
-2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([odtwarzanie.md](odtwarzanie.md), część 3).
-3. Inwentarz prywatności z 24 h ruchu wychodzącego ([odtwarzanie.md](odtwarzanie.md), część 2).
+1. Eksport dostępności z Mimira za cały okres w tygodniu 5, przed 2027-02-15: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc wtedy zaczną znikać najstarsze dane [wniosek] ([weryfikacja.md](weryfikacja.md), część 4).
+2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([weryfikacja.md](weryfikacja.md), część 3).
+3. Inwentarz prywatności z 24 h ruchu wychodzącego ([weryfikacja.md](weryfikacja.md), część 2).
 4. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
 5. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
 

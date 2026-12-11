@@ -1,6 +1,6 @@
 # Przewodnik: chapters/implementacja.md
 
-Rola: jak projekt jest zrobiony w repo: układ, budowa od zera według [`SETUP.md`](../../../SETUP.md), kroki ręczne z powodem, listingi, ewolucja E1–E5, wkład własny. Tekst autora w [`../chapters/implementacja.md`](../chapters/implementacja.md) zostaje w rozdziale; przy akapicie: zostaje / popraw / wytnij. Materiał: [06-implementacja.md](zrodla/06-implementacja.md) tematy 1–4, 6; temat 5 (problemy) to dodatek, awarie są w `odtwarzanie.md`.
+Rola: jak projekt jest zrobiony w repo: układ, budowa od zera według [`SETUP.md`](../../../SETUP.md), kroki ręczne z powodem, listingi, ewolucja E1–E5, wkład własny. Tekst autora w [`../chapters/implementacja.md`](../chapters/implementacja.md) zostaje w rozdziale; przy akapicie: zostaje / popraw / wytnij. Materiał: [06-implementacja.md](zrodla/06-implementacja.md) tematy 1–4, 6; temat 5 (problemy) to dodatek, awarie są w `weryfikacja.md`.
 Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: `main` na [`50b712c`](https://github.com/ThePhaseless/Interstellar/commit/50b712c).
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 

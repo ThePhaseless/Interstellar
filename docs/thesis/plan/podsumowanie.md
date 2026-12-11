@@ -1,6 +1,6 @@
 # Przewodnik: chapters/podsumowanie.md
 
-Rola: każdy cel szczegółowy z `wstep.md` → osiągnięty albo nie, na podstawie `odtwarzanie.md` i `koszty.md`; 2–3 ograniczenia; 2–3 kierunki dalszych prac. Bez nowych faktów. Materiał: [09-wnioski.md](zrodla/09-wnioski.md) tematy 1–3. Piszesz w tygodniu 6, po `odtwarzanie.md` i `koszty.md`.
+Rola: każdy cel szczegółowy z `wstep.md` → osiągnięty albo nie, na podstawie `weryfikacja.md` i `koszty.md`; 2–3 ograniczenia; 2–3 kierunki dalszych prac. Bez nowych faktów. Materiał: [09-wnioski.md](zrodla/09-wnioski.md) tematy 1–3. Piszesz w tygodniu 6, po `weryfikacja.md` i `koszty.md`.
 Budżet: około 445 słów (245 + 100 + 100), 24–27 zdań, plus tabela.
 Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
@@ -18,7 +18,7 @@ Wiersze tabeli przepisz słowo w słowo z celów w `wstep.md`; progi z [technolo
 
 ### Akapit 3: dostępność i awarie (3 zdania, ~70 słów)
 - Powiedz: procent za okres → próg → luki; dwie awarie: naprawione kodem czy ręcznie; historia nie mierzy przestoju.
-- Fakty: wyniki z [odtwarzanie.md](odtwarzanie.md), części 4–5.
+- Fakty: wyniki z [weryfikacja.md](weryfikacja.md), części 4–5.
 - Nie pisz: „wysoka dostępność” bez liczby; przestoju z historii jako pomiaru.
 
 ### Akapit 4: prywatność (2 zdania, ~40 słów)
@@ -35,7 +35,7 @@ Wiersze tabeli przepisz słowo w słowo z celów w `wstep.md`; progi z [technolo
 
 ## Część 2: ograniczenia (~100 słów)
 
-Tylko ograniczenia opisane już w `technologie.md`, `projekt.md` albo `odtwarzanie.md`; tu ich skutek dla celu.
+Tylko ograniczenia opisane już w `technologie.md`, `projekt.md` albo `weryfikacja.md`; tu ich skutek dla celu.
 
 ### Akapit 1: jeden host (2 zdania, ~40 słów)
 - Powiedz: etcd i Longhorn na jednym lustrze NVMe → repliki chronią przed utratą VM, nie hosta → zostaje git + Borg.
@@ -76,9 +76,9 @@ Tylko z ograniczenia albo wiersza „nie zmierzono”.
 
 | Cel szczegółowy | Wynik | Gdzie w pracy | Osiągnięty? |
 | --- | --- | --- | --- |
-| [zgodność z gitem] | [kod wyjścia, Argo CD, data] | `odtwarzanie.md` | |
-| [dostępność] | [% za okres, luki] | `odtwarzanie.md` | |
-| [prywatność] | [jawne / szyfrogram / metadane] | `odtwarzanie.md` | [zależy od kryterium] |
+| [zgodność z gitem] | [kod wyjścia, Argo CD, data] | `weryfikacja.md` | |
+| [dostępność] | [% za okres, luki] | `weryfikacja.md` | |
+| [prywatność] | [jawne / szyfrogram / metadane] | `weryfikacja.md` | [zależy od kryterium] |
 | [koszt ≤ 2 × subskrypcje] | [`r`, warunki] | `koszty.md` | |
-| [trwałość danych] | nie zmierzono, bez odtworzenia z Borga | `odtwarzanie.md` | |
+| [trwałość danych] | nie zmierzono, bez odtworzenia z Borga | `weryfikacja.md` | |
 | [bezpieczeństwo dostępu] | nie zmierzono, tylko opis | `projekt.md` | nie oceniono |

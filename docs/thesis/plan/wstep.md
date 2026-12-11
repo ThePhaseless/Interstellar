@@ -32,7 +32,7 @@ Literatura: klucze z [literatura.md](literatura.md); cytujesz po przeczytaniu.
 
 ## Część 2: cel, sprawdzenie, granice (~350 słów)
 
-Wyznacza, co mierzysz w `odtwarzanie.md` i `koszty.md` i co oceniasz w `podsumowanie.md`.
+Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumowanie.md`.
 
 ### Akapit 1: problem (2 zdania, ~40 słów)
 - Powiedz: jedno pytanie, na które odpowiedzą pomiary; oba człony tytułu: IaC i częściowa repatriacja.
@@ -40,7 +40,7 @@ Wyznacza, co mierzysz w `odtwarzanie.md` i `koszty.md` i co oceniasz w `podsumow
 - Nie pisz: problemu i celu jednym zdaniem.
 
 ### Akapit 2: cel główny i szczegółowe (7 zdań, ~120 słów; cel 1 zdanie wyróżnione, 3–5 punktów)
-- Powiedz: cel jako zadanie z potrzeby; cechy w kolejności autora: prywatność → dostępność i trwałość danych → bezpieczeństwo dostępu; koszt ≤ 2 × subskrypcje o podobnym efekcie; cel szczegółowy tylko z wynikiem w `odtwarzanie.md` albo `koszty.md`.
+- Powiedz: cel jako zadanie z potrzeby; cechy w kolejności autora: prywatność → dostępność i trwałość danych → bezpieczeństwo dostępu; koszt ≤ 2 × subskrypcje o podobnym efekcie; cel szczegółowy tylko z wynikiem w `weryfikacja.md` albo `koszty.md`.
 - Fakty: cechy i kryterium w słowach autora ([02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md), „Ustalenia autora (2026-12-08)”); prywatność z miarą, kryterium kosztu, IaC z tytułu sprawdzane dryfem, odtwarzalność poza celem: decyzje 2026-12-11 ([README.md](README.md), §0).
 - Nie pisz: celu przepisanego z notatki roboczej; cechy bez pomiaru (trwałość, bezpieczeństwo dostępu) jako spełnionej.
 
