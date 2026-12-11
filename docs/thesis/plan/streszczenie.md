@@ -25,13 +25,14 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
   - cała konfiguracja w publicznym repozytorium Git (ThePhaseless/Interstellar);
   - Terraform: maszyny i zasoby w chmurze; Argo CD: aplikacje z gita (GitOps, klaster sam pobiera stan z repozytorium).
 - Nazwy narzędzi bez wersji (decyzja autora 2026-12-08); w streszczeniu najwyżej 2–3 [wniosek: limit 1000 znaków].
-- Jak sprawdzono, 4 miary z `weryfikacja.md` i `koszty.md`:
+- Jak sprawdzono, 5 miar z `weryfikacja.md` i `koszty.md`, w kolejności cech ze szkicu autora (decyzja 11):
   - prywatność: inwentarz, kto poza domem widzi dane jawnie, kto tylko zaszyfrowane, kto metadane; kryterium N1: żadne treści (pliki, zdjęcia, bazy) jawnie u obcych, metadane (logowanie Google, DNS w Cloudflare) dozwolone, ale spisane;
-  - dryf: dwa przebiegi (tydzień 1 i 5), `terraform plan` bez zmian i Argo CD w stanie Synced/Healthy; to jedyne sprawdzenie IaC z tytułu;
   - dostępność: z metryk Traefika w Mimirze (pierwsza próbka 2026-11-17), wobec SLO 99%;
+  - trwałość danych: kopie liczone według reguły 3-2-1 i próbne odtworzenie próbki z kopii Borg, porównane z oryginałami (decyzja 10);
   - koszt: r = koszt utrzymania / koszyk subskrypcji; koszyk = Google AI Plus 2 TB 469,99 zł + NextDNS Pro 88,32 zł + G-Portal Valheim 628,81 zł = 1187,12 zł/rok, próg 2374,24 zł.
+  - dryf: dwa przebiegi (tydzień 1 i 5), `terraform plan` bez zmian i Argo CD w stanie Synced/Healthy; to jedyne sprawdzenie IaC z tytułu;
 - Liczby do streszczenia (1–2, nie więcej):
-  - [autor uzupełnia: dostępność w % za okres od 2026-11-17 do dnia eksportu z Mimira, z `weryfikacja.md` część 4];
+  - [autor uzupełnia: dostępność w % za okres od 2026-11-17 do dnia eksportu z Mimira, z `weryfikacja.md` część 3];
   - [autor uzupełnia: r z `koszty.md` część 5]; dziś tylko szacunek r ≈ 1,00–1,10 bez czasu autora, przed fakturą za prąd [wniosek], więc go nie wpisujesz.
 - Wniosek: [autor uzupełnia: ocena celu głównego z `podsumowanie.md` część 1 akapit 1 i główne ograniczenie z części 2, np. jeden host albo brak testu odbudowy].
 - Limit: ~130 słów to mniej więcej 1000 znaków ze spacjami [wniosek: polskie słowo ma średnio 6–7 liter plus spacja], więc mieścisz się na styk. Licz znaki na czystym tekście, nie na źródle LaTeX-a (`z~wykorzystaniem` ma tyldę zamiast spacji, polecenia też dokładają znaki); `wc -m` liczy spacje i znaki końca wiersza.
@@ -40,14 +41,14 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 1. Problem: pytanie z wstępu (część 2, akapit 1) w krótszej postaci; oba człony tytułu, przykłady usług najwyżej hasłami („zdjęcia, pliki, DNS, gra”).
 2. Cel główny: zadanie + trzy cechy w kolejności autora + kryterium kosztu jako „≤ 2 × subskrypcje”.
 3. Co powstało: jeden serwer, klaster, repozytorium jako jedyny opis konfiguracji, model GitOps; 2–3 nazwy narzędzi.
-4. Weryfikacja: wyliczenie miar (prywatność, dryf, dostępność, koszt) i 1–2 liczby z wynikiem wobec progu.
+4. Weryfikacja: wyliczenie miar (prywatność, dostępność, trwałość, koszt, dryf) i 1–2 liczby z wynikiem wobec progu.
 5. Wniosek: czy cel osiągnięty i z jakim zastrzeżeniem, tymi samymi słowami kluczowymi co w `podsumowanie.md`.
 
 **Nie pisz:**
 - liczb przed pomiarem i przed fakturą za prąd, bo dostępność i r powstają dopiero w tygodniu 5;
 - zdań przepisanych ze wstępu albo z wniosków; te same pojęcia tak, te same zdania nie, bo streszczenie ma być skrótem, nie wycinkiem;
 - odtwarzalności, odbudowy od zera, RTO i liczby kroków ręcznych jako celu albo wyniku, bo wypadły z celu (decyzja autora 2026-12-11); brak testu odbudowy wolno podać tylko jako ograniczenie, tak jak w `podsumowanie.md`, część 2;
-- trwałości danych i bezpieczeństwa dostępu jako cech spełnionych, bo nie mają pomiaru w minimum (`podsumowanie.md`, część 1, akapit 6);
+- bezpieczeństwa dostępu jako cechy spełnionej, bo nie ma pomiaru w minimum (`podsumowanie.md`, część 1, akapit 4); trwałość danych tylko z wynikiem i zastrzeżeniem, że sprawdzono próbkę;
 - wersji narzędzi, bo w całej pracy ich nie podajesz;
 - historii projektu (etapy E1–E5, CGNAT), bo to `implementacja.md`, część 7;
 - cytowań: strona streszczeń nie ma bibliografii [wniosek].
@@ -56,7 +57,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 
 **Decyzja przed pisaniem:** czy 1000 znaków liczy się ze spacjami. Ani [Z100] zał. 2, ani wzór DOCX wydziału [WII] tego nie mówią; rozstrzyga promotor (pytanie 3). Do odpowiedzi licz ze spacjami: tak mieścisz się w obu odczytaniach [wniosek].
 
-**Dowody:** [main.tex](../main.tex) (wiersze 12, 69–70), [SGGW-thesis.cls](../SGGW-thesis.cls) (`\abstractpage`, wiersze 446–477), [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) (temat 1), [README.md](README.md) (§0, decyzje 3, 4, 7, 8, 9), [technologie.md](technologie.md) (N1, N4: SLO 99%, N5: koszyk i próg), [koszty.md](koszty.md) (części 4–5), [weryfikacja.md](weryfikacja.md), [wstep.md](wstep.md) (część 2, akapit 1), [podsumowanie.md](podsumowanie.md) (część 1, akapity 1 i 6; część 2), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (§4.1, co zastępuje która usługa), [Kubernetes/apps/kustomization.yaml](../../../Kubernetes/apps/kustomization.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [authentik.tf](../../../Terraform/apps/authentik.tf), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (sekcja 2, element 5)
+**Dowody:** [main.tex](../main.tex) (wiersze 12, 69–70), [SGGW-thesis.cls](../SGGW-thesis.cls) (`\abstractpage`, wiersze 446–477), [10-streszczenie-i-elementy-formalne.md](zrodla/10-streszczenie-i-elementy-formalne.md) (temat 1), [README.md](README.md) (§0, decyzje 3, 4, 7, 8, 9, 10, 11), [technologie.md](technologie.md) (N1, N4: SLO 99%, N5: koszyk i próg), [koszty.md](koszty.md) (części 4–5), [weryfikacja.md](weryfikacja.md), [wstep.md](wstep.md) (część 2, akapit 1), [podsumowanie.md](podsumowanie.md) (część 1, akapity 1 i 6; część 2), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (§4.1, co zastępuje która usługa), [Kubernetes/apps/kustomization.yaml](../../../Kubernetes/apps/kustomization.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [authentik.tf](../../../Terraform/apps/authentik.tf), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (sekcja 2, element 5)
 
 ### Akapit 2: słowa kluczowe PL (lista, ≤ 6)
 
@@ -67,7 +68,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 - Każde słowo powinno występować w pracy [wniosek]. Pula pojęć, które praca naprawdę ma:
   - z tytułu: Infrastructure as Code, homelab, repatriacja (w tytule „częściowa repatriacja usług chmurowych”);
   - pojęcia definiowane we wstępie: self-hosting (część 1, akapit 1), repatriacja, IaC, GitOps, reguła 3-2-1 (część 3);
-  - miary z weryfikacji: prywatność, dostępność, dryf konfiguracji, koszt.
+  - miary z weryfikacji: prywatność, dostępność, trwałość danych (kopie), koszt, dryf konfiguracji.
 - Klasa drukuje je po słowach „Słowa kluczowe --” jako jeden ciąg; rozdzielasz przecinkami, jak dziś.
 
 **Rozkład na zdania:** (lista, nie zdania)

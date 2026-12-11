@@ -39,7 +39,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 - F2, z internetu tylko po zalogowaniu, wyjątki jawne. Wyjątki: strona logowania, domena główna (przekierowanie do listy aplikacji), publiczna aplikacja `c-oop`, anonimowy odczyt `/public` w usłudze plików, ruch samych serwerów gier (`192.168.1.13`, porty 25565–25600 TCP i UDP, prosto do poda gry, bez Traefika i Authentika). Od 2026-08-21: dostęp przez WWW zależy tylko od logowania, żadna trasa nie jest ograniczona po adresie IP. Z cechy: bezpieczeństwo dostępu.
 - F3, administracja (API Kubernetesa, API Talosa, Proxmox, SSH) tylko z sieci prywatnej: tailnet, w domu także LAN; router przekazuje z internetu tylko 80/443 i porty gier. Reguły tailnetu: plik polityki w repo. Konto CI: Proxmox (SSH 22, panel 8006), API Kubernetesa 6443, API Talosa 50000, DNS. Wyjątek do wyjaśnienia: panele WWW (Argo CD, Longhorn, Grafana) drogą publiczną za logowaniem, nie przez tailnet (pytanie 6). Z cechy: bezpieczeństwo dostępu.
 - F4, stan systemu opisany w repo, dryf wykrywany i cofany. Dryf: stan działający ≠ stan w kodzie. Argo CD: `prune` (usuwa z klastra to, czego nie ma w gicie), `selfHeal` (cofa ręczne zmiany). Źródło wymagania: człon „Infrastructure as Code” z tytułu, który sprawdza dryf (decyzja 3 z 2026-12-11).
-- F5, codzienna kopia danych poza domem: kopie codziennie między 03:00 a 04:45 do magazynu u zewnętrznego dostawcy (CronJoby bez `timeZone`, więc godziny w strefie kube-controller-managera [do sprawdzenia]); alert, gdy od ostatniej udanej kopii minęło ponad 36 h. Z cechy: trwałość danych.
+- F5, codzienna kopia danych poza domem: kopie codziennie między 03:00 a 04:45 UTC do magazynu u zewnętrznego dostawcy (CronJoby bez `timeZone`; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]); alert, gdy od ostatniej udanej kopii minęło ponad 36 h. Z cechy: trwałość danych. Próg (decyzja 10, 2026-12-12): dane osobiste spełniają 3-2-1 albo luka jest nazwana, a próbka odtworzona z kopii zgadza się z oryginałem bajt w bajt. Próg nie wchodzi do zdania 6, stoi w tabeli w części 4.
 
 **Rozkład na zdania:**
 1. Wprowadzenie: co to wymaganie funkcjonalne i że jest ich pięć, F1–F5.
@@ -55,7 +55,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 
 **Decyzja przed pisaniem:** zakres F1 (pytanie 7, do promotora). Opcja A: tylko cztery pary z koszyka (zdjęcia, pliki, DNS, gra). Opcja B: także media (Jellyfin i *arr), Home Assistant, `c-oop`, Pagewire; wtedy F1 rośnie, a przy mediach potrzebne jest zastrzeżenie prawne we wstępie.
 
-**Dowody:** [F1 i koszyk](koszty.md), [co przeniesiono do domu](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [F2, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [F2, c-oop bez logowania](../../../Kubernetes/apps/c-oop/ingress.yaml), [F2, `skip_path_regex` copyparty](../../../Terraform/apps/authentik.tf), [F2, ruch gier bez Authentika](../knowledge-base/komponenty-platforma.md), [F2, ruch gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [F3, ACL Tailscale](../../../Tailscale/policy.hujson), [F3, przekierowania routera](../knowledge-base/odtwarzanie-i-koszty.md), [F4, app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [F4, decyzja 3](README.md), [F5, pora kopii i brak `timeZone`](../knowledge-base/odtwarzanie-i-koszty.md), [F5, alert 36 h](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml)
+**Dowody:** [F1 i koszyk](koszty.md), [co przeniesiono do domu](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [F2, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [F2, c-oop bez logowania](../../../Kubernetes/apps/c-oop/ingress.yaml), [F2, `skip_path_regex` copyparty](../../../Terraform/apps/authentik.tf), [F2, ruch gier bez Authentika](../knowledge-base/komponenty-platforma.md), [F2, ruch gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [F3, ACL Tailscale](../../../Tailscale/policy.hujson), [F3, przekierowania routera](../knowledge-base/odtwarzanie-i-koszty.md), [F4, app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [F4, decyzja 3](README.md), [F5, pora kopii i brak `timeZone`](../knowledge-base/odtwarzanie-i-koszty.md), [F5, alert 36 h](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [F5, próg z decyzji 10](README.md)
 
 ### Akapit 3: wymagania niefunkcjonalne (1 + 5 zdań, ~110 słów)
 
@@ -81,7 +81,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 5. N4: dostępność, próg SLO 99%.
 6. N5: koszt, próg 2 × koszyk, kwota roczna.
 
-**Nie pisz:** RTO, RPO ani liczby kroków ręcznych, bo odtwarzalność wypadła z celu (decyzja 2026-12-11); N3 jako obietnicy odbudowy od zera; składu koszyka z cenami, bo to rozdział o kosztach (część 4); uzasadnienia mnożnika 2; wyników (inwentarz, dryf, dostępność), bo to weryfikacja; wycieków sekretów z historii repo, bo to wynik, a N2 nie ma pomiaru w minimum.
+**Nie pisz:** RTO, RPO ani liczby kroków ręcznych, bo odtwarzalność wypadła z celu (decyzja 2026-12-11); N3 jako obietnicy odbudowy od zera; składu koszyka z cenami, bo to rozdział o kosztach (część 4); uzasadnienia mnożnika 2; wyników (inwentarz, dostępność, kopie i odtworzenie, dryf), bo to weryfikacja; wycieków sekretów z historii repo, bo to wynik, a N2 nie ma pomiaru w minimum.
 
 **Cytuj:** podział na wymagania funkcjonalne i niefunkcjonalne potrzebuje podręcznika inżynierii oprogramowania; żadnego nie sprawdzono (luka 6 w literatura.md). Do czasu lektury: nic.
 
@@ -313,7 +313,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 4. Różnica w deduplikacji (całe repozytorium kontra jeden wolumen).
 5. Twój motyw wyboru dostawcy albo jawne „motyw nie zapisany”.
 
-**Nie pisz:** powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór, retencji i oceny 3-2-1, bo to projekt (część 4); ceny magazynu, bo to koszty.
+**Nie pisz:** powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór i retencji, bo to projekt (część 4); oceny 3-2-1 i wyniku odtworzenia, bo to weryfikacja (część 5); ceny magazynu, bo to koszty.
 
 **Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
 
@@ -346,60 +346,60 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 
-### Akapit 1: zasada (5 zdań, ~80 słów)
+### Akapit 1: zasada (6 zdań, ~90 słów)
 
 **Po co:** czytelnik dostaje mapę: który pomiar sprawdza które wymaganie. Wytyczne wymagają, żeby każdy test w weryfikacji wracał do wymagania z tego rozdziału, a każde wymaganie miało test albo jawne „bez testu”.
 
-**Treść do przekazania:**
+**Treść do przekazania** (kolejność jak cechy celu, decyzja 11):
 - N1 → inwentarz przepływu danych: dla każdej kategorii danych kto poza domem czyta jawnie, kto widzi szyfrogram, kto metadane; plus ruch wychodzący z podów przez 24 h (Hubble).
-- F4 i N3 → dryf w dwóch przebiegach (tydzień 1, tydzień 5): kod 0 z `terraform plan -detailed-exitcode` w obu katalogach Terraform, `app-of-apps` w Argo CD Synced i Healthy. To sprawdzenie członu IaC z tytułu.
-- N3 → dwie awarie z historii: naprawa przez kod czy ręcznie.
-- N4 i F1 → dostępność z Grafany i Mimira wobec SLO 99%, okres od pierwszej próbki (2026-11-17) do eksportu w tygodniu 5.
+- N4 i F1 → dostępność z Grafany i Mimira wobec SLO 99%, okres od pierwszej próbki (2026-11-17) do eksportu w tygodniu 5. N3 → dwie awarie z historii: naprawa przez kod czy ręcznie.
+- F5 → inwentarz kopii według 3-2-1 (liczba kopii, różne nośniki, kopia poza domem, dla każdej kategorii danych) i próbne odtworzenie próbki z Borga z porównaniem skrótów SHA-256 z oryginałami (decyzja 10, 2026-12-12).
 - N5 → koszt roczny wobec 2374,24 zł, w rozdziale o kosztach.
+- F4 i N3 → dryf w dwóch przebiegach (tydzień 1, tydzień 5): kod 0 z `terraform plan -detailed-exitcode` w obu katalogach Terraform, `app-of-apps` w Argo CD Synced i Healthy. To sprawdzenie członu IaC z tytułu.
 
 **Rozkład na zdania:**
 1. Zasada: każde wymaganie ma pomiar albo jawne „bez testu”, a mapa jest w tabeli.
 2. N1: inwentarz przepływu danych.
-3. F4 i N3: dryf dwa razy plus awarie z historii.
-4. N4 i F1: dostępność z metryk wobec SLO.
+3. N4 i F1: dostępność z metryk wobec SLO, do tego awarie z historii dla N3.
+4. F5: inwentarz kopii i próbne odtworzenie próbki.
 5. N5: koszt wobec progu, w osobnym rozdziale.
+6. F4 i N3: dryf dwa razy.
 
-**Nie pisz:** poleceń, dat przebiegów i kolejności testów, bo to weryfikacja (część 1); testu odbudowy, RTO i liczby kroków ręcznych, bo wypadły z pracy; wyników.
+**Nie pisz:** poleceń, dat przebiegów i kolejności testów w czasie, bo to weryfikacja (część 1); testu odbudowy, RTO i liczby kroków ręcznych, bo wypadły z pracy; wyników.
 
 **Cytuj:** opcjonalnie `sre-workbook` (rozdz. 2, „What to Measure: Using SLIs”): dostępność jako stosunek dobrych żądań do wszystkich.
 
-**Dowody:** [decyzje i harmonogram pomiarów](README.md), [inwentarz](zrodla/07-weryfikacja.md), [CI z `-detailed-exitcode`](../../../.github/workflows/terraform.yaml), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [weryfikacja, przewodnik](weryfikacja.md)
+**Dowody:** [decyzje i harmonogram pomiarów](README.md), [inwentarz](zrodla/07-weryfikacja.md), [CI z `-detailed-exitcode`](../../../.github/workflows/terraform.yaml), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [kopie Borg](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [weryfikacja, przewodnik](weryfikacja.md)
 
-### Akapit 2: czego metoda nie sprawdza (4 zdania, ~70 słów)
+### Akapit 2: czego metoda nie sprawdza (3 zdania, ~60 słów)
 
 **Po co:** recenzent szuka luk w weryfikacji; lepiej, żeby znalazł je nazwane przez ciebie. Każda luka wraca potem jako ograniczenie we wnioskach.
 
 **Treść do przekazania:**
-- Bez pomiaru w minimum: F2, F3, F5, N2 (pytanie 4); opisuje je tylko projekt.
-- F5 bez próbnego odtworzenia z Borga: w repo brak śladu odtworzenia danych na próbę; procedura przywracania usunięta z `SETUP.md` 2026-12-11 jako niewykonalna.
+- Bez pomiaru w minimum: F2, F3, N2 (pytanie 4); opisuje je tylko projekt.
+- F5 sprawdzone na próbce: odtworzenie do katalogu tymczasowego, bez odtwarzania całych danych do PVC i baz i bez uruchomienia usługi na odtworzonych danych; zrzut bazy tylko odczytany (`pg_restore --list`), bo nie ma oryginału do porównania. Procedurę przywracania do PVC i baz usunięto z `SETUP.md` 2026-12-11 jako niewykonalną.
 - Ślepe pole metryk z klastra: łącze, router, DNS; brak próbek, gdy klaster leży.
 - Krótki okres danych: od 2026-11-17 do eksportu w tygodniu 5; retencja Mimira 90 dni → eksport przed 2027-02-15.
 
 **Rozkład na zdania:**
-1. Wymagania bez pomiaru (F2, F3, F5, N2) i dlaczego (minimum).
-2. F5: brak próbnego odtworzenia kopii.
-3. Ślepe pole metryk: łącze, router, DNS, awaria całego klastra.
-4. Krótki okres danych, z datami.
+1. Wymagania bez pomiaru (F2, F3, N2) i dlaczego (minimum); F5 tylko na próbce, bez odtwarzania do PVC i baz.
+2. Ślepe pole metryk: łącze, router, DNS, awaria całego klastra.
+3. Krótki okres danych, z datami.
 
 **Nie pisz:** obietnicy testu, którego nie zrobisz; odtwarzalności od zera, bo wypadła z celu i jest ograniczeniem w podsumowaniu.
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** pytanie 4. Opcja A: F2, F3, F5, N2 zostają wymaganiami z jawnym „bez testu” (zdanie 1 jak wyżej). Opcja B: przenosisz je do projektu jako cechy systemu; wtedy w części 1 zostaje sześć wymagań, a zdanie 1 tu dostaje inną lukę.
+**Decyzja przed pisaniem:** pytanie 4. Opcja A: F2, F3, N2 zostają wymaganiami z jawnym „bez testu” (zdanie 1 jak wyżej). Opcja B: przenosisz je do projektu jako cechy systemu; wtedy w części 1 zostaje siedem wymagań, a zdanie 1 mówi tylko o granicy próbki F5.
 
-**Dowody:** [brak próbnego odtworzenia, procedura usunięta](../knowledge-base/odtwarzanie-i-koszty.md), [pierwsza próbka i termin eksportu](README.md), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [ślepe pole metryk](../knowledge-base/struktura-pracy.md)
+**Dowody:** [próbka F5 i jej granice](weryfikacja.md), [procedura przywracania usunięta](../knowledge-base/odtwarzanie-i-koszty.md), [pierwsza próbka i termin eksportu](README.md), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [ślepe pole metryk](../knowledge-base/struktura-pracy.md)
 
 ## Pytania do autora
 
 1. Czy w tekście zaznaczasz, że wymagania spisano po budowie? (blokuje część 1 akapit 1)
 2. Odpowiedziane 2026-12-11: N1 = żadne treści jawnie u podmiotów zewnętrznych, metadane (logowanie Google, DNS w Cloudflare) dozwolone i spisane; N4 = SLO 99%.
 3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
-4. Czy F2, F3, F5 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? (blokuje część 4 akapit 2 i tabelę)
+4. Czy F2, F3 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? F5 ma pomiar od 2026-12-12 (decyzja 10). (blokuje część 4 akapit 2 i tabelę)
 5. Ilu użytkowników poza tobą korzysta z usług? (część 2)
 6. Czy panele WWW (Argo CD, Longhorn, Grafana) za Authentikiem, a nie tylko w tailnecie, to świadomy wyjątek od F3? Jeśli tak, F3 obejmuje tylko API i SSH, a panele podlegają F2.
 7. Do promotora (to samo co pytanie 5 we wstępie): czy media (Jellyfin, *arr, qBittorrent), Home Assistant, `c-oop` i Pagewire wchodzą do F1? Pytanie 5 we wstępie pyta też o Pelicana; F1 zakłada serwer gry w zakresie, bo koszyk (decyzja 9) ma G-Portal. (blokuje część 1 akapit 2)
@@ -410,15 +410,15 @@ Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (ha
 
 | ID | Wymaganie (hasło) | Próg | Sprawdzenie | Gdzie wynik |
 | --- | --- | --- | --- | --- |
-| F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira | weryfikacja, część 4 |
+| F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira | weryfikacja, część 3 |
 | F2 | z internetu tylko po zalogowaniu | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
 | F3 | administracja tylko z sieci prywatnej (tailnet, LAN) | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
-| F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 3 |
-| F5 | codzienna kopia poza domem | brak | bez testu; żadna awaria z historii nie zapisuje odtworzenia z kopii | opis w projekcie; weryfikacja, część 5 |
+| F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 6 |
+| F5 | codzienna kopia poza domem | dane osobiste spełniają 3-2-1 albo luka nazwana; próbka odtworzona z kopii zgodna z oryginałem bajt w bajt (SHA-256) | inwentarz kopii według 3-2-1; próbne odtworzenie próbki z Borga (`borg check`, odtworzenie do katalogu tymczasowego, porównanie skrótów) | weryfikacja, część 5 |
 | N1 | prywatność | zero treści jawnie u podmiotów zewnętrznych; metadane spisane | inwentarz przepływu danych, ruch wychodzący z 24 h | weryfikacja, część 2 |
 | N2 | sekrety poza repo, jedno źródło | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
-| N3 | zmiany i naprawy przez repo | jak F4; naprawa awarii w kodzie | dryf; dwie awarie z historii | weryfikacja, części 3 i 5 |
-| N4 | dostępność | SLO 99% | Grafana i Mimir, od 2026-11-17 do eksportu w tygodniu 5 | weryfikacja, część 4 |
+| N3 | zmiany i naprawy przez repo | jak F4; naprawa awarii w kodzie | dryf; dwie awarie z historii | weryfikacja, części 4 i 6 |
+| N4 | dostępność | SLO 99% | Grafana i Mimir, od 2026-11-17 do eksportu w tygodniu 5 | weryfikacja, część 3 |
 | N5 | koszt | ≤ 2374,24 zł/rok (2 × 1187,12 zł) | koszt roczny wobec 2 × koszyk | koszty, część 5 |
 
-Wiersze F2, F3, F5, N2 zmieniają się po odpowiedzi na pytanie 4; wiersz F1 po pytaniu 7.
+Wiersze F2, F3, N2 zmieniają się po odpowiedzi na pytanie 4; wiersz F1 po pytaniu 7.

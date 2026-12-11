@@ -16,11 +16,11 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
 | [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
-| [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1020 | 5 | 3 tabele albo wykres |
+| [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1170 | 5–6 | 4 tabele (jedna mała) albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 6925 | 29–31 | |
+| Razem | | 7075 | 30–32 | |
 
 Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z klasy SGGW plus rysunki i tabele, bez pustych stron przed rozdziałami. Przelicznika nikt nie zmierzył, bo w środowisku planu nie ma LaTeX-a. Zmierz go po pierwszym buildzie na `chapters/implementacja.md` (dziś 1676 słów). Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -28,11 +28,11 @@ Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z k
 
 | Tydzień | Daty | Co | Przewodnik | Plik | Strony |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [weryfikacja.md](weryfikacja.md) część 3 | `wstep.md` | 1–2 |
-| 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [weryfikacja.md](weryfikacja.md) część 2; [koszty.md](koszty.md) | `technologie.md` | 5 |
+| 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [weryfikacja.md](weryfikacja.md) część 6 | `wstep.md` | 1–2 |
+| 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Inwentarz kopii i próbne odtworzenie z Borga (poza oknem kopii 03:00–04:46 UTC), żeby nieudane odtworzenie zostawiło czas na naprawę. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [weryfikacja.md](weryfikacja.md) części 2 i 5; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
 | 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
-| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [weryfikacja.md](weryfikacja.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `weryfikacja.md`, `koszty.md`, `wstep.md` | 9–10 |
+| 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [weryfikacja.md](weryfikacja.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `weryfikacja.md`, `koszty.md`, `wstep.md` | 9–11 |
 | 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
 | — | do 31.01 | Złożenie w dziekanacie | | | |
@@ -43,13 +43,15 @@ Autora, wiążące:
 
 1. (2026-12-11) Minimum to elementy z [Z100] §7 ust. 1 pkt 1, około 30–33 stron, termin 31.01.2027.
 2. (2026-12-11) Pliki w `../chapters/` zostają, z jedną zmianą: `odtwarzanie.md` nazywa się teraz `weryfikacja.md` (także w `\include` w `main.tex`), bo odtwarzalność wypadła z celu (decyzja 3); układ wolno zmieniać, jeśli coś jeszcze nie pasuje. Uzupełnienie `TODO`, streszczeń, słów kluczowych, flagi wydziału i wykazu GSI robi autor normalnie (doprecyzowane 2026-12-11, [streszczenie.md](streszczenie.md)).
-3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy. Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([weryfikacja.md](weryfikacja.md), część 3). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
+3. (2026-12-11) Cel nie obejmuje odtwarzalności od zera. Zastępuje wcześniejszą decyzję z tego dnia (test odbudowy w minimum, wariant S2: cały klaster z odtworzeniem danych z Borga). Test odbudowy, RTO jako miara i liczba kroków ręcznych wypadają z pracy; próbne odtworzenie próbki danych z Borga do katalogu tymczasowego nie jest odbudową i od 2026-12-12 jest w minimum (decyzja 10). Cechy celu: prywatność, dostępność i trwałość danych, bezpieczeństwo dostępu, kryterium kosztu. IaC z tytułu sprawdza dryf: `terraform plan` bez zmian, Argo CD Synced/Healthy ([weryfikacja.md](weryfikacja.md), część 6). Brak testu odbudowy to ograniczenie we wnioskach ([podsumowanie.md](podsumowanie.md), część 2).
 4. (2026-12-11) Prywatność to motyw i cel szczegółowy z miarą: inwentarz przepływu danych ([07-weryfikacja.md](zrodla/07-weryfikacja.md) temat 1). Kryterium zaliczenia: [technologie.md](technologie.md), pytanie 2.
 5. (2026-12-11) Kryterium kosztu (≤ 2 × subskrypcje o podobnym efekcie) zostaje, więc `koszty.md` jest w minimum.
 6. (2026-12-11) Tekst autora w `chapters/implementacja.md` zostaje w rozdziale i jest poprawiany, nie trafia do dodatku.
 7. (2026-12-08) Dostępność z Grafany i Mimira, bez sondy spoza klastra.
 8. (2026-12-08) W tekście pracy bez wersji narzędzi.
 9. (2026-12-11) Koszyk subskrypcji: dzisiejsze mocne odpowiedniki usług z homelabu (Google AI Plus 2 TB, NextDNS Pro, G-Portal Valheim), 1187,12 zł/rok, próg 2374,24 zł ([koszty.md](koszty.md), część 4). Słabe odpowiedniki (Netflix, Home Assistant Link, Mullvad) tylko jednym zdaniem jako wariant szerszy.
+10. (2026-12-12) Trwałość danych (F5) wraca do minimum z miarą ([weryfikacja.md](weryfikacja.md), część 5): (a) inwentarz kopii według 3-2-1 dla każdej kategorii danych (liczba kopii, różne nośniki, kopia poza domem; RAIDZ1 i repliki Longhorna to nadmiarowość, nie kopie; migawki Storage Boxa są u tego samego dostawcy co repozytorium Borga); (b) próbne odtworzenie próbki z Borga do katalogu tymczasowego, nigdy do żywego systemu, z porównaniem SHA-256 z oryginałami, poza oknem kopii. Kryterium: dane osobiste spełniają 3-2-1 albo luka jest nazwana, a odtworzona próbka zgadza się z oryginałem bajt w bajt. Budżet weryfikacji 1020 → 1170 słów; próba w tygodniu 2, pisanie w tygodniu 5.
+11. (2026-12-12) Kolejność cech i sprawdzeń w całej pracy jak w szkicu autora: prywatność → dostępność → (awarie) → trwałość → koszt → IaC i dryf. Części `weryfikacja.md` mają tę kolejność: 1 przebieg pomiarów, 2 prywatność, 3 dostępność, 4 awarie, 5 trwałość, 6 dryf.
 
 Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
@@ -77,9 +79,9 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 | --- | --- | --- |
 | [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
 | [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
-| [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i kopie, sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów |
+| [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i mechanizm kopii (F5), sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów, ocena 3-2-1 i wynik odtworzenia |
 | [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–H), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
-| [weryfikacja.md](weryfikacja.md) | inwentarz prywatności, dryf jako sprawdzenie IaC, dostępność, awarie z historii | koszty, historia zmian |
+| [weryfikacja.md](weryfikacja.md) | inwentarz prywatności, dostępność, awarie z historii, trwałość (inwentarz kopii według 3-2-1 z oceną, próbne odtworzenie z Borga), dryf jako sprawdzenie IaC | koszty, historia zmian, odbudowa od zera |
 | [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
 | [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |
 | [streszczenie.md](streszczenie.md) | streszczenia, bibliografia, strony formalne, wykaz GSI, oddanie | — |
@@ -94,11 +96,12 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 Twardy termin ma tylko eksport z Mimira.
 
-1. Eksport dostępności z Mimira za cały okres w tygodniu 5, przed 2027-02-15: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc wtedy zaczną znikać najstarsze dane [wniosek] ([weryfikacja.md](weryfikacja.md), część 4).
-2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([weryfikacja.md](weryfikacja.md), część 3).
+1. Eksport dostępności z Mimira za cały okres w tygodniu 5, przed 2027-02-15: pierwsza próbka jest z 2026-11-17, retencja 90 dni, więc wtedy zaczną znikać najstarsze dane [wniosek] ([weryfikacja.md](weryfikacja.md), część 3).
+2. Dryf, pierwszy przebieg w tygodniu 1, drugi w tygodniu 5 ([weryfikacja.md](weryfikacja.md), część 6).
 3. Inwentarz prywatności z 24 h ruchu wychodzącego ([weryfikacja.md](weryfikacja.md), część 2).
-4. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
-5. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
+4. Inwentarz kopii i próbne odtworzenie z Borga w tygodniu 2, poza oknem kopii 03:00–04:46 UTC i bez przerywania Borga w trakcie ([weryfikacja.md](weryfikacja.md), część 5).
+5. Faktura za prąd, ceny subskrypcji, Hetznera i domeny ([koszty.md](koszty.md)). Pomiar mocy jest gotowy: 2026-11-07 → 2026-12-08, 84,85 kWh, 113,9 W ([odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), C.1).
+6. Dane do wykazu GSI z transkrypcji: znikają po 30 dniach ([streszczenie.md](streszczenie.md), część 5).
 
 ## 5. Zasady wspólne
 

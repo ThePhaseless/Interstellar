@@ -91,7 +91,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
   - technologie: wymagania funkcjonalne i niefunkcjonalne z progami, założenia, wybór technologii z jedną alternatywą, mapa wymaganie → sprawdzenie;
   - projekt: architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp, dane i kopie, sekrety, podział dom / chmura;
   - implementacja: układ repozytorium, budowa krok po kroku, kroki ręczne z powodem, fragmenty kodu, ewolucja w pięciu okresach, wkład własny, udział agentów AI w kodzie;
-  - weryfikacja: inwentarz prywatności, dryf, dostępność z metryk, dwie awarie z historii;
+  - weryfikacja: inwentarz prywatności, dostępność z metryk, dwie awarie z historii, trwałość danych (inwentarz kopii według 3-2-1, próbne odtworzenie z kopii), dryf;
   - koszty: model kosztu, energia, usługi zewnętrzne, koszyk subskrypcji, kryterium kosztu;
   - podsumowanie: ocena celów, ograniczenia, dalsze prace.
 
@@ -99,7 +99,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 1. Technologie: wymagania i wybór narzędzi.
 2. Projekt: architektura w stanie dzisiejszym.
 3. Implementacja: budowa, kroki ręczne, ewolucja, wkład własny.
-4. Weryfikacja i koszty razem: co mierzysz (prywatność, dryf, dostępność, awarie) i koszt wobec subskrypcji.
+4. Weryfikacja i koszty razem: co mierzysz (prywatność, dostępność, awarie, trwałość, dryf) i koszt wobec subskrypcji.
 5. Podsumowanie: ocena celów i ograniczenia.
 
 **Nie pisz:** nazw plików; tytułów rozdziałów, dopóki nie ustalisz spisu treści (opis musi się z nim zgadzać); treści ani wyników rozdziałów, tylko ich rolę.
@@ -149,11 +149,11 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 **Treść do przekazania:**
 - Człon 2 tytułu, „częściowa repatriacja” = z chmury do domu przenosisz tylko część usług: zdjęcia (Immich zamiast Google Photos), pliki (copyparty zamiast Google Drive), DNS z blokowaniem reklam (AdGuard Home zamiast NextDNS), serwer gry (Pelican zamiast G-Portal). W chmurze zostają: kopie zapasowe (Hetzner Storage Box), DNS domeny (Cloudflare), logowanie kontem Google, sieć administracyjna (Tailscale).
 - Człon 1 tytułu, „Infrastructure as Code” = całą konfigurację opisuje kod w repozytorium: Terraform tworzy maszyny i zasoby w chmurze, Argo CD wdraża aplikacje z gita.
-- Odpowiedź dadzą 4 miary: prywatność (kto widzi dane jawnie), dostępność, dryf (czy stan zgadza się z kodem), koszt wobec subskrypcji.
+- Odpowiedź da 5 miar, w kolejności cech z twojego szkicu (decyzja 11): prywatność (kto widzi dane jawnie), dostępność, trwałość danych (kopie według 3-2-1 i próbne odtworzenie), koszt wobec subskrypcji, dryf (czy stan zgadza się z kodem).
 
 **Rozkład na zdania:**
 1. Pytanie („Czy…” albo „W jakim stopniu…”) łączące oba człony: przeniesienie części usług + utrzymanie ich kodem.
-2. Po czym poznasz odpowiedź: 4 miary, same nazwy.
+2. Po czym poznasz odpowiedź: 5 miar, same nazwy.
 
 **Nie pisz:** progów (99%, 2×, 2374 zł), bo są w technologie.md; celu, bo to akapit 2; pełnej listy usług, wystarczy „zdjęcia, pliki, DNS, gra”.
 
@@ -161,7 +161,7 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 
 **Dowody:** [main.tex](../main.tex) (\title), [Kubernetes/apps](../../../Kubernetes/apps/kustomization.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [authentik.tf](../../../Terraform/apps/authentik.tf)
 
-### Akapit 2: cel główny i szczegółowe (7 zdań, ~120 słów; cel 1 zdanie wyróżnione, 3–5 punktów)
+### Akapit 2: cel główny i szczegółowe (8 zdań, ~120 słów; cel 1 zdanie wyróżnione, 5 punktów)
 
 **Po co:** czytelnik wie, co praca ma osiągnąć i po czym pozna sukces. Cel to zadanie inżynierskie wynikające z potrzeby, wyróżnione w tekście, na kilka wierszy ([U1] Chrząszcz, PW; [U15] wytyczne PP); cel szczegółowy wchodzi tylko wtedy, gdy ma wynik w `weryfikacja.md` albo `koszty.md`. Problem (akapit 1) to pytanie, cel to zadanie; nie łącz ich w jednym zdaniu.
 
@@ -172,26 +172,28 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 - Kolejność jak w twoim szkicu w `chapters/wstep.md` (2026-12-12): prywatność → dostępność → trwałość danych → bezpieczeństwo dostępu → koszt → IaC.
 - Cele szczegółowe (cecha → wymaganie → gdzie wynik):
   - prywatność → N1 → `weryfikacja.md`, część 2: inwentarz przepływu danych (kto poza domem widzi treść jawnie, kto szyfrogram, kto tylko metadane);
-  - dostępność → N4 → `weryfikacja.md`, część 4: metryki z Mimira;
-  - trwałość danych i bezpieczeństwo dostępu → bez wyniku w minimum: próbne odtworzenie z Borga jest poza minimum, a bezpieczeństwo według ciebie „daje już podejście” (architektura, test poza minimum); opisuje je `projekt.md` jako cechy projektu, nie jako zmierzone;
+  - dostępność → N4 → `weryfikacja.md`, część 3: metryki z Mimira;
+  - trwałość danych → F5 → `weryfikacja.md`, część 5: inwentarz kopii według 3-2-1 i próbne odtworzenie próbki z Borga (decyzja 10, 2026-12-12);
+  - bezpieczeństwo dostępu → bez wyniku w minimum: według ciebie „daje już podejście” (architektura, test poza minimum); opisuje je `projekt.md` jako cechę projektu, nie jako zmierzoną;
   - koszt → N5 → `koszty.md`: koszt utrzymania wobec koszyka subskrypcji o podobnym efekcie;
-  - opis infrastruktury kodem (IaC z tytułu) → F4, N3 → `weryfikacja.md`, część 3: dryf w dwóch przebiegach.
-- Progi, dla ciebie, nie do tego akapitu: N1: żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie kontem Google, DNS w Cloudflare) dozwolone, ale spisane; N4: SLO 99%; N5: koszt ≤ 2 × koszyk A, czyli 2 × 1187,12 = 2374,24 zł/rok.
+  - opis infrastruktury kodem (IaC z tytułu) → F4, N3 → `weryfikacja.md`, część 6: dryf w dwóch przebiegach.
+- Progi, dla ciebie, nie do tego akapitu: N1: żadne treści (pliki, zdjęcia, bazy) jawnie u podmiotów zewnętrznych; metadane (logowanie kontem Google, DNS w Cloudflare) dozwolone, ale spisane; N4: SLO 99%; F5: dane osobiste spełniają 3-2-1 albo luka jest nazwana, a próbka odtworzona z kopii zgadza się z oryginałem bajt w bajt; N5: koszt ≤ 2 × koszyk A, czyli 2 × 1187,12 = 2374,24 zł/rok.
 
 **Rozkład na zdania:**
 1. Potrzeba, z której wynika cel: dane u dostawców i konfiguracja poza kodem (nawiązanie do części 1).
 2. Cel główny, jedno zdanie wyróżnione: jakie środowisko, opisane czym, ma dać jakie cechy chmury i przy jakim koszcie; forma zadania, nie opisu zrobionej pracy.
 3. Cel szczegółowy (punkt listy): prywatność.
 4. Cel szczegółowy: dostępność.
-5. Trwałość danych i bezpieczeństwo dostępu: cechy projektu bez osobnego pomiaru w tej pracy.
-6. Cel szczegółowy: koszt w granicy dwukrotności subskrypcji.
-7. Cel szczegółowy: zgodność stanu z kodem (IaC).
+5. Cel szczegółowy: trwałość danych (kopie i ich odtworzenie).
+6. Bezpieczeństwo dostępu: cecha projektu bez osobnego pomiaru w tej pracy.
+7. Cel szczegółowy: koszt w granicy dwukrotności subskrypcji.
+8. Cel szczegółowy: zgodność stanu z kodem (IaC).
 
 **Nie pisz:**
 - celu przepisanego z notatki roboczej ani w czasie przeszłym jak w szkicu, bo cel to zadanie z potrzeby, nie opis zrobionej pracy ([U1]);
-- trwałości i bezpieczeństwa dostępu jako spełnionych: nie mają pomiaru w minimum;
+- bezpieczeństwa dostępu jako spełnionego, bo nie ma pomiaru w minimum; trwałości jako spełnionej, bo wynik przyjdzie dopiero z weryfikacji;
 - odtwarzalności, RTO ani testu odbudowy: poza celem (decyzja 3);
-- progów (99%, 2374,24 zł) i składu koszyka: progi są w `technologie.md`, część 1, akapit 3, koszyk w `koszty.md`, część 4.
+- progów (99%, 3-2-1, 2374,24 zł) i składu koszyka: progi są w `technologie.md`, część 1, akapit 3, koszyk w `koszty.md`, część 4.
 
 **Cytuj:** nic.
 
@@ -201,7 +203,7 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 
 **Po co:** czytelnik widzi metodę przed wynikami: którymi sprawdzeniami odpowiesz na pytanie z akapitu 1, za jaki okres i wobec czego. Procedury są w `weryfikacja.md` i `koszty.md`, tu tylko ich nazwy.
 
-**Treść do przekazania** (kolejność jak w twoim szkicu: prywatność → dostępność → koszt → IaC; trwałość i bezpieczeństwo nie mają tu sprawdzenia, mówi o tym akapit 2):
+**Treść do przekazania** (kolejność jak w twoim szkicu, decyzja 11: prywatność → dostępność → trwałość → koszt → IaC; bezpieczeństwo dostępu nie ma tu sprawdzenia, mówi o tym akapit 2):
 - Prywatność, czyli inwentarz przepływu danych:
   - spisujesz rodzaje danych: zdjęcia, pliki, bazy, logowania, zapytania DNS, maile, powiadomienia, kopie zapasowe;
   - przy każdym: która firma spoza domu go dostaje i w jakiej postaci: jawnie (może przeczytać treść), szyfrogram (ma dane, ale ich nie odczyta, np. Hetzner z archiwami Borga) albo tylko metadane (wie, że coś się dzieje, np. Google widzi logowanie, Cloudflare widzi odpytywane domeny);
@@ -214,6 +216,10 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
   - wynik: procent dostępności na usługę wobec SLO (cel liczbowy; próg w `technologie.md`).
 - Pojęcia SLI i SLO (SRE Book, rozdz. 4): SLI = „a carefully defined quantitative measure of some aspect of the level of service that is provided”; SLO = „a target value or range of values for a service level that is measured by an SLI”.
 - Awarie z historii, dwie, opisane z commitów (nie pomiar przestoju): kubelet na wszystkich węzłach 2026-08-19 (zmiana konfiguracji położyła wszystkie trzy węzły naraz); konflikt adresu IP z DHCP routera 2026-09-21/22 (dekoder TV dostał adres talos-3). Pokazują, jak system wraca po awarii i co było naprawione kodem, a co ręcznie.
+- Trwałość danych, czyli kopie (decyzja 10):
+  - inwentarz kopii według 3-2-1: dla każdej kategorii danych liczba kopii, liczba różnych nośników i czy któraś leży poza domem; RAIDZ1 i repliki Longhorna to nadmiarowość, nie kopie, a migawki Storage Boxa są u tego samego dostawcy co repozytorium Borga;
+  - próbne odtworzenie: `borg check` repozytorium, odtworzenie próbki (katalog zdjęć i ostatni zrzut bazy Immicha) do katalogu tymczasowego, nigdy do żywego systemu, porównanie skrótów SHA-256 z oryginałami;
+  - wynik: liczby z inwentarza i zgodność próbki; próg F5 w `technologie.md`.
 - Koszt: koszt utrzymania (prąd, magazyn kopii, czas) podzielony przez roczny koszt koszyka subskrypcji o podobnym efekcie; wynik to jedna liczba r.
 - IaC, czyli dryf (czy prawdziwa infrastruktura zgadza się z kodem):
   - dwa przebiegi: tydzień 1 (11–14.12) i tydzień 5 (05–11.01), żeby pokazać, że zgodność trwa, a nie jest jednorazowa;
@@ -226,10 +232,10 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 **Rozkład na zdania:**
 1. Prywatność: inwentarz przepływu danych sprawdzony zapisem ruchu (nazwa metody, bez poleceń).
 2. Dostępność: z metryk w klastrze, za okres z datą początku i końca, jako SLI wobec SLO; do tego dwie awarie z historii.
-3. Koszt: koszt utrzymania wobec koszyka subskrypcji.
-4. IaC: dryf w dwóch przebiegach; odesłanie do tabeli wymaganie → sprawdzenie w rozdziale o technologiach.
+3. Trwałość: inwentarz kopii według 3-2-1 i próbne odtworzenie próbki z kopii.
+4. Koszt wobec koszyka subskrypcji i IaC jako dryf w dwóch przebiegach; odesłanie do tabeli wymaganie → sprawdzenie w rozdziale o technologiach.
 
-**Nie pisz:** wyników; progów (99%, 2×), bo to `technologie.md`, część 1, akapit 3; poleceń i nazw katalogów, bo to `weryfikacja.md`; ograniczeń pomiaru dostępności, bo to `weryfikacja.md`, część 4, akapit 4; testu odbudowy (decyzja 3).
+**Nie pisz:** wyników; progów (99%, 3-2-1, 2×), bo to `technologie.md`, część 1; poleceń i nazw katalogów, bo to `weryfikacja.md`; ograniczeń pomiaru dostępności, bo to `weryfikacja.md`, część 3, akapit 4; testu odbudowy (decyzja 3); próbnego odtworzenia jako odbudowy, bo to tylko próbka danych.
 
 **Cytuj:** `sre-book` (rozdz. 4: SLI i SLO jako pojęcia; przeczytane rozdz. 3–4).
 
@@ -240,7 +246,7 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 **Po co:** czytelnik wie, czego dotyczy opis i czego praca świadomie nie obejmuje. Wytyczne ([U1], [U2]) każą podać w zakresie granice zadania i listę tego, czego praca nie obejmuje, z powodem.
 
 **Treść do przekazania:**
-- Stan opisu: jeden commit `main`, ten, na którym robisz pierwszy przebieg dryfu w tygodniu 1: [autor uzupełnia: hash i data tego commita].
+- Stan opisu: jeden commit `main`, ten, na którym robisz pierwszy przebieg dryfu w tygodniu 1: `191ce85f` z 2026-12-12 (przebieg 1: 2026-12-12, 00:44–00:47 CET).
 - Zakres: jeden host z Proxmoxem, trzy maszyny wirtualne z Talosem (klaster Kubernetes), aplikacje na klastrze.
 - Dom / chmura: w domu dane i aplikacje (zdjęcia, pliki, DNS, serwery gier, media); w chmurze to, co musi przeżyć awarię domu albo potrzebuje adresu i reputacji, których łącze domowe nie ma: kopie (Hetzner Storage Box), stan Terraformu i poczta wychodząca (Oracle Cloud), sekrety (Bitwarden), repo i CI (GitHub), DNS domeny (Cloudflare), logowanie (Google), sieć administracyjna (Tailscale) [wniosek bazy wiedzy].
 - Wyłączenia z powodem:
@@ -311,7 +317,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 - Rahman i in. 2019, streszczenie: „Infrastructure as code (IaC) is the practice to automatically configure system dependencies and to provision local and remote instances.” = druga, recenzowana definicja: automatyczna konfiguracja i tworzenie maszyn.
 - Deklaratywność = opisujesz stan docelowy, a narzędzie samo ustala kroki; idempotencja = ten sam wynik przy wielokrotnym uruchomieniu. Oba brzmienia są u Kumary i in. 2021 (§5.2.1, §5.2.2), poza listą minimum.
 - Dryf, Zajączkowska 2025, s. 37: „configuration drift, which occurs when the actual infrastructure deviates from the IaC configuration due to manual changes or external updates, such as security patches.” = odejście rzeczywistej infrastruktury od kodu przez ręczne zmiany albo aktualizacje.
-- Gdzie wraca: dryf w `weryfikacja.md`, część 3 (dwa przebiegi); ręczny serwer z części 1, akapit 2.
+- Gdzie wraca: dryf w `weryfikacja.md`, część 6 (dwa przebiegi); ręczny serwer z części 1, akapit 2.
 
 **Rozkład na zdania:**
 1. IaC: definicja z książki Morrisa.
@@ -357,7 +363,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 
 ### Akapit 4: reguła 3-2-1 (4–5 zdań, ~80 słów)
 
-**Po co:** reguła, która nazywa brak z części 1 (brak kopii 3-2-1) i wobec której `projekt.md` ocenia kopie.
+**Po co:** reguła, która nazywa brak z części 1 (brak kopii 3-2-1) i wobec której `weryfikacja.md` (część 5) ocenia kopie.
 
 **Treść do przekazania:**
 - Krogh, dpbestflow (kopia w Internet Archive z 20.11.2009): „We recommend keeping 3 copies of any important file (a primary and two backups)”; „We recommend having the files on 2 different media types (such as hard drive and optical media), to protect against different types of hazards.”; „1 copy should be stored offsite (or at least offline).”
@@ -371,14 +377,14 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 1. Reguła: trzy liczby i co znaczą.
 2. Skąd: Krogh i poradnik US-CERT, z dopiskiem, że to poradniki, nie norma.
 3. Czyje brzmienie sprawdzasz i czym różnią się wersje punktu „2”.
-4. Łącznik z brakiem kopii z części 1 i zapowiedź oceny w rozdziale o projekcie.
+4. Łącznik z brakiem kopii z części 1 i zapowiedź oceny w rozdziale o weryfikacji.
 5. (opcjonalne) Kopia poza miejscem a kopia offline.
 
-**Nie pisz:** oceny własnych kopii, bo to `projekt.md`, część 4; reguły jako normy.
+**Nie pisz:** oceny własnych kopii, bo to `weryfikacja.md`, część 5; reguły jako normy.
 
 **Cytuj:** `krogh-dpbestflow` (przeczytane w pełni, kopia z 2009); `ruggiero-2012` (s. 1 i 5; przeczytane w pełni); opcjonalnie `ncsc-2019` (kopia offline; wpis w sekcji BibTeX literatura.md, dodajesz po decyzji z luki 1).
 
-**Decyzja przed pisaniem:** które brzmienie punktu „2” sprawdzasz w projekcie i czyje ono jest (luka 1).
+**Decyzja przed pisaniem:** które brzmienie punktu „2” sprawdzasz w weryfikacji (część 5, akapit 1) i czyje ono jest (luka 1). Od tego zależy wynik inwentarza: dysk w domu i dysk u Hetznera to jeden typ nośnika, ale dwa urządzenia [wniosek].
 
 **Dowody:** [literatura.md](literatura.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md), [06b7e79](https://github.com/ThePhaseless/Interstellar/commit/06b7e79), [16fdd8f](https://github.com/ThePhaseless/Interstellar/commit/16fdd8f)
 
@@ -415,12 +421,12 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 - Wejście z internetu: usługi na domowym publicznym IP, porty 80/443 przekierowane na Traefika, każdy host za Authentikiem (forward-auth albo własne OIDC aplikacji), poza jawnymi wyjątkami: c-oop bez logowania z założenia, anonimowy odczyt `/public` w copyparty, porty serwerów gier omijają Traefika. onedr0p wystawia usługi przez Cloudflare Tunnel; bhamm-lab ma Authelię i WireGuard.
 - Sekrety: Bitwarden Secrets Manager + External Secrets Operator; bhamm-lab: SOPS + Vault; onedr0p: External Secrets + 1Password (podobny mechanizm, inny magazyn).
 - Repatriacja i koszt jako cel: w żadnym z dwóch README tego nie ma [wniosek; sprawdź oba README przed pisaniem].
-- Co inni robią lepiej: bhamm-lab deklaruje regularne testy odtworzenia na klastrze testowym; tu testu odbudowy nie ma (decyzja 3), więc to twoja słabość wobec niego.
+- Co inni robią lepiej: bhamm-lab deklaruje regularne testy odtworzenia na klastrze testowym; tu testu odbudowy nie ma (decyzja 3), jest tylko jednorazowe odtworzenie próbki danych z kopii (decyzja 10), więc to twoja słabość wobec niego.
 
 **Rozkład na zdania:**
 1. Różnica: wejście na domowym IP przez Traefika i Authentika zamiast tunelu (wobec onedr0p).
 2. Różnica: cel pracy (repatriacja i koszt), którego repozytoria nie stawiają [wniosek, po sprawdzeniu].
-3. W czym bhamm-lab jest lepszy: regularne testy odtworzenia, których tu brak.
+3. W czym bhamm-lab jest lepszy: regularne testy odtworzenia całego systemu, wobec jednej próbki danych tutaj.
 4. (opcjonalne) Sekrety: Bitwarden z ESO wobec SOPS z Vaultem i 1Password.
 
 **Nie pisz:** opisu architektury (to `projekt.md`); „lepsze” bez kryterium; „zamiast tunelu” wobec bhamm-lab, bo tam nie ma tunelu, tylko Authelia i WireGuard.

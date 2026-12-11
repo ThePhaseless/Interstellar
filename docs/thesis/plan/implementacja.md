@@ -14,7 +14,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 - Powód: przed repozytorium usługi stawiałeś wiele razy od zera, ręcznie, po utracie danych bez kopii [autor, 2026-12-08]. Konfiguracja w kodzie = mniej wiedzy, którą trzeba pamiętać.
 - IaC (Infrastructure as Code) = konfigurację infrastruktury opisuje kod w repozytorium. Definicja jest we wstępie (część 3), tu tylko odesłanie.
-- Pełny kod: publiczne repozytorium `github.com/ThePhaseless/Interstellar`, opis według jednego commita `main` [autor uzupełnia: hash i data commita z pierwszego przebiegu dryfu].
+- Pełny kod: publiczne repozytorium `github.com/ThePhaseless/Interstellar`, opis według jednego commita `main` `191ce85f` z 2026-12-12 (przebieg 1: 2026-12-12, 00:44–00:47 CET).
 - Zakres kodu: maszyny na Proxmoxie + część chmurowa (Oracle Cloud, Cloudflare, Hetzner, Tailscale, Bitwarden, GitHub); wszystko w jednym katalogu `Terraform/` (12 providerów w jednym roocie).
 - Podział pracy między rozdziałami: `projekt.md` mówi, co i dlaczego; ten rozdział mówi, jak to jest zrobione w plikach i poleceniach.
 
@@ -218,7 +218,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 2. Dlaczego przed Terraformem: brak klucza dla hosta, Ansible szuka po tagu.
 3. Router: stały IP, pula DHCP z dala od adresów statycznych, przekierowanie 80/443.
 
-**Nie pisz:** historii awarii z DHCP, bo jest w `weryfikacja.md`, część 5; „maszyne” (część 9).
+**Nie pisz:** historii awarii z DHCP, bo jest w `weryfikacja.md`, część 4; „maszyne” (część 9).
 
 **Cytuj:** nic.
 
@@ -357,7 +357,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Treść do przekazania:**
 
-- `terraform plan` = podgląd, co powstanie, zmieni się albo zniknie; ten sam plan bez zmian to później miara dryfu (rozdział `weryfikacja.md`, część 3).
+- `terraform plan` = podgląd, co powstanie, zmieni się albo zniknie; ten sam plan bez zmian to później miara dryfu (rozdział `weryfikacja.md`, część 6).
 - Jeden `terraform apply` tworzy wszystko z akapitów 3–7.
 
 **Rozkład na zdania:**
@@ -369,7 +369,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Cytuj:** nic (`terraform-intro` jest w `technologie.md`).
 
-**Dowody:** [SETUP.md](../../../SETUP.md) (krok A), [plan weryfikacji](weryfikacja.md) (część 3)
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok A), [plan weryfikacji](weryfikacja.md) (część 6)
 
 ### Akapit 3: wiersz 105, sekrety generowane, popraw (2 zdania, ~30 słów)
 

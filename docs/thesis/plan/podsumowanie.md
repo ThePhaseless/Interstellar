@@ -1,14 +1,14 @@
 # Przewodnik: chapters/podsumowanie.md
 
-Rola: ostatni rozdział odpowiada na problem badawczy ze wstępu. Każdy cel szczegółowy (prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu, koszt wobec subskrypcji, zgodność z gitem jako sprawdzenie IaC) dostaje wynik z `weryfikacja.md` albo `koszty.md` i ocenę: osiągnięty, nie osiągnięty albo nie zmierzono. Potem trzy ograniczenia (jeden host, łącze i router poza kodem, granice weryfikacji) i trzy kierunki dalszych prac (odbudowa z próbnym odtworzeniem kopii, sonda dostępności spoza klastra, kopie danych, które dziś ich nie mają); żadnych nowych faktów, każda liczba stoi już wcześniej w pracy.
-Budżet: około 445 słów (245 + 100 + 100), 24–25 zdań (12–13 + 6 + 6), plus tabela.
-Kiedy: tydzień 6, 12–18.01.2027, razem z częścią 1 wstępu i streszczeniami; pod koniec tygodnia cała wersja idzie do promotora. Wcześniej muszą być gotowe: cele szczegółowe we wstępie (część 2, tydzień 1, 11–14.12.2026), inwentarz prywatności (tydzień 2), drugi przebieg dryfu, eksport z Mimira oraz rozdziały `weryfikacja.md` i `koszty.md` (tydzień 5, 05–11.01.2027).
+Rola: ostatni rozdział odpowiada na problem badawczy ze wstępu. Każdy cel szczegółowy (prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu, koszt wobec subskrypcji, zgodność z gitem jako sprawdzenie IaC) dostaje wynik z `weryfikacja.md` albo `koszty.md` i ocenę: osiągnięty, nie osiągnięty albo nie zmierzono. Potem trzy ograniczenia (jeden host, łącze i router poza kodem, granice weryfikacji) i trzy kierunki dalszych prac (odbudowa od zera z pełnym odtworzeniem danych do PVC i baz, sonda dostępności spoza klastra, kopie danych, które dziś ich nie mają); żadnych nowych faktów, każda liczba stoi już wcześniej w pracy.
+Budżet: około 445 słów (245 + 100 + 100), 25 zdań (13 + 6 + 6), plus tabela.
+Kiedy: tydzień 6, 12–18.01.2027, razem z częścią 1 wstępu i streszczeniami; pod koniec tygodnia cała wersja idzie do promotora. Wcześniej muszą być gotowe: cele szczegółowe we wstępie (część 2, tydzień 1, 11–14.12.2026), inwentarz prywatności, inwentarz kopii i próbne odtworzenie z Borga (tydzień 2), drugi przebieg dryfu, eksport z Mimira oraz rozdziały `weryfikacja.md` i `koszty.md` (tydzień 5, 05–11.01.2027).
 
 ## Część 1: cele szczegółowe a wyniki (~245 słów + tabela)
 
-Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, daty, awarie), reguła oceny i wynik, który wpisujesz po pomiarach. Wyników jeszcze nie ma: dryf, eksport z Mimira, inwentarz i faktura za prąd są przed tobą.
+Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, daty, awarie), reguła oceny i wynik, który wpisujesz po pomiarach. Wyników jeszcze nie ma: dryf, eksport z Mimira, oba inwentarze, próbne odtworzenie i faktura za prąd są przed tobą.
 
-### Akapit 1: cel główny w skrócie (2 zdania, ~40 słów)
+### Akapit 1: cel główny w skrócie (2 zdania, ~35 słów)
 
 **Po co:** czytelnik od razu dostaje odpowiedź na problem: czy cel główny osiągnięto. Wnioski to osobny, obowiązkowy element pracy inżynierskiej ([Z100] §7 ust. 1 pkt 1); poradnik szablonu [DOD] wymaga, żeby odnosiły się wprost do celu, więc akapit wraca do celu tymi samymi słowami co wstęp.
 
@@ -16,10 +16,10 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 - Cel główny: [autor uzupełnia: brzmienie celu głównego z `chapters/wstep.md`, część 2, akapit 2]. Robocza notatka autora z 2026-12-08 (nie tekst pracy): odtworzyć na własnych zasobach jakość i zaufanie chmury kosztem utrzymania (prąd, czas, zdalny magazyn kopii) jak najbliższym odpowiednikom.
 - Problem badawczy: [autor uzupełnia: pytanie ze wstępu, część 2, akapit 1]; odpowiedź pada tymi samymi słowami.
 - Ocena musi objąć oba człony tytułu: „częściowa repatriacja” (zdjęcia, pliki, DNS z blokowaniem reklam, serwer gry przeniesione do domu; kopie, DNS domeny, logowanie Google, Tailscale zostały w chmurze) i „Infrastructure as Code” (sprawdzane dryfem, akapit 6).
-- Ocena ogólna: [autor uzupełnia po akapitach 2–6: osiągnięty, częściowo, nie]. Reguła: dwa wiersze tabeli z „nie zmierzono” (trwałość danych, bezpieczeństwo dostępu) → ocena ogólna + zastrzeżenie o dwóch cechach bez pomiaru, nigdy pełne „osiągnięty” [wniosek].
+- Ocena ogólna: [autor uzupełnia po akapitach 2–6: osiągnięty, częściowo, nie]. Reguła: jeden wiersz tabeli z „nie zmierzono” (bezpieczeństwo dostępu) → ocena ogólna + zastrzeżenie o tej jednej cesze bez pomiaru, nigdy pełne „osiągnięty” [wniosek].
 
 **Rozkład na zdania:**
-1. Cel główny słowami wstępu + ocena ogólna z jednym zastrzeżeniem: które cechy bez pomiaru.
+1. Cel główny słowami wstępu + ocena ogólna z jednym zastrzeżeniem: bezpieczeństwo dostępu bez pomiaru.
 2. Zapowiedź tabeli: jeden wiersz na cel szczegółowy, z wynikiem, miejscem w pracy i oceną.
 
 **Nie pisz:** streszczenia rozdziałów, bo ten rozdział ocenia, a nie streszcza; „w pełni osiągnięty”, gdy któryś wiersz ma „nie zmierzono”; nowego brzmienia celu, bo cel jest jeden, we wstępie.
@@ -52,7 +52,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Dowody:** [authentik.tf](../../../Terraform/apps/authentik.tf) (Google, Gravatar), [`2b33dec`](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [adguard.tf](../../../Terraform/apps/adguard.tf), [cloudflare.tf](../../../Terraform/cloudflare.tf), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: resolvery podów 1.1.1.1 i 8.8.8.8), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (§4.2), [weryfikacja.md](weryfikacja.md) (część 2), [technologie.md](technologie.md) (część 1, akapit 3)
 
-### Akapit 3: dostępność i awarie (3 zdania, ~70 słów)
+### Akapit 3: dostępność i awarie (3 zdania, ~60 słów)
 
 **Po co:** odpowiedź na cechę „dostępność”: jaki odsetek czasu usługi działały w okresie pomiaru wobec progu i jak skończyły się dwie awarie z historii. SLO (service level objective) = docelowa wartość wskaźnika; SLI = tu odsetek dobrych odpowiedzi.
 
@@ -71,31 +71,34 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 2. Luki: ile, skąd, jak policzone, i co to zmienia w ocenie N4.
 3. Dwie awarie: jedna naprawiona w kodzie, druga ręcznie poza kodem; historia nie mierzy przestoju.
 
-**Nie pisz:** „wysoka dostępność” bez liczby; czasu z commitów jako zmierzonego przestoju; przebiegu awarii krok po kroku, bo to `weryfikacja.md`, część 5; modelu routera.
+**Nie pisz:** „wysoka dostępność” bez liczby; czasu z commitów jako zmierzonego przestoju; przebiegu awarii krok po kroku, bo to `weryfikacja.md`, część 4; modelu routera.
 
 **Cytuj:** nic (SLI i SLO z `sre-book` definiujesz wcześniej).
 
 **Dowody:** [mimir.yaml](../../../Kubernetes/bootstrap/observability/config/mimir.yaml) (`compactor_blocks_retention_period: 90d`), [alloy.alloy](../../../Kubernetes/bootstrap/observability/config/alloy.alloy), [`ed3641f`](https://github.com/ThePhaseless/Interstellar/commit/ed3641f), [`59abe12`](https://github.com/ThePhaseless/Interstellar/commit/59abe12), [`9903e08`](https://github.com/ThePhaseless/Interstellar/commit/9903e08), [`67466a5`](https://github.com/ThePhaseless/Interstellar/commit/67466a5), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: kubelet, pula DHCP), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.6), [technologie.md](technologie.md) (pytanie 2)
 
-### Akapit 4: cechy bez wyniku (1–2 zdania, ~20 słów)
+### Akapit 4: trwałość danych i bezpieczeństwo dostępu (2 zdania, ~40 słów)
 
-**Po co:** uczciwie zamyka tabelę: dwie cechy z celu nie mają pomiaru w tej pracy, więc dostają „nie zmierzono” z powodem zamiast oceny.
+**Po co:** odpowiedź na dwie cechy celu w kolejności ze wstępu: trwałość danych ma od 2026-12-12 wynik i ocenę (decyzja 10), bezpieczeństwo dostępu jako jedyna cecha dostaje „nie zmierzono” z powodem.
 
 **Treść do przekazania:**
-- Trwałość danych (F5, codzienna kopia poza domem): kopie są (CronJob `borgbackup` o 03:00 i osiem kolejnych, do 04:45); brak śladu próbnego odtworzenia z Borga w repo; procedura odtwarzania z `SETUP.md` usunięta 2026-12-11 jako niedziałająca.
+- Trwałość danych (F5, codzienna kopia poza domem). Próg (decyzja 10): dane osobiste spełniają 3-2-1 albo luka jest nazwana, a próbka odtworzona z Borga zgadza się z oryginałem bajt w bajt.
+- Ustalone przed pomiarem: kopie powstają co noc (CronJob `borgbackup` o 03:00 UTC i osiem kolejnych, do 04:45 UTC) do Hetzner Storage Box; dane osobiste mają dziś 2 kopie, w tym 1 poza domem [wniosek z konfiguracji]; biblioteka mediów, serwery gier, VM Home Assistanta i `/etc/pve` nie mają kopii poza domem.
+- Wynik: [autor uzupełnia po pomiarze: z `weryfikacja.md`, część 5: wynik 3-2-1 dla danych osobistych z nazwaną luką, jeśli jest; liczba plików w próbce i zgodnych; czy zrzut bazy dał się odczytać].
+- Reguła oceny: osiągnięty, gdy cała próbka zgodna i dane osobiste spełniają 3-2-1 albo luka jest nazwana; zastrzeżenie: to próbka, nie odtworzenie całych danych do PVC i baz [wniosek].
 - Bezpieczeństwo dostępu (F2, F3, N2): tylko opis architektury w `projekt.md` (część 3: F2, F3; część 4: N2), bez skanu portów i testu żądań bez sesji.
 
 **Rozkład na zdania:**
-1. Dwie cechy + „nie zmierzono” + powód każdej.
-2. (opcjonalnie) Gdzie w pracy jest ich opis.
+1. Trwałość: wynik inwentarza i próbki, ocena wobec progu z zastrzeżeniem, że to próbka.
+2. Bezpieczeństwo dostępu: „nie zmierzono”, powód i gdzie jest opis.
 
-**Nie pisz:** „2-2-1” ani RPO ok. 24 h jako wyniku, bo to [wniosek] z harmonogramu, nie pomiar; „bezpieczne”, bo nic tego nie mierzy.
+**Nie pisz:** „2-2-1” przed inwentarzem z `weryfikacja.md`, część 5; RPO ani czasu próby jako RTO, bo ich nie mierzysz; „kopie działają” bez zastrzeżenia o próbce; „bezpieczne”, bo nic tego nie mierzy.
 
 **Cytuj:** nic.
 
-**Dowody:** [cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [`171f04b`](https://github.com/ThePhaseless/Interstellar/commit/171f04b), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5), [technologie.md](technologie.md) (część 4, akapit 2; tabela wymaganie → sprawdzenie)
+**Dowody:** [cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [weryfikacja.md](weryfikacja.md) (część 5), [README.md](README.md) (§0, decyzja 10), [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [`171f04b`](https://github.com/ThePhaseless/Interstellar/commit/171f04b), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5), [technologie.md](technologie.md) (część 4, akapit 2; tabela wymaganie → sprawdzenie)
 
-### Akapit 5: koszt (2 zdania, ~40 słów)
+### Akapit 5: koszt (2 zdania, ~35 słów)
 
 **Po co:** odpowiedź na kryterium kosztu z celu: czy utrzymanie domu kosztuje najwyżej dwa razy tyle co subskrypcje dające podobny efekt. Liczby bierzesz wyłącznie z `koszty.md`.
 
@@ -126,7 +129,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 **Treść do przekazania:**
 - Wymagania: F4 (stan w repo, dryf wykrywany i cofany) i N3 (zmiany i naprawy tylko przez repo, kroki poza kodem spisane).
 - Dryf = różnica między stanem żywym a kodem. Miara: `terraform plan -detailed-exitcode` w obu rootach, `Terraform/` i `Terraform/apps/` (kod 0 = brak zmian, 2 = są zmiany, 1 = błąd), oraz aplikacja `app-of-apps` w Argo CD w stanie Synced i Healthy.
-- Dwa przebiegi: tydzień 1 (11–14.12.2026) i tydzień 5 (05–11.01.2027); commit pierwszego przebiegu = stan opisany w całej pracy. [autor uzupełnia: hash i data commita każdego przebiegu, kody wyjścia obu rootów i stan Argo CD w każdym].
+- Dwa przebiegi: tydzień 1 (11–14.12.2026) i tydzień 5 (05–11.01.2027); commit pierwszego przebiegu = stan opisany w całej pracy. Przebieg 1: `191ce85f`, 2026-12-12; `Terraform/` kod 0, `Terraform/apps/` kod 2 (`adguard_config.main`, ustawienia DHCP); `app-of-apps` Synced i Healthy. [autor uzupełnia: przebieg 2].
 - Reguła oceny: kod 0 w obu rootach i Synced/Healthy w obu przebiegach → F4 spełnione; kod 2 z wyjaśnioną przyczyną → dryf wykryty, mechanizm z F4 działa, ale stan nie jest czysty [wniosek].
 - Znane przed pomiarem: plan `Terraform/apps` z 2026-12-11 (sprzed zmian PR #820) nie był czysty: błąd providera Authentika na tokenie `pelican-sync` (`date_joined`) i stała zmiana `adguard_config.main`. PR #820 przypiął provider Authentika do wersji serwera; czy błąd zniknął: [nieznane]. Zmiany AdGuarda PR nie naprawia.
 - Granica: zgodność z kodem ≠ dowód odbudowy od zera; poza zasięgiem dryfu: host Proxmox, router, VM Home Assistanta.
@@ -135,13 +138,13 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 1. Wynik obu przebiegów: kody wyjścia dwóch rootów + stan Argo CD, z datami.
 2. Ocena F4 i członu IaC z tytułu, z jednym zastrzeżeniem: zgodność to nie odbudowa.
 
-**Nie pisz:** dryfu jako dowodu odbudowy, bo odbudowy nie testujesz; poleceń i flag, bo są w `weryfikacja.md`, część 3; „brak dryfu” bez kodu wyjścia.
+**Nie pisz:** dryfu jako dowodu odbudowy, bo odbudowy nie testujesz; poleceń i flag, bo są w `weryfikacja.md`, część 6; „brak dryfu” bez kodu wyjścia.
 
 **Cytuj:** nic (definicja dryfu z `zajaczkowska-2025` jest we wstępie i w weryfikacji).
 
 **Decyzja przed pisaniem:** naprawiasz `pelican-sync` i `adguard_config.main` przed pomiarem czy raportujesz kod 2 z przyczyną (pytanie 1 w przewodniku `weryfikacja.md`). Od tego zależy, czy akapit mówi „spełnione”, czy „dryf wykryty i wyjaśniony”.
 
-**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode`), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4), [weryfikacja.md](weryfikacja.md) (część 3), [README.md](README.md) (§0, decyzja 3)
+**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode`), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4), [weryfikacja.md](weryfikacja.md) (część 6), [README.md](README.md) (§0, decyzja 3)
 
 ## Część 2: ograniczenia (~100 słów)
 
@@ -199,7 +202,7 @@ Tylko ograniczenia, które już stoją w `technologie.md`, `projekt.md` albo `we
 - Brak testu odbudowy od zera: decyzja autora z 2026-12-11 (odtwarzalność poza celem); dryf pokazuje tylko zgodność stanu z kodem.
 - Brak sondy spoza klastra: decyzja autora z 2026-12-08 (dostępność z Grafany i Mimira); monitoring w mierzonym klastrze → awaria klastra = luka w danych zamiast zapisanej niedostępności; poza wzrokiem Traefika: łącze, router, DNS.
 - Krótki okres pomiaru dostępności: ok. 7–8 tygodni od pierwszej próbki 2026-11-17 [wniosek].
-- F2, F3, F5 i N2 bez pomiaru (akapit 4 części 1).
+- F2, F3 i N2 bez pomiaru (akapit 4 części 1); F5 sprawdzone tylko na próbce, bez odtwarzania całych danych do PVC i baz.
 
 **Rozkład na zdania:**
 1. Dwie decyzje o metodzie (bez odbudowy, bez sondy zewnętrznej) i co każda zostawia niesprawdzone.
@@ -217,24 +220,24 @@ Tylko ograniczenia, które już stoją w `technologie.md`, `projekt.md` albo `we
 
 Tylko z ograniczenia z części 2 albo wiersza „nie zmierzono”.
 
-### Akapit 1: odbudowa i odtworzenie z kopii (2 zdania, ~35 słów)
+### Akapit 1: odbudowa i pełne odtworzenie z kopii (2 zdania, ~35 słów)
 
-**Po co:** pierwszy kierunek wynika wprost z ograniczenia „brak testu odbudowy” i z wiersza „trwałość danych: nie zmierzono”.
+**Po co:** pierwszy kierunek wynika wprost z ograniczenia „brak testu odbudowy” i z granicy próbki z `weryfikacja.md`, część 5: odtworzono próbkę danych do katalogu tymczasowego, nie całe dane do działających usług.
 
 **Treść do przekazania:**
 - Próbna odbudowa klastra z gita z pomiarem czasu; kandydaci ze starego planu testu: S1 utrata jednego węzła, S2 utrata klastra przy zdrowym hoście.
-- Próbne odtworzenie danych z Borga do PVC i baz; dziś brak procedury (polecenia z `SETUP.md` usunięte 2026-12-11, PR #820, bo nie działały) i brak śladu takiej próby w repo.
+- Pełne odtworzenie danych z Borga do PVC i baz, z działającą usługą na końcu; dziś brak procedury (polecenia z `SETUP.md` usunięte 2026-12-11, PR #820, bo nie działały); w tej pracy tylko próbka (decyzja 10).
 - `SETUP.md` nie obejmuje: wariantu z istniejącym stanem w OCI, DNS bez AdGuarda, hosta Proxmox, routera, VM Home Assistanta, kolejności odtwarzania danych względem `Terraform/apps`.
 
 **Rozkład na zdania:**
 1. Odbudowa z pomiarem czasu jako odpowiedź na ograniczenie z części 2.
-2. Próbne odtworzenie z Borga jako warunek oceny trwałości danych.
+2. Pełne odtworzenie z Borga do PVC i baz jako rozszerzenie próbki z weryfikacji.
 
 **Nie pisz:** RTO jako wyniku tej pracy; listy braków `SETUP.md` w całości, wystarczy hasło.
 
 **Cytuj:** nic.
 
-**Dowody:** [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [SETUP.md](../../../SETUP.md), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5, B.7, B.8)
+**Dowody:** [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [SETUP.md](../../../SETUP.md), [weryfikacja.md](weryfikacja.md) (część 5), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.5, B.7, B.8)
 
 ### Akapit 2: dostępność spoza klastra (2 zdania, ~30 słów)
 
@@ -267,7 +270,7 @@ Tylko z ograniczenia z części 2 albo wiersza „nie zmierzono”.
 1. Które dane nie mają kopii poza domem (wyliczenie kilku nazw, bez pełnej listy).
 2. Kierunek: kopia albo świadome wyłączenie + migawki.
 
-**Nie pisz:** oceny 3-2-1 od nowa, bo jest w `projekt.md`, część 4; nazw PVC w tekście, wystarczą klasy danych.
+**Nie pisz:** oceny 3-2-1 od nowa, bo jest w `weryfikacja.md`, część 5; nazw PVC w tekście, wystarczą klasy danych.
 
 **Cytuj:** `krogh-dpbestflow` (reguła 3-2-1), tylko gdy samo odesłanie do wstępu nie wystarczy.
 
@@ -284,8 +287,8 @@ Tabela w części 1, jeden wiersz na cel szczegółowy; słowa w kolumnie „Cel
 | Cel szczegółowy | Wynik | Gdzie w pracy | Osiągnięty? |
 | --- | --- | --- | --- |
 | prywatność (N1) | jawne / szyfrogram / metadane, z podmiotami [autor uzupełnia] | `weryfikacja.md`, część 2 | tak, gdy jawne tylko metadane |
-| dostępność (N4, F1) | % dolny i górny za okres od 2026-11-17 do eksportu, liczba luk [autor uzupełnia] | `weryfikacja.md`, części 4–5 | tak, gdy dolny ≥ 99% |
-| trwałość danych (F5) | nie zmierzono: brak próbnego odtworzenia z Borga | `weryfikacja.md`, `projekt.md` | nie oceniono |
+| dostępność (N4, F1) | % dolny i górny za okres od 2026-11-17 do eksportu, liczba luk [autor uzupełnia] | `weryfikacja.md`, części 3–4 | tak, gdy dolny ≥ 99% |
+| trwałość danych (F5) | wynik 3-2-1 dla danych osobistych (z nazwaną luką, jeśli jest) i zgodność próbki z Borga: pliki zgodne / wszystkie, zrzut bazy odczytany [autor uzupełnia po pomiarze] | `weryfikacja.md`, część 5 | tak, gdy cała próbka zgodna bajt w bajt, a dane osobiste spełniają 3-2-1 albo luka jest nazwana |
 | bezpieczeństwo dostępu (F2, F3, N2) | nie zmierzono: tylko opis | `projekt.md`, części 3–4 | nie oceniono |
 | koszt ≤ 2 × subskrypcje (N5) | r wobec 2; `K_sub` 1187,12 zł, próg 2374,24 zł [autor uzupełnia: `K_utrz`] | `koszty.md`, część 5 | zależy od wyceny czasu |
-| zgodność z gitem (F4, N3) | kody wyjścia `Terraform/` i `Terraform/apps/` + `app-of-apps` Synced/Healthy, 2 przebiegi z datami [autor uzupełnia] | `weryfikacja.md`, część 3 | tak, gdy kod 0 i Synced/Healthy w obu |
+| zgodność z gitem (F4, N3) | kody wyjścia `Terraform/` i `Terraform/apps/` + `app-of-apps` Synced/Healthy, 2 przebiegi z datami [autor uzupełnia] | `weryfikacja.md`, część 6 | tak, gdy kod 0 i Synced/Healthy w obu |

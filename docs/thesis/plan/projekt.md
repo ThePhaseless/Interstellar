@@ -1,8 +1,8 @@
 # Przewodnik: chapters/projekt.md
 
-Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz cztery wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), F5 (codzienna kopia poza domem), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany) i N3 (zmiany tylko przez repo) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md`. Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
+Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
 Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 56), plus 2 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
-Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, F5, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
+Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
 ## Część 1: warstwy od sprzętu do aplikacji (~250 słów + rysunek 1)
@@ -149,7 +149,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 3. Wyjątek sieć: obiekty Ciliuma nigdy nie są usuwane, z powodem.
 4. Wyjątek dane gier: przestrzeń serwerów i ich definicje nie są usuwane, z powodem.
 
-**Nie pisz:** fazy 0 (ręczne wgranie Ciliuma) i kolejności bootstrapu, bo to `implementacja.md`, część 6; stanu Synced/Healthy jako wyniku, bo to `weryfikacja.md`, część 3.
+**Nie pisz:** fazy 0 (ręczne wgranie Ciliuma) i kolejności bootstrapu, bo to `implementacja.md`, część 6; stanu Synced/Healthy jako wyniku, bo to `weryfikacja.md`, część 6.
 
 **Cytuj:** nic.
 
@@ -172,7 +172,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 3. Osobny root dla konfiguracji aplikacji przez API i host przez Ansible po tailnecie.
 4. Granica modelu push: dryf widać tylko przy planie.
 
-**Nie pisz:** kroków CI (lint, token GitHub App, pobieranie sekretów), bo to `implementacja.md`; wyników planu, bo to `weryfikacja.md`, część 3.
+**Nie pisz:** kroków CI (lint, token GitHub App, pobieranie sekretów), bo to `implementacja.md`; wyników planu, bo to `weryfikacja.md`, część 6.
 
 **Cytuj:** nic.
 
@@ -316,11 +316,11 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 ### Akapit 2: co jest kopiowane, F5 (5 zdań, ~90 słów)
 
-**Po co:** pokazuje mechanizm F5 (codzienna kopia danych poza domem), bez wyników: minimum nie ma próbnego odtworzenia z kopii. Reguła 3-2-1 = trzy kopie, na dwóch rodzajach nośników, jedna poza domem; definicja jest we wstępie.
+**Po co:** pokazuje mechanizm F5 (codzienna kopia danych poza domem), bez wyników: inwentarz kopii według 3-2-1 i próbne odtworzenie z Borga są w `weryfikacja.md`, część 5 (decyzja 10). Reguła 3-2-1 = trzy kopie, na dwóch rodzajach nośników, jedna poza domem; definicja jest we wstępie.
 
 **Treść do przekazania:**
 - Borg (deduplikacja, kompresja zstd, szyfrowanie po stronie klienta w trybie `repokey`, więc Hetzner widzi tylko szyfrogram) → jedno repozytorium na Hetzner Storage Box BX11 (1 TB), lokalizacja `fsn1` (Niemcy), przez SSH.
-- 9 CronJobów co noc, 03:00–04:45 (bez ustawionej strefy czasowej, więc UTC [wniosek]):
+- 9 CronJobów co noc, 03:00–04:45 UTC (bez ustawionej strefy czasowej; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]):
   - 03:00: zdjęcia Immich (bez miniatur i transkodów), pliki osobiste (bez historii `.hist` i katalogu `public/` poza `public/safe`), zrzuty `pg_dump` baz Immich i Authentik;
   - 03:30–03:50: Mimir, Grafana, Loki, Traefik (certyfikaty), CrowdSec;
   - 04:00: konfiguracje aplikacji mediów (PVC z etykietą `backup.interstellar/enabled=true`);
@@ -330,16 +330,16 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Migawki Storage Boxa co tydzień (niedziela 06:00, najwyżej 10, okno ok. 10 tygodni); powód (commit `b6b0e81`): klucz SSH poda ma prawo zapisu do repozytorium, ale migawek nim nie usunie, więc chronią przed przejętym klientem. Skrzynka ma `delete_protection` i `prevent_destroy`.
 - Alert Grafany „Backup Not Succeeding”: każdy z 9 CronJobów bez udanego przebiegu przez ponad 36 h.
 - Bez kopii poza domem: biblioteka mediów (`/Storage/Media`; pula ok. 10,77 TiB wobec 1 TB skrzynki), pobierane pliki (w repo opisane jako „re-downloadable”), światy gier (wolumeny w `pelican-servers`), Pagewire, clips-sftp, panel CrowdSec; brak migawek ZFS na hoście i kopii Longhorna.
-- Ocena 3-2-1 [wniosek bazy wiedzy]: „raczej 2-2-1”: dane w domu + repozytorium Borg u Hetznera; migawki Hetznera to wersje tego samego repozytorium, a repliki Longhorna leżą na tych samych dyskach, więc żadne nie jest trzecią kopią.
+- Ocena 3-2-1 nie tutaj: liczenie kopii, nośników i kopii poza domem dla każdej kategorii danych jest w `weryfikacja.md`, część 5, akapit 1; tu tylko odesłanie.
 
 **Rozkład na zdania:**
 1. Co noc, jakie narzędzie i dokąd, z trzema cechami (deduplikacja, kompresja, szyfrowanie po stronie klienta).
 2. Co wchodzi do kopii: zdjęcia, pliki, bazy jako zrzut, konfiguracje aplikacji.
 3. Retencja oraz migawki po stronie Hetznera z powodem.
 4. Co celowo bez kopii i dlaczego (wersja z odpowiedzi na pytanie 4).
-5. Ocena względem 3-2-1 z odesłaniem do wstępu.
+5. Odesłanie: ocena względem 3-2-1 i próbne odtworzenie w rozdziale o weryfikacji, definicja reguły we wstępie.
 
-**Nie pisz:** czasu odbudowy ani RTO, bo odtwarzalność wypadła z pracy (decyzja 3 w README planu); RPO i odtworzenia z kopii jako wyniku, bo żaden test tego nie mierzy; godzin każdego CronJoba, wystarczy „co noc”.
+**Nie pisz:** czasu odbudowy ani RTO, bo odtwarzalność wypadła z pracy (decyzja 3 w README planu); RPO, bo go nie mierzysz; oceny 3-2-1 i wyniku próbnego odtworzenia, bo to `weryfikacja.md`, część 5; godzin każdego CronJoba, wystarczy „co noc”.
 
 **Cytuj:** `krogh-dpbestflow`: reguła 3-2-1 („1 copy should be stored offsite (or at least offline).”); definicja jest we wstępie, tu odesłanie.
 
