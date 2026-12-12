@@ -149,7 +149,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Kto co tworzy: VM Talosa → Terraform; host (NFS, oszczędzanie energii, powiadomienia o dyskach) → Ansible; VM Home Assistanta i pule ZFS → ręcznie.
 - Proxmox VE: dwie techniki wirtualizacji na jednym hoście, KVM (pełne VM) i LXC (kontenery systemowe); licencja AGPLv3, subskrypcja opcjonalna.
 - Alternatywa: Talos wprost na sprzęcie, bez hypervisora. Skutek: trzy węzły = trzy fizyczne maszyny, a NFS, ZFS i Home Assistant i tak potrzebują osobnego hosta [wniosek].
-- Twój motyw: [autor uzupełnia: kiedy i dlaczego przeszedłeś na Proxmoxa, pytanie 3].
+- Twój motyw [autor, 2026-12-12]: tworzenie i usuwanie maszyn bez fizycznego dostępu do serwera. Kiedy: nie pamiętasz; pierwszy ślad w repo to README z 2025-03-13 (84ea802), które opisuje VM na Proxmox VE 8, więc najpóźniej marzec 2025 [wniosek].
 
 **Rozkład na zdania:**
 1. Co musi działać na jednym serwerze (wyliczenie: węzły klastra, Home Assistant, magazyn plików).
@@ -175,7 +175,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Plan migracji z 2025-12-17: „K3s running on Proxmox LXC containers”, „Manual configuration and deployments” → „TalosOS on Proxmox VMs (immutable, API-driven Kubernetes OS)”.
 - Talos: system tylko pod Kubernetesa; bez powłoki i SSH; start z niezmiennego obrazu SquashFS; jedno deklaratywne API (gRPC); tu sterowany z Terraformu.
 - Alternatywa: k3s w LXC. Powód z planu: ręczna konfiguracja → niezmienny system sterowany API. Słaba izolacja uprzywilejowanego LXC: [wniosek].
-- Kubernetes zamiast compose: [autor uzupełnia: co latem 2025 przesądziło, pytanie 3].
+- Kubernetes zamiast compose [autor, 2026-12-12]: chęć rozwoju (nauka) i redundancja. Uwaga [wniosek]: redundancja jest tu na poziomie węzłów (3 VM, repliki Longhorna, etcd na 3 węzłach), nie sprzętu: wszystkie VM stoją na jednym hoście `carbon`, więc awaria hosta wyłącza całość (ograniczenie w podsumowaniu, część 2, akapit 1).
 
 **Rozkład na zdania:**
 1. Kubernetes jako warstwa deklaratywna (pętle sterowania), z punktem wyjścia: compose na jednym hoście.
