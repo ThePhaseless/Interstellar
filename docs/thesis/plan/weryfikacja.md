@@ -314,6 +314,7 @@ Pomiar (tydzień 2, 15–21.12, obok inwentarza prywatności; polecenia nie traf
 - Światy gier (wolumeny w `pelican-servers`) i skany Pagewire: oryginał w domu (Longhorn, ZFS) i codzienna kopia Borg od 2026-12-12 (`gs-<uuid>-*` o 05:00, `scans-*` o 03:00). Wynik: 2 kopie, 1 poza domem. Świat jest kopiowany na żywo; gra trzyma też własne automatyczne kopie zapisu, które trafiają do archiwum [pomiar 2026-12-12].
 - Bez żadnej kopii, tylko oryginał: VM Home Assistanta, `/etc/pve`, małe PVC (`pagewire-data`, którego konfiguracja wraca z szablonu w repo, i `crowdsec-web-ui-data`).
 - Co nie jest kopią [wniosek]: RAIDZ1 i repliki Longhorna (inne VM, to samo lustro NVMe `rpool`) to nadmiarowość w tym samym miejscu; migawki Storage Boxa (niedziela 06:00, najwyżej 10) to wersje tego samego repozytorium u tego samego dostawcy, więc nie druga kopia poza domem.
+- Brak trzeciej kopii to świadome odstępstwo, nie przeoczenie (decyzja 13, 2026-12-12): system zostaje przy 2 kopiach, powód to koszt i skala domowa; w tabeli 3 stoi jako odstępstwo z uzasadnieniem.
 - Wynik: [autor uzupełnia po pomiarze: tabela 3 i to, czy dane osobiste spełniają 3-2-1, a jeśli nie, której kopii brak].
 
 **Rozkład na zdania:**
