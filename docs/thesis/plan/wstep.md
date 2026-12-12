@@ -18,7 +18,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 - Repatriacja w firmach, Roslan i in. 2026, s. 410: przeniesienie obciążeń z chmury publicznej do chmury prywatnej, własnej infrastruktury albo chmury hybrydowej; przykład częściowej: GEICO („partial workload repatriation”). Zakres przeglądu: firmy i sektor publiczny.
 - Twoje zamienniki z datą w repo: Jellyfin (zamiast VOD [wniosek bazy wiedzy]) i AdGuard Home (filtr DNS, zamiast NextDNS) od 2024-01-15 (commit ba47ea5); Immich (zdjęcia, zamiast Zdjęć Google) i copyparty (pliki, zamiast Google Drive) od 2026-02-01 na gałęzi migracyjnej (6757719), na `main` od 2026-02-26 (327eff3); Pelican (serwery gier, zamiast płatnego hostingu) od 2026-12-01 (4c6442c).
 - Immich miał wcześniej krótki epizod: w compose od 2024-01-15 (8f3e37d), usunięty 2024-02-26 (06b7e79); 2026-02-01 to powrót, nie pierwsze wdrożenie.
-- Repo pokazuje, że zamiennik działa, ale nie dowodzi, że miałeś abonament ani że z niego zrezygnowałeś: [autor uzupełnia: płatne usługi chmurowe, które miałeś, i kiedy z nich zrezygnowałeś].
+- Repo pokazuje, że zamiennik działa, ale nie dowodzi, że miałeś abonament ani że z niego zrezygnowałeś: Usługi, z których korzystałeś [autor, 2026-12-12]: Google One, Netflix, Amazon Prime, serwer gry na Aternosie. Aternos to darmowy hosting Minecrafta utrzymywany z reklam (support.aternos.org, „Creating a free Minecraft server”), więc to nie abonament, tylko serwer gry u obcego. Kiedy i czy zrezygnowałeś: [autor uzupełnia, opcjonalnie].
 - Twój szkic w `chapters/wstep.md` mówi o „odzyskaniu kontroli nad danymi”; to bliżej „autonomii” niż „prywatności” u Gröbera [wniosek].
 
 **Rozkład na zdania:**
@@ -31,14 +31,14 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 **Nie pisz:**
 - liczb rynkowych (IDC 8–9%, Flexera, a16z) jako argumentu za domem: dotyczą firm i nie ma ich w liście minimum;
 - prywatności jako motywu bez Gröbera 2024, bo literatura się spiera;
-- że zrezygnowałeś z abonamentu, dopóki nie odpowiesz na pytanie 1: repo tego nie pokazuje;
+- że zrezygnowałeś z abonamentu, jeśli nadal go masz albo nie pamiętasz kiedy: repo tego nie pokazuje; Aternosa jako abonamentu, bo był darmowy;
 - definicji repatriacji pełnej i częściowej, bo to część 3, akapit 1;
 - koszyka subskrypcji i cen (Google AI Plus 2 TB, NextDNS Pro, G-Portal Valheim, 1187,12 zł/rok), bo to `koszty.md`, część 4;
 - Jellyfina w zdaniu 5 bez decyzji o stosie mediów (pytanie 5).
 
 **Cytuj:** `grober-2023` (s. 2492, §2: definicja self-hostingu; s. 2496, §5.1: prywatność i autonomia; wymaga twojej lektury); `grober-2024` (s. 6057, streszczenie: self-hosterzy nie bardziej wrażliwi na prywatność; przeczytane tylko streszczenie); `roslan-2026` (s. 410: repatriacja w firmach i przykład częściowej; przeczytane w pełni).
 
-**Decyzja przed pisaniem:** zdanie 1 z nazwami abonamentów, które miałeś (wtedy potrzebna odpowiedź na pytanie 1), czy z samymi kategoriami bez nazw. Koszyk w `koszty.md` od tej odpowiedzi nie zależy: decyzja 9 z 2026-12-11 bierze dzisiejsze odpowiedniki.
+**Decyzja przed pisaniem:** rozstrzygnięte 2026-12-12: zdanie 1 może podać nazwy (Google One, Netflix, Amazon Prime, Aternos).
 
 **Dowody:** [literatura.md](literatura.md), [ba47ea5](https://github.com/ThePhaseless/Interstellar/commit/ba47ea5), [6757719](https://github.com/ThePhaseless/Interstellar/commit/6757719), [327eff3](https://github.com/ThePhaseless/Interstellar/commit/327eff3), [4c6442c](https://github.com/ThePhaseless/Interstellar/commit/4c6442c), [8f3e37d](https://github.com/ThePhaseless/Interstellar/commit/8f3e37d), [06b7e79](https://github.com/ThePhaseless/Interstellar/commit/06b7e79), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [pytania-do-autora.md](../knowledge-base/pytania-do-autora.md), [README.md](README.md), [chapters/wstep.md](../chapters/wstep.md)
 
@@ -440,7 +440,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 
 Stan 2026-12-11: żadne pytanie nie ma jeszcze odpowiedzi.
 
-1. Które płatne usługi chmurowe miałeś i kiedy z nich zrezygnowałeś? Otwarte (pytania-do-autora.md, sekcja „Najpierw”). Koszyk w `koszty.md` od tego już nie zależy (decyzja 9); zależy zdanie 1 w części 1, akapit 1.
+1. Rozstrzygnięte 2026-12-12: Google One, Netflix, Amazon Prime, serwer gry na Aternosie (darmowy). Otwarte tylko: kiedy z nich zrezygnowałeś, opcjonalnie.
 2. Rozstrzygnięte 2026-12-12: motyw IaC to głównie zapominanie ręcznych zmian; problem we wstępie kończysz na dryfie.
 3. Czy między 2024-02-26 a 2026-02-24 miałeś kopię danych poza repo i dokąd Duplicati robił kopie w 2024? Otwarte.
 4. Czy GSI pomagało w planie lub analizie i jakie zasady i oznaczenia ustaliłeś z promotorem? Otwarte; to samo w plan/README.md §1 pkt 4.
