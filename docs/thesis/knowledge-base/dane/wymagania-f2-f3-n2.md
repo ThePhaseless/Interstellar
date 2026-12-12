@@ -44,7 +44,7 @@ gitleaks 8.30.1 (`--log-opts=--all --redact`), 2534 commity, 12 trafień:
 | `2d3737a1` | `Kubernetes/Apps/media/{radarr,sonarr}/secret.yaml` | 4 fałszywe (placeholder) |
 | `b9c85d57` | `Kubernetes/infrastructure/traefik/secret.yaml` | 1 fałszywe (adres e-mail) |
 
-- Żadna z 7 prawdziwych wartości nie występuje w obecnych sekretach klastra (porównanie skrótów); Authelia, LLDAP i k3s nie działają. Ważności tokenu Cloudflare z 2024 r. nie sprawdzano.
+- Żadna z 7 prawdziwych wartości nie występuje w obecnych sekretach klastra (porównanie skrótów); Authelia, LLDAP i k3s nie działają. Token Cloudflare z 2024 r. już nie istnieje: na koncie jest jeden token API, utworzony 2026-02-01 (Zone Read, DNS Write dla nerine.dev) [pomiar 2026-12-12, panel Cloudflare]; Global API Key nigdy nie trafił do repo (`git log --all -S CF_API_KEY` pusty).
 - Stan dziś: 27 ExternalSecret (4 z `bitwarden-store`, 23 z `bitwarden-store-generated`), wszystkie zsynchronizowane; jedyny `kind: Secret` w repo (`Kubernetes/apps/pelican-k8s/node-token-secret.yaml`) jest bez danych; brak SOPS, SealedSecret, `stringData`, `secretGenerator`.
 - Wynik [wniosek]: częściowo. Obecne drzewo i klaster spełniają wymaganie, publiczna historia repo zawiera 7 prawdziwych sekretów ze starych wdrożeń.
 
