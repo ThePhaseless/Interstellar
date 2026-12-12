@@ -34,7 +34,7 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 
 **Cytuj:** nic z `literatura.md` w wersji minimum (luka 6). Kandydaci do odesłania przy modelu kosztu: `walker-2009` (porównanie zakupu i najmu jednego zasobu; przeczytane tylko streszczenie) i `kashef-altmann-2012` (lista składników kosztu chmury hybrydowej; czytana wolna wersja TEMEP); wpisy BibTeX są w `03-przeglad-literatury.md` (temat 9), w `bibliography.bib` ich nie ma; cytujesz dopiero po lekturze. Kurs NBP podajesz jako źródło z datą dostępu.
 
-**Decyzja przed pisaniem:** czas autora i amortyzacja (pytanie 2).
+**Decyzja przed pisaniem:** amortyzacja (pytanie 2); czas rozstrzygnięty 2026-12-12: osobno, jako `h_max`.
 - Czas: A) w kwocie ze stawką ze źródłem (np. minimalna stawka godzinowa 2026: 31,40 zł brutto, rozporządzenie Rady Ministrów z 2025-09-11); B) osobno: wynik dla 0 h plus próg godzin `h_max`, przy którym kryterium jeszcze zachodzi (część 5). [wniosek] Przy A i szacunku z gita (242–285 h/rok) kryterium nie zachodzi.
 - Amortyzacja: w kwocie (konwencja okresu: KŚT 487 „Zespoły komputerowe”, 30% rocznie, ok. 3,33 roku liniowo, albo 5 lat liniowo z wartością rezydualną; obie wymagają cen i dat zakupu części) albo poza kwotą, nazwana jako pominięta.
 
@@ -168,7 +168,7 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 ## Pytania do autora
 
 1. Odpowiedziane 2026-12-11: koszyk A, czyli dzisiejsze mocne odpowiedniki (Google AI Plus 2 TB, NextDNS Pro, G-Portal Valheim), 1187,12 zł/rok, próg 2374,24 zł; słabe odpowiedniki tylko jednym zdaniem (część 4).
-2. Czas i amortyzacja: liczysz je w kwocie czy osobno (wynik dla 0 h plus próg godzin `h_max`)? Jeśli w kwocie, jaką stawkę przyjmujesz i z jakiego źródła?
+2. Czas: rozstrzygnięte 2026-12-12 [autor]: osobno, czyli wynik bez czasu (`K_utrz` = 1170,1 zł/rok, r ≈ 0,99) plus próg godzin `h_max` ≈ 38 h/rok przy stawce minimalnej 31,40 zł/h. Amortyzacja: otwarte (w kwocie czy osobno).
 3. Co mówi faktura za prąd: sprzedawca, OSD, taryfa (G11, G12, G12w), cena brutto kWh ze wszystkimi opłatami zmiennymi, roczne zużycie gospodarstwa (do progu opłaty mocowej)?
 4. Co poza serwerem wisi na wtyczce `gabinet_serwer` (router, switch, UPS)? Czy sprawdzisz ją przez 24 h watomierzem gniazdkowym?
 5. Rejestrator i roczna cena `nerine.dev`: czy domena wchodzi do kosztu? Czy faktura Hetznera ma polski VAT i opłatę jednorazową? Konto OCI: Free Tier czy Pay As You Go, czy faktury są zerowe i czy budżet `free-tier-guard` kiedyś alarmował?
