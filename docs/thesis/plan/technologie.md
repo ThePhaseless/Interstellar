@@ -203,7 +203,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
   - widoczność ruchu: brak → Hubble.
 - Kogo dotyczy DSR: usługa serwerów gier (Pelican) ma `externalTrafficPolicy: Cluster`; Traefik ma `Local`, więc adres klienta widział już wcześniej. Serwery gier weszły tego samego dnia; że prawdziwy adres gracza po UDP był powodem, to [wniosek].
 - Koszt logów: kube-network-policies = dwie linie na pakiet, ok. 8,4 GiB dziennie, 97% danych w Loki (zapis z 2026-08-30). Od 2026-10-13 Promtail odrzucał te linie, więc w chwili migracji koszt był już opanowany [wniosek].
-- Moment i motyw: [autor uzupełnia: dlaczego akurat 2026-12, pytanie 3].
+- Moment i motyw [autor, 2026-12-12]: główny powód to prawdziwe adresy klientów dla serwerów gier na UDP i dla CrowdSec (DSR zamiast SNAT); zmiana weszła 2026-12-01 (PR #791, #797), tego samego dnia co serwery gier Pelicana (PR #794). Hubble (wgląd w ruch) i jedno narzędzie zamiast Flannela, kube-proxy, MetalLB i `kube-network-policies` to korzyści przy okazji, nie powód.
 
 **Rozkład na zdania:**
 1. Trzy role warstwy sieci w klastrze (sieć podów, usługi, polityki).
