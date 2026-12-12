@@ -97,7 +97,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 - Jeden host fizyczny: serwer `carbon` z Proxmoxem; trzy węzły Kubernetesa = trzy VM na nim; etcd i wszystkie repliki wolumenów Longhorna na jednym lustrze NVMe (`rpool`). Skutek: repliki chronią przed utratą jednej VM, nie hosta [wniosek].
 - Jedno łącze domowe, publiczny i zmienny adres IP; rekordy DNS aktualizuje `cloudflare-ddns`. Skutek: awaria łącza = niedostępność, której metryki z klastra nie widzą.
 - Router domowy poza kodem: przekierowania portów, pula DHCP, restart co poniedziałek o 03:00, wszystko tylko opisane w dokumentacji repo.
-- Użytkownicy zaufani: serwery gier bez limitów zasobów, bo „one node and trusted users” (2026-12-01). Liczba [pomiar 2026-12-12, Authentik `ak shell`]: 14 aktywnych kont osób (bez kont serwisowych i `akadmin`); w ostatnich 30 dniach logowały się 3, w ostatnich 90 dniach 8, jedno konto nigdy. Immich: 1 użytkownik (ty). Panel Pelicana: 2 konta.
+- Użytkownicy zaufani: serwery gier bez limitów zasobów, bo „one node and trusted users” (2026-12-01). Liczba [pomiar 2026-12-12, Authentik `ak shell`]: 14 aktywnych kont osób (bez kont serwisowych i `akadmin`); w ostatnich 30 dniach logowały się 3, w ostatnich 90 dniach 8, jedno konto nigdy. Immich: 1 użytkownik (ty). Panel Pelicana: 2 konta. Serwer Valheim [pomiar 2026-12-12, logi w Lokim, `Got character ZDOID from`]: 9 różnych postaci od 2026-12-02 (pierwszy wpis) do 2026-12-11, gracze byli na serwerze w 10 dniach na 10; postać to nie osoba, jedna osoba może mieć kilka.
 - Korzenie zaufania u dostawców: token Bitwardena (`BWS_ACCESS_TOKEN`), konto Bitwarden, bucket ze stanem Terraformu w Oracle Cloud, hasło repozytorium Borga i klucz SSH do magazynu kopii, konto GitHub. Bez nich: ani konfiguracji, ani kopii.
 - Budżet = próg N5, 2374,24 zł/rok.
 
@@ -399,7 +399,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 2. Odpowiedziane 2026-12-11: N1 = żadne treści jawnie u podmiotów zewnętrznych, metadane (logowanie Google, DNS w Cloudflare) dozwolone i spisane; N4 = SLO 99%.
 3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
 4. Czy F2, F3 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? F5 ma pomiar od 2026-12-12 (decyzja 10). (blokuje część 4 akapit 2 i tabelę)
-5. Rozstrzygnięte 2026-12-12 pomiarem: 14 aktywnych kont w Authentiku, 3 aktywne w 30 dni, 8 w 90 dni; Immich 1, Pelican 2.
+5. Rozstrzygnięte 2026-12-12 pomiarem: 14 aktywnych kont w Authentiku, 3 aktywne w 30 dni, 8 w 90 dni; Immich 1, Pelican 2; Valheim 9 postaci w 10 dni.
 6. Czy panele WWW (Argo CD, Longhorn, Grafana) za Authentikiem, a nie tylko w tailnecie, to świadomy wyjątek od F3? Jeśli tak, F3 obejmuje tylko API i SSH, a panele podlegają F2.
 7. Do promotora (to samo co pytanie 5 we wstępie): czy media (Jellyfin, *arr, qBittorrent), Home Assistant, `c-oop` i Pagewire wchodzą do F1? Pytanie 5 we wstępie pyta też o Pelicana; F1 zakłada serwer gry w zakresie, bo koszyk (decyzja 9) ma G-Portal. (blokuje część 1 akapit 2)
 
