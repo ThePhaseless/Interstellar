@@ -27,6 +27,7 @@ Suma 0,7827 zł/kWh netto × 1,23 (VAT) = **0,9627 zł/kWh brutto** [wniosek: ra
 
 - Lista dokumentów na eon.pl ładuje się przez JavaScript, więc nie potwierdzono, że taryfa z 5.11.2025 obowiązuje jeszcze 12.12.2026.
 - Przy umowie produktowej (np. ze stałą ceną) cena energii jest inna; rozstrzyga faktura.
+- Faktury w Gmailu autora nie ma (przeszukane 4 konta, 2026-12-12). Pośrednie potwierdzenie: odpowiedź doradcy energetycznego z 2026-08-04 na przesłaną mu fakturę podaje E.ON, G11, cenę energii 0,505 zł/kWh i opłatę handlową 13,23 zł/mies. To zgadza się z taryfą E.ON (0,5050 zł/kWh netto z akcyzą, opłata handlowa 13,23 zł netto), więc umowa jest na cenie taryfowej, nie produktowej [wniosek]. Zużycia rocznego i pasma opłaty mocowej ta odpowiedź nie podaje.
 
 Źródła:
 - <https://eon.pl/-/media/Eon/Dokumenty/Dla-domu/Taryfa-energii-elektrycznej-EON-Polska-SA-dla-Grup-taryfowych-G--obowizuje-od-dnia-01_01_2026.ashx>
