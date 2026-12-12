@@ -397,7 +397,15 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 1. Rozstrzygnięte 2026-12-12: tak (opcja A), piszesz to wprost.
 2. Odpowiedziane 2026-12-11: N1 = żadne treści jawnie u podmiotów zewnętrznych, metadane (logowanie Google, DNS w Cloudflare) dozwolone i spisane; N4 = SLO 99%.
-3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
+3. Rozstrzygnięte 2026-12-12, motywy [autor, 2026-12-12] (autor wybrał spośród podsuniętych powodów; [repo] = widać też w commitach):
+   - Kubernetes zamiast compose (akapit 3): jeden deklaratywny model dla wszystkiego (manifesty, GitOps) zamiast skryptów na hoście; nauka technologii używanej w pracy zawodowej.
+   - Proxmox (akapit 2): jeden fizyczny serwer, a potrzeba kilku maszyn (trzy węzły klastra, Home Assistant).
+   - Cilium w 2026-12 (akapit 4): zastąpienie kube-proxy i DSR, żeby CrowdSec widział prawdziwe adresy klientów z internetu [repo, `1b214f1c`].
+   - OpenTofu i powrót do Terraformu (akapit 5): przejście w 2026-02 przez licencję BSL Terraformu (`afad10bf`), powrót przez brak potrzebnej funkcji albo providera [autor; którego, nie podano].
+   - Bitwarden zamiast SOPS (akapit 7): Bitwarden był już używany do haseł, więc jedno miejsce na wszystkie sekrety.
+   - Borg i Hetzner zamiast restic lub Kopii z S3 (akapit 8): deduplikacja i kompresja dają małe kopie wobec pełnych kopii wolumenów w Longhornie [repo, `59a11a8`]; szyfrowanie po stronie klienta, Hetzner widzi tylko szyfrogram.
+   - Tożsamość zamiast adresu IP (akapit 9): dynamiczny adres domowy i telefony w różnych sieciach; jedno logowanie (SSO) do wszystkich aplikacji; podejście zero trust.
+   - Logowanie tylko kontem Google (akapit 9): domownicy i znajomi mają już konto Google; brak własnych haseł do przechowywania i resetowania; 2FA i wykrywanie podejrzanych logowań po stronie Google.
 4. Czy F2, F3 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? F5 ma pomiar od 2026-12-12 (decyzja 10). (blokuje część 4 akapit 2 i tabelę)
 5. Rozstrzygnięte 2026-12-12 pomiarem: 14 aktywnych kont w Authentiku, 3 aktywne w 30 dni, 8 w 90 dni; Immich 1, Pelican 2; Valheim 9 postaci w 10 dni.
 6. Rozstrzygnięte 2026-12-12: tak, świadomy wyjątek; panele WWW podlegają F2 (logowanie), F3 obejmuje tylko API i SSH. Brzmienie F3 zawężone (autor, 2026-12-12): API klastra, Proxmox i SSH.
