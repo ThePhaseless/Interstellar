@@ -13,6 +13,8 @@ set -e
 for f in chapters/*.md; do
   pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
     --natbib --wrap=preserve --syntax-highlighting=none
+  # twarda spacja po "s." w [@klucz, s. 12], żeby numer strony nie przechodził do nowej linii
+  sed -i 's/\\\\citep\\[s\\. /\\\\citep[s.~/g' "${f%.md}.tex"
 done
 pdflatex main
 # bez żadnego cytowania BibTeX kończy się błędem, więc do pierwszego cytowania go pomijamy
