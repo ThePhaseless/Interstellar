@@ -340,7 +340,7 @@ Pomiar (tydzień 2, 15–21.12, obok inwentarza prywatności; polecenia nie traf
 - Kroki: `borg check` całego repozytorium, odtworzenie próbki z ostatniego archiwum `utilities-*`, porównanie skrótów SHA-256 z oryginałami, sprawdzenie, czy zrzut bazy da się odczytać.
 - Próbka: jeden katalog zdjęć Immicha (ok. 1/256 biblioteki, rzędu 100 MB [wniosek z katalogu `00`: 91 MB]) i ostatni zrzut bazy Immicha. [autor uzupełnia: który katalog, ile plików, rozmiar].
 - Kryterium: każdy plik próbki `OK` w `sha256sum -c`; pliki z oryginału, których nie ma w archiwum, są nowsze niż archiwum; `pg_restore --list` kończy się kodem 0.
-- Wynik: [autor uzupełnia po pomiarze: data, nazwa archiwum, czas i wynik `borg check`, liczba plików w próbce, zgodnych i niezgodnych, wynik `pg_restore --list`, czas całej próby].
+- Wynik [pomiar 2026-12-12, [proba-odtworzenia-borg.md](../knowledge-base/dane/proba-odtworzenia-borg.md)]: archiwum `utilities-2026-12-12T12:48:57`; `borg check` bez błędów w 419 s; próbka 120 plików (katalog `8a`, 288 MB), 120 zgodnych, 0 niezgodnych, 0 brakujących; `pg_restore --list` kod 0 (655 wpisów); cała próba 9 min 35 s.
 - Granica [wniosek]: próbka pokazuje, że archiwum da się odszyfrować i że dla tych plików wraca to samo, co jest w domu. Nie pokazuje odtworzenia całych danych do PVC i baz ani działania usługi po odtworzeniu (dalsze prace, `podsumowanie.md`, część 3, akapit 1). Zrzut bazy sprawdzony tylko co do czytelności, bo nie ma oryginału do porównania.
 
 **Rozkład na zdania:**
