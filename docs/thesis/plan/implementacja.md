@@ -678,7 +678,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
   - wtyczka Traefika `authentik-challenge` w Go (107 linii + test 99 linii): klientom spoza przeglądarki zamienia przekierowanie do Authentika na odpowiedź `401`;
   - `scripts/`: 13 skryptów, 1334 linie;
   - playbook `setup-proxmox.yaml` (658 linii).
-- [autor uzupełnia: czy provider Terraform `ThePhaseless/jellyfin` i preset `ThePhaseless/renovate-config` są twoje; dziś to tylko [wniosek] z nazwy konta (pytanie 4)]
+- Własne repozytoria [pomiar 2026-12-12, GitHub API]: `ThePhaseless/terraform-provider-jellyfin` (provider Terraform dla Jellyfina, nie fork, od 2026-03-27; commity: ty 218, Copilot 50, boty Renovate i GitHub Actions 147) i `ThePhaseless/renovate-config` (wspólny preset Renovate, od 2026-11-04, 3 commity, wszystkie twoje). Copilot to agent AI, więc provider należy też do części o udziale AI.
 
 **Rozkład na zdania:**
 
@@ -686,7 +686,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 2. Przykłady kodu własnego z liczbą linii.
 3. Konfiguracja: Terraform, Kustomize, Ansible jako twoje pliki dla cudzych narzędzi.
 
-**Nie pisz:** „wszystko zrobiłem sam”; providera `ThePhaseless/jellyfin` i presetu Renovate jako własnych bez odpowiedzi na pytanie 4.
+**Nie pisz:** „wszystko zrobiłem sam”; providera Jellyfina jako napisanego bez AI (50 commitów Copilota).
 
 **Cytuj:** nic.
 
@@ -729,7 +729,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 1. Jak `carbon` dostaje `tag:proxmox` przed pierwszym `apply`, skoro `tagOwners` w `Tailscale/policy.hujson` pozwala nadawać ten tag tylko `tag:ci`, a `SETUP.md` każe ręcznie zdefiniować tylko `tag:ci`? Otwarte (blokuje część 3, akapit 3).
 2. Czy PR #824 (`backend_override.tf.example` zamiast heredoca w kroku A) wejdzie przed oddaniem? Otwarte; 2026-12-11 PR jest otwarty, niezmergowany (blokuje część 5, akapit 1).
 3. Do promotora: czy kod, przy którym pomagali agenci AI, oznaczasz w pracy, a jeśli tak, to jak ([PO9] §2–3; `plan/README.md`, §1 pkt 4)? Otwarte (blokuje część 8, akapit 2).
-4. Czy provider Terraform `ThePhaseless/jellyfin` i preset `ThePhaseless/renovate-config` napisałeś sam? Otwarte (część 8, akapit 1).
+4. Rozstrzygnięte 2026-12-12 z GitHub API: oba repozytoria są twoje (nie forki); w providerze Jellyfina 50 commitów Copilota.
 
 ## Rysunki i tabele
 

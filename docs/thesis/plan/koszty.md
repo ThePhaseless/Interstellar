@@ -172,7 +172,7 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 3. Co mówi faktura za prąd: sprzedawca, OSD, taryfa (G11, G12, G12w), cena brutto kWh ze wszystkimi opłatami zmiennymi, roczne zużycie gospodarstwa (do progu opłaty mocowej)?
 4. Co poza serwerem wisi na wtyczce `gabinet_serwer` (router, switch, UPS)? Czy sprawdzisz ją przez 24 h watomierzem gniazdkowym?
 5. Rejestrator i roczna cena `nerine.dev`: czy domena wchodzi do kosztu? Czy faktura Hetznera ma polski VAT i opłatę jednorazową? Konto OCI: Free Tier czy Pay As You Go, czy faktury są zerowe i czy budżet `free-tier-guard` kiedyś alarmował?
-6. Cena koszyka do potwierdzenia przed pisaniem: Google AI Plus 2 TB na stronie Google One z polskiego IP (dziś 469,99 zł/rok tylko z artykułu Telepolis). Nazwa w wariancie szerszym: decyzja 9 w README mówi „Home Assistant Link”, baza wiedzy i cennik Nabu Casa „Home Assistant Cloud”; którą przyjmujesz?
+6. Cena koszyka do potwierdzenia przed pisaniem: Google AI Plus 2 TB na stronie Google One z polskiego IP (dziś 469,99 zł/rok tylko z artykułu Telepolis). Nazwa w wariancie szerszym rozstrzygnięta 2026-12-12: nabucasa.com/pricing podaje „Home Assistant Link (formerly Home Assistant Cloud)”, więc „Home Assistant Link”.
 
 ## Rysunki i tabele
 
