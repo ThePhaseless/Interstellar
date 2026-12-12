@@ -264,7 +264,11 @@ borg list "$BORG_REPO" | grep '^jellyfin-'
 | `seerr-*` | Seerr config |
 | `jellyfin-*` | Jellyfin config |
 | `utilities-*` | Immich photos, personal library, Immich DB dump, Authentik DB dump |
+| `scans-*` | Pagewire scans (`/Storage/Media/Scans`) |
 | `home-*` | AdGuard Home data |
 | `observability-mimir-*` | Mimir data |
 | `observability-grafana-*` | Grafana data |
 | `observability-loki-*` | Loki data |
+| `gs-<uuid>-*` | Game server volume `gs-<uuid>` from `pelican-servers`, stored as a tar stream under `data/` |
+
+To restore a game volume, stop the server in the panel. The volume is RWO, so a pod that still mounts it holds it on that pod's node: run the restore pod, which mounts the PVC read-write at `/data`, with `nodeName` set to the node that `kubectl -n pelican-servers get pod -l pelican-k8s.io/server-uuid=<uuid> -o wide` lists (any node when none is listed). Empty `/data` first, because tar never deletes files missing from the archive, then stream `borg export-tar ::<archive> -` into `tar -C / -xf -` in that pod.

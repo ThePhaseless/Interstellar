@@ -31,6 +31,33 @@ spec:
         fsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        # Seeds the repo template on an empty volume only; Settings edits stay on the PVC.
+        - name: seed-config
+          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          command:
+            - /bin/sh
+            - -c
+            - "[ -e /data/pagewire.yaml ] || cp /seed/pagewire.yaml /data/pagewire.yaml"
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config-template
+              mountPath: /seed
+              readOnly: true
       containers:
         - name: pagewire
           # main@sha256 until Pagewire's first release. The pagewire packageRule in
@@ -107,3 +134,6 @@ spec:
         - name: agent-token
           secret:
             secretName: pagewire-token
+        - name: config-template
+          configMap:
+            name: pagewire-config-template

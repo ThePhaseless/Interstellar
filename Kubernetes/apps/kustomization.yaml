@@ -22,7 +22,6 @@ resources:
 
   - postfix/
   - copyparty/
-  - clips-sftp/
   - immich/
   - adguard/
   - cloudflare-ddns/
@@ -32,6 +31,7 @@ resources:
   - pelican-k8s/
   - pelican-panel/
   - pelican-backup/
+  - games-backup/
 
   - networkpolicies/
 

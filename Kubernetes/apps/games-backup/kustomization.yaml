@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# No namespace transformer: the Role lives in pelican-servers; borg-secrets in pelican comes from apps/pelican-backup/externalsecret.yaml
+resources:
+  - rbac.yaml
+  - cronjob.yaml
+
+configMapGenerator:
+  - name: games-backup-script
+    namespace: pelican
+    files:
+      - scripts/games-backup.sh
+      - worker-pod.yaml
+    options:
+      disableNameSuffixHash: true
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: games-backup
+    includeSelectors: true

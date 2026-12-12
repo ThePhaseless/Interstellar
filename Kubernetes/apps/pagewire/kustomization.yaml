@@ -12,6 +12,13 @@ resources:
   - middleware.yaml
   - admission-policy.yaml
 
+configMapGenerator:
+  - name: pagewire-config-template
+    files:
+      - pagewire.yaml
+    options:
+      disableNameSuffixHash: true
+
 labels:
   - pairs:
       app: pagewire

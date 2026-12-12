@@ -1,0 +1,39 @@
+# Template only: the seed-config initContainer copies this to /data/pagewire.yaml when the
+# volume has none; later Settings edits stay on the PVC.
+# To refresh, copy GET /api/v1/config/raw here.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ThePhaseless/pagewire/main/schema/config.schema.json
+apiVersion: pagewire/v2
+name: Nerine
+printers:
+  - id: scx-4300-series
+    name: SCX-4300 Series
+    location: ""
+    enabled: true
+    mode: usb
+    usb:
+      vendorId: "04e8"
+      productId: "342e"
+      serial: "1457BAAS700324W."
+    driver: auto
+    defaults:
+      media: iso_a4_210x297mm
+scanners:
+  - id: scx-4300-series-scanner
+    name: SCX-4300 Series scanner
+    location: ""
+    enabled: true
+    mode: usb
+    usb:
+      vendorId: "04e8"
+      productId: "342e"
+      serial: "1457BAAS700324W."
+    backend: auto
+    defaults:
+      resolution: 300
+ignoredDevices: []
+print:
+  maxUploadMiB: 50
+scan:
+  retentionDays: 0
+licenses:
+  acceptedEulas: []

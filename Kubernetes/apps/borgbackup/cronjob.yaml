@@ -90,6 +90,7 @@ spec:
                 - name: BORG_BACKUP_TARGETS
                   value: |
                     utilities:/photos /external /db-dump /authentik-dump
+                    scans:/scans
                 # .hist: copyparty index; encoded-video/library: Immich leftovers in private/.
                 - name: BORG_EXCLUDES
                   value: |
@@ -114,6 +115,10 @@ spec:
                 - name: authentik-dump
                   mountPath: /authentik-dump
                   readOnly: true
+                - name: scans
+                  mountPath: /scans
+                  subPath: Scans
+                  readOnly: true
                 - name: borg-ssh-key
                   mountPath: /secrets/ssh
                 - name: backup-script
@@ -130,6 +135,10 @@ spec:
             - name: external-library
               persistentVolumeClaim:
                 claimName: personal-pvc
+            # Pagewire scans: /Storage/Media/Scans, the rest of media-pvc stays without off-site copy
+            - name: scans
+              persistentVolumeClaim:
+                claimName: media-pvc
             - name: db-dump
               emptyDir:
                 sizeLimit: 5Gi

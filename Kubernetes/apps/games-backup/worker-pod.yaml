@@ -1,0 +1,40 @@
+# Template for scripts/games-backup.sh, which fills in __UUID__, __CLAIM__ and __NODE__ with sed.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: games-backup-__UUID__
+  namespace: pelican-servers
+  labels:
+    app.kubernetes.io/name: games-backup
+    app.kubernetes.io/component: worker
+spec:
+  # Empty when no running pod mounts the volume, which leaves the pod to the scheduler.
+  nodeName: "__NODE__"
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  containers:
+    - name: tar
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      # The orchestrator deletes this pod when its stream ends; it holds no borg key and no network.
+      command: ["sleep", "14400"]
+      securityContext:
+        runAsUser: 0
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]
+          # DAC_OVERRIDE: read game files of any owner; allowed by Pod Security baseline.
+          add: [DAC_OVERRIDE]
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits: { cpu: 1000m, memory: 256Mi }
+      volumeMounts:
+        - name: data
+          mountPath: /data
+          readOnly: true
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: "__CLAIM__"
+        readOnly: true
