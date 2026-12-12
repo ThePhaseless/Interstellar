@@ -71,7 +71,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 - N2, sekrety poza repozytorium, jedno źródło (Bitwarden Secrets Manager). Powód wagi: repo publiczne.
 - N3, zmiany i naprawy tylko przez repo, kroki poza kodem spisane. Sprawdzenie: dryf i dwie awarie z historii, nie test odbudowy.
 - N4, dostępność. Próg (autor, 2026-12-11): SLO 99%. SLO: docelowy % czasu albo żądań z działającą usługą; 99% w 30 dniach ≈ 7,2 h dopuszczalnej przerwy [wniosek, rachunek]. Dane: Grafana i Mimir, bez sondy spoza klastra (decyzja 2026-12-08).
-- N5, koszt roczny ≤ 2 × koszyk subskrypcji = 2374,24 zł/rok. Tło, nie do tekstu (skład koszyka jest w koszty.md, część 4): koszyk A = Google AI Plus 2 TB 469,99 zł + NextDNS Pro 88,32 zł + G-Portal Valheim 628,81 zł = 1187,12 zł/rok.
+- N5, koszt roczny ≤ 2 × koszyk subskrypcji = 2374,24 zł/rok; to próg zaliczenia, a dążenie z wstępu to koszt jak najbliżej koszyka (decyzja 5, doprecyzowana 2026-12-12). Tło, nie do tekstu (skład koszyka jest w koszty.md, część 4): koszyk A = Google AI Plus 2 TB 469,99 zł + NextDNS Pro 88,32 zł + G-Portal Valheim 628,81 zł = 1187,12 zł/rok.
 
 **Rozkład na zdania:**
 1. Wprowadzenie: co to wymaganie niefunkcjonalne i że jest ich pięć, N1–N5, każde z progiem albo bez.
