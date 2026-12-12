@@ -56,7 +56,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 - Utrata danych [autor, 2026-12-08]: serwer wielokrotnie stawiany od zera, bo błędy konfiguracji kończyły się utratą danych, a kopii zgodnej z regułą 3-2-1 nie było. Około 3 razy; za każdym razem przepadała kolekcja i wszystkie konfiguracje, stawiane potem od zera [autor, 2026-12-12].
 - Motyw IaC [autor, 2026-12-12]: głównie zapominanie ręcznych zmian (po czasie nie wiesz, co i gdzie zmieniłeś ręcznie, więc nie odtworzysz tego po awarii).
 - Repo od 2024-01-01 (386f12a): konfiguracja w gicie, wdrażanie dalej ręczne, skryptami `install.sh` uruchamianymi na maszynach [wniosek].
-- Brak kopii w repo przez prawie dwa lata: od 2024-02-26 (06b7e79 usuwa stos z Immichem i Duplicati) do 2026-02-24 (16fdd8f dodaje BorgBackup na Hetzner Storage Box). Czy była kopia poza repo: [autor uzupełnia: pytanie 3].
+- Brak kopii w repo przez prawie dwa lata: od 2024-02-26 (06b7e79 usuwa stos z Immichem i Duplicati) do 2026-02-24 (16fdd8f dodaje BorgBackup na Hetzner Storage Box). Poza repo też nie było kopii [autor, 2026-12-12], więc to prawie dwa lata bez żadnej kopii.
 - Dryf = rozjazd rzeczywistego stanu z kodem. Ślad: od 2025-04-23 serwer sam commituje zmiany z powrotem do repo, komunikat „Synced latest changes” (a0ed77e), czyli stan zmieniał się na serwerze i dopiero potem trafiał do gita [wniosek].
 - „Snowflake server” (Fowler 2012) = serwer konfigurowany ręcznie, trudny do odtworzenia; twój stan sprzed repo to taki serwer [wniosek].
 
@@ -70,7 +70,6 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 
 **Nie pisz:**
 - okresów E1–E5, przeprowadzki do Warszawy, CGNAT i VPS, bo to `implementacja.md`, część 7;
-- „brak kopii” jako pewnika poza repo: repo pokazuje tylko brak kopii w kodzie (pytanie 3);
 - roku 2020/21 jako pewnego, bo to rachunek [wniosek];
 - Sonarra i Radarra z mini PC bez decyzji o stosie mediów (pytanie 5); wystarczy „pliki i media”;
 - utraty danych po odtworzeniu `app-of-apps` przed 2026-03-07 (4f47a7b): zdarzyła się już przy IaC, więc nie jest źródłem problemu;
@@ -442,7 +441,7 @@ Stan 2026-12-11: żadne pytanie nie ma jeszcze odpowiedzi.
 
 1. Rozstrzygnięte 2026-12-12: Google One, Netflix, Amazon Prime, serwer gry na Aternosie (darmowy). Otwarte tylko: kiedy z nich zrezygnowałeś, opcjonalnie.
 2. Rozstrzygnięte 2026-12-12: motyw IaC to głównie zapominanie ręcznych zmian; problem we wstępie kończysz na dryfie.
-3. Czy między 2024-02-26 a 2026-02-24 miałeś kopię danych poza repo i dokąd Duplicati robił kopie w 2024? Otwarte.
+3. Rozstrzygnięte 2026-12-12: w tym czasie nie było żadnej kopii, także poza repo.
 4. Czy GSI pomagało w planie lub analizie i jakie zasady i oznaczenia ustaliłeś z promotorem? Otwarte; to samo w plan/README.md §1 pkt 4.
 5. Do promotora: czy stos mediów (*arr, qBittorrent) i usługi poboczne (Pelican, Home Assistant, c-oop) wchodzą w zakres i czy krótki przegląd literatury we wstępie wystarczy ([Z100] §7)? Otwarte; plan zakłada przegląd we wstępie (ustalenie planu z 2026-12-11), czeka na promotora.
 6. Rozstrzygnięte 2026-12-12: około 3 razy, przepadała kolekcja i wszystkie konfiguracje.
