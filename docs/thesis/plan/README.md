@@ -22,7 +22,7 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
 | Razem | | 7075 | 30–32 | |
 
-Strony to szacunek: około 280 słów na stronę przy 12 pt i interlinii 1,5 z klasy SGGW plus rysunki i tabele, bez pustych stron przed rozdziałami. Przelicznika nikt nie zmierzył, bo w środowisku planu nie ma LaTeX-a. Zmierz go po pierwszym buildzie na `chapters/implementacja.md` (dziś 1676 słów). Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
+Strony to szacunek z około 280 słów na stronę. Pierwszy build (2026-12-12) dał mniej: wstęp z 1920 słowami zajmuje strony 9–16, czyli około 250 słów na stronę przy 12 pt, interlinii 1,5 i nagłówkach klasy SGGW [pomiar]. Przy 250 słowach 7075 słów to około 28 stron samego tekstu, plus rysunki i tabele, więc kolumna „Strony” jest zaniżona o około 10%. Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
 ### Harmonogram
 
