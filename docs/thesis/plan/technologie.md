@@ -254,7 +254,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Alternatywa = stan poprzedni, push z CI: od 2025-09-12 workflow GitHub Actions `kubernetes.yaml` z `kubectl apply` na klastrze.
 - Plan migracji z 2025-12-17: cel „GitOps with ArgoCD”, zapis „Will eventually be automated by ArgoCD on Git push”; w tym samym commicie usunięty workflow `kubernetes.yaml`.
 - Powód: dryf wykrywany i cofany stale (F4); wg dokumentacji Argo CD potok CI nie potrzebuje dostępu do API serwera Argo CD. Dziś żaden workflow nie wgrywa manifestów (brak `kubectl apply`), ale CI ma dostęp do klastra: `terraform-apps.yaml` robi kubeconfig przez `talosctl` i `kubectl port-forward`, a ACL daje `tag:ci` port 6443.
-- Twój motyw wyboru Argo CD: [autor uzupełnia: pytanie 3].
+- Twój motyw wyboru Argo CD [autor, 2026-12-12]: panel WWW, w którym widać stan każdej aplikacji (alternatywa Flux takiego panelu w standardzie nie ma [wniosek]).
 
 **Rozkład na zdania:**
 1. Model pull: kontroler w klastrze porównuje stan z gitem.
@@ -328,7 +328,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Kanał usług: publicznie, na domowym IP; każda usługa WWW za Authentikiem (forward-auth przed aplikacją albo jej własne logowanie OIDC), z wyjątkami z F2 (m.in. `c-oop`, ruch serwerów gier).
 - Logowanie do Authentika: tylko konto Google (od 2026-02-24).
 - Alternatywa = stan do 2026-08-21: część tras (qBittorrent, Argo CD, Longhorn, Grafana, panel Traefika) tylko z adresów LAN i Tailscale. Commit z 2026-08-21: „Access is enforced by Authentik alone”. Koszt: `argocd login` z wiersza poleceń tylko przez port-forward.
-- Twój motyw: [autor uzupełnia: dlaczego tożsamość zamiast adresu IP i dlaczego tylko konto Google, pytanie 3].
+- Twój motyw [autor, 2026-12-12]: znajomi mają konta Google, więc nie zakładasz im haseł, i nie trzymasz u siebie haseł innych osób. Panele administracyjne (Argo CD, Longhorn, Grafana, Traefik, AdGuard) za Authentikiem zamiast tylko w tailnecie: świadoma decyzja.
 
 **Rozkład na zdania:**
 1. Definicja zero trust ze źródłem.
@@ -400,7 +400,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
 4. Czy F2, F3 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? F5 ma pomiar od 2026-12-12 (decyzja 10). (blokuje część 4 akapit 2 i tabelę)
 5. Rozstrzygnięte 2026-12-12 pomiarem: 14 aktywnych kont w Authentiku, 3 aktywne w 30 dni, 8 w 90 dni; Immich 1, Pelican 2; Valheim 9 postaci w 10 dni.
-6. Czy panele WWW (Argo CD, Longhorn, Grafana) za Authentikiem, a nie tylko w tailnecie, to świadomy wyjątek od F3? Jeśli tak, F3 obejmuje tylko API i SSH, a panele podlegają F2.
+6. Rozstrzygnięte 2026-12-12: tak, świadomy wyjątek; panele WWW podlegają F2 (logowanie), F3 obejmuje tylko API i SSH. Brzmienie F3: decyzja w toku (czy F3 w ogóle zostaje).
 7. Do promotora (to samo co pytanie 5 we wstępie): czy media (Jellyfin, *arr, qBittorrent), Home Assistant, `c-oop` i Pagewire wchodzą do F1? Pytanie 5 we wstępie pyta też o Pelicana; F1 zakłada serwer gry w zakresie, bo koszyk (decyzja 9) ma G-Portal. (blokuje część 1 akapit 2)
 
 ## Rysunki i tabele
