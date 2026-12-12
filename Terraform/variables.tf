@@ -113,7 +113,7 @@ variable "talos_version" {
   type        = string
   # extractVersion keeps the "v": factory.talos.dev installer tags are v-prefixed.
   # renovate: datasource=github-releases depName=siderolabs/talos extractVersion=^(?<version>v.+)$
-  default = "v1.14.7"
+  default = "v1.14.8"
 }
 
 # The gates run only before an in-place talos_machine update, never on create. Set false only when
