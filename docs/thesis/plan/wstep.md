@@ -53,7 +53,8 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
   - dysk USB w routerze; zmiana, bo pojemność i wystawiony router to według ciebie „proszenie się o problem”; incydentu nie było;
   - mini PC w DMZ routera, bez firewalla, w poprzednim mieszkaniu: Intel Core i3, 8 GB RAM, SSD 128 GB, HDD 512 GB na USB; pliki oraz Jellyfin, Sonarr, Radarr.
 - Zarządzanie [autor, 2026-12-08]: najpierw ręcznie, potem Portainer (panel WWW do kontenerów); według ciebie trudniejszy w utrzymaniu, bo konfiguracja przez UI, mniej wygodna i niedeklaratywna. W repo: `host/run_portainer.sh` w pierwszym commicie (386f12a, 2024-01-01); Portainer znika 2025-02-12 (c8dccdd).
-- Utrata danych [autor, 2026-12-08]: serwer wielokrotnie stawiany od zera, bo błędy konfiguracji kończyły się utratą danych, a kopii zgodnej z regułą 3-2-1 nie było. [autor uzupełnia: ile razy, w przybliżeniu kiedy, jakie dane przepadły].
+- Utrata danych [autor, 2026-12-08]: serwer wielokrotnie stawiany od zera, bo błędy konfiguracji kończyły się utratą danych, a kopii zgodnej z regułą 3-2-1 nie było. Około 3 razy; za każdym razem przepadała kolekcja i wszystkie konfiguracje, stawiane potem od zera [autor, 2026-12-12].
+- Motyw IaC [autor, 2026-12-12]: głównie zapominanie ręcznych zmian (po czasie nie wiesz, co i gdzie zmieniłeś ręcznie, więc nie odtworzysz tego po awarii).
 - Repo od 2024-01-01 (386f12a): konfiguracja w gicie, wdrażanie dalej ręczne, skryptami `install.sh` uruchamianymi na maszynach [wniosek].
 - Brak kopii w repo przez prawie dwa lata: od 2024-02-26 (06b7e79 usuwa stos z Immichem i Duplicati) do 2026-02-24 (16fdd8f dodaje BorgBackup na Hetzner Storage Box). Czy była kopia poza repo: [autor uzupełnia: pytanie 3].
 - Dryf = rozjazd rzeczywistego stanu z kodem. Ślad: od 2025-04-23 serwer sam commituje zmiany z powrotem do repo, komunikat „Synced latest changes” (a0ed77e), czyli stan zmieniał się na serwerze i dopiero potem trafiał do gita [wniosek].
@@ -63,9 +64,9 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 1. Potrzeba: dostęp do własnych plików z każdego miejsca, oznaczony jako twoja relacja.
 2. Sprzęt przed repo: wyliczenie trzech etapów (pendrive, dysk USB, mini PC), bez dokładnych dat.
 3. Sposób zarządzania: ręcznie, potem przez UI Portainera, bez opisu w kodzie.
-4. Skutek: błąd konfiguracji → utrata danych → stawianie od zera, kilka razy, bez kopii 3-2-1.
+4. Skutek: błąd konfiguracji → utrata kolekcji i konfiguracji → stawianie od zera, około 3 razy, bez kopii 3-2-1.
 5. Zmiana od 2024: konfiguracja w gicie, ale prawie dwa lata bez kopii w repo (dwie daty).
-6. Zakończenie według decyzji: utrata danych albo dryf (serwer sam commituje zmiany od 2025), jako przejście do problemu w części 2.
+6. Zakończenie na dryfie: zapominanie ręcznych zmian (twój główny motyw IaC), jako przejście do problemu w części 2.
 
 **Nie pisz:**
 - okresów E1–E5, przeprowadzki do Warszawy, CGNAT i VPS, bo to `implementacja.md`, część 7;
@@ -77,7 +78,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 
 **Cytuj:** nic z listy minimum. Do „snowflake server” jest kandydat `fowler-snowflake` (Fowler, „SnowflakeServer”, 2012: „The first problem with a snowflake server is that it's difficult to reproduce.”), sprawdzony 2026-12-08, z wpisem BibTeX tylko w `zrodla/03-przeglad-literatury.md`, poza listą minimum (luka 6).
 
-**Decyzja przed pisaniem:** zdanie 6 kończy na utracie danych czy na dryfie (pytanie 2). Oprócz tego: dodajesz `fowler-snowflake` do bibliografii czy piszesz o ręcznym serwerze bez tego pojęcia.
+**Decyzja przed pisaniem:** zdanie 6 kończy na dryfie (rozstrzygnięte 2026-12-12, pytanie 2). Otwarte: dodajesz `fowler-snowflake` do bibliografii czy piszesz o ręcznym serwerze bez tego pojęcia.
 
 **Dowody:** [01-start-docker-compose.md](../knowledge-base/historia/01-start-docker-compose.md), [os-czasu.md](../knowledge-base/os-czasu.md), [386f12a](https://github.com/ThePhaseless/Interstellar/commit/386f12a), [c8dccdd](https://github.com/ThePhaseless/Interstellar/commit/c8dccdd), [06b7e79](https://github.com/ThePhaseless/Interstellar/commit/06b7e79), [16fdd8f](https://github.com/ThePhaseless/Interstellar/commit/16fdd8f), [a0ed77e](https://github.com/ThePhaseless/Interstellar/commit/a0ed77e), [4f47a7b](https://github.com/ThePhaseless/Interstellar/commit/4f47a7b), [01-wstep.md](zrodla/01-wstep.md), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md)
 
@@ -440,11 +441,11 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 Stan 2026-12-11: żadne pytanie nie ma jeszcze odpowiedzi.
 
 1. Które płatne usługi chmurowe miałeś i kiedy z nich zrezygnowałeś? Otwarte (pytania-do-autora.md, sekcja „Najpierw”). Koszyk w `koszty.md` od tego już nie zależy (decyzja 9); zależy zdanie 1 w części 1, akapit 1.
-2. Które bolączki przesądziły o IaC i czy problem we wstępie kończysz na utracie danych, czy na dryfie? Otwarte.
+2. Rozstrzygnięte 2026-12-12: motyw IaC to głównie zapominanie ręcznych zmian; problem we wstępie kończysz na dryfie.
 3. Czy między 2024-02-26 a 2026-02-24 miałeś kopię danych poza repo i dokąd Duplicati robił kopie w 2024? Otwarte.
 4. Czy GSI pomagało w planie lub analizie i jakie zasady i oznaczenia ustaliłeś z promotorem? Otwarte; to samo w plan/README.md §1 pkt 4.
 5. Do promotora: czy stos mediów (*arr, qBittorrent) i usługi poboczne (Pelican, Home Assistant, c-oop) wchodzą w zakres i czy krótki przegląd literatury we wstępie wystarczy ([Z100] §7)? Otwarte; plan zakłada przegląd we wstępie (ustalenie planu z 2026-12-11), czeka na promotora.
-6. Ile razy stawiałeś serwer od zera po utracie danych, w przybliżeniu kiedy i co przepadło? Otwarte; potrzebne do części 1, akapit 2, zdanie 4.
+6. Rozstrzygnięte 2026-12-12: około 3 razy, przepadała kolekcja i wszystkie konfiguracje.
 
 ## Rysunki i tabele
 
