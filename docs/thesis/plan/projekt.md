@@ -235,7 +235,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Jedyna metoda logowania: konto Google (przepływ `google-only-authentication`, bez pól na login i hasło).
 - Dostęp według grup: `admins`, `vips`, `watchers`, `writers`, `photos`, `gamers`; polityki typu `vips-or-admins`.
 - Aplikacja bez przypisanej polityki → zamknięta dla wszystkich, adminów też (`core_default_app_access = False`); jedyna aplikacja otwarta dla każdego konta: copyparty (polityka `any-user`).
-- Rejestracja: przepływ `google-source-enrollment` → konto typu `internal` dla każdego, kto zaloguje się kontem Google; brak w repo polityki ograniczającej ten przepływ [wniosek]; nowe konto bez grup → tylko copyparty; powiadomienie na Discordzie dla adminów o nowym koncie.
+- Rejestracja: przepływ `google-source-enrollment` tworzy konto typu `internal` dla każdego, kto zaloguje się kontem Google, ale **nieaktywne**: etap `google-enrollment-user-write` ma `create_users_as_inactive = true` [pomiar 2026-12-12, Authentik `ak shell`; w `authentik.tf` pola nie ma, więc to wartość domyślna providera, wniosek]. Konto zaczyna działać dopiero, gdy aktywujesz je ręcznie w panelu Authentika [autor, 2026-12-12]; 2026-12-12 jedno konto czekało na aktywację. Admini dostają powiadomienie na Discordzie.
 - Wyjątki bez forward-auth: Jellyfin (`watch.nerine.dev`) i Immich (`photos.nerine.dev`) logują własnym OIDC przez Authentika (Jellyfin zostawia też logowanie hasłem jako drogę awaryjną, gdy Authentik nie działa); c-oop (`c-oop.nerine.dev`) publiczny bez logowania (aplikacja bez kont, nic nie przechowuje), z limitem 150 jednoczesnych żądań na adres.
 - Wyjątek w ramach forward-auth: copyparty (`files.nerine.dev`) wpuszcza bez logowania do odczytu katalogu `/public` (`skip_path_regex` dostawcy `public-proxy`); reszta tej usługi za logowaniem. Pozostałe wyjątki F2 z `technologie.md`: strona logowania (`auth.nerine.dev`) i domena główna (przekierowanie do listy aplikacji).
 - LAN (`192.168.1.0/24`) i sieć podów (`10.244.0.0/16`) omijają bouncer i WAF (`clientTrustedIPs`), ale nie logowanie.
@@ -247,11 +247,9 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 4. Wyjątki od forward-auth z powodem: dwie aplikacje z własnym logowaniem, jedna publiczna, publiczny katalog w usłudze plików.
 5. Kto omija filtr (LAN, pody), z odesłaniem do definicji zero trust w `technologie.md` i ograniczenia z NIST.
 
-**Nie pisz:** tabeli wszystkich tras i trybów dostępu, bo to dodatek; rejestracji kontem Google jako zamierzonej, dopóki nie odpowiesz na pytanie 3; definicji zero trust, bo to `technologie.md`, część 3, akapit 9.
+**Nie pisz:** tabeli wszystkich tras i trybów dostępu, bo to dodatek; rejestracji jako otwartej dla każdego, bo konto bez ręcznej aktywacji nie działa; definicji zero trust, bo to `technologie.md`, część 3, akapit 9.
 
 **Cytuj:** `nist-sp800-207`, §2.1, s. 7 („…not to anonymous public or consumer-facing business processes.”): zasady zero trust z NIST dotyczą zasobów niepublicznych, więc publiczny c-oop leży poza ich zakresem [wniosek]; definicja jest w `technologie.md`, tu odesłanie.
-
-**Decyzja przed pisaniem:** pytanie 3, rejestracja dowolnym kontem Google. A: zamierzona (nowe konto widzi tylko copyparty, admin dostaje powiadomienie) → opisujesz jako cechę z uzasadnieniem. B: luka → opisujesz jako ograniczenie albo zamykasz ją polityką na przepływie rejestracji przed commitem stanu.
 
 **Dowody:** [middlewares.yaml](../../../Kubernetes/bootstrap/traefik/middlewares.yaml), [crowdsec-middleware.yaml](../../../Kubernetes/bootstrap/traefik/crowdsec-middleware.yaml), [authentik.tf](../../../Terraform/apps/authentik.tf), [Terraform/AGENTS.md](../../../Terraform/AGENTS.md) (aplikacja bez polityki), [jellyfin/ingress.yaml](../../../Kubernetes/apps/jellyfin/ingress.yaml), [immich/ingress.yaml](../../../Kubernetes/apps/immich/ingress.yaml), [immich/deployment.yaml](../../../Kubernetes/apps/immich/deployment.yaml), [jellyfin.tf](../../../Terraform/apps/jellyfin.tf), [c-oop/ingress.yaml](../../../Kubernetes/apps/c-oop/ingress.yaml), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)
 
@@ -377,9 +375,9 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 1. Rozstrzygnięte 2026-12-12 pomiarem na hoście (`lscpu`, `free -g` na `carbon`): AMD Ryzen 9 3950X, 62 GiB widocznej pamięci (64 GB). README repo jest nieaktualne. Pierwotne pytanie: jaki sprzęt ma dziś `carbon`? README podaje Intel Core i5-12600K, 32 GB DDR4, „1TB NVMe”; plan migracji (commit `bc91666`: AMD Ryzen 9 3950X, płyta MS-7C37, ok. 63 GiB RAM) i specyfikacja zasilania (commit `4367315`: Ryzen 9 3950X, 64 GB DDR4, 2 × NVMe 1 TB w lustrze) podają AMD; osobny NVMe 238 GiB opisuje commit `0258e6e`. Za AMD przemawia też dzisiejsze repo: `Ansible/setup-proxmox.yaml` ustawia w jądrze `amd_iommu=on`. Wspólne: Intel Arc B580, 5 × HDD 3 TB.
-2. Dlaczego trzy węzły control plane na jednym hoście: aktualizacje węzeł po węźle bez przerwy, nauka HA, repliki Longhorna na trzech VM, coś innego?
-3. Czy rejestracja dowolnym kontem Google jest zamierzona, czy to luka? Stan w repo: przepływ `google-source-enrollment` bez polityki; nowe konto widzi tylko copyparty, admini dostają powiadomienie na Discordzie. [autor uzupełnia: czy konto Google ma włączone 2FA]
-4. Które dane są celowo bez kopii poza domem: media, światy gier, Pagewire, clips-sftp? (Pobierane pliki repo opisuje jako „re-downloadable”.)
+2. Rozstrzygnięte 2026-12-12: aktualizacje węzeł po węźle bez przerwy i nauka HA.
+3. Rozstrzygnięte 2026-12-12: zamierzona z ręczną aktywacją; nowe konto jest nieaktywne, dopóki go nie aktywujesz w panelu.
+4. Rozstrzygnięte 2026-12-12: celowo bez kopii tylko biblioteka mediów i dane Pagewire (konfiguracja ma trafić do repo jako szablon); skany Pagewire i światy gier dostaną kopię, clips-sftp znika z repo (zmiany w infrastrukturze w toku; po nich popraw listę danych bez kopii).
 5. Gdzie leżą `BWS_ACCESS_TOKEN` i hasło Borga, czy klucz Borga jest wyeksportowany, i czy wspominasz o tym w pracy? Repo pokazuje: token w `.env` stacji roboczej i w sekrecie GitHub `BW_ACCESS_TOKEN`; hasło Borga generuje Terraform (`random_password`), leży w Bitwardenie i w stanie Terraformu w Oracle Cloud; `borg key export` w repo nie ma, a przy `repokey` klucz leży w samym repozytorium na Hetznerze. [autor uzupełnia: kopia poza infrastrukturą, jeśli jest]
 
 ## Rysunki i tabele
