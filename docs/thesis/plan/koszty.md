@@ -55,8 +55,8 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 - Dlaczego licznik, a nie średnia z próbek: minimalna próbka 0 W w 742 z 744 godzin (okresowe zera z wtyczki) → średnia z próbek 113,3 W, niżej niż 113,9 W z licznika.
 - Granice pomiaru: brak porównania z niezależnym watomierzem, więc dokładność wtyczki nieznana; nie wiadomo, co poza serwerem wisi na tej wtyczce [autor uzupełnia: lista urządzeń, UPS?]; jedno okno (listopad i grudzień), bez lata i innego obciążenia.
 - Cena kWh do rachunku: ze wszystkimi opłatami zmiennymi, brutto: (energia + akcyza 0,0050 + zmienna sieciowa + jakościowa 0,0332 + OZE 0,0073 + kogeneracyjna 0,0030) × 1,23 zł/kWh.
-- Do czasu faktury przedział G11 2026, brutto: Tauron 0,9740, PGE 1,0991, Energa 1,0994 zł/kWh (Stoen 0,9627 tylko z agregatora), czyli ok. 0,96–1,10 zł/kWh. Właściwa wartość: [autor uzupełnia: cena brutto kWh z faktury, sprzedawca, OSD, taryfa].
-- `K_e` przy 997,7 kWh [wniosek]: 971,8 zł/rok przy 0,9740 i 1096,9 zł/rok przy 1,0994.
+- Do czasu faktury przedział G11 2026, brutto: Tauron 0,9740, PGE 1,0991, Energa 1,0994 zł/kWh (Stoen 0,9627 tylko z agregatora), czyli ok. 0,96–1,10 zł/kWh. Sprzedawca E.ON Polska, OSD Stoen Operator, G11 [autor, 2026-12-12]: 0,9627 zł/kWh brutto z taryfy E.ON i taryfy Stoen na 2026 ([cena-pradu-eon-2026.md](../knowledge-base/dane/cena-pradu-eon-2026.md)); faktura potwierdzi, że umowa nie ma innej ceny.
+- `K_e` przy 997,7 kWh [wniosek]: 960,5 zł/rok przy 0,9627 (E.ON, Stoen).
 - Opłata mocowa (netto/mies., według rocznego zużycia gospodarstwa): 4,29 zł (< 0,5 MWh), 10,31 zł (0,5–1,2), 17,18 zł (1,2–2,8), 24,05 zł (> 2,8). Serwer sam: ok. 1,0 MWh/rok; przesunięcie gospodarstwa o próg: tylko z rocznego zużycia na fakturze. Przykład [wniosek]: próg 0,5–1,2 → 1,2–2,8 MWh: +6,87 zł/mies. netto, +101,40 zł/rok brutto.
 
 **Rozkład na zdania:**
