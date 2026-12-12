@@ -37,7 +37,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 **Treść do przekazania:**
 - F1, zamienniki usług chmurowych w domu, pod jedną domeną `nerine.dev`: zdjęcia (zamiast Zdjęć Google), pliki (zamiast Google Drive), DNS z blokowaniem reklam (zamiast NextDNS), serwer gry (zamiast G-Portal). Te same cztery funkcje co w koszyku kosztu, ale trzy subskrypcje: zdjęcia i pliki pokrywa jedna (Google AI Plus 2 TB). Z cechy: prywatność; z kryterium kosztu.
 - F2, z internetu tylko po zalogowaniu, wyjątki jawne. Wyjątki: strona logowania, domena główna (przekierowanie do listy aplikacji), publiczna aplikacja `c-oop`, anonimowy odczyt `/public` w usłudze plików, ruch samych serwerów gier (`192.168.1.13`, porty 25565–25600 TCP i UDP, prosto do poda gry, bez Traefika i Authentika). Od 2026-08-21: dostęp przez WWW zależy tylko od logowania, żadna trasa nie jest ograniczona po adresie IP. Z cechy: bezpieczeństwo dostępu.
-- F3, administracja (API Kubernetesa, API Talosa, Proxmox, SSH) tylko z sieci prywatnej: tailnet, w domu także LAN; router przekazuje z internetu tylko 80/443 i porty gier. Reguły tailnetu: plik polityki w repo. Konto CI: Proxmox (SSH 22, panel 8006), API Kubernetesa 6443, API Talosa 50000, DNS. Wyjątek do wyjaśnienia: panele WWW (Argo CD, Longhorn, Grafana) drogą publiczną za logowaniem, nie przez tailnet (pytanie 6). Z cechy: bezpieczeństwo dostępu.
+- F3 (brzmienie zawężone, autor 2026-12-12), API i dostęp do maszyn (API Kubernetesa, API Talosa, panel Proxmoxa, SSH) tylko z sieci prywatnej; panele WWW, także administracyjne (Argo CD, Longhorn, Grafana, Traefik, AdGuard), są za logowaniem jak reszta usług, czyli podlegają F2. Sieć prywatna: tailnet, w domu także LAN; router przekazuje z internetu tylko 80/443 i porty gier. Reguły tailnetu: plik polityki w repo. Konto CI: Proxmox (SSH 22, panel 8006), API Kubernetesa 6443, API Talosa 50000, DNS. Wyjątek do wyjaśnienia: panele WWW (Argo CD, Longhorn, Grafana) drogą publiczną za logowaniem, nie przez tailnet (pytanie 6). Z cechy: bezpieczeństwo dostępu.
 - F4, stan systemu opisany w repo, dryf wykrywany i cofany. Dryf: stan działający ≠ stan w kodzie. Argo CD: `prune` (usuwa z klastra to, czego nie ma w gicie), `selfHeal` (cofa ręczne zmiany). Źródło wymagania: człon „Infrastructure as Code” z tytułu, który sprawdza dryf (decyzja 3 z 2026-12-11).
 - F5, codzienna kopia danych poza domem: kopie codziennie między 03:00 a 04:45 UTC do magazynu u zewnętrznego dostawcy (CronJoby bez `timeZone`; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]); alert, gdy od ostatniej udanej kopii minęło ponad 36 h. Z cechy: trwałość danych. Próg (decyzja 10, 2026-12-12): dane osobiste spełniają 3-2-1 albo luka jest nazwana, a próbka odtworzona z kopii zgadza się z oryginałem bajt w bajt. Próg nie wchodzi do zdania 6, stoi w tabeli w części 4.
 
@@ -45,7 +45,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 1. Wprowadzenie: co to wymaganie funkcjonalne i że jest ich pięć, F1–F5.
 2. F1: zamienniki w domu, wyliczenie czterech funkcji (zdjęcia, pliki, DNS, gra), bez nazw programów.
 3. F2: dostęp z internetu tylko po zalogowaniu, wyjątki jawne.
-4. F3: administracja tylko z sieci prywatnej (tailnet, LAN), nie z internetu.
+4. F3: API klastra (Kubernetes, Talos), Proxmox i SSH tylko z sieci prywatnej (tailnet, LAN); panele WWW za logowaniem (F2).
 5. F4: stan w repo, dryf wykrywany i cofany.
 6. F5: codzienna kopia danych poza domem.
 
@@ -400,7 +400,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 3. Jakie były twoje motywy: Kubernetes zamiast compose (lato 2025), Proxmox (kiedy i dlaczego), Cilium akurat w 2026-12, dwa powroty z OpenTofu, Bitwarden zamiast SOPS, Borg z Hetznerem zamiast restic lub Kopii do S3, tożsamość zamiast adresu IP, logowanie tylko kontem Google? (blokuje część 3, akapity 2–9)
 4. Czy F2, F3 i N2 to wymagania z jawnym „bez testu”, czy cechy opisane tylko w projekcie? F5 ma pomiar od 2026-12-12 (decyzja 10). (blokuje część 4 akapit 2 i tabelę)
 5. Rozstrzygnięte 2026-12-12 pomiarem: 14 aktywnych kont w Authentiku, 3 aktywne w 30 dni, 8 w 90 dni; Immich 1, Pelican 2; Valheim 9 postaci w 10 dni.
-6. Rozstrzygnięte 2026-12-12: tak, świadomy wyjątek; panele WWW podlegają F2 (logowanie), F3 obejmuje tylko API i SSH. Brzmienie F3: decyzja w toku (czy F3 w ogóle zostaje).
+6. Rozstrzygnięte 2026-12-12: tak, świadomy wyjątek; panele WWW podlegają F2 (logowanie), F3 obejmuje tylko API i SSH. Brzmienie F3 zawężone (autor, 2026-12-12): API klastra, Proxmox i SSH.
 7. Do promotora (to samo co pytanie 5 we wstępie): czy media (Jellyfin, *arr, qBittorrent), Home Assistant, `c-oop` i Pagewire wchodzą do F1? Pytanie 5 we wstępie pyta też o Pelicana; F1 zakłada serwer gry w zakresie, bo koszyk (decyzja 9) ma G-Portal. (blokuje część 1 akapit 2)
 
 ## Rysunki i tabele
@@ -411,7 +411,7 @@ Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (ha
 | --- | --- | --- | --- | --- |
 | F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira | weryfikacja, część 3 |
 | F2 | z internetu tylko po zalogowaniu | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
-| F3 | administracja tylko z sieci prywatnej (tailnet, LAN) | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
+| F3 | API klastra, Proxmox i SSH tylko z sieci prywatnej (tailnet, LAN); panele WWW pod F2 | brak | bez testu w minimum (pytanie 4) | opis w projekcie |
 | F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 6 |
 | F5 | codzienna kopia poza domem | dane osobiste spełniają 3-2-1 albo luka nazwana; próbka odtworzona z kopii zgodna z oryginałem bajt w bajt (SHA-256) | inwentarz kopii według 3-2-1; próbne odtworzenie próbki z Borga (`borg check`, odtworzenie do katalogu tymczasowego, porównanie skrótów) | weryfikacja, część 5 |
 | N1 | prywatność | zero treści jawnie u podmiotów zewnętrznych; metadane spisane | inwentarz przepływu danych, ruch wychodzący z 24 h | weryfikacja, część 2 |

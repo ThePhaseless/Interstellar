@@ -257,7 +257,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 ### Akapit 3: administracja i ruch w klastrze, F3 (5 zdań, ~90 słów)
 
-**Po co:** tu pokazujesz, jak system spełnia F3 (administracja tylko przez sieć prywatną) i jak ogranicza ruch wewnątrz klastra. Tailnet = prywatna sieć Tailscale z urządzeniami autora i infrastrukturą; ACL = reguły, kto z kim może się łączyć; NetworkPolicy = reguły ruchu między podami.
+**Po co:** tu pokazujesz, jak system spełnia F3 (API klastra, Proxmox i SSH tylko przez sieć prywatną; panele WWW należą do F2, decyzja autora 2026-12-12) i jak ogranicza ruch wewnątrz klastra. Tailnet = prywatna sieć Tailscale z urządzeniami autora i infrastrukturą; ACL = reguły, kto z kim może się łączyć; NetworkPolicy = reguły ruchu między podami.
 
 **Treść do przekazania:**
 - Porty administracyjne spoza domu tylko przez tailnet: SSH i panel Proxmoxa (22, 8006), API Kubernetesa (6443), API Talosa (50000); w LAN API Kubernetesa dostępne też pod VIP 192.168.1.100. Przekierowania routera z internetu: tylko 80/443 i porty gier [wniosek: konfiguracja routera tylko opisana].
@@ -282,8 +282,6 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 **Nie pisz:** macierzy NetworkPolicy i skanu portów, bo to dodatek; motywu „tożsamość zamiast IP”, bo to `technologie.md`, część 3, akapit 9; historii ograniczeń po adresie IP, bo to `implementacja.md`, część 7.
 
 **Cytuj:** nic.
-
-**Decyzja przed pisaniem:** pytanie 6 w `technologie.md`: czy panele WWW za Authentikiem, a nie w tailnecie, to świadomy wyjątek od F3. A: tak → F3 obejmuje tylko API i SSH, zdanie 4 opisuje panele jako część F2. B: nie → zdanie 4 opisuje to jako odstępstwo od F3.
 
 **Dowody:** [policy.hujson](../../../Tailscale/policy.hujson), [tailscale.tf](../../../Terraform/tailscale.tf), [tailscale-operator/kustomization.yaml](../../../Kubernetes/bootstrap/tailscale-operator/kustomization.yaml), [networkpolicies](../../../Kubernetes/apps/networkpolicies/kustomization.yaml), [media.yaml](../../../Kubernetes/apps/networkpolicies/media.yaml), [pelican.yaml](../../../Kubernetes/apps/networkpolicies/pelican.yaml), [pelican-k8s/values.yaml](../../../Kubernetes/apps/pelican-k8s/values.yaml), [a7d5281](https://github.com/ThePhaseless/Interstellar/commit/a7d5281), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: porty 80/443)
 
