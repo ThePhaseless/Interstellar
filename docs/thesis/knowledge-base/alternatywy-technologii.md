@@ -6,6 +6,8 @@ Motywy autora [autor, 2026-12-12] są w przewodniku, pytanie 3. Powód z podstaw
 
 ## hypervisor / wirtualizacja: Proxmox VE
 
+**Co to:** Proxmox VE: otwarta platforma wirtualizacji na Debianie; uruchamia maszyny wirtualne (KVM) i kontenery systemowe (LXC), zarządzana przez panel WWW i API (`proxmox-intro`). Tutaj: host `carbon` z trzema VM klastra i VM Home Assistanta.
+
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
 | Ubuntu Server bez hypervisora, usługi w Docker Compose na hoście | Jeden system ogólnego przeznaczenia zainstalowany wprost na serwerze, z usługami (także Home Assistantem) jako kontenerami Dockera. | Ten układ działał w repo od stycznia 2024 (Ubuntu, Docker Compose, w tym Home Assistant od lutego 2024), ale jeden system na sprzęcie nie daje kilku osobnych maszyn (trzech węzłów klastra i Home Assistanta), a tego wymaga motyw autora. Najpóźniej w marcu 2025 serwer stał już na Proxmoxie z Dockerem w VM. Home Assistant przeszedł w sierpniu 2025 do Kubernetesa i tego samego miesiąca zniknął z manifestów, a dziś działa jako osobna VM na Proxmoxie [brak bezpośredniego systemu na sprzęcie przed 2025 i powód usunięcia HA: wniosek]. | historia repo | tak | acfb3af2 2024-02-25 'Add Home Assistant service to docker-compose.yaml' (w tym drzewie DMZ/install.sh woła ./setup_docker.sh; DMZ/setup_docker.sh: download.docker.com/linux/ubuntu; General/setup_tailscale.sh: pkgs.tailscale.com/stable/ubuntu/jammy); 386f12a6 2024-01-01 'first commit' (host/setup_raid0.sh, host/setup_mergerfs.sh: dyski konfigurowane na hoście); 84ea802d 2025-03-13 '[skip ci] rewrite README' (OS: 'Proxmox VE 8', 'VM containing various docker containers'); abcb6484 2025-08-11 'migrate compose files' (HA do Kubernetes/home/homeassistant); 929e6b4d 2025-08-15 'remove home assistant' (usuwa te manifesty); 28fbc9ef 2025-09-01 'remove og compose'; motyw: 5da1753d, docs/thesis/plan/technologie.md; VM z HA: e8cafa25 2026-06-20 (CLAUDE.md: 'passed through to the HA VM via the Proxmox Zigbee USB mapping') |
@@ -17,6 +19,8 @@ Uwagi: TrueNAS ani Unraid nie pojawiają się nigdzie w historii repo (git log -
 
 ## orkiestracja i system węzłów: Kubernetes na Talos Linux
 
+**Co to:** Kubernetes: system, który uruchamia kontenery na kilku maszynach i sam utrzymuje opisany stan, np. przenosi aplikację po awarii węzła (`kubernetes-overview`). Talos Linux: minimalny system operacyjny tylko do Kubernetesa, bez SSH i powłoki, zarządzany wyłącznie przez API (`talos-what`, `talos-philosophy`).
+
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
 | Docker Compose na jednym hoście (w domu) | Usługi opisane w plikach compose i uruchamiane poleceniem docker compose up na jednym hoście, wdrażane z CI przez SSH. | Compose był używany w domu od 2024-01 i usunięty po przejściu na Kubernetesa, bo wdrożenie sprowadzało się do skryptu git pull && docker compose up przez SSH, a skrypt na serwerze sam commitował lokalne zmiany z powrotem do repo, więc stan z serwera nadpisywał kod zamiast być wykrywany i cofany (sprzeczne z F4 i z motywem jednego deklaratywnego modelu zamiast skryptów). | historia repo | tak | Same as given, plus ba47ea5d 2024-01-15 "add compose files" (DMZ/home-compose.yaml, DMZ/media-compose.yaml) as the start of compose at home. |
@@ -26,6 +30,8 @@ Uwagi: TrueNAS ani Unraid nie pojawiają się nigdzie w historii repo (git log -
 Uwagi: Sprawdziłem tylko odczytem, żadnych plików nie edytowałem. Portainer to nie osobna alternatywa, tylko część ery compose: w compose od 34a5add6 (2024-02-08), usunięty w c8dccdd (2025-02-12, „refactor and migrate to authentik”). Ten commit nie podaje powodu usunięcia, a os-czasu.md zapisuje następcę jako [nieznane]. Węzłów Kubernetesa z Ubuntu w VM w historii nie było. Ubuntu występuje tylko jako szablon kontenera LXC nickel (6930efc4, 2025-07-26; k3s z Ansible od 57653117, 2025-08-02), czyli w alternatywie, która już jest w planie, oraz na VPS Oracle (Terraform/oracle.tf). Plan migracji z bc91666 (2810 linii) nie wymienia żadnych odrzuconych alternatyw, więc nie można pisać, że autor rozważał Flatcar, kubeadm, Nomad albo Swarm. Licencji BSL Nomada (LICENSE: „Business Source License 1.1”, licencjodawca IBM) celowo nie podałem jako powodu: według planu (część 3, akapit 1) licencja przegrała już przy Terraformie mimo dwóch prób OpenTofu. Baza wiedzy ma gotowe tabele tych alternatyw w docs/thesis/knowledge-base/technologie/01-platforma-i-orkiestracja.md (wiersze 115-182). Czego nie sprawdziłem: nie czytałem strony Talos philosophy po przekierowaniu, bo cytaty o Talosie są już w plan/literatura.md:35-36.
 
 ## sieć klastra (CNI, load balancer): Cilium (zastąpienie kube-proxy, DSR, LB-IPAM, ogłoszenia L2)
+
+**Co to:** Cilium: wtyczka sieciowa Kubernetesa (CNI) oparta na eBPF w jądrze Linuksa; łączy pody, zastępuje kube-proxy przy rozdzielaniu ruchu do usług, przydziela i ogłasza adresy LoadBalancer, a przez Hubble pokazuje przepływy (`cilium-intro`, `cilium-kpr`, `cilium-l2`).
 
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
@@ -37,6 +43,8 @@ Uwagi: Nie próbowano w repo: Calico i kube-vip nie występują w żadnym commic
 
 ## Infrastructure as Code: Terraform
 
+**Co to:** Terraform: narzędzie IaC; opisujesz zasoby (maszyny, DNS, konta w usługach) w plikach HCL, a ono porównuje opis ze stanem i wprowadza różnice przez API dostawców, pamiętając stan w pliku stanu (`terraform-intro`). Licencja BSL od 2023 (`terraform-license`).
+
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
 | Ansible jako główne narzędzie (także do klastra) | Narzędzie do zarządzania konfiguracją, które łączy się z maszynami przez SSH i wykonuje playbooki bez pliku stanu. | Ansible stawiał klaster k3s w kontenerach LXC (playbook k3s.yaml z kolekcją k3s.orchestration) i został z tej roli usunięty przed przejściem na Talosa, który nie ma SSH ani powłoki, więc węzły konfiguruje provider Talosa w Terraformie; do tego tryb sprawdzania Ansible to według dokumentacji tylko symulacja, za słaby do wykrywania dryfu wymaganego przez F4. | historia repo | tak | 57653117 2025-08-02 'add k3s ansible playbook' (workflow ansible-k3s.yaml running k3s.orchestration.site, k3s-io/k3s-ansible collection); 718b2dfb 2025-08-02 'rename and adjust k3s' (adds Ansible/k3s.yaml, setup-containers.yaml); proxmox_lxc "containers" in Terraform/proxmox.tf before bc916664; bc916664 2025-12-17 'prepare for migration' (removes Ansible/k3s.yaml, setup-containers.yaml, setup-nvidia.yaml, proxmox.tf); 67577196 2026-02-01 'migrate' (adds talos.tf); side branch merged 327eff3 2026-02-26; Talos: 'We have no shell. We have no SSH.' https://docs.siderolabs.com/talos/v1.14/learn-more/philosophy ; Ansible: 'Check mode is just a simulation.' https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html |
@@ -46,6 +54,8 @@ Uwagi: Nie próbowano w repo: Calico i kube-vip nie występują w żadnym commic
 Uwagi: Grep po historii (git log --all -i --grep i -S) nie znalazł Pulumi, Crossplane, Terragrunt ani CDKTF w kodzie. Pojawiają się tylko w bazie wiedzy pracy (8c42029c 2026-11-27) i w checkpointach t3, więc nigdy ich nie próbowano. Ansible i Terraform weszły do repo tego samego dnia (162b32c7 i 6930efc4, 2025-07-26 15:27). Nigdy nie było więc okresu, w którym działałby sam Ansible: Terraform tworzył kontenery LXC (proxmox_lxc), a Ansible instalował na nich k3s. Ansible zostaje do dziś, ale tylko do hosta Proxmoxa i VPS Oracle (Ansible/setup-proxmox.yaml). W tekście pasuje więc określenie „uzupełnienie dla hosta”, nie „odrzucony”. O Pulumi trzeba pisać ostrożnie. Według dokumentacji (https://www.pulumi.com/registry/packages/terraform-provider/) Pulumi potrafi wygenerować SDK dla dowolnego providera Terraformu, także dla własnego providera autora ThePhaseless/jellyfin i dla devopsarr/*, więc argument „brak providera” nie trzyma się wobec Pulumi. Do bucketu OCI dałoby się też przypuszczalnie podłączyć przez API zgodne z S3. Tego nie sprawdzałem, to wniosek. Powód Pulumi stoi więc tylko na analogii do motywu z OpenTofu (brak natywnego backendu oci), a autor może tę analogię potwierdzić albo odrzucić. Uwaga: plan (pytania, punkt 3) podaje motyw powrotu jako „brak potrzebnej funkcji albo providera”, a akapit 5 jako brak backendu oci. Te dwie wersje warto ujednolicić. Czego nie sprawdziłem: czy API Oracle zgodne z S3 działa jako backend DIY dla Pulumi.
 
 ## dostarczanie aplikacji (GitOps): Argo CD (app-of-apps, automatyczna synchronizacja, prune, selfHeal)
+
+**Co to:** Argo CD: kontroler GitOps działający w klastrze; stale porównuje manifesty z repozytorium z tym, co działa, i sam wprowadza różnice; ma panel WWW ze stanem każdej aplikacji (`argocd-docs`, `argocd-auto-sync`).
 
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
@@ -59,6 +69,8 @@ Watch out for Flux: the plan /home/ubuntu/Projects/Interstellar/docs/thesis/plan
 
 ## sekrety: Bitwarden Secrets Manager + External Secrets Operator
 
+**Co to:** Bitwarden Secrets Manager: usługa w chmurze Bitwardena do sekretów maszynowych, szyfrowanych po stronie klienta (`bitwarden-sm`). External Secrets Operator: kontroler Kubernetesa, który pobiera sekrety z zewnętrznego magazynu i tworzy z nich Secrety w klastrze (`eso-docs`, `eso-bitwarden`).
+
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
 | Pliki .env i ręcznie stosowane Secrety Kubernetesa | Sekrety trzymane w plikach .env obok compose, a w k3s w manifestach kind: Secret z pustymi wartościami uzupełnianymi ręcznie przed kubectl apply. | Tego używano naprawdę i zastąpiono to: wypełnione pliki .env trafiły raz do publicznego repo, co łamie N2, a ręcznie wpisanych wartości nie da się odtworzyć z kodu, co łamie N3. | historia repo | tak | 06b7e79e 2024-02-26 'restructurise DMZ Docker' dodaje wypełnione DMZ/Docker/Compose/envs/.env.*, a 15 minut później d68685f4 2024-02-26 'remove currently set envs' je usuwa i dopisuje do .gitignore; Kubernetes/infrastructure/traefik/secret.yaml (cf-dns-api-token: "" z instrukcją ręcznego base64), dodany w b9c85d57 2025-08-31 'fix tls', usunięty w 67577196 2026-02-01 'migrate', który wprowadza ExternalSecret i bitwarden-store |
@@ -70,6 +82,8 @@ Uwagi: Wskazówka z zadania jest błędna: Vault/OpenBao, Sealed Secrets, 1Passw
 
 ## kopie zapasowe: BorgBackup do Hetzner Storage Box
 
+**Co to:** BorgBackup: program do kopii zapasowych z deduplikacją (dzieli dane na kawałki i zapisuje każdy raz), kompresją i szyfrowaniem po stronie klienta; repozytorium może leżeć na niezaufanym serwerze przez SSH (`borg-docs`). Hetzner Storage Box: zdalny dysk w centrum danych Hetznera dostępny m.in. przez SSH.
+
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
 | Duplicati | Program do kopii zapasowych z panelem WWW, uruchamiany jako kontener; w 2024 roku kopiował katalog `/public`. | Z projektu `dmz` wypadł 2024-02-11, gdy stos Immicha, do którego go dzień wcześniej przeniesiono, wykomentowano z `include` („dont use Immich”), a z repo zniknął 2024-02-26 przy przebudowie DMZ; powodu nie zapisano. W repo był tylko kontener z wolumenem `/config` i panelem na porcie 8200, bez definicji zadań (te leżały w `/config` poza repo), więc nie spełniał F4 (stan w repo), choć z historii nie wynika, że to był powód usunięcia. (Poprawka pola `what`: „…uruchamiany jako kontener; w 2024 roku miał zamontowany katalog `/public` jako źródło, a co i dokąd kopiował, repo nie pokazuje”.) | historia repo | tak | 8f3e37d 2024-01-15 'Update VSCode extensions and Docker services' (dodany w DMZ/home-compose.yaml); 8d6dcf4d 2024-02-10 'move duplicati do immich stack' (diff: image lscr.io/linuxserver/duplicati, volumes ${CONFIG_PATH}/Home/Duplicati:/config i /public:/source, port 8200); 334c89d 2024-02-11 'dont use Immich' (stos Immich wykomentowany w include DMZ/docker-compose.yaml); 06b7e79e 2024-02-26 'restructurise DMZ Docker' (usunięty); powód [nieznane]: docs/thesis/knowledge-base/historia/01-start-docker-compose.md:105; cel kopii nieznany: docs/thesis/knowledge-base/pytania-do-autora.md:236 |
@@ -79,6 +93,8 @@ Uwagi: Wskazówka z zadania jest błędna: Vault/OpenBao, Sealed Secrets, 1Passw
 Uwagi: Wskazówki z zadania sprawdzone: restic, Kopia, Velero, Backblaze B2 i rclone NIE występują w historii kodu (git log --all -i --grep i -S poza docs/ dają zero wyników; pojawiają się tylko w dokumentach pracy i checkpointach t3). Z wymienionych w kodzie były tylko Duplicati (2024) i MinIO (cel kopii Longhorna, już w planie). Argument kosztowy przeciw B2 (N5) obalony: repozytorium Borga ma 132,69 GB po deduplikacji (docs/thesis/knowledge-base/dane/proba-odtworzenia-borg.md:7), więc B2 przy 6,95 USD/TB/mies. (https://www.backblaze.com/cloud-storage/pricing) wyszłoby taniej niż BX11 za 3,20 EUR/mies. (docs/thesis/plan/koszty.md:86); nie używać kosztu jako powodu. Storage Box obsługuje też restic przez SFTP, więc sam cel nie wyklucza restic. Rozważany i odrzucony Proxmox Backup Server: brak śladu w repo, a z dokumentacji nic nie odróżnia go wyraźnie od wyboru. Cytaty z Velero i Hetznera sprawdzone curl+grep na stronach źródłowych.
 
 ## dostęp i tożsamość: Tailscale (sieć administracyjna, ACL w pliku w repo) + Authentik (SSO, forward-auth i OIDC, logowanie wyłącznie kontem Google)
+
+**Co to:** Tailscale: sieć prywatna typu mesh na WireGuardzie; urządzenia łączą się bezpośrednio, a serwer koordynacyjny Tailscale rozdaje klucze i reguły dostępu (`tailscale-how`, `tailscale-acl`). Authentik: dostawca tożsamości (SSO); przed aplikacjami stoi jego proxy z logowaniem, tutaj kontem Google (`authentik-proxy`).
 
 | Alternatywa | Co to | Dlaczego nie | Podstawa | W repo | Dowód |
 | --- | --- | --- | --- | --- | --- |
