@@ -12,7 +12,7 @@ run = """
 set -e
 for f in chapters/*.md; do
   pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
-    --wrap=preserve --syntax-highlighting=none
+    --natbib --wrap=preserve --syntax-highlighting=none
 done
 pdflatex main
 # bez żadnego cytowania BibTeX kończy się błędem, więc do pierwszego cytowania go pomijamy

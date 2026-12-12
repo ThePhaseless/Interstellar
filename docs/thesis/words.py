@@ -85,9 +85,12 @@ def count_words(text: str) -> int:
     2
     >>> count_words(r'\cite[s.~12]{kubernetes-docs} ok')
     1
+    >>> count_words('Definicja [@roslan-2026, s. 410] ok')
+    2
     """
     for pattern, repl in (
         (r"\[\^[^\]]*\]", " "),
+        (r"\[-?@[^\]]*\]", " "),
         (r"!?\[([^\]]*)\]\([^)]*\)", r"\1"),
         (r"\\[A-Za-z]+\*?(\[[^\]]*\])*(\{[^}]*\})*", " "),
         (r"\{[^}]*\}", " "),
