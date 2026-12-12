@@ -76,7 +76,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** pytanie 2, motyw trzech węzłów control plane na jednym hoście. Opcje z bazy wiedzy: aktualizacje węzeł po węźle bez przerwy, nauka HA, repliki Longhorna na trzech VM, inny. Bez odpowiedzi zdanie 1 podaje tylko fakt, bez „dlaczego”.
+**Decyzja przed pisaniem:** rozstrzygnięte 2026-12-12 (pytanie 2): trzy węzły control plane dla aktualizacji węzeł po węźle bez przerwy i dla nauki HA.
 
 **Dowody:** [variables.tf](../../../Terraform/variables.tf), [talos.tf](../../../Terraform/talos.tf), [proxmox.tf](../../../Terraform/proxmox.tf), [cilium/kustomization.yaml](../../../Kubernetes/bootstrap/cilium/kustomization.yaml), [pools.yaml](../../../Kubernetes/bootstrap/cilium-lb/pools.yaml), [a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: drukarka Pagewire), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (A.2)
 
