@@ -287,7 +287,7 @@ Sprawdza F5 (codzienna kopia danych poza domem) według decyzji 10 z 2026-12-12.
 
 Pomiar (tydzień 2, 15–21.12, obok inwentarza prywatności; polecenia nie trafiają do tekstu):
 1. Inwentarz kopii: dla każdej kategorii danych z tabeli 3 liczysz kopie, różne nośniki i kopie poza domem. Każdy wiersz potwierdzasz `git grep` na commicie z części 1 (pliki w „Dowody” akapitu 1) i listą archiwów z kroku 5.
-2. Termin próby: poza oknem kopii. CronJoby z Borgiem mają godziny 03:00–04:45 bez `timeZone`, a kontroler liczy je w UTC: 2026-12-11 `borgbackup` ruszył o 03:00:00Z i skończył o 03:20:52Z, ostatni (`pelican-backup`) skończył o 04:45:58Z [pomiar 2026-12-12, `kubectl get cronjobs -A`, pola `lastScheduleTime` i `lastSuccessfulTime`]. Start po 05:00 UTC, w dzień. `borg check` i `borg create` biorą blokadę repozytorium na wyłączność, `borg extract`, `list` i `info` współdzieloną [kod Borga 1.4.3, `archiver.py`]; nocne zadania czekają na blokadę najwyżej godzinę (`--lock-wait 3600` w `borg-backup.sh`), potem padają. Przed startem `kubectl get jobs,pods -A | grep backup` nie pokazuje nic, co działa.
+2. Termin próby: poza oknem kopii. CronJoby z Borgiem mają godziny 03:00–05:00 bez `timeZone`, a kontroler liczy je w UTC: 2026-12-11 `borgbackup` ruszył o 03:00:00Z i skończył o 03:20:52Z, ostatni (`pelican-backup`) skończył o 04:45:58Z [pomiar 2026-12-12, `kubectl get cronjobs -A`, pola `lastScheduleTime` i `lastSuccessfulTime`]. Od 2026-12-12 o 05:00 UTC rusza jeszcze `games-backup` (ręczny przebieg trwał ok. 3 min [pomiar 2026-12-12]), więc start po 05:30 UTC, w dzień. `borg check` i `borg create` biorą blokadę repozytorium na wyłączność, `borg extract`, `list` i `info` współdzieloną [kod Borga 1.4.3, `archiver.py`]; nocne zadania czekają na blokadę najwyżej godzinę (`--lock-wait 3600` w `borg-backup.sh`), potem padają. Przed startem `kubectl get jobs,pods -A | grep backup` nie pokazuje nic, co działa.
 3. Gdzie: jednorazowy Pod `borg-restore-test` w `utilities`. Nie Job z CronJoba: `kubectl create job --from=cronjob/borgbackup` uruchomiłby `borg-backup.sh`, czyli `create`, `prune` i `compact`, a `ttlSecondsAfterFinished: 120` skasowałby logi. Pod to wycinek `Kubernetes/apps/borgbackup/cronjob.yaml`:
    - obraz jak w `pg-dump-immich` (`postgres:19-alpine` z tym samym skrótem): ma `pg_restore`, a `apk add --no-cache borgbackup openssh-client` doinstaluje Borga tak jak skrypt kopii;
    - `BORG_PASSPHRASE` i `BORG_REPO` z sekretu `borg-secrets` (klucze `passphrase`, `repo-url`), klucz SSH `ssh-private-key` jako `/secrets/ssh/id_ed25519` z trybem 0600; sekret tworzy ESO z magazynu `bitwarden-store-generated` (w Bitwardenie `borg-passphrase`, `borg-repo-url`, `borg-ssh-private-key`);
@@ -311,7 +311,8 @@ Pomiar (tydzień 2, 15–21.12, obok inwentarza prywatności; polecenia nie traf
 - Bazy Immicha i Authentika: żywe bazy na wolumenach Longhorna i zrzut `pg_dump` w Borgu; zrzut ma tylko Borg. Wynik: 2 kopie, 1 poza domem.
 - Konfiguracje aplikacji (PVC mediów z etykietą `backup.interstellar/enabled=true`, AdGuard, Grafana, Loki, Mimir, Traefik, CrowdSec, panel Pelicana): wolumeny Longhorna i Borg między 03:30 a 04:45. Wynik: 2 kopie, 1 poza domem.
 - Biblioteka mediów `/Storage/Media` (pula ok. 10,77 TiB wobec skrzynki 1 TB): 1 kopia, nic poza domem; odtworzenie to ponowne pobranie. Celowo [autor, 2026-12-12; potwierdź w `projekt.md`, pytanie 4].
-- Bez żadnej kopii, tylko oryginał: wolumeny serwerów gier w `pelican-servers`, VM Home Assistanta, `/etc/pve`, małe PVC (`clips-sftp-state`, `pagewire-data`, `crowdsec-web-ui-data`).
+- Światy gier (wolumeny w `pelican-servers`) i skany Pagewire: oryginał w domu (Longhorn, ZFS) i codzienna kopia Borg od 2026-12-12 (`gs-<uuid>-*` o 05:00, `scans-*` o 03:00). Wynik: 2 kopie, 1 poza domem. Świat jest kopiowany na żywo; gra trzyma też własne automatyczne kopie zapisu, które trafiają do archiwum [pomiar 2026-12-12].
+- Bez żadnej kopii, tylko oryginał: VM Home Assistanta, `/etc/pve`, małe PVC (`pagewire-data`, którego konfiguracja wraca z szablonu w repo, i `crowdsec-web-ui-data`).
 - Co nie jest kopią [wniosek]: RAIDZ1 i repliki Longhorna (inne VM, to samo lustro NVMe `rpool`) to nadmiarowość w tym samym miejscu; migawki Storage Boxa (niedziela 06:00, najwyżej 10) to wersje tego samego repozytorium u tego samego dostawcy, więc nie druga kopia poza domem.
 - Wynik: [autor uzupełnia po pomiarze: tabela 3 i to, czy dane osobiste spełniają 3-2-1, a jeśli nie, której kopii brak].
 
@@ -396,7 +397,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 
 **Treść do przekazania:**
 - Kod wyjścia `plan` dla każdego rootu w każdym przebiegu. Przebieg 1 (2026-12-12, `191ce85f`): `Terraform/` 0 (brak zmian), `Terraform/apps/` 2. Przebieg 2: [autor uzupełnia po pomiarze].
-- Dla kodu 2: liczby dodanych, zmienionych i usuniętych zasobów z `plan` i przyczyna każdej zmiany. Przebieg 1: 0 dodanych, 1 zmieniony, 0 usuniętych: `adguard_config.main`; Terraform chce wyczyścić ustawienia DHCP AdGuarda (zakres 192.168.1.2–254, brama 192.168.1.1, dzierżawa 86400 s) i zamienić puste listy `dns.allowed_clients`/`disallowed_clients` na `null`; `adguard.tf` nie deklaruje bloków `dhcp` ani `tls` [wniosek: sposób porównania w providerze, nie ręczna zmiana; różnica wraca przy każdym planie]. Przebieg 2: [autor uzupełnia].
+- Dla kodu 2: liczby dodanych, zmienionych i usuniętych zasobów z `plan` i przyczyna każdej zmiany. Przebieg 1: 0 dodanych, 1 zmieniony, 0 usuniętych: `adguard_config.main`; Terraform chce wyczyścić ustawienia DHCP AdGuarda (zakres 192.168.1.2–254, brama 192.168.1.1, dzierżawa 86400 s) i zamienić puste listy `dns.allowed_clients`/`disallowed_clients` na `null`; `adguard.tf` nie deklaruje bloków `dhcp` ani `tls` [pomiar 2026-12-12: błąd providera, nie ręczna zmiana; różnica wraca przy każdym planie; przyczyna w [dryf-przebieg-1.md](../knowledge-base/dane/dryf-przebieg-1.md)]. Przebieg 2: [autor uzupełnia].
 - Argo CD: stan `app-of-apps` i zasoby poza Synced albo poza Healthy, z nazwą i przyczyną. Przebieg 1: `app-of-apps` Synced i Healthy na rewizji `191ce85f`. Przebieg 2: [autor uzupełnia].
 - Różnica między przebiegami: co doszło, co zniknęło [autor uzupełnia].
 - Pułapka przy odczycie: `app-of-apps` Degraded przy wszystkich zasobach Synced → zwykle nieudany CronJob (Argo CD ocenia CronJob jako niezdrowy, gdy ostatnie uruchomienie się nie udało); nieudany Job znika po 120 s, stan czyści dopiero udane uruchomienie; → nie dryf.
@@ -419,7 +420,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 **Po co:** czytelnik dowiaduje się, skąd brały się znalezione różnice i czego dryf w ogóle nie widzi. Sens dla oceny: wykryty i wyjaśniony dryf = F4 działa, nie porażka.
 
 **Treść do przekazania:**
-- Znane przyczyny w `Terraform/apps` (stan z 2026-12-11, przed PR porządków #820): `plan` kończył się błędem providera Authentika na tokenie konta `pelican-sync` (`no value given for required property date_joined`) i pokazywał stałą zmianę `adguard_config.main` (`dns.allowed_clients`/`disallowed_clients` `[] -> null` oraz blok `tls`). PR #820 przypiął provider Authentika do wersji serwera; czy błąd zniknął, nikt nie sprawdził [nieznane]. Stałej zmiany AdGuarda PR nie naprawia.
+- Znane przyczyny w `Terraform/apps` (stan z 2026-12-11, przed PR porządków #820): `plan` kończył się błędem providera Authentika na tokenie konta `pelican-sync` (`no value given for required property date_joined`) i pokazywał stałą zmianę `adguard_config.main` (`dns.allowed_clients`/`disallowed_clients` `[] -> null` oraz blok `tls`). PR #820 przypiął provider Authentika do wersji serwera; w przebiegu 1 błąd `date_joined` się nie pojawił [pomiar 2026-12-12]. Stała zmiana AdGuarda to błąd providera, którego aktualizacja nie usuwa (przyczyna w [dryf-przebieg-1.md](../knowledge-base/dane/dryf-przebieg-1.md)).
 - Inne znane źródła dryfu: CI na `main` pada na blokadzie stanu w OCI (`412`/`404`) i nic go nie ponawia, więc scalona zmiana może zostać niezastosowana (tak było 2026-12-01 z podbiciem Talosa, #788); po aktualizacji Talosa przerwanej przez timeout providera następny `plan` pokazuje zmianę `talos_machine` w miejscu.
 - Interpretacja: dryf wykryty i wyjaśniony przyczyną = F4 działa [wniosek].
 - Czego dryf nie widzi: warstw poza kodem. Z 17 warstw systemu 10 odtwarza się z kodu automatycznie, 1 półautomatycznie (fundament klastra), 6 wcale: instalacja Proxmoxa i pule ZFS, sekrety ręczne w Bitwardenie, dane aplikacji, biblioteka mediów, VM Home Assistanta, router [wniosek: policzone z tabeli B.2].
@@ -433,7 +434,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** czy przed pierwszym przebiegiem naprawiasz `pelican-sync` i `adguard_config.main`, czy mierzysz stan obecny i opisujesz kod 2 (albo 1) z przyczyną. Pytanie 1.
+**Decyzja (2026-12-12):** `pelican-sync` nie wymaga naprawy (błąd nie wystąpił w przebiegu 1). Stałą zmianę `adguard_config.main` autor przyjmuje jako znany błąd providera, nie błąd projektu: nie naprawia jej przed przebiegiem 2 i opisuje kod 2 z tą przyczyną.
 
 **Dowody:** [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4: błąd `date_joined` i stała zmiana AdGuarda), [459b17a](https://github.com/ThePhaseless/Interstellar/commit/459b17a) (PR #820, przypięcie providera), [Terraform/apps/.terraform.lock.hcl](../../../Terraform/apps/.terraform.lock.hcl), [CLAUDE.md](../../../CLAUDE.md) (CI na blokadzie stanu), [10dc12a](https://github.com/ThePhaseless/Interstellar/commit/10dc12a) (#788), [Terraform/AGENTS.md](../../../Terraform/AGENTS.md) (`talos_machine` i timeout), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (tabela B.2)
 
@@ -461,7 +462,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 
 ## Pytania do autora
 
-1. Dryf: czy przed pierwszym przebiegiem naprawiasz `pelican-sync` (błąd `date_joined`) i stałą zmianę `adguard_config.main`, czy mierzysz stan obecny i opisujesz kod 2 z przyczyną? Otwarte. Planu `Terraform/apps` po przypięciu providera w #820 nikt nie zapisał.
+1. Dryf: czy przed pierwszym przebiegiem naprawiasz `pelican-sync` (błąd `date_joined`) i stałą zmianę `adguard_config.main`, czy mierzysz stan obecny i opisujesz kod 2 z przyczyną? Rozstrzygnięte 2026-12-12: `pelican-sync` nie wystąpił; AdGuard to znany błąd providera, opisany, nie naprawiany.
 2. Czy dodajesz trzecią awarię (kosztem innej części)? Kandydaci: CrowdSec 2026-12-02 → 12-06 (po rotacji logu Traefika agent przestał go czytać, przez 3,5 dnia nie zadziałał żaden scenariusz oparty na logach; naprawa `poll_without_inotify`, [f2d78ea](https://github.com/ThePhaseless/Interstellar/commit/f2d78ea)); CI 2026-12-01 (podbicie Talosa #788 scalone, `apply` padł na blokadzie stanu i nikt go nie ponowił, [10dc12a](https://github.com/ThePhaseless/Interstellar/commit/10dc12a)). Otwarte.
 3. Które usługi pokazujesz w tabeli dostępności? Metryki Traefika są dla 13 aplikacji, czyli 17 usług Traefika (Authentik 2, Pelican 4) [pomiar 2026-12-11]; lista w części 3, akapit 3. Otwarte.
 4. Co przepadło przy odtworzeniu `app-of-apps` przed 2026-03-07 i kiedy ([4f47a7b](https://github.com/ThePhaseless/Interstellar/commit/4f47a7b) zapisuje tylko regułę „nigdy nie odtwarzaj zasobów Argo CD”)? Otwarte; potrzebne tylko, jeśli to ma być trzecia awaria.
@@ -496,6 +497,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
    - dane osobiste (zdjęcia, pliki, zrzuty baz) | ZFS i Longhorn w domu | 2 | [zależnie od brzmienia punktu „2”] | 1 (Hetzner) | [autor uzupełnia po pytaniu 11];
    - konfiguracje aplikacji | Longhorn w domu | 2 | jak wyżej | 1 (Hetzner) | jak wyżej;
    - biblioteka mediów | ZFS w domu | 1 | 1 | 0 | celowo bez kopii;
-   - serwery gier, VM Home Assistanta, `/etc/pve` | dom | 1 | 1 | 0 | bez kopii.
+   - światy gier i skany Pagewire | Longhorn i ZFS w domu | 2 | jak wyżej | 1 (Hetzner) | jak wyżej;
+   - VM Home Assistanta, `/etc/pve` | dom | 1 | 1 | 0 | bez kopii.
    Pod tabelą: dlaczego RAIDZ1, repliki Longhorna i migawki Storage Boxa nie są kopiami (z akapitu 1). Wynik próbnego odtworzenia idzie do tekstu akapitu 2, bez osobnej tabeli.
 4. Dryf (część 6, akapit 2). Kolumny: przebieg (tydzień 1 / tydzień 5, data, commit) | root (`Terraform/`, `Terraform/apps/`) | kod wyjścia | dodane / zmienione / usunięte | przyczyna każdej zmiany. Pod nią albo w tej samej tabeli dwa wiersze Argo CD: przebieg | `app-of-apps` sync | health | zasoby poza Synced (rodzaj, nazwa, przyczyna).

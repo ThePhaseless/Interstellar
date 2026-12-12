@@ -83,7 +83,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Treść do przekazania:**
 - Trwałość danych (F5, codzienna kopia poza domem). Próg (decyzja 10): dane osobiste spełniają 3-2-1 albo luka jest nazwana, a próbka odtworzona z Borga zgadza się z oryginałem bajt w bajt.
-- Ustalone przed pomiarem: kopie powstają co noc (CronJob `borgbackup` o 03:00 UTC i osiem kolejnych, do 04:45 UTC) do Hetzner Storage Box; dane osobiste mają dziś 2 kopie, w tym 1 poza domem [wniosek z konfiguracji]; biblioteka mediów, serwery gier, VM Home Assistanta i `/etc/pve` nie mają kopii poza domem.
+- Ustalone przed pomiarem: kopie powstają co noc (CronJob `borgbackup` o 03:00 UTC i dziewięć kolejnych, do `games-backup` o 05:00 UTC) do Hetzner Storage Box; dane osobiste mają dziś 2 kopie, w tym 1 poza domem [wniosek z konfiguracji]; biblioteka mediów, VM Home Assistanta i `/etc/pve` nie mają kopii poza domem; światy gier i skany Pagewire mają ją od 2026-12-12.
 - Wynik: [autor uzupełnia po pomiarze: z `weryfikacja.md`, część 5: wynik 3-2-1 dla danych osobistych z nazwaną luką, jeśli jest; liczba plików w próbce i zgodnych; czy zrzut bazy dał się odczytać].
 - Reguła oceny: osiągnięty, gdy cała próbka zgodna i dane osobiste spełniają 3-2-1 albo luka jest nazwana; zastrzeżenie: to próbka, nie odtworzenie całych danych do PVC i baz [wniosek].
 - Bezpieczeństwo dostępu (F2, F3, N2): tylko opis architektury w `projekt.md` (część 3: F2, F3; część 4: N2), bez skanu portów i testu żądań bez sesji.
@@ -131,7 +131,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 - Dryf = różnica między stanem żywym a kodem. Miara: `terraform plan -detailed-exitcode` w obu rootach, `Terraform/` i `Terraform/apps/` (kod 0 = brak zmian, 2 = są zmiany, 1 = błąd), oraz aplikacja `app-of-apps` w Argo CD w stanie Synced i Healthy.
 - Dwa przebiegi: tydzień 1 (11–14.12.2026) i tydzień 5 (05–11.01.2027); commit pierwszego przebiegu = stan opisany w całej pracy. Przebieg 1: `191ce85f`, 2026-12-12; `Terraform/` kod 0, `Terraform/apps/` kod 2 (`adguard_config.main`, ustawienia DHCP); `app-of-apps` Synced i Healthy. [autor uzupełnia: przebieg 2].
 - Reguła oceny: kod 0 w obu rootach i Synced/Healthy w obu przebiegach → F4 spełnione; kod 2 z wyjaśnioną przyczyną → dryf wykryty, mechanizm z F4 działa, ale stan nie jest czysty [wniosek].
-- Znane przed pomiarem: plan `Terraform/apps` z 2026-12-11 (sprzed zmian PR #820) nie był czysty: błąd providera Authentika na tokenie `pelican-sync` (`date_joined`) i stała zmiana `adguard_config.main`. PR #820 przypiął provider Authentika do wersji serwera; czy błąd zniknął: [nieznane]. Zmiany AdGuarda PR nie naprawia.
+- Znane przed pomiarem: plan `Terraform/apps` z 2026-12-11 (sprzed zmian PR #820) nie był czysty: błąd providera Authentika na tokenie `pelican-sync` (`date_joined`) i stała zmiana `adguard_config.main`. PR #820 przypiął provider Authentika do wersji serwera; w przebiegu 1 błąd nie wystąpił [pomiar 2026-12-12]. Zmiana AdGuarda to znany błąd providera (decyzja autora 2026-12-12: nie błąd projektu, bez naprawy).
 - Granica: zgodność z kodem ≠ dowód odbudowy od zera; poza zasięgiem dryfu: host Proxmox, router, VM Home Assistanta.
 
 **Rozkład na zdania:**
@@ -142,7 +142,7 @@ Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, 
 
 **Cytuj:** nic (definicja dryfu z `zajaczkowska-2025` jest we wstępie i w weryfikacji).
 
-**Decyzja przed pisaniem:** naprawiasz `pelican-sync` i `adguard_config.main` przed pomiarem czy raportujesz kod 2 z przyczyną (pytanie 1 w przewodniku `weryfikacja.md`). Od tego zależy, czy akapit mówi „spełnione”, czy „dryf wykryty i wyjaśniony”.
+**Decyzja (2026-12-12):** raportujesz kod 2 z przyczyną: jedyna różnica to znany błąd providera AdGuarda, nie zmiana poza kodem. Akapit mówi „dryf wykryty i wyjaśniony”.
 
 **Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode`), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§6 pkt 4), [weryfikacja.md](weryfikacja.md) (część 6), [README.md](README.md) (§0, decyzja 3)
 
@@ -262,7 +262,7 @@ Tylko z ograniczenia z części 2 albo wiersza „nie zmierzono”.
 **Po co:** trzeci kierunek wynika z trwałości danych: część danych bez kopii poza domem, brak migawek w domu.
 
 **Treść do przekazania:**
-- Bez kopii poza domem: biblioteka `/Storage/Media` (Storage Box BX11 ma 1 TB, pula ok. 10,77 TiB), PVC `clips-sftp-state`, `pagewire-data`, `crowdsec-web-ui-data`, wolumeny serwerów gier w `pelican-servers`, VM Home Assistanta, `/etc/pve`, konfiguracja routera.
+- Bez kopii poza domem: biblioteka `/Storage/Media` (Storage Box BX11 ma 1 TB, pula ok. 10,77 TiB), PVC `pagewire-data` (konfiguracja wraca z szablonu w repo), `crowdsec-web-ui-data`, VM Home Assistanta, `/etc/pve`, konfiguracja routera.
 - Brak migawek w domu: ani ZFS (sanoid, zrepl), ani Longhorna (`RecurringJob`, backup target), ani `talosctl etcd snapshot`. Jedyne migawki: Storage Box, co tydzień w niedzielę 06:00, maks. 10; chronią repozytorium Borga, nie dane w domu.
 - Kierunek: kopia albo jawne wyłączenie danej klasy danych. [autor uzupełnia: które dane są bez kopii celowo, pytanie 4 w przewodniku `projekt.md`].
 

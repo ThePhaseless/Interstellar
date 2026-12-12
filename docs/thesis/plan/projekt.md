@@ -94,7 +94,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
   - urządzenia: `intel-gpu-operator` (GPU), `generic-device-plugin` (USB);
   - utrzymanie: Reloader (restart po zmianie sekretu), metrics-server; poza tą piętnastką descheduler (w `kube-system`, wdrażany z katalogu aplikacji);
   - obserwowalność: Grafana, Loki (logi), Mimir (metryki), Alloy, Promtail, kube-state-metrics, node-exporter, `talos-kmsg-shipper` (log jądra).
-- Aplikacje w 6 przestrzeniach nazw: `media` (Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent i pomocnicze), `utilities` (Immich, copyparty, c-oop, clips-sftp, Postfix, cloudflare-ddns, borgbackup), `home` (AdGuard Home), `printing` (Pagewire), `pelican` (panel gier Pelican i pelican-k8s), `pelican-servers` (serwery gier tworzone przez panel).
+- Aplikacje w 6 przestrzeniach nazw: `media` (Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent i pomocnicze), `utilities` (Immich, copyparty, c-oop, Postfix, cloudflare-ddns, borgbackup), `home` (AdGuard Home), `printing` (Pagewire), `pelican` (panel gier Pelican i pelican-k8s), `pelican-servers` (serwery gier tworzone przez panel).
 - Pod Security w przestrzeniach aplikacji: `baseline` poza `printing` (`privileged`); przestrzenie infrastruktury (np. `traefik`, `crowdsec`, `longhorn-system`, `observability`) też `privileged`, więc nie pisz „privileged tylko w `printing`” bez dopowiedzenia „wśród aplikacji”.
 - Co aplikacja bierze od platformy: wolumen Longhorna albo udział NFS, sekret przez ESO, trasę przez Traefika z logowaniem, w dwóch przypadkach GPU albo USB.
 
@@ -316,16 +316,17 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Treść do przekazania:**
 - Borg (deduplikacja, kompresja zstd, szyfrowanie po stronie klienta w trybie `repokey`, więc Hetzner widzi tylko szyfrogram) → jedno repozytorium na Hetzner Storage Box BX11 (1 TB), lokalizacja `fsn1` (Niemcy), przez SSH.
-- 9 CronJobów co noc, 03:00–04:45 UTC (bez ustawionej strefy czasowej; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]):
-  - 03:00: zdjęcia Immich (bez miniatur i transkodów), pliki osobiste (bez historii `.hist` i katalogu `public/` poza `public/safe`), zrzuty `pg_dump` baz Immich i Authentik;
+- 10 CronJobów co noc, 03:00–05:00 UTC (bez ustawionej strefy czasowej; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]):
+  - 03:00: zdjęcia Immich (bez miniatur i transkodów), pliki osobiste (bez historii `.hist` i katalogu `public/` poza `public/safe`), zrzuty `pg_dump` baz Immich i Authentik, skany Pagewire (`/Storage/Media/Scans`, od 2026-12-12);
   - 03:30–03:50: Mimir, Grafana, Loki, Traefik (certyfikaty), CrowdSec;
   - 04:00: konfiguracje aplikacji mediów (PVC z etykietą `backup.interstellar/enabled=true`);
-  - 04:30: AdGuard (zatrzymywany na czas kopii); 04:45: panel Pelican.
+  - 04:30: AdGuard (zatrzymywany na czas kopii); 04:45: panel Pelican;
+  - 05:00: światy gier, czyli wolumeny serwerów w `pelican-servers` (`games-backup`, od 2026-12-12; pierwszy przebieg: świat Valheima 2,7 GB, 3144 pliki, w tym automatyczne kopie zapisu gry [pomiar 2026-12-12]).
 - Spójność: Postgres przez zrzut logiczny, AdGuard zatrzymany, reszta kopiowana na żywo (stan jak po nagłym wyłączeniu).
 - Retencja: 7 dziennych, 4 tygodniowe, 6 miesięcznych archiwów, potem `borg compact`.
 - Migawki Storage Boxa co tydzień (niedziela 06:00, najwyżej 10, okno ok. 10 tygodni); powód (commit `b6b0e81`): klucz SSH poda ma prawo zapisu do repozytorium, ale migawek nim nie usunie, więc chronią przed przejętym klientem. Skrzynka ma `delete_protection` i `prevent_destroy`.
 - Alert Grafany „Backup Not Succeeding”: każdy z 9 CronJobów bez udanego przebiegu przez ponad 36 h.
-- Bez kopii poza domem: biblioteka mediów (`/Storage/Media`; pula ok. 10,77 TiB wobec 1 TB skrzynki), pobierane pliki (w repo opisane jako „re-downloadable”), światy gier (wolumeny w `pelican-servers`), Pagewire, clips-sftp, panel CrowdSec; brak migawek ZFS na hoście i kopii Longhorna.
+- Bez kopii poza domem: biblioteka mediów (`/Storage/Media`; pula ok. 10,77 TiB wobec 1 TB skrzynki), pobierane pliki (w repo opisane jako „re-downloadable”), dane Pagewire (konfiguracja wraca z szablonu w repo, skany mają kopię), panel CrowdSec; brak migawek ZFS na hoście i kopii Longhorna.
 - Ocena 3-2-1 nie tutaj: liczenie kopii, nośników i kopii poza domem dla każdej kategorii danych jest w `weryfikacja.md`, część 5, akapit 1; tu tylko odesłanie.
 
 **Rozkład na zdania:**
@@ -377,7 +378,7 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 1. Rozstrzygnięte 2026-12-12 pomiarem na hoście (`lscpu`, `free -g` na `carbon`): AMD Ryzen 9 3950X, 62 GiB widocznej pamięci (64 GB). README repo jest nieaktualne. Pierwotne pytanie: jaki sprzęt ma dziś `carbon`? README podaje Intel Core i5-12600K, 32 GB DDR4, „1TB NVMe”; plan migracji (commit `bc91666`: AMD Ryzen 9 3950X, płyta MS-7C37, ok. 63 GiB RAM) i specyfikacja zasilania (commit `4367315`: Ryzen 9 3950X, 64 GB DDR4, 2 × NVMe 1 TB w lustrze) podają AMD; osobny NVMe 238 GiB opisuje commit `0258e6e`. Za AMD przemawia też dzisiejsze repo: `Ansible/setup-proxmox.yaml` ustawia w jądrze `amd_iommu=on`. Wspólne: Intel Arc B580, 5 × HDD 3 TB.
 2. Rozstrzygnięte 2026-12-12: aktualizacje węzeł po węźle bez przerwy i nauka HA.
 3. Rozstrzygnięte 2026-12-12: zamierzona z ręczną aktywacją; nowe konto jest nieaktywne, dopóki go nie aktywujesz w panelu.
-4. Rozstrzygnięte 2026-12-12: celowo bez kopii tylko biblioteka mediów i dane Pagewire (konfiguracja ma trafić do repo jako szablon); skany Pagewire i światy gier dostaną kopię, clips-sftp znika z repo (zmiany w infrastrukturze w toku; po nich popraw listę danych bez kopii).
+4. Rozstrzygnięte 2026-12-12: celowo bez kopii tylko biblioteka mediów i dane Pagewire (konfiguracja ma trafić do repo jako szablon); skany Pagewire i światy gier dostaną kopię, clips-sftp znika z repo. Zrobione 2026-12-12 (commity `38eeb89f`, `a21392fc`); lista danych bez kopii wyżej już to uwzględnia.
 5. Gdzie leżą `BWS_ACCESS_TOKEN` i hasło Borga, czy klucz Borga jest wyeksportowany, i czy wspominasz o tym w pracy? Repo pokazuje: token w `.env` stacji roboczej i w sekrecie GitHub `BW_ACCESS_TOKEN`; hasło Borga generuje Terraform (`random_password`), leży w Bitwardenie i w stanie Terraformu w Oracle Cloud; `borg key export` w repo nie ma, a przy `repokey` klucz leży w samym repozytorium na Hetznerze. [autor uzupełnia: kopia poza infrastrukturą, jeśli jest]
 
 ## Rysunki i tabele

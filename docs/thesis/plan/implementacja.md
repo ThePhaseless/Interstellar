@@ -401,7 +401,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Treść do przekazania:**
 
 - ACL: Terraform wgrywa całą politykę z pliku `Tailscale/policy.hujson` (zasób `tailscale_acl.main`, stosowany jako pierwszy, bo jego `tagOwners` pozwalają potem nadawać tagi) → reguły w repo.
-- Klucze rejestracyjne: `cluster` (węzły Talosa, `tag:node`) i `files` (pod SFTP copyparty, `tag:files`), wielokrotnego użytku, ważne 90 dni.
+- Klucz rejestracyjny: `cluster` (węzły Talosa, `tag:node`), wielokrotnego użytku, ważny 90 dni.
 - Klienci OAuth dla CI (`tag:ci`) i dla operatora Tailscale w Kubernetesie (`tag:k8s-operator`).
 - Urządzenia infrastruktury (tagi `proxmox`, `node`, `homeassistant`, `untrusted`, `files`): wygasanie klucza urządzenia wyłączone (`tailscale_device_key.infra`); powód: węzeł bez ekranu bez ponownego logowania.
 - DNS tailnetu: jedyny resolver = AdGuard w klastrze (przed bootstrapem klastra zastępczo `1.1.1.1`).
