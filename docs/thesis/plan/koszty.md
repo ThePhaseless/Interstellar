@@ -144,7 +144,7 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 - `r` = 1170,1 / 1187,12 ≈ 0,99 → `r ≤ 2`, kryterium zachodzi; zapas do progu 2374,24 zł: ok. 1204 zł/rok [wniosek]. Z domeną za 49,91 zł: 1220,0 zł/rok, `r` ≈ 1,03, kryterium zachodzi.
 - Który składnik decyduje bez czasu: energia, ok. 82% `K_utrz` [wniosek].
 - Najmniejszy koszyk, przy którym kryterium zachodzi (połowa `K_utrz`): ok. 590,7–653,3 zł/rok, ok. 49–54 zł/mies. [wniosek].
-- Czas jako budżet godzin: `h_max = (2 × K_sub − K_e − K_k) / s`. Przy `s` = 31,40 zł/h: (2374,24 − 1181,4) / 31,40 ≈ 38 h/rok i (2374,24 − 1306,5) / 31,40 ≈ 34 h/rok, czyli ok. 3 h/mies. utrzymania [wniosek].
+- Czas jako budżet godzin: `h_max = (2 × K_sub − K_e − K_k) / s`. Przy `s` = 31,40 zł/h: (2374,24 − 1170,1) / 31,40 ≈ 38 h/rok [wniosek].
 - Szacunek czasu z gita (sesje commitów ludzi w 12 miesiącach 2025-12-08 → 2026-12-08, 30 min na sesję): ok. 242 h (przerwa w sesji ≤ 1 h) do ok. 285 h (≤ 2 h). Ograniczenia (nie pomiar czasu): budowa nowych funkcji w środku (Cilium, Pelican), brak pracy bez commita, część commitów od agentów AI [wniosek]. Proxy utrzymania: miesiąc bez nowych funkcji (2026-10): ok. 11,0 h sesji.
 - Z czasem wycenionym tym szacunkiem (31,40 zł/h): `K_utrz` ok. 8,8–10,3 tys. zł/rok, `r` ≈ 7,4–8,6, kryterium nie zachodzi; koszyk potrzebny do `r ≤ 2`: ok. 4,4–5,2 tys. zł/rok, ok. 365–430 zł/mies. [wniosek]. Czynnik rozstrzygający: decyzja o czasie, nie moc ani cena prądu [wniosek].
 - Cena kWh ustalona 2026-12-12 z taryf E.ON i Stoen (faktury w poczcie autora nie ma; [cena-pradu-eon-2026.md](../knowledge-base/dane/cena-pradu-eon-2026.md)). Zostaje decyzja o czasie autora: [autor uzupełnia: przelicz `h_max` przy `K_utrz` = 1170,1 zł/rok].
@@ -182,12 +182,12 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
   - Pelican (Valheim) | G-Portal | Valheim, 10 slotów, Central Europe, 69,87 EUR/180 dni | 628,81 | g-portal.com, 2026-12-11 | tak;
   - wiersz sumy: `K_sub` 1187,12 zł/rok; pod tabelą kurs NBP (EUR 4,4382 zł, 2026-12-08). Wariantu szerszego w tabeli nie ma.
 - Tabela 2 (część 5), zestawienie. Kolumny: składnik | kwota roczna brutto [zł] | źródło. Wiersze:
-  - energia `K_e` | 971,8–1096,9, po fakturze jedna wartość | pomiar HA 2026-11-07 → 2026-12-08 i faktura;
+  - energia `K_e` | 960,5 | pomiar HA 2026-11-07 → 2026-12-08 (gniazdko serwera) i taryfy E.ON i Stoen 2026;
   - magazyn kopii `K_k` | 209,63 | cennik Hetznera 2026-12-08, po fakturze kwota z faktury;
   - domena | 49,91 albo poza kosztem | rejestrator (pytanie 5);
   - Oracle | 0 albo kwota z faktur | konsola OCI (pytanie 5);
   - czas `K_t` | `h_rok` × `s` albo „osobno, w godzinach” | decyzja (pytanie 2);
-  - `K_utrz` | 1181,4–1306,5 bez czasu, domeny i Oracle | suma;
+  - `K_utrz` | 1170,1 bez czasu, domeny i Oracle | suma;
   - `K_sub` | 1187,12 | tabela 1; 2 × `K_sub` | 2374,24;
   - `r` | ok. 1,00–1,10 bez czasu | wynik.
 - Rysunków w minimum nie ma. Wykres mocy godzinowej z okna 31 dni (dane z pliku CSV mocy) tylko jako dodatek, jeśli zostanie czas.
