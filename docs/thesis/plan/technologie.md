@@ -229,7 +229,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Próba 1, 2025-07-26: pierwsze pliki Terraform z plikiem blokady wygenerowanym przez `tofu init` (15:27 UTC) → 13 minut później „migrate back to terraform”.
 - Próba 2, 2026-02-01: „migrate to opentofu” o 17:40, katalog `OpenTofu/` z `backend "oci"` → „migrate to terraform” o 23:36.
 - Lista wbudowanych backendów OpenTofu (stan 2026-12-11): bez `oci`. Brak `oci` jako powód drugiego powrotu: [wniosek]. Licencja nie przeważyła.
-- Twój motyw: [autor uzupełnia: skąd pliki z 2025-07-26 i dlaczego dwa powroty, pytanie 3].
+- Twój motyw [autor, 2026-12-12]: oba powroty z OpenTofu, bo nie ma wbudowanego backendu `oci`, a stan leży w buckecie Oracle Cloud.
 
 **Rozkład na zdania:**
 1. Co obejmuje jedno narzędzie (wyliczenie warstw, bez providerów).
@@ -279,7 +279,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - W klastrze: dwa magazyny ESO, `bitwarden-store` i `bitwarden-store-generated`; ESO z osobnym kontem tylko do odczytu.
 - Szyfrowanie i odszyfrowanie sekretów: po stronie klienta.
 - Alternatywa: SOPS, czyli sekrety zaszyfrowane w plikach w repo. Przy publicznym repo: zaszyfrowane pliki widoczne dla wszystkich [wniosek].
-- Twój motyw: [autor uzupełnia: dlaczego Bitwarden, a nie SOPS; czy liczyło się, że używasz Bitwardena jako menedżera haseł, pytanie 3].
+- Twój motyw [autor, 2026-12-12]: Bitwardena i tak używasz jako menedżera haseł, więc sekrety są w jednym miejscu.
 
 **Rozkład na zdania:**
 1. Problem: trzech odbiorców sekretów, a repo publiczne.
@@ -303,7 +303,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Cel: Hetzner Storage Box BX11 (1 TB), od 2026-02-24. Hetzner widzi tylko szyfrogram (← N1).
 - Alternatywa: natywne kopie Longhorna do magazynu S3. Próba z MinIO jako celem cofnięta 2026-06-03 („staying on borgbackup”).
 - Powód z tego commita („Longhorn … store full volume data per backup”): sprzeczny z dokumentacją Longhorna (kopie przyrostowe), nie do użycia. Różnica potwierdzona w dokumentacji: Longhorn deduplikuje stałe bloki 2 MB w obrębie jednego wolumenu, Borg fragmenty w całym repozytorium.
-- Twój motyw: [autor uzupełnia: dlaczego Borg z Hetznerem, a nie restic albo Kopia do S3, pytanie 3].
+- Twój motyw [autor, 2026-12-12]: zależało ci na deduplikacji Borga, a Borg nie pisze do S3; stąd Storage Box, do którego Borg łączy się przez SSH. Borg 1.x (wersja z `apk` w obrazie `alpine`) obsługuje tylko lokalny katalog i SSH [wniosek z dokumentacji Borga 1.x].
 
 **Rozkład na zdania:**
 1. Wymaganie: kopia poza domem (F5) i dostawca bez wglądu w dane (N1).
@@ -312,7 +312,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 4. Różnica w deduplikacji (całe repozytorium kontra jeden wolumen).
 5. Twój motyw wyboru dostawcy albo jawne „motyw nie zapisany”.
 
-**Nie pisz:** powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór i retencji, bo to projekt (część 4); oceny 3-2-1 i wyniku odtworzenia, bo to weryfikacja (część 5); ceny magazynu, bo to koszty.
+**Nie pisz:** że deduplikacja odróżnia Borga od restic i Kopii, bo obie też deduplikują; różnica, którą podajesz, to brak S3 w Borgu i SSH w Storage Boxie; powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór i retencji, bo to projekt (część 4); oceny 3-2-1 i wyniku odtworzenia, bo to weryfikacja (część 5); ceny magazynu, bo to koszty.
 
 **Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
 
