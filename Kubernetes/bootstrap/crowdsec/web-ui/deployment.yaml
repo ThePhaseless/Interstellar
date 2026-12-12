@@ -24,7 +24,7 @@ spec:
       # LAPI answers 403 to re-registering an existing machine.
       initContainers:
         - name: register-machine
-          image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+          image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
           command:
             - sh
             - -c
@@ -61,7 +61,7 @@ spec:
 
       containers:
         - name: crowdsec-web-ui
-          image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.3@sha256:79161fa74572a4ae17c866637c53a6d93b72a533be56cfe4905a8fa7a9f125d2
+          image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.5@sha256:1a851e1601d153ae8cb0f3e5c1d4c0fc91769c50fe284db5bbd8bc8ab1ecdb43
           env:
             - name: CONFIG_INSTANCE_LAPI_URL
               value: http://crowdsec-service:8080
