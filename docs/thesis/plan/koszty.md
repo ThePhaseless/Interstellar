@@ -20,7 +20,7 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
   - `K_utrz = K_e + K_k + K_t [+ K_u'] [+ K_a]`.
 - `K_sub` = suma cen rocznych koszyka subskrypcji (część 4).
 - Warunek: `K_utrz ≤ 2 × K_sub`, czyli wskaźnik `r = K_utrz / K_sub ≤ 2`.
-- Koszt krańcowy: opłaty stałe za prąd (abonament, opłata stała sieciowa) płacisz i bez serwera, więc wypadają. Wyjątek: opłata mocowa, jeśli serwer przesuwa gospodarstwo do wyższego progu rocznego zużycia (część 2).
+- Koszt krańcowy: opłaty stałe za prąd (abonament, opłata stała sieciowa) płacisz i bez serwera, więc wypadają. Opłatę mocową też pomijasz: koszt liczysz tylko z licznika gniazdka serwera, bez zużycia całego gospodarstwa [autor, 2026-12-12].
 - Konwencje: PLN, brutto (VAT 23%), ceny z jednego dnia; kursy NBP z tabeli A nr 238/A/NBP/2026 z 2026-12-08: EUR 4,4382 zł, USD 4,0913 zł. Przy oddaniu możesz wziąć nowszy kurs, ale jeden dla wszystkich pozycji.
 
 **Rozkład na zdania:**
@@ -140,14 +140,14 @@ Kiedy: dane zbierasz w tygodniu 2 (15–21.12): faktura za prąd, ceny koszyka o
 **Po co:** tu pada odpowiedź na wymaganie N5: liczba `r` i tak albo nie, z warunkami. Czytelnik ma też zobaczyć, który składnik decyduje o wyniku, bo `podsumowanie.md` ocenia cel tylko na tej podstawie.
 
 **Treść do przekazania:**
-- Bez czasu i amortyzacji: `K_utrz = K_e + K_k` = 971,8–1096,9 + 209,63 = 1181,4–1306,5 zł/rok [wniosek].
-- `r` = 1181,4 / 1187,12 ≈ 1,00 do 1306,5 / 1187,12 ≈ 1,10 → `r ≤ 2`, kryterium zachodzi; zapas do progu 2374,24 zł: ok. 1068–1193 zł/rok [wniosek]. Z domeną za 49,91 zł: 1231,3–1356,4 zł/rok, `r` ≈ 1,04–1,14, kryterium zachodzi.
-- Który składnik decyduje bez czasu: energia, ok. 82–84% `K_utrz` [wniosek]. Rozrzut ceny prądu 0,9740 → 1,0994 zł/kWh: zmiana `r` ok. 0,1.
+- Bez czasu i amortyzacji: `K_utrz = K_e + K_k` = 960,5 + 209,63 = 1170,1 zł/rok [wniosek]; cena prądu 0,9627 zł/kWh (E.ON, Stoen, G11).
+- `r` = 1170,1 / 1187,12 ≈ 0,99 → `r ≤ 2`, kryterium zachodzi; zapas do progu 2374,24 zł: ok. 1204 zł/rok [wniosek]. Z domeną za 49,91 zł: 1220,0 zł/rok, `r` ≈ 1,03, kryterium zachodzi.
+- Który składnik decyduje bez czasu: energia, ok. 82% `K_utrz` [wniosek].
 - Najmniejszy koszyk, przy którym kryterium zachodzi (połowa `K_utrz`): ok. 590,7–653,3 zł/rok, ok. 49–54 zł/mies. [wniosek].
 - Czas jako budżet godzin: `h_max = (2 × K_sub − K_e − K_k) / s`. Przy `s` = 31,40 zł/h: (2374,24 − 1181,4) / 31,40 ≈ 38 h/rok i (2374,24 − 1306,5) / 31,40 ≈ 34 h/rok, czyli ok. 3 h/mies. utrzymania [wniosek].
 - Szacunek czasu z gita (sesje commitów ludzi w 12 miesiącach 2025-12-08 → 2026-12-08, 30 min na sesję): ok. 242 h (przerwa w sesji ≤ 1 h) do ok. 285 h (≤ 2 h). Ograniczenia (nie pomiar czasu): budowa nowych funkcji w środku (Cilium, Pelican), brak pracy bez commita, część commitów od agentów AI [wniosek]. Proxy utrzymania: miesiąc bez nowych funkcji (2026-10): ok. 11,0 h sesji.
 - Z czasem wycenionym tym szacunkiem (31,40 zł/h): `K_utrz` ok. 8,8–10,3 tys. zł/rok, `r` ≈ 7,4–8,6, kryterium nie zachodzi; koszyk potrzebny do `r ≤ 2`: ok. 4,4–5,2 tys. zł/rok, ok. 365–430 zł/mies. [wniosek]. Czynnik rozstrzygający: decyzja o czasie, nie moc ani cena prądu [wniosek].
-- Wynik ostateczny dopiero z ceną kWh z faktury [autor uzupełnia: przelicz `K_e`, `K_utrz`, `r`, `h_max`].
+- Cena kWh ustalona 2026-12-12 z taryf E.ON i Stoen (faktury w poczcie autora nie ma; [cena-pradu-eon-2026.md](../knowledge-base/dane/cena-pradu-eon-2026.md)). Zostaje decyzja o czasie autora: [autor uzupełnia: przelicz `h_max` przy `K_utrz` = 1170,1 zł/rok].
 
 **Rozkład na zdania:**
 1. Koszt utrzymania rocznie (bez czasu albo z czasem, według decyzji z części 1) i z czego się składa.
