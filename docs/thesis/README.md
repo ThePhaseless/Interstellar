@@ -87,3 +87,40 @@ Etykietę równania ustawia `\label` wewnątrz środowiska, a odwołuje się do 
 ### Typografia i kod
 
 Polskie cudzysłowy „…” wpisuj wprost, bo proste `"…"` Pandoc zamienia na angielskie. `--` daje półpauzę. Blok kodu w potrójnych odwrotnych apostrofach staje się `verbatim`, a kod w tekście `\texttt`. Listing z podpisem pisz w surowym LaTeX-u jako `lstlisting` (pakiet `listings` jest wczytany w `main.tex`).
+
+## Licznik słów
+
+`thesis-words` liczy słowa w każdym akapicie rozdziału i porównuje je z budżetami z przewodnika `plan/<rozdział>.md`. Można go trzymać w panelu terminala Zeda obok rozdziału:
+
+```bash
+cd docs
+watch -t -n 2 mise run --skip-tools thesis-words implementacja   # jeden rozdział, odświeżany co 2 s
+mise run --skip-tools thesis-words                               # wszystkie rozdziały
+```
+
+`-t` ukrywa nagłówek `watch`. Bez `--skip-tools` `mise run` najpierw próbuje doinstalować brakujące narzędzia z `docs/.mise.toml`, a TinyTeX nie ma wersji na ARM, więc na maszynie ARM każde uruchomienie kończy się błędem.
+
+### Znaczniki akapitów
+
+Akapit z przewodnika oznacza się komentarzem w osobnej linii: `<!-- 2.1 -->` to część 2, akapit 1 z `plan/<rozdział>.md`. Pandoc pomija komentarze, więc znacznik nie trafia do PDF-u. Może stać nad nagłówkiem. W liście wstaw go zaraz pod poprzednią linią, bez pustej linii nad nim, bo znacznik po pustej linii między punktami dzieli listę w PDF-ie na dwie.
+
+Znacznik obejmuje wszystko pod sobą aż do następnego znacznika, razem z nagłówkami (tych się nie liczy). Nowa sekcja albo tekst, którego nie ma w przewodniku, potrzebuje więc najpierw własnego znacznika: klucza następnego akapitu albo `<!-- 0.0 -->`. Inaczej jego słowa doliczą się do akapitu powyżej. Przed pierwszym znacznikiem każdy akapit dostaje osobny wiersz z `·` i bez budżetu.
+
+### Co się liczy
+
+Licznik pomija nagłówki, komentarze, polecenia LaTeX-a (`\cite{…}`), bloki kodu, wiersze tabel, punktory list i surowe środowiska `lstlisting`, `verbatim`, `table`, `tabular`, `longtable`, `equation`, `align`. Podpisy rysunków i tabel oraz kod w tekście wlicza. Dopóki blok kodu albo listing nie jest zamknięty, znaczniki pod nim znikają z wyniku.
+
+Wyniki są niższe niż „dziś N” w przewodnikach, bo tamte liczby pochodzą z `wc -w`, które liczy też nagłówki, punktory i `\cite`.
+
+### Wynik
+
+```text
+implementacja  1526 / 1400
+    · w3      47          Spowodowane problemem ciągłej odbudowy, projekt by
+  2.1 w7     401 / 25   ⚠ wiersz 7, popraw i skróć
+  0.0 w41   1078          (brak w przewodniku)
+```
+
+Pierwszy wiersz to cały rozdział: liczba słów i budżet z linii `Budżet:` przewodnika. Pod nim jest jeden wiersz na akapit, w kolejności z pliku: klucz albo `·`, numer linii w pliku rozdziału (`w7`, do skoku w Zedzie), liczba słów, budżet akapitu i tytuł z przewodnika. Akapit bez znacznika zamiast tytułu pokazuje początek swojego tekstu, a klucz, którego przewodnik nie zna, dostaje `(brak w przewodniku)`. `⚠` oznacza przekroczenie budżetu o ponad 10%.
+
+Samosprawdzenie (z `docs/`): `python3 -m doctest thesis/words.py`.

@@ -20,3 +20,9 @@ pdflatex main
 if grep -qF '\\citation' main.aux chapters/*.aux; then bibtex main; fi
 pdflatex main && pdflatex main
 """
+
+[tasks.thesis-words]
+description = "Count thesis words per paragraph against the plan/ budgets"
+dir = "{{config_root}}/thesis"
+quiet = true
+run = "python3 words.py"
