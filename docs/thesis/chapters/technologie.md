@@ -28,7 +28,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
     - Discord
 - **N2** --- Sekrety trzymane są oddzielnie od kodu
 - **N3** --- Repozytorium jako jedyne źródło prawdy
-- **N4** --- Dostępność na poziomie przynajmniej 99,0%
+- **N4** --- Dostępność na poziomie przynajmniej 99%
 - **N5** --- Koszt całkowity utrzymania nie przekracza dwukrotności sumy subskrypcji serwisów odpowiadających hostowanym serwisom
 
 ## Założenia i ograniczenia
@@ -39,7 +39,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu,
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami, ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
 - Konfiguracja routera domowego zostaje poza kodem
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
-- Ufność używanym serwisom zewnętrznym --- zakładamy, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
+- Zaufanie do używanych serwisów zewnętrznych --- zakładamy, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 - Budżet --- nie powinien przekroczyć 2374,24 zł/rok.
 
 ## Wybór technologii
@@ -50,12 +50,12 @@ Należy jednak zwrócić uwagę na to, że część z tych technologii została 
 
 ### Proxmox VE
 
-Został wybrany ze względu na szerokie wsparcie społeczności, skrupulatną dokumentację, ale przede wszystkim dzięki dobrej warstwie wirtualizacji maszyn wirtualnych KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
+Został wybrany ze względu na szerokie wsparcie społeczności, skrupulatną dokumentację, ale przede wszystkim dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
 
 #### Alternatywy dla Proxmox VE
 
 Poprzednio używany Ubuntu z Docker Compose wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje.
-Bezpośrednimi alternatywami do Proxmoxa są VMware ESXi, który odpadł z powodu braku darmowej wersji lub Unraid, gdzie limity dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
+Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powodu braku darmowej wersji lub Unraid, gdzie limity dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
 
 ### Kubernetes
 
@@ -66,11 +66,11 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 #### Alternatywy dla Kubernetes
 
 - Docker Compose --- jak wyżej
-- Nomad, Docker Swarm --- własne, oddzielne orkiestratory, limitują do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa
+- Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa
 
 ### Talos Linux
 
-Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie pluginami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
+Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
 
 #### Alternatywy dla Talos Linux
 
@@ -84,17 +84,17 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 - sieć pomiędzy usługami
 - wymuszanie reguł dostępu sieciowego pomiędzy podami
 - przydział i ogłaszanie adresów typu LoadBalancer w sieci lokalnej [@cilium-l2]
-- udostępnianie logów dostępu i zapytań sieciowych w klastrze [@cilium-intro]
+- udostępnianie logów przepływów sieciowych w klastrze [@cilium-intro]
 
 #### Alternatywy dla Cilium
 
-- Flannel lub MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
+- Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
 - ServiceLB --- pozostałość z k3s, odrzucony z tych samych powodów
 - Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP bez zachowania źródła zapytań [@calico-lbipam]
 
 ### Terraform
 
-W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być bliźniaczy projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
+W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
 
 #### Alternatywy dla Terraform
 
@@ -104,11 +104,11 @@ W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymagany
 
 ### Argo CD
 
-Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Deployment --- wysoce konfigurowalny został wybrany głównie ze względu na swoje WebUI, które daje szybki i prosty sposób na monitorowanie statusu implementowania zmian i zdrowia stanu synchronizacji klastra [@argocd-docs].
+Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu implementowania zmian i zdrowia stanu synchronizacji klastra [@argocd-docs].
 
 #### Alternatywy dla Argo CD
 
-- Flux CD --- brak graficznego panelu WWW [@flux-ecosystem]
+- Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
 - Fleet --- narzuca użycie innego systemu Kubernetes --- Ranchera [@rancher-fleet]
 - Helmfile --- nie działa bezpośrednio w klastrze, wymaga budowy własnego systemu monitorowania stanu
 
@@ -122,7 +122,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager jest już w ce
 
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
 - Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
-- SOPS --- nie podobał mi się koncept trzymania sekretów w repo, nawet jeżeli zaszyfrowanych [@sops-docs]
+- SOPS --- nie podobał mi się koncept trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
 - 1Password --- dodatkowe i płatne konto do utrzymania
 
 ### Borg + Hetzner Storage Box
@@ -173,20 +173,20 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
-| F1 | Lokalne serwisy na jednej domenie | Hostowanie każdego wymaganego serwisu | potwierdzony dostęp do każdej usługi |
-| F2 | Dostęp z internetu, ale tylko po logowaniu | powrót na stronę logowania dla określonych serwisów | Zapytania sieciowe bez uwierzytelnienia |
-| F3 | dostęp serwisowy SSH i k8s API tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
+| F1 | Lokalne serwisy na jednej domenie | Hostowanie każdego wymaganego serwisu | Potwierdzony dostęp do każdej usługi |
+| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót na stronę logowania dla określonych serwisów | Zapytania sieciowe bez uwierzytelnienia |
+| F3 | Dostęp serwisowy SSH i API Kubernetesa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z automatycznie poprawianym dryfem | Plan Terraforma oraz Argo CD pokazuje brak zmian | `terraform plan` w dwóch różnych momentach w czasie |
 | F5 | Solidna dzięki praktyce 3-2-1, zgodna z oryginałem, kopia zapasowa | Kopie są cykliczne i zdrowe | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają tylko dane zaszyfrowane lub ich metadane | Sprawdzenie przepływu ruchu sieciowego |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawiera w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium jedynym źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
-| N4 | Dostępność SLO | minimum 99% | Narzędzia Grafana i Mimir |
+| N4 | Dostępność SLO | Minimum 99% | Narzędzia Grafana i Mimir |
 | N5 | Koszt | <= 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
-### Wymagania nie sprawdzane
+### Wymagania niesprawdzane
 
-Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostało zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
+Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
 
 Monitorowane serwisy są ograniczone tylko do całej maszyny. Nie zapisujemy metryk od nas niezależnych, takich jak:
 

@@ -10,7 +10,7 @@ Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przyp
 
 ### Self-hosting i repatriacja
 
-Self-hosting został wytłumaczony przez Gröbera w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Jest to bezpośrednia alternatywa dla serwisów.
+Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Jest to bezpośrednia alternatywa dla serwisów.
 
 Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy zapalnik dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
@@ -60,13 +60,13 @@ Aby całość można było zweryfikować, trzeba było znaleźć odpowiednie met
 2. Dostępność: monitorować i zapisywać czasy pozytywnego testu dostępności strony przez wyznaczoną liczbę dni, przekraczając poziom określonej dostępności w tym okresie.
 3. Trwałość danych: pomyślne kopie zapasowe, powiadamianie o problemach w zdrowiu dysków oraz macierzy RAIDZ.
 4. Koszt: mierzenie zużycia prądu z gniazdka oraz podliczanie opłat za zewnętrzne serwisy pomocnicze, podzielone przez koszt roczny subskrypcji o porównywalnych funkcjach i limitach.
-5. Infrastruktura jako kod: wielokrotne przebiegi integracyjne w systemie powinny zawsze zwracać brak zmian lub tylko zamierzone zmiany, bez rozjazdów systemu z kodem w czasie.
+5. Infrastruktura jako kod: wielokrotne przebiegi integracyjne w systemie powinny zawsze zwracać brak zmian lub tylko zamierzone zmiany, bez rozbieżności systemu z kodem w czasie.
 
 ## Zakres
 
 Projekt miał kilka założeń, które musiały być spełnione, żeby zakres nie rósł bez końca. Te ograniczenia, jednocześnie tworzące wyłączenia i zakres tej pracy, to:
 
-- Stan kodu oraz implementacji jest aktualny na dzień `2026-12-12`
+- Stan kodu oraz implementacji jest aktualny na dzień 2026-12-12
 - Tylko jedna fizyczna maszyna jako host z Proxmoxem, który zawiera 3 maszyny wirtualne na klaster Kubernetes
 - Użytek zewnętrznych serwisów jest dozwolony, gdy:
   - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
