@@ -1,6 +1,6 @@
 # Przewodnik: chapters/technologie.md
 
-Rola: ten rozdział to „założenia metodyczne”, obowiązkowy element pracy inżynierskiej SGGW: zamienia cechy celu i kryterium kosztu na 10 wymagań (F1–F5, N1–N5), podaje granice projektu i uzasadnia 8 wyborów technologii, każdy z jedną alternatywą. Kończy się mapą „wymaganie → pomiar”, z której korzystają weryfikacja i koszty; jak system zbudowano, mówią projekt i implementacja, a plik `chapters/technologie.md` jest dziś pusty.
+Rola: ten rozdział to „założenia metodyczne”, obowiązkowy element pracy inżynierskiej SGGW: zamienia cechy celu i kryterium kosztu na 10 wymagań (F1–F5, N1–N5), podaje granice projektu i uzasadnia 8 wyborów technologii, każdy z główną alternatywą (inne do wyboru w punkcie „Inne alternatywy”). Kończy się mapą „wymaganie → pomiar”, z której korzystają weryfikacja i koszty; jak system zbudowano, mówią projekt i implementacja, a plik `chapters/technologie.md` jest dziś pusty.
 Budżet: około 1300 słów (250 + 100 + 800 + 150), 70–75 zdań, plus tabela.
 Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskrypcji). Najpierw, w tygodniu 1 (11–14.12): wersja robocza celu i zakresu we wstępie (część 2), bo wymagania wychodzą z cech celu, i pierwszy przebieg dryfu. Przed częścią 1 odpowiedz na pytanie 1 (a przed akapitem 2 na pytania 6 i 7), przed częścią 3 na pytanie 3, przed częścią 4 na pytanie 4.
 
@@ -118,7 +118,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
 
 ## Część 3: wybór technologii (~800 słów)
 
-Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie [wniosek] to rozumowanie bazy wiedzy, nie twój motyw: w tekście podajesz je jako swój powód dopiero po potwierdzeniu (pytanie 3). Cytowanie: w każdym akapicie pierwszy klucz z „Cytuj”, reszta tylko pod konkretne zdanie (luka 9). Strony narzędzi research przeczytał tylko w podanej sekcji, więc przed cytowaniem przeczytaj je sam.
+Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne alternatywy” to zapas do wyboru, nie obowiązek. Oznaczenie [wniosek] to rozumowanie bazy wiedzy, nie twój motyw: w tekście podajesz je jako swój powód dopiero po potwierdzeniu (pytanie 3). Cytowanie: w każdym akapicie pierwszy klucz z „Cytuj”, reszta tylko pod konkretne zdanie (luka 9). Strony narzędzi research przeczytał tylko w podanej sekcji, więc przed cytowaniem przeczytaj je sam.
 
 ### Akapit 1: kryteria (3 zdania, ~50 słów)
 
@@ -150,6 +150,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Proxmox VE: dwie techniki wirtualizacji na jednym hoście, KVM (pełne VM) i LXC (kontenery systemowe); licencja AGPLv3, subskrypcja opcjonalna.
 - Alternatywa: Talos wprost na sprzęcie, bez hypervisora. Skutek: trzy węzły = trzy fizyczne maszyny, a NFS, ZFS i Home Assistant i tak potrzebują osobnego hosta [wniosek].
 - Twój motyw [autor, 2026-12-12]: tworzenie i usuwanie maszyn bez fizycznego dostępu do serwera. Kiedy: nie pamiętasz; pierwszy ślad w repo to README z 2025-03-13 (84ea802), które opisuje VM na Proxmox VE 8, więc najpóźniej marzec 2025 [wniosek].
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Ubuntu z Docker Compose, bez hypervisora: tak działał serwer od 2024-01; jeden system na sprzęcie nie daje kilku osobnych maszyn (trzy węzły, Home Assistant), czyli przeczy twojemu motywowi [w repo].
+  - VMware ESXi: od wydania 9.0 producent nie daje darmowej wersji („the free version of ESX is not made available”), więc stały koszt licencji albo stara wersja; obciąża N5.
+  - Unraid: płatny; najtańsza licencja obejmuje do 6 urządzeń pamięci, a `carbon` ma co najmniej 8 (5 HDD, 3 NVMe); zastąpiłby Proxmoxa w całości [ostatnie: wniosek].
 
 **Rozkład na zdania:**
 1. Co musi działać na jednym serwerze (wyliczenie: węzły klastra, Home Assistant, magazyn plików).
@@ -158,11 +162,11 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 4. Powód odrzucenia alternatywy (twój motyw albo [wniosek] po potwierdzeniu).
 5. Skutek dla kodu: VM z Terraformu, host z Ansible.
 
-**Nie pisz:** licencji Broadcomu i ESXi jako faktu, bo źródła nie pobrano; XCP-ng jako drugiej alternatywy; „hypervisor typu 1” bez źródła (luka 6); sprzętu i rozmiarów VM, bo to projekt.
+**Nie pisz:** ESXi bez cytatu z FAQ vSphere 9 (pobrane 2026-12-12, wpisu w bibliografii jeszcze nie ma); XCP-ng, bo go nie sprawdzono; „hypervisor typu 1” bez źródła (luka 6); sprzętu i rozmiarów VM, bo to projekt.
 
 **Cytuj:** `proxmox-intro` (Introduction): KVM i LXC na jednym hoście. Hypervisor typu 1: brak źródła (luka 6).
 
-**Dowody:** [VM Talosa](../../../Terraform/proxmox.tf), [konfiguracja hosta](../../../Ansible/setup-proxmox.yaml), [co jest ręczne](../knowledge-base/odtwarzanie-i-koszty.md), [karta Intel Arc na talos-1 (Key Gotchas)](../../../CLAUDE.md), [licencja Proxmoxa](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [proxmox-intro](literatura.md)
+**Dowody:** [VM Talosa](../../../Terraform/proxmox.tf), [konfiguracja hosta](../../../Ansible/setup-proxmox.yaml), [co jest ręczne](../knowledge-base/odtwarzanie-i-koszty.md), [karta Intel Arc na talos-1 (Key Gotchas)](../../../CLAUDE.md), [licencja Proxmoxa](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [proxmox-intro](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 3: orkiestracja i system węzłów, Kubernetes na Talosie (5 zdań, ~95 słów)
 
@@ -176,6 +180,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Talos: system tylko pod Kubernetesa; bez powłoki i SSH; start z niezmiennego obrazu SquashFS; jedno deklaratywne API (gRPC); tu sterowany z Terraformu.
 - Alternatywa: k3s w LXC. Powód z planu: ręczna konfiguracja → niezmienny system sterowany API. Słaba izolacja uprzywilejowanego LXC: [wniosek].
 - Kubernetes zamiast compose [autor, 2026-12-12]: chęć rozwoju (nauka) i redundancja. Uwaga [wniosek]: redundancja jest tu na poziomie węzłów (3 VM, repliki Longhorna, etcd na 3 węzłach), nie sprzętu: wszystkie VM stoją na jednym hoście `carbon`, więc awaria hosta wyłącza całość (ograniczenie w podsumowaniu, część 2, akapit 1).
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Docker Compose na jednym hoście (to też punkt wyjścia ze zdania 1): wdrożenie przez `git pull && docker compose up` po SSH, a skrypt na serwerze commitował lokalne zmiany z powrotem do repo, więc stan serwera nadpisywał kod zamiast być cofany (przeczy F4) [w repo].
+  - Nomad albo Docker Swarm: w repo brak śladu; nie dają nauki technologii z pracy zawodowej, czyli twojego motywu [wniosek].
+  - Kubernetes (kubeadm) na Flatcarze: Flatcar to sam system, Kubernetesa dokłada się osobno, więc węzeł opisują dwie warstwy; plan migracji chciał „immutable, API-driven Kubernetes OS” [wniosek].
 
 **Rozkład na zdania:**
 1. Kubernetes jako warstwa deklaratywna (pętle sterowania), z punktem wyjścia: compose na jednym hoście.
@@ -188,7 +196,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `kubernetes-overview` (§ „What Kubernetes is not”): pętle sterowania; `talos-what` (§ „API managed”): jedno deklaratywne API; `talos-philosophy` (§ „Immutable”, § „Minimal”): obraz SquashFS, brak SSH; `k3s-docs` tylko przy zdaniu o alternatywie.
 
-**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [węzły Talosa](../../../Terraform/talos.tf), [okresy i k3s w LXC](../knowledge-base/os-czasu.md), [daty LXC i k3s](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [cytaty](literatura.md)
+**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [węzły Talosa](../../../Terraform/talos.tf), [okresy i k3s w LXC](../knowledge-base/os-czasu.md), [daty LXC i k3s](../knowledge-base/technologie/01-platforma-i-orkiestracja.md), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 4: sieć klastra, Cilium (5 zdań, ~95 słów)
 
@@ -204,6 +212,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Kogo dotyczy DSR: usługa serwerów gier (Pelican) ma `externalTrafficPolicy: Cluster`; Traefik ma `Local`, więc adres klienta widział już wcześniej. Serwery gier weszły tego samego dnia; że prawdziwy adres gracza po UDP był powodem, to [wniosek].
 - Koszt logów: kube-network-policies = dwie linie na pakiet, ok. 8,4 GiB dziennie, 97% danych w Loki (zapis z 2026-08-30). Od 2026-10-13 Promtail odrzucał te linie, więc w chwili migracji koszt był już opanowany [wniosek].
 - Moment i motyw [autor, 2026-12-12]: główny powód to prawdziwe adresy klientów dla serwerów gier na UDP i dla CrowdSec (DSR zamiast SNAT); zmiana weszła 2026-12-01 (PR #791, #797), tego samego dnia co serwery gier Pelicana (PR #794). Hubble (wgląd w ruch) i jedno narzędzie zamiast Flannela, kube-proxy, MetalLB i `kube-network-policies` to korzyści przy okazji, nie powód.
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Flannel i kube-proxy z MetalLB, a usłudze gier `externalTrafficPolicy: Local`: MetalLB pozwala kilku usługom dzielić jeden adres tylko przy `Cluster`, a wszystkie serwery gier dzielą `192.168.1.13` i działają na dowolnym węźle; przy `Cluster` kube-proxy ukrywa adres klienta. To zdanie pokazuje, dlaczego `Local` nie wystarczał.
+  - Wbudowana sieć k3s (Flannel, ServiceLB, kube-proxy): ServiceLB odpadł razem z k3s, a Flannel i kube-proxy zostały w Talosie do 2026-12-01, więc to w praktyce główna alternatywa wyżej.
+  - Calico z eBPF: funkcjami spełniałby twój motyw (zastępuje kube-proxy, DSR, ogłaszanie adresów w LAN); powodu wyboru Ciliuma zamiast Calico nie ma [nieznane], więc bez twojego motywu nie do tekstu.
 
 **Rozkład na zdania:**
 1. Trzy role warstwy sieci w klastrze (sieć podów, usługi, polityki).
@@ -216,7 +228,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `cilium-kpr` (§ „Client Source IP Preservation”): zachowanie adresu klienta; `cilium-intro` (§ „Why Cilium & Hubble?”): tożsamość zamiast adresu IP; `cilium-l2` tylko, jeśli piszesz o adresach LoadBalancer.
 
-**Dowody:** [PR #791, tabela Before/After](https://github.com/ThePhaseless/Interstellar/pull/791), [commit migracji 1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1), [MetalLB usunięty, commit 6781fa7](https://github.com/ThePhaseless/Interstellar/commit/6781fa7), [8,4 GiB dziennie, commit 12996b0](https://github.com/ThePhaseless/Interstellar/commit/12996b0), [Promtail odrzuca logi, commit ee96fc0](https://github.com/ThePhaseless/Interstellar/commit/ee96fc0), [serwery gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [Traefik, `Local`](../../../Kubernetes/bootstrap/traefik/kustomization.yaml), [Cilium dziś (Key Gotchas)](../../../CLAUDE.md), [wniosek o grach](../knowledge-base/komponenty-platforma.md)
+**Dowody:** [PR #791, tabela Before/After](https://github.com/ThePhaseless/Interstellar/pull/791), [commit migracji 1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1), [MetalLB usunięty, commit 6781fa7](https://github.com/ThePhaseless/Interstellar/commit/6781fa7), [8,4 GiB dziennie, commit 12996b0](https://github.com/ThePhaseless/Interstellar/commit/12996b0), [Promtail odrzuca logi, commit ee96fc0](https://github.com/ThePhaseless/Interstellar/commit/ee96fc0), [serwery gier, `Cluster`](../../../Kubernetes/apps/pelican-k8s/values.yaml), [Traefik, `Local`](../../../Kubernetes/bootstrap/traefik/kustomization.yaml), [Cilium dziś (Key Gotchas)](../../../CLAUDE.md), [wniosek o grach](../knowledge-base/komponenty-platforma.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 5: IaC, Terraform (5 zdań, ~95 słów)
 
@@ -230,6 +242,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Próba 2, 2026-02-01: „migrate to opentofu” o 17:40, katalog `OpenTofu/` z `backend "oci"` → „migrate to terraform” o 23:36.
 - Lista wbudowanych backendów OpenTofu (stan 2026-12-11): bez `oci`. Brak `oci` jako powód drugiego powrotu: [wniosek]. Licencja nie przeważyła.
 - Twój motyw [autor, 2026-12-12]: oba powroty z OpenTofu, bo nie ma wbudowanego backendu `oci`, a stan leży w buckecie Oracle Cloud.
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Ansible do wszystkiego: stawiał k3s w LXC i wypadł z tej roli przed Talosem (bez SSH); tryb sprawdzania Ansible to według dokumentacji symulacja, za słaba do wykrywania dryfu (F4) [w repo].
+  - Crossplane: instaluje się do działającego klastra, a tu IaC musi ten klaster najpierw postawić (VM, Talos).
+  - Pulumi: stan domyślnie w Pulumi Cloud, bez natywnego backendu dla Oracle Cloud (tylko przez API zgodne z S3, osobne klucze); do tego przepisanie całego HCL na język programowania.
 
 **Rozkład na zdania:**
 1. Co obejmuje jedno narzędzie (wyliczenie warstw, bez providerów).
@@ -242,7 +258,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `terraform-intro` (§ „Track your infrastructure”): stan jako źródło prawdy; `terraform-license` (nagłówek pliku LICENSE): BUSL; `opentofu-backends` tylko przy zdaniu 5 (lista bez `oci`, luka 8). Komunikat HashiCorp o zmianie licencji: brak źródła (luka 6).
 
-**Dowody:** [stan w OCI](../../../Terraform/backend.tf), [próba 1, commit 6930efc](https://github.com/ThePhaseless/Interstellar/commit/6930efc), [powrót 1, commit 75e604b](https://github.com/ThePhaseless/Interstellar/commit/75e604b), [próba 2, commit afad10b](https://github.com/ThePhaseless/Interstellar/commit/afad10b), [powrót 2, commit 06e540f](https://github.com/ThePhaseless/Interstellar/commit/06e540f), [licencje Terraform i OpenTofu](../knowledge-base/technologie/02-iac-gitops-ci.md), [luki 6 i 8](literatura.md)
+**Dowody:** [stan w OCI](../../../Terraform/backend.tf), [próba 1, commit 6930efc](https://github.com/ThePhaseless/Interstellar/commit/6930efc), [powrót 1, commit 75e604b](https://github.com/ThePhaseless/Interstellar/commit/75e604b), [próba 2, commit afad10b](https://github.com/ThePhaseless/Interstellar/commit/afad10b), [powrót 2, commit 06e540f](https://github.com/ThePhaseless/Interstellar/commit/06e540f), [licencje Terraform i OpenTofu](../knowledge-base/technologie/02-iac-gitops-ci.md), [luki 6 i 8](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 6: dostarczanie, Argo CD (5 zdań, ~90 słów)
 
@@ -255,6 +271,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Plan migracji z 2025-12-17: cel „GitOps with ArgoCD”, zapis „Will eventually be automated by ArgoCD on Git push”; w tym samym commicie usunięty workflow `kubernetes.yaml`.
 - Powód: dryf wykrywany i cofany stale (F4); wg dokumentacji Argo CD potok CI nie potrzebuje dostępu do API serwera Argo CD. Dziś żaden workflow nie wgrywa manifestów (brak `kubectl apply`), ale CI ma dostęp do klastra: `terraform-apps.yaml` robi kubeconfig przez `talosctl` i `kubectl port-forward`, a ACL daje `tag:ci` port 6443.
 - Twój motyw wyboru Argo CD [autor, 2026-12-12]: panel WWW, w którym widać stan każdej aplikacji (alternatywa Flux takiego panelu w standardzie nie ma [wniosek]).
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Flux CD: bez własnego panelu WWW (strona Fluxa odsyła po interfejs do osobnych projektów), czyli przeczy twojemu motywowi.
+  - Fleet (Rancher): panel tylko jako zakładka w Rancherze, więc trzeba by dołożyć cały Rancher [wniosek].
+  - Helmfile: działa z komputera albo z CI, nie w klastrze; ręczną zmianę cofnie dopiero kolejne uruchomienie (F4), a CI potrzebowałby prawa zapisu do klastra, czyli powrót do push.
 
 **Rozkład na zdania:**
 1. Model pull: kontroler w klastrze porównuje stan z gitem.
@@ -263,11 +283,11 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 4. Powód zapisany w planie migracji.
 5. Korzyść: dryf cofany stale, CI nie wgrywa manifestów; odesłanie do definicji GitOps we wstępie.
 
-**Nie pisz:** że CI nie ma dostępu do klastra, bo `terraform-apps.yaml` go ma; Fluxa jako drugiej alternatywy; Terraformu w CI jako modelu push, bo to projekt (część 2); definicji GitOps, bo jest we wstępie.
+**Nie pisz:** że CI nie ma dostępu do klastra, bo `terraform-apps.yaml` go ma; Terraformu w CI jako modelu push, bo to projekt (część 2); definicji GitOps, bo jest we wstępie.
 
 **Cytuj:** `argocd-docs` (§ „Architecture”): kontroler porównuje stan z gitem; `argocd-auto-sync` (§ „Automated Sync Policy”): CI bez potrzeby dostępu do API serwera Argo CD, usuwanie i samonaprawa domyślnie wyłączone; `opengitops-v1` (zasada 3) tylko jako odesłanie.
 
-**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [push z CI, commit 06ecf16](https://github.com/ThePhaseless/Interstellar/commit/06ecf16), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [kubeconfig w CI](../../../.github/workflows/terraform-apps.yaml), [cytaty](literatura.md)
+**Dowody:** [plan migracji, commit bc91666](https://github.com/ThePhaseless/Interstellar/commit/bc91666), [push z CI, commit 06ecf16](https://github.com/ThePhaseless/Interstellar/commit/06ecf16), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [kubeconfig w CI](../../../.github/workflows/terraform-apps.yaml), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 7: sekrety, Bitwarden SM + ESO (5 zdań, ~95 słów)
 
@@ -280,6 +300,11 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Szyfrowanie i odszyfrowanie sekretów: po stronie klienta.
 - Alternatywa: SOPS, czyli sekrety zaszyfrowane w plikach w repo. Przy publicznym repo: zaszyfrowane pliki widoczne dla wszystkich [wniosek].
 - Twój motyw [autor, 2026-12-12]: Bitwardena i tak używasz jako menedżera haseł, więc sekrety są w jednym miejscu.
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Pliki `.env` i Secrety wpisywane ręcznie: stan sprzed Bitwardena; wypełnione `.env` raz trafiły do publicznego repo (N2), a ręcznych wartości nie odtworzy kod (N3) [w repo].
+  - Sealed Secrets: odszyfruje je tylko kontroler w klastrze, więc Terraform i CI potrzebowałyby drugiego źródła (N2 wymaga jednego).
+  - Vault albo OpenBao: serwer startuje zapieczętowany, a klucz do odpieczętowania i tak leży poza nim; dochodzi własny serwer do utrzymania, który w klastrze padałby razem z nim [ostatnie: wniosek].
+  - 1Password: drugie konto obok Bitwardena, wbrew twojemu motywowi.
 
 **Rozkład na zdania:**
 1. Problem: trzech odbiorców sekretów, a repo publiczne.
@@ -292,7 +317,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `eso-bitwarden` (§ Prerequisites): oficjalny dostawca ESO; `bitwarden-sm`: szyfrowanie po stronie klienta; `sops-docs` tylko przy zdaniu o alternatywie.
 
-**Dowody:** [CI z sm-action](../../../.github/workflows/terraform.yaml), [magazyn ESO](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml), [magazyn ESO, generowane](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store-generated.yaml), [sekrety generowane](../../../Terraform/secrets.tf), [projekty i sekrety ręczne](../../../Terraform/bitwarden.tf), [konto ESO tylko do odczytu](../../../SETUP.md), [cytaty](literatura.md)
+**Dowody:** [CI z sm-action](../../../.github/workflows/terraform.yaml), [magazyn ESO](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml), [magazyn ESO, generowane](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store-generated.yaml), [sekrety generowane](../../../Terraform/secrets.tf), [projekty i sekrety ręczne](../../../Terraform/bitwarden.tf), [konto ESO tylko do odczytu](../../../SETUP.md), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ### Akapit 8: kopie, Borg + Hetzner Storage Box (5 zdań, ~90 słów)
 
@@ -304,7 +329,11 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Alternatywa: natywne kopie Longhorna do magazynu S3. Próba z MinIO jako celem cofnięta 2026-06-03 („staying on borgbackup”).
 - Powód z tego commita („Longhorn … store full volume data per backup”): sprzeczny z dokumentacją Longhorna (kopie przyrostowe), nie do użycia. Różnica potwierdzona w dokumentacji: Longhorn deduplikuje stałe bloki 2 MB w obrębie jednego wolumenu, Borg fragmenty w całym repozytorium.
 - Twój motyw [autor, 2026-12-12]: zależało ci na deduplikacji Borga, a Borg nie pisze do S3; stąd Storage Box, do którego Borg łączy się przez SSH. Borg 1.x (wersja z `apk` w obrazie `alpine`) obsługuje tylko lokalny katalog i SSH [wniosek z dokumentacji Borga 1.x].
-- Dlaczego Borg, a nie restic (powód wybrany 2026-12-13; autor nie pamięta pierwotnego, więc to właściwość rozwiązania, nie motyw): Storage Box uruchamia Borga po swojej stronie, więc porządkowanie repozytorium (kompaktowanie, sprawdzanie) robi serwer i dane nie idą przez łącze; restic łączy się ze Storage Boxem przez SFTP i przy usuwaniu starych kopii musi dane pobrać i wysłać z powrotem. Szczegóły i cytaty: [borg-uzasadnienie.md](../knowledge-base/dane/borg-uzasadnienie.md).
+- Dlaczego Borg, a nie restic (powód wybrany 2026-12-13; autor nie pamięta pierwotnego, więc to właściwość rozwiązania, nie motyw): Storage Box uruchamia Borga po swojej stronie, więc porządkowanie repozytorium (kompaktowanie, sprawdzanie) robi serwer i dane nie idą przez łącze; restic łączy się ze Storage Boxem przez SFTP i przy usuwaniu starych kopii musi dane pobrać i wysłać z powrotem.
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - restic: powód w punkcie wyżej (zdanie 5).
+  - Velero (kopia plikowa): zapisuje tylko do magazynu obiektowego, a cel to Storage Box po SSH; obiekty z repo i tak odtwarza Argo CD.
+  - Duplicati: był w 2024, usunięty bez zapisanego powodu [nieznane]; nie do tekstu jako odrzucony.
 
 **Rozkład na zdania:**
 1. Wymaganie: kopia poza domem (F5) i dostawca bez wglądu w dane (N1).
@@ -317,7 +346,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `hetzner-storage-box` i `restic-docs` przy zdaniu 5; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
 
-**Dowody:** [szyfrowanie repokey](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [Storage Box](../../../Terraform/hetzner.tf), [Storage Box od 2026-02-24, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [MinIO cofnięte, commit 59a11a8](https://github.com/ThePhaseless/Interstellar/commit/59a11a8), [luka 7](literatura.md)
+**Dowody:** [szyfrowanie repokey](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [Storage Box](../../../Terraform/hetzner.tf), [Storage Box od 2026-02-24, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [MinIO cofnięte, commit 59a11a8](https://github.com/ThePhaseless/Interstellar/commit/59a11a8), [luka 7](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md), [Borg kontra restic](../knowledge-base/dane/borg-uzasadnienie.md)
 
 ### Akapit 9: dostęp, Tailscale + Authentik (5 zdań, ~95 słów)
 
@@ -330,6 +359,10 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Logowanie do Authentika: tylko konto Google (od 2026-02-24).
 - Alternatywa = stan do 2026-08-21: część tras (qBittorrent, Argo CD, Longhorn, Grafana, panel Traefika) tylko z adresów LAN i Tailscale. Commit z 2026-08-21: „Access is enforced by Authentik alone”. Koszt: `argocd login` z wiersza poleceń tylko przez port-forward.
 - Twój motyw [autor, 2026-12-12]: znajomi mają konta Google, więc nie zakładasz im haseł, i nie trzymasz u siebie haseł innych osób. Panele administracyjne (Argo CD, Longhorn, Grafana, Traefik, AdGuard) za Authentikiem zamiast tylko w tailnecie: świadoma decyzja.
+- Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
+  - Cloudflare Tunnel z Cloudflare Access: Cloudflare zamyka TLS u siebie, więc treści byłyby u niego jawne (łamie N1); z podobnego powodu rekordy DNS są bez proxy (proxy podmienia adres klienta, którego używa CrowdSec).
+  - Headscale: własny serwer koordynacyjny do utrzymania, a Tailscale wybrałeś właśnie dlatego, że go nie wymaga [autor, 2026-12-08].
+  - oauth2-proxy z logowaniem Google: od 2026-02-01 do 2026-02-20, zastąpiony Authentikiem bez zapisanego powodu; fakty z commitów: jedna lista e-maili dla wszystkich usług, Authentik od razu dał OIDC dla Grafany i Immicha. Jako twój motyw tylko po potwierdzeniu (pytanie otwarte).
 
 **Rozkład na zdania:**
 1. Definicja zero trust ze źródłem.
@@ -342,7 +375,7 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 
 **Cytuj:** `nist-sp800-207` (§2, s. 4; §2.1, s. 6): definicja zero trust; `tailscale-acl`: domyślna odmowa, polityka w pliku; `authentik-proxy`: forward-auth dla aplikacji bez OIDC.
 
-**Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md)
+**Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 
