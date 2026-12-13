@@ -15,7 +15,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
   - Publiczny folder z plikami `/public`
   - Aplikacje posiadające własny system logowania
   - Serwery gier
-- **F3** --- Dostępu do zarządzania systemem tylko przez sieci lokalne lub prywatne
+- **F3** --- Dostępu do interfejsów API Kubernetesa i Talosa, panelu Proxmoxa i SSH tylko przez sieci lokalne lub prywatne
 - **F4** --- Stan docelowy opisany w kodzie, z automatycznie cofanym dryfem
 - **F5** --- Codzienne zaszyfrowane kopie zapasowe na serwer zewnętrzny oszczędzające dane dla powtarzających się danych
 
@@ -180,7 +180,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
 | F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
-| F3 | Dostęp serwisowy SSH i API Kubernetesa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
+| F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z automatycznie poprawianym dryfem | Plan Terraforma oraz Argo CD pokazuje brak zmian | `terraform plan` w dwóch różnych momentach w czasie |
 | F5 | Solidna dzięki praktyce 3-2-1, zgodna z oryginałem, kopia zapasowa | Kopie są cykliczne i zdrowe | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają tylko dane zaszyfrowane lub ich metadane | Sprawdzenie przepływu ruchu sieciowego |
