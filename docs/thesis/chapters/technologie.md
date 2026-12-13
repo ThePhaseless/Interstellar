@@ -29,9 +29,9 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
   - Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
     - CrowdSec --- informacje o wykrytych atakach
     - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
-    - Tailscale
-    - Bitwarden
-    - GitHub
+    - Tailscale --- lista i informacje o urządzeniach
+    - Bitwarden --- zaszyfrowane sekrety
+    - GitHub --- kod publicznego repozytorium z logami GitHub Actions
     - Discord --- treść powiadomień
 - **N2** --- Sekrety trzymane są oddzielnie od kodu
 - **N3** --- Repozytorium jako jedyne źródło prawdy
