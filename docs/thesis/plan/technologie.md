@@ -304,17 +304,18 @@ Każdy akapit: warstwa → wybrane → jedna alternatywa → powód. Oznaczenie 
 - Alternatywa: natywne kopie Longhorna do magazynu S3. Próba z MinIO jako celem cofnięta 2026-06-03 („staying on borgbackup”).
 - Powód z tego commita („Longhorn … store full volume data per backup”): sprzeczny z dokumentacją Longhorna (kopie przyrostowe), nie do użycia. Różnica potwierdzona w dokumentacji: Longhorn deduplikuje stałe bloki 2 MB w obrębie jednego wolumenu, Borg fragmenty w całym repozytorium.
 - Twój motyw [autor, 2026-12-12]: zależało ci na deduplikacji Borga, a Borg nie pisze do S3; stąd Storage Box, do którego Borg łączy się przez SSH. Borg 1.x (wersja z `apk` w obrazie `alpine`) obsługuje tylko lokalny katalog i SSH [wniosek z dokumentacji Borga 1.x].
+- Dlaczego Borg, a nie restic (powód wybrany 2026-12-13; autor nie pamięta pierwotnego, więc to właściwość rozwiązania, nie motyw): Storage Box uruchamia Borga po swojej stronie, więc porządkowanie repozytorium (kompaktowanie, sprawdzanie) robi serwer i dane nie idą przez łącze; restic łączy się ze Storage Boxem przez SFTP i przy usuwaniu starych kopii musi dane pobrać i wysłać z powrotem. Szczegóły i cytaty: [borg-uzasadnienie.md](../knowledge-base/dane/borg-uzasadnienie.md).
 
 **Rozkład na zdania:**
 1. Wymaganie: kopia poza domem (F5) i dostawca bez wglądu w dane (N1).
 2. Wybór: Borg z magazynem u Hetznera, z cechami (deduplikacja, szyfrowanie u klienta).
 3. Alternatywa: kopie Longhorna, próba cofnięta.
 4. Różnica w deduplikacji (całe repozytorium kontra jeden wolumen).
-5. Twój motyw wyboru dostawcy albo jawne „motyw nie zapisany”.
+5. Dlaczego Borg, a nie restic: Borg działa po stronie serwera Storage Boxa, restic tylko przez SFTP (pobiera i wysyła dane przy usuwaniu kopii).
 
 **Nie pisz:** że deduplikacja odróżnia Borga od restic i Kopii, bo obie też deduplikują; różnica, którą podajesz, to brak S3 w Borgu i SSH w Storage Boxie; powodu z commita 59a11a8 („full volume data”), bo przeczy dokumentacji (luka 7); listy archiwów, pór i retencji, bo to projekt (część 4); oceny 3-2-1 i wyniku odtworzenia, bo to weryfikacja (część 5); ceny magazynu, bo to koszty.
 
-**Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
+**Cytuj:** `borg-docs` (§ „What is BorgBackup?”): deduplikacja, szyfrowanie u klienta, niezaufany cel; `hetzner-storage-box` i `restic-docs` przy zdaniu 5; `longhorn-concepts` (§ 3.1) tylko przy zdaniu o alternatywie; `krogh-dpbestflow` tylko jako odesłanie do reguły 3-2-1 we wstępie.
 
 **Dowody:** [szyfrowanie repokey](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [Storage Box](../../../Terraform/hetzner.tf), [Storage Box od 2026-02-24, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [MinIO cofnięte, commit 59a11a8](https://github.com/ThePhaseless/Interstellar/commit/59a11a8), [luka 7](literatura.md)
 
