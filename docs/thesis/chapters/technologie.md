@@ -23,14 +23,14 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 
 - **N1** --- Zewnętrzne serwisy mogą odczytywać (tam, gdzie to możliwe, zaszyfrowane) dane i metadane:
   - Google --- obsługuje logowanie. Przechowuje i jest traktowane jako źródło imienia, nazwiska, e-maila oraz ikony
-  - Cloudflare --- może odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
+  - Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
   - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
   - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem
   - Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
     - Tailscale
     - Bitwarden
     - GitHub
-    - Discord
+    - Discord --- treść powiadomień
 - **N2** --- Sekrety trzymane są oddzielnie od kodu
 - **N3** --- Repozytorium jako jedyne źródło prawdy
 - **N4** --- Dostępność na poziomie przynajmniej 99%
