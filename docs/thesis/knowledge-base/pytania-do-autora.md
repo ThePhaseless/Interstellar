@@ -318,8 +318,8 @@ Bez tych odpowiedzi nie da się zamknąć rozdziałów 5 i 6 albo podjąć decyz
 - [ ] Ile osób poza Tobą korzysta z homelabu, w przybliżeniu w grupach `vips`, `watchers`, `photos`, `writers`, `gamers`? (historia/05, technologie/05)
   Odpowiedź:
 
-- [ ] Do czego służy c-oop (`c-oop.nerine.dev`, od commitu [`d9446b8`](https://github.com/ThePhaseless/Interstellar/commit/d9446b8), 2026-11-22): zajęcia z programowania obiektowego w C++, nauka z innymi? Czy chcesz go opisać w pracy? (historia/05, technologie/05)
-  Odpowiedź:
+- [x] Do czego służy c-oop (`c-oop.nerine.dev`, od commitu [`d9446b8`](https://github.com/ThePhaseless/Interstellar/commit/d9446b8), 2026-11-22): zajęcia z programowania obiektowego w C++, nauka z innymi? Czy chcesz go opisać w pracy? (historia/05, technologie/05)
+  Odpowiedź (2026-12-13): jednorazowy projekt; usunięty z repo i klastra 2026-12-13 (commit [`e9ce0812`](https://github.com/ThePhaseless/Interstellar/commit/e9ce0812)), w pracy go nie ma.
 
 - [ ] Czy portfolio z `DMZ/Compose/Home/website` działa dziś gdzieś indziej? (technologie/05)
   Odpowiedź:

@@ -94,7 +94,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
   - urządzenia: `intel-gpu-operator` (GPU), `generic-device-plugin` (USB);
   - utrzymanie: Reloader (restart po zmianie sekretu), metrics-server; poza tą piętnastką descheduler (w `kube-system`, wdrażany z katalogu aplikacji);
   - obserwowalność: Grafana, Loki (logi), Mimir (metryki), Alloy, Promtail, kube-state-metrics, node-exporter, `talos-kmsg-shipper` (log jądra).
-- Aplikacje w 6 przestrzeniach nazw: `media` (Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent i pomocnicze), `utilities` (Immich, copyparty, c-oop, Postfix, cloudflare-ddns, borgbackup), `home` (AdGuard Home), `printing` (Pagewire), `pelican` (panel gier Pelican i pelican-k8s), `pelican-servers` (serwery gier tworzone przez panel).
+- Aplikacje w 6 przestrzeniach nazw: `media` (Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent i pomocnicze), `utilities` (Immich, copyparty, Postfix, cloudflare-ddns, borgbackup), `home` (AdGuard Home), `printing` (Pagewire), `pelican` (panel gier Pelican i pelican-k8s), `pelican-servers` (serwery gier tworzone przez panel).
 - Pod Security w przestrzeniach aplikacji: `baseline` poza `printing` (`privileged`); przestrzenie infrastruktury (np. `traefik`, `crowdsec`, `longhorn-system`, `observability`) też `privileged`, więc nie pisz „privileged tylko w `printing`” bez dopowiedzenia „wśród aplikacji”.
 - Co aplikacja bierze od platformy: wolumen Longhorna albo udział NFS, sekret przez ESO, trasę przez Traefika z logowaniem, w dwóch przypadkach GPU albo USB.
 
@@ -103,7 +103,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 2. Przestrzenie nazw aplikacji z przykładami.
 3. Co typowa aplikacja bierze od platformy.
 
-**Nie pisz:** opisu narzędzi i powodów ich wyboru, bo to `technologie.md`, część 3; stosu mediów (*arr, qBittorrent) i usług pobocznych (c-oop, Pagewire) szerzej niż nazwa, dopóki promotor nie rozstrzygnie zakresu (`wstep.md`, pytanie 5, i `technologie.md`, pytanie 7; Pelican jest w koszyku kosztu jako para z G-Portal, więc go to nie dotyczy [wniosek z decyzji 9]); MetalLB, bo nie jest wdrożony.
+**Nie pisz:** opisu narzędzi i powodów ich wyboru, bo to `technologie.md`, część 3; stosu mediów (*arr, qBittorrent) i usług pobocznych (Pagewire) szerzej niż nazwa, dopóki promotor nie rozstrzygnie zakresu (`wstep.md`, pytanie 5, i `technologie.md`, pytanie 7; Pelican jest w koszyku kosztu jako para z G-Portal, więc go to nie dotyczy [wniosek z decyzji 9]); MetalLB, bo nie jest wdrożony.
 
 **Cytuj:** nic.
 
@@ -236,7 +236,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Dostęp według grup: `admins`, `vips`, `watchers`, `writers`, `photos`, `gamers`; polityki typu `vips-or-admins`.
 - Aplikacja bez przypisanej polityki → zamknięta dla wszystkich, adminów też (`core_default_app_access = False`); jedyna aplikacja otwarta dla każdego konta: copyparty (polityka `any-user`).
 - Rejestracja: przepływ `google-source-enrollment` tworzy konto typu `internal` dla każdego, kto zaloguje się kontem Google, ale **nieaktywne**: etap `google-enrollment-user-write` ma `create_users_as_inactive = true` [pomiar 2026-12-12, Authentik `ak shell`; w `authentik.tf` pola nie ma, więc to wartość domyślna providera, wniosek]. Konto zaczyna działać dopiero, gdy aktywujesz je ręcznie w panelu Authentika [autor, 2026-12-12]; 2026-12-12 jedno konto czekało na aktywację. Admini dostają powiadomienie na Discordzie.
-- Wyjątki bez forward-auth: Jellyfin (`watch.nerine.dev`) i Immich (`photos.nerine.dev`) logują własnym OIDC przez Authentika (Jellyfin zostawia też logowanie hasłem jako drogę awaryjną, gdy Authentik nie działa); c-oop (`c-oop.nerine.dev`) publiczny bez logowania (aplikacja bez kont, nic nie przechowuje), z limitem 150 jednoczesnych żądań na adres.
+- Wyjątki bez forward-auth: Jellyfin (`watch.nerine.dev`) i Immich (`photos.nerine.dev`) logują własnym OIDC przez Authentika (Jellyfin zostawia też logowanie hasłem jako drogę awaryjną, gdy Authentik nie działa).
 - Wyjątek w ramach forward-auth: copyparty (`files.nerine.dev`) wpuszcza bez logowania do odczytu katalogu `/public` (`skip_path_regex` dostawcy `public-proxy`); reszta tej usługi za logowaniem. Pozostałe wyjątki F2 z `technologie.md`: strona logowania (`auth.nerine.dev`) i domena główna (przekierowanie do listy aplikacji).
 - LAN (`192.168.1.0/24`) i sieć podów (`10.244.0.0/16`) omijają bouncer i WAF (`clientTrustedIPs`), ale nie logowanie.
 
@@ -244,14 +244,12 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 1. Filtr na każdej trasie: bany, WAF, limit jednoczesnych żądań.
 2. Logowanie przez Authentika, tylko kontem Google.
 3. Dostęp według grup i zasada „bez polityki = zamknięte”.
-4. Wyjątki od forward-auth z powodem: dwie aplikacje z własnym logowaniem, jedna publiczna, publiczny katalog w usłudze plików.
-5. Kto omija filtr (LAN, pody), z odesłaniem do definicji zero trust w `technologie.md` i ograniczenia z NIST.
+4. Wyjątki od forward-auth z powodem: dwie aplikacje z własnym logowaniem, publiczny katalog w usłudze plików.
+5. Kto omija filtr (LAN, pody), z odesłaniem do definicji zero trust w `technologie.md`.
 
 **Nie pisz:** tabeli wszystkich tras i trybów dostępu, bo to dodatek; rejestracji jako otwartej dla każdego, bo konto bez ręcznej aktywacji nie działa; definicji zero trust, bo to `technologie.md`, część 3, akapit 9.
 
-**Cytuj:** `nist-sp800-207`, §2.1, s. 7 („…not to anonymous public or consumer-facing business processes.”): zasady zero trust z NIST dotyczą zasobów niepublicznych, więc publiczny c-oop leży poza ich zakresem [wniosek]; definicja jest w `technologie.md`, tu odesłanie.
-
-**Dowody:** [middlewares.yaml](../../../Kubernetes/bootstrap/traefik/middlewares.yaml), [crowdsec-middleware.yaml](../../../Kubernetes/bootstrap/traefik/crowdsec-middleware.yaml), [authentik.tf](../../../Terraform/apps/authentik.tf), [Terraform/AGENTS.md](../../../Terraform/AGENTS.md) (aplikacja bez polityki), [jellyfin/ingress.yaml](../../../Kubernetes/apps/jellyfin/ingress.yaml), [immich/ingress.yaml](../../../Kubernetes/apps/immich/ingress.yaml), [immich/deployment.yaml](../../../Kubernetes/apps/immich/deployment.yaml), [jellyfin.tf](../../../Terraform/apps/jellyfin.tf), [c-oop/ingress.yaml](../../../Kubernetes/apps/c-oop/ingress.yaml), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)
+**Dowody:** [middlewares.yaml](../../../Kubernetes/bootstrap/traefik/middlewares.yaml), [crowdsec-middleware.yaml](../../../Kubernetes/bootstrap/traefik/crowdsec-middleware.yaml), [authentik.tf](../../../Terraform/apps/authentik.tf), [Terraform/AGENTS.md](../../../Terraform/AGENTS.md) (aplikacja bez polityki), [jellyfin/ingress.yaml](../../../Kubernetes/apps/jellyfin/ingress.yaml), [immich/ingress.yaml](../../../Kubernetes/apps/immich/ingress.yaml), [immich/deployment.yaml](../../../Kubernetes/apps/immich/deployment.yaml), [jellyfin.tf](../../../Terraform/apps/jellyfin.tf), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6)
 
 ### Akapit 3: administracja i ruch w klastrze, F3 (5 zdań, ~90 słów)
 

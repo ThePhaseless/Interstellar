@@ -271,7 +271,7 @@ Wyznacza, co mierzysz w `weryfikacja.md` i `koszty.md` i co oceniasz w `podsumow
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** stos mediów i usługi poboczne (Pelican, Home Assistant, c-oop) w zakresie czy poza nim (pytanie 5). Ta odpowiedź ustala też wymaganie F1 w `technologie.md`; bez niej czekają zdania 2 i 7.
+**Decyzja przed pisaniem:** stos mediów i usługi poboczne (Pelican, Home Assistant) w zakresie czy poza nim (pytanie 5). Ta odpowiedź ustala też wymaganie F1 w `technologie.md`; bez niej czekają zdania 2 i 7.
 
 **Dowody:** [README.md](README.md), [a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [CLAUDE.md](../../../CLAUDE.md), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md), [hetzner.tf](../../../Terraform/hetzner.tf), [02-cel-i-zakres.md](zrodla/02-cel-i-zakres.md)
 
@@ -418,7 +418,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 **Po co:** krytyczna część porównania: czym ten projekt różni się od dwóch repozytoriów i w czym jest słabszy. Bez tego akapit 5 jest tylko opisem cudzych repozytoriów.
 
 **Treść do przekazania:**
-- Wejście z internetu: usługi na domowym publicznym IP, porty 80/443 przekierowane na Traefika, każdy host za Authentikiem (forward-auth albo własne OIDC aplikacji), poza jawnymi wyjątkami: c-oop bez logowania z założenia, anonimowy odczyt `/public` w copyparty, porty serwerów gier omijają Traefika. onedr0p wystawia usługi przez Cloudflare Tunnel; bhamm-lab ma Authelię i WireGuard.
+- Wejście z internetu: usługi na domowym publicznym IP, porty 80/443 przekierowane na Traefika, każdy host za Authentikiem (forward-auth albo własne OIDC aplikacji), poza jawnymi wyjątkami: anonimowy odczyt `/public` w copyparty, porty serwerów gier omijają Traefika. onedr0p wystawia usługi przez Cloudflare Tunnel; bhamm-lab ma Authelię i WireGuard.
 - Sekrety: Bitwarden Secrets Manager + External Secrets Operator; bhamm-lab: SOPS + Vault; onedr0p: External Secrets + 1Password (podobny mechanizm, inny magazyn).
 - Repatriacja i koszt jako cel: w żadnym z dwóch README tego nie ma [wniosek; sprawdź oba README przed pisaniem].
 - Co inni robią lepiej: bhamm-lab deklaruje regularne testy odtworzenia na klastrze testowym; tu testu odbudowy nie ma (decyzja 3), jest tylko jednorazowe odtworzenie próbki danych z kopii (decyzja 10), więc to twoja słabość wobec niego.
@@ -433,7 +433,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 
 **Cytuj:** `bhamm-lab` (README: „Regular disaster recovery testing”); `onedr0p-home-ops` (README).
 
-**Dowody:** [CLAUDE.md](../../../CLAUDE.md), [authentik.tf](../../../Terraform/apps/authentik.tf) (`skip_path_regex` dla `/public`), [c-oop ingress.yaml](../../../Kubernetes/apps/c-oop/ingress.yaml), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md), [literatura.md](literatura.md), [README.md](README.md)
+**Dowody:** [CLAUDE.md](../../../CLAUDE.md), [authentik.tf](../../../Terraform/apps/authentik.tf) (`skip_path_regex` dla `/public`), [03-przeglad-literatury.md](zrodla/03-przeglad-literatury.md), [literatura.md](literatura.md), [README.md](README.md)
 
 ## Pytania do autora
 
@@ -443,7 +443,7 @@ Stan 2026-12-11: żadne pytanie nie ma jeszcze odpowiedzi.
 2. Rozstrzygnięte 2026-12-12: motyw IaC to głównie zapominanie ręcznych zmian; problem we wstępie kończysz na dryfie.
 3. Rozstrzygnięte 2026-12-12: w tym czasie nie było żadnej kopii, także poza repo.
 4. Czy GSI pomagało w planie lub analizie i jakie zasady i oznaczenia ustaliłeś z promotorem? Otwarte; to samo w plan/README.md §1 pkt 4.
-5. Do promotora: czy stos mediów (*arr, qBittorrent) i usługi poboczne (Pelican, Home Assistant, c-oop) wchodzą w zakres i czy krótki przegląd literatury we wstępie wystarczy ([Z100] §7)? Otwarte; plan zakłada przegląd we wstępie (ustalenie planu z 2026-12-11), czeka na promotora.
+5. Do promotora: czy stos mediów (*arr, qBittorrent) i usługi poboczne (Pelican, Home Assistant) wchodzą w zakres i czy krótki przegląd literatury we wstępie wystarczy ([Z100] §7)? Otwarte; plan zakłada przegląd we wstępie (ustalenie planu z 2026-12-11), czeka na promotora.
 6. Rozstrzygnięte 2026-12-12: około 3 razy, przepadała kolekcja i wszystkie konfiguracje.
 
 ## Rysunki i tabele

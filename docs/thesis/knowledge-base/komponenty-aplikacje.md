@@ -74,7 +74,6 @@ Krawędzie diagramu pochodzą z [`Kubernetes/apps/networkpolicies/media.yaml`](.
 | Serwery gier | `games.nerine.dev` (forward-auth + OIDC) → panel Pelican → bramka pelican-k8s → operator tworzy pody gier w `pelican-servers`; gracze łączą się na `192.168.1.13` | [`Kubernetes/apps/pelican-panel/`](../../../Kubernetes/apps/pelican-panel/), [`Kubernetes/apps/pelican-k8s/`](../../../Kubernetes/apps/pelican-k8s/) |
 | Druk i skan | `print.nerine.dev` (forward-auth) → panel Pagewire → agent `pagewire-device` na talos-2 → USB → Samsung SCX-4300; skany na NFS `/Storage/Media/Scans` | [`Kubernetes/apps/pagewire/`](../../../Kubernetes/apps/pagewire/), [`Kubernetes/apps/pagewire-device/daemonset.yaml`](../../../Kubernetes/apps/pagewire-device/daemonset.yaml), [`Kubernetes/apps/pagewire/pvc.yaml`](../../../Kubernetes/apps/pagewire/pvc.yaml) |
 | Poczta | Immich, Authentik, Grafana → `postfix.utilities:587` → OCI Email Delivery | [`Kubernetes/apps/networkpolicies/utilities.yaml`](../../../Kubernetes/apps/networkpolicies/utilities.yaml), [`Kubernetes/apps/immich/deployment.yaml`](../../../Kubernetes/apps/immich/deployment.yaml), [`Kubernetes/bootstrap/authentik/kustomization.yaml`](../../../Kubernetes/bootstrap/authentik/kustomization.yaml), [`Kubernetes/bootstrap/observability/grafana.yaml`](../../../Kubernetes/bootstrap/observability/grafana.yaml), [`Terraform/email.tf`](../../../Terraform/email.tf) |
-| Edytor C++ | przeglądarka → `c-oop.nerine.dev` (bez logowania, limit na adres) → c-oop (pliki statyczne i relay sygnalizacji w pamięci) | [`Kubernetes/apps/c-oop/`](../../../Kubernetes/apps/c-oop/) |
 
 ### 1.3. Zależności od platformy
 
@@ -91,7 +90,6 @@ Tryby dostępu: **FA** to forward-auth Authentika na Traefiku (middleware `authe
 | clips-sftp | `utilities` | Tailscale SSH | `autogroup:owner` jako użytkownik `clips` **[plik [`Tailscale/policy.hujson`](../../../Tailscale/policy.hujson)]** | NFS `personal-pvc`, Longhorn `clips-sftp-state` | nie |
 | AdGuard Home | `home` | FA na panelu; DNS bez logowania | `vips`, `admins` | Longhorn `adguard-data` 5Gi | nie |
 | cloudflare-ddns, Postfix | `utilities` | brak trasy | nie dotyczy | brak | nie |
-| c-oop | `utilities` | brak (publiczny) | nie dotyczy | brak | nie |
 | Pagewire | `printing` | FA | `vips`, `admins` | Longhorn `pagewire-data` 2Gi, NFS `pagewire-scans` | nie; USB na talos-2 |
 | Pelican | `pelican`, `pelican-servers` | FA + OIDC | `gamers`, `vips`, `admins` | Longhorn `pelican-data` 1Gi, PVC gier na Longhornie | nie |
 
@@ -365,16 +363,6 @@ Każda sekcja ma te same pola. „Co zastępuje w chmurze” to punkt odniesieni
 - **Ograniczenia napotkane.** Valheim (8 GB) czekał w Pending na pamięć, wolumen nie mieścił się w limicie Longhorna, UDP gier działa tylko w trybie DSR, a przepisanie DNS w AdGuardzie trzeba było usunąć: [technologie/05](technologie/05-aplikacje-i-repatriacja.md) §2.9. Usunięcie CRD skasowałoby wszystkie `GameServer` i ich wolumeny, stąd `Prune=false` **[plik [`Kubernetes/apps/pelican-k8s/kustomization.yaml`](../../../Kubernetes/apps/pelican-k8s/kustomization.yaml)]**.
 - **Szczegóły w KB.** [technologie/05](technologie/05-aplikacje-i-repatriacja.md) §2.9, [historia/05](historia/05-publiczne-wystawienie-i-stan-obecny.md) §5.10, [technologie/03](technologie/03-siec-i-bezpieczenstwo.md) §10.1.
 
-### 2.21. c-oop (`c-oop`)
-
-- **Rola dziś.** Współdzielony edytor C++ pod `c-oop.nerine.dev`, obraz `ghcr.io/thephaseless/c-oop:1.1.0` (projekt autora **[wniosek]**). Publiczny bez logowania, bezstanowy: pliki statyczne i relay sygnalizacji w pamięci procesu, więc jedna replika. Pokój to sekret we fragmencie linku, który nie dociera do serwera **[plik [`Kubernetes/apps/c-oop/deployment.yaml`](../../../Kubernetes/apps/c-oop/deployment.yaml)]**, **[plik [`Kubernetes/apps/c-oop/ingress.yaml`](../../../Kubernetes/apps/c-oop/ingress.yaml)]**, **[commit [`d9446b8`](https://github.com/ThePhaseless/Interstellar/commit/d9446b8), 2026-11-22]**.
-- **Współpraca.** Tylko Traefik (`public-chain` i własny limit `c-oop-per-ip`) **[plik [`Kubernetes/apps/c-oop/ingress.yaml`](../../../Kubernetes/apps/c-oop/ingress.yaml)]**.
-- **Co zastępuje w chmurze.** Edytory online z kompilatorem. Replit Core 18 USD mies. przy płatności rocznej **[źródło: https://replit.com/pricing, dostęp 2026-12-08]**. OnlineGDB jest darmowy i daje linki do udostępniania **[źródło: https://www.onlinegdb.com/, dostęp 2026-12-08]**.
-- **Alternatywy self-hosted.** Compiler Explorer: BSD-2-Clause, kompilatory w przeglądarce z podglądem asemblera **[źródło: https://github.com/compiler-explorer/compiler-explorer, dostęp 2026-12-08]**. Wspólnej edycji na żywo w jego opisie nie ma **[wniosek]**.
-- **Dlaczego nie.** Repo nie zapisuje powodu **[nieznane]**. Komentarz przy limicie mówi o „klasie za jednym adresem”, co sugeruje użycie na zajęciach **[wniosek z [`Kubernetes/apps/c-oop/ingress.yaml`](../../../Kubernetes/apps/c-oop/ingress.yaml)]**.
-- **Ograniczenia napotkane.** Otwarte gniazdo sygnalizacji zajmuje slot z globalnej puli 500 żądań `public-chain`, więc limit na adres wynosi 150 **[plik [`Kubernetes/apps/c-oop/ingress.yaml`](../../../Kubernetes/apps/c-oop/ingress.yaml)]**.
-- **Szczegóły w KB.** [technologie/05](technologie/05-aplikacje-i-repatriacja.md) §2.8.
-
 ### 2.22. Kopie zapasowe (`borgbackup`, `media-backup`, `home-backup`, `pelican-backup`)
 
 - **Rola dziś.** Cztery CronJoby piszą do jednego repozytorium Borg na Hetzner Storage Box:
@@ -462,7 +450,6 @@ Kolumna „Dowód” mówi, skąd jest powód w kolumnie „Dlaczego nie”: **z
 | Postfix | relay powiadomień | SendGrid, Mailgun, SES | msmtp | „No self-hosting” dla skrzynek; relay trzyma poświadczenia w jednym miejscu | częściowo |
 | Pagewire | druk i skan przez WWW | nie dotyczy chmury | CUPS + scanservjs | jeden panel za Authentikiem | [wniosek] |
 | Pelican + pelican-k8s | serwery gier jako pody | hosting gier, Realms | Pterodactyl, Agones | Wings wymaga Dockera; motyw nieznany | [nieznane] |
-| c-oop | wspólny edytor C++ | Replit, OnlineGDB | Compiler Explorer | brak zapisu | [nieznane] |
 | Kopie (4 joby borg) | kopia poza domem | usługi kopii w chmurze | restic, Kopia | deduplikacja i zstd wobec kopii Longhorna | częściowo |
 | descheduler | wyrównywanie obciążenia węzłów | nie dotyczy | ręczne restarty, reguły rozkładu | brak motywu, zapisane tylko wyłączenie Pelicana | częściowo |
 | NetworkPolicies | segmentacja ruchu | nie dotyczy | brak segmentacji | płaska sieć dawała RCE przez qBittorrent i podszycie w copyparty | zapisany |
@@ -516,7 +503,7 @@ Co mówi dokumentacja narzędzi:
 
 ## 5. Od autora
 
-Pytania, które już są w [pytania-do-autora.md](pytania-do-autora.md) (nie powtarzam ich): dlaczego Jellyfin, a nie Plex lub Emby; dlaczego wyłączono Immicha w 2024; czy Byparr powstał, bo FlareSolverr przestał działać; dlaczego Pelican z pelican-k8s; do czego służy c-oop; jak przedstawić Sonarra, Radarra, Prowlarra i qBittorrenta; dlaczego Borg, a nie restic lub Kopia; czy nocne zatrzymanie AdGuarda przerywa DNS; czy provider `ThePhaseless/jellyfin` jest Twój; skąd commity „Synced latest changes” (AdGuard); dlaczego VM Home Assistanta i czy urządzenia Tuya/Aqara są nadal w chmurze producentów; dlaczego statyczne PV zamiast `nfs-csi`; które dane są celowo bez kopii.
+Pytania, które już są w [pytania-do-autora.md](pytania-do-autora.md) (nie powtarzam ich): dlaczego Jellyfin, a nie Plex lub Emby; dlaczego wyłączono Immicha w 2024; czy Byparr powstał, bo FlareSolverr przestał działać; dlaczego Pelican z pelican-k8s; jak przedstawić Sonarra, Radarra, Prowlarra i qBittorrenta; dlaczego Borg, a nie restic lub Kopia; czy nocne zatrzymanie AdGuarda przerywa DNS; czy provider `ThePhaseless/jellyfin` jest Twój; skąd commity „Synced latest changes” (AdGuard); dlaczego VM Home Assistanta i czy urządzenia Tuya/Aqara są nadal w chmurze producentów; dlaczego statyczne PV zamiast `nfs-csi`; które dane są celowo bez kopii.
 
 Nowe pytania z tego pliku:
 
