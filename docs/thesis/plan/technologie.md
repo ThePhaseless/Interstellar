@@ -410,16 +410,17 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Po co:** recenzent szuka luk w weryfikacji; lepiej, żeby znalazł je nazwane przez ciebie. Każda luka wraca potem jako ograniczenie we wnioskach.
 
-**Treść do przekazania:**
-- F2, F3 i N2 sprawdzone raz, w jednej chwili (2026-12-12), z jednego punktu w internecie (VPS w Oracle Cloud): to zdjęcie stanu, nie stały pomiar. Nie sprawdzono ruchu gier po UDP ani portu 50001 z tailnetu. gitleaks znajduje tylko sekrety pasujące do jego reguł, więc „0 trafień” nie dowodzi braku sekretów [wniosek].
-- F5 sprawdzone na próbce: odtworzenie do katalogu tymczasowego, bez odtwarzania całych danych do PVC i baz i bez uruchomienia usługi na odtworzonych danych; zrzut bazy tylko odczytany (`pg_restore --list`), bo nie ma oryginału do porównania. Procedurę przywracania do PVC i baz usunięto z `SETUP.md` 2026-12-11 jako niewykonalną.
-- Ślepe pole metryk z klastra: łącze, router, DNS; brak próbek, gdy klaster leży.
-- Krótki okres danych: od 2026-11-17 do eksportu w tygodniu 5; retencja Mimira 90 dni → eksport przed 2027-02-15.
+**Treść do przekazania** (każdy punkt to rzecz niesprawdzona; wszystkie wymagania mają jakiś pomiar, więc akapit mówi, czego te pomiary nie obejmują):
+- Dostęp (F2, F3): nie sprawdzono ruchu gier po UDP ani portu 50001 z tailnetu; nie sprawdzano dostępu w czasie, tylko jednej chwili (2026-12-12) z jednego miejsca w internecie.
+- Sekrety (N2): sekretów, których gitleaks nie rozpoznaje swoimi regułami, nie szukano [wniosek].
+- Kopie (F5): nie odtwarzano całych danych do PVC i baz, nie uruchamiano usługi na odtworzonych danych, nie porównano zrzutu bazy z oryginałem (tylko odczyt `pg_restore --list`, bo oryginału do porównania nie ma). Procedurę przywracania do PVC i baz usunięto z `SETUP.md` 2026-12-11 jako niewykonalną.
+- Dostępność (N4): metryki z klastra nie widzą łącza, routera ani DNS i nie mają próbek, gdy klaster leży.
+- Okres: nic sprzed 2026-11-17 (pierwsza próbka); retencja Mimira 90 dni → eksport przed 2027-02-15.
 
 **Rozkład na zdania:**
-1. Granice pomiarów: F2, F3, N2 sprawdzone jednorazowo z jednego miejsca; F5 tylko na próbce, bez odtwarzania do PVC i baz.
-2. Ślepe pole metryk: łącze, router, DNS, awaria całego klastra.
-3. Krótki okres danych, z datami.
+1. Czego nie sprawdzono przy dostępie, sekretach i kopiach (UDP gier, jednorazowy pomiar, sekrety poza regułami skanera, odtwarzanie do PVC i baz).
+2. Czego nie widzą metryki: łącze, router, DNS, awaria całego klastra.
+3. Okres bez danych: przed 2026-11-17.
 
 **Nie pisz:** obietnicy testu, którego nie zrobisz; odtwarzalności od zera, bo wypadła z celu i jest ograniczeniem w podsumowaniu.
 
