@@ -8,7 +8,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 
 ### Wymagania funkcjonalne
 
-- **F1** --- Jednej wspólnej domeny `nerine.dev` na wszystkie serwisy
+- **F1** --- Jednej wspólnej domeny `nerine.dev` na serwisy dla zdjęć, plików, DNS i serwerów gier
 - **F2** --- Posiadać opcje łatwych konfiguracji dostępu do aplikacji, jak na przykład wyjątki od wymogu logowania przed dostępem do usługi
 - **F3** --- Dostęp do zarządzania systemem tylko przez sieci lokalne lub prywatne
 - **F4** --- Stan docelowy opisany w kodzie, z automatycznie cofanym dryfem
@@ -21,7 +21,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
   - Cloudflare --- może odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
   - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
   - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem
-  - Pozostałe serwisy, których użytek wymaga bezpośrednio użycia danych:
+  - Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
     - Tailscale
     - Bitwarden
     - GitHub
@@ -173,7 +173,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
-| F1 | Lokalne serwisy na jednej domenie | Hostowanie każdego wymaganego serwisu | Potwierdzony dostęp do każdej usługi |
+| F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót na stronę logowania dla określonych serwisów | Zapytania sieciowe bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH i API Kubernetesa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z automatycznie poprawianym dryfem | Plan Terraforma oraz Argo CD pokazuje brak zmian | `terraform plan` w dwóch różnych momentach w czasie |
