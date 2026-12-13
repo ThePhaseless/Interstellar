@@ -65,10 +65,8 @@ ROWS="
 5  default                      dns  home/adguard-dns                                     53/tcp    allow
 6  traefik                      svc  utilities/copyparty                                  3923/tcp  allow
 6  traefik                      svc  utilities/immich                                     3001/tcp  allow
-6  traefik                      svc  utilities/c-oop                                      8080/tcp  allow
 6  default                      svc  utilities/copyparty                                  3923/tcp  deny
 6  default                      svc  utilities/immich                                     3001/tcp  deny
-6  default                      svc  utilities/c-oop                                      8080/tcp  deny
 6  utilities-nettest,authentik  svc  utilities/postfix                                    587/tcp   allow
 6  default                      svc  utilities/postfix                                    587/tcp   deny
 6  utilities-borgbackup         svc  utilities/immich                                     5432/tcp  allow

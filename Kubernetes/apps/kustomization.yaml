@@ -25,7 +25,6 @@ resources:
   - immich/
   - adguard/
   - cloudflare-ddns/
-  - c-oop/
   - pagewire/
   - pagewire-device/
   - pelican-k8s/
