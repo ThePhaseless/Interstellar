@@ -36,6 +36,7 @@ helmCharts:
         # this only blocks a drain while the other replicas are unhealthy; the
         # eviction policies could never place the evicted replicas.
         nodeDrainPolicy: block-if-contains-last-replica
+        upgradeChecker: false
       persistence:
         defaultDataLocality: best-effort
       # The chart renders its longhorn-manager NetworkPolicy whenever restrictInternalTraffic

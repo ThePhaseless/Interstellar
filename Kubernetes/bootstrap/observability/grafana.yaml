@@ -99,6 +99,20 @@ spec:
               value: "Grafana (Interstellar)"
             - name: GF_SMTP_SKIP_VERIFY
               value: "true"
+            - name: GF_ANALYTICS_REPORTING_ENABLED
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES
+              value: "false"
+            # Not PREINSTALL_DISABLED: Prometheus and Loki datasources are preinstalled plugins since 13.2.
+            # Plugins on the PVC then stay at their version and no update badge shows: after a Grafana image
+            # bump, update prometheus and loki by hand in Administration > Plugins.
+            - name: GF_PLUGINS_PREINSTALL_AUTO_UPDATE
+              value: "false"
+            # Signatures are then checked with the stored or built-in key instead of a grafana.com fetch every 10 days.
+            - name: GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED
+              value: "true"
           ports:
             - name: http
               containerPort: 3000

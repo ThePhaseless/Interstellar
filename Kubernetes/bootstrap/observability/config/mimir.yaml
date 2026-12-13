@@ -61,3 +61,6 @@ compactor:
   sharding_ring:
     kvstore:
       store: inmemory
+
+usage_stats:
+  enabled: false

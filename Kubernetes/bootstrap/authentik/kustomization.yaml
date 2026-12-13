@@ -21,6 +21,8 @@ helmCharts:
         email:
           host: "postfix.utilities.svc.cluster.local"
           from: "noreply@nerine.dev"
+        disable_update_check: true
+        disable_startup_analytics: true
 
       global:
         env:

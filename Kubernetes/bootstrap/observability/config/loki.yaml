@@ -46,3 +46,6 @@ compactor:
 
 pattern_ingester:
   enabled: true
+
+analytics:
+  reporting_enabled: false

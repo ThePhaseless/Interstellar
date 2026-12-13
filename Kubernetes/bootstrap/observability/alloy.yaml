@@ -23,6 +23,7 @@ spec:
             - /etc/alloy/config.alloy
             - --server.http.listen-addr=0.0.0.0:12345
             - --storage.path=/tmp/alloy
+            - --disable-reporting
           ports:
             - name: http
               containerPort: 12345
