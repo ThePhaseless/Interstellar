@@ -25,8 +25,10 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
   - Google --- obsługuje logowanie. Przechowuje i jest traktowane jako źródło imienia, nazwiska, e-maila oraz ikony
   - Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
   - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
-  - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem
+  - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
   - Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
+    - CrowdSec --- informacje o wykrytych atakach
+    - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
     - Tailscale
     - Bitwarden
     - GitHub
