@@ -450,7 +450,7 @@ Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (ha
 
 | ID | Wymaganie (hasło) | Próg | Sprawdzenie | Gdzie wynik |
 | --- | --- | --- | --- | --- |
-| F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira | weryfikacja, część 3 |
+| F1 | zamienniki usług chmurowych w domu | każda usługa z zakresu odpowiada | dostępność per usługa z Mimira; ręczne zapytanie z internetu do każdej z czterech, wynik 2026-12-13: wszystkie odpowiadają ([wymaganie-f1.md](../knowledge-base/dane/wymaganie-f1.md)) | weryfikacja, część 3 |
 | F2 | z internetu tylko po zalogowaniu | każdy publiczny host bez logowania odsyła do logowania albo jest wyjątkiem z listy | zapytanie bez logowania z internetu do 21 hostów, wynik 2026-12-12: spełnione ([wymagania-f2-f3-n2.md](../knowledge-base/dane/wymagania-f2-f3-n2.md)) | weryfikacja |
 | F3 | API klastra, Proxmox i SSH tylko z sieci prywatnej (tailnet, LAN); panele WWW pod F2 | porty 22, 6443, 50000, 50001, 8006 zamknięte z internetu, otwarte z tailnetu | próba połączenia z internetu i z tailnetu, wynik 2026-12-12: spełnione ([wymagania-f2-f3-n2.md](../knowledge-base/dane/wymagania-f2-f3-n2.md)) | weryfikacja |
 | F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 6 |
