@@ -17,7 +17,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
   - Serwery gier
 - **F3** --- Dostępu do interfejsów API Kubernetesa i Talosa, panelu Proxmoxa i SSH tylko przez sieci lokalne lub prywatne
 - **F4** --- Stanu docelowego opisanego w kodzie z cofanym dryfem
-- **F5** --- Codziennych zaszyfrowanych kopii zapasowych na serwer zewnętrzny oszczędzających dane dla powtarzających się danych
+- **F5** --- Codziennych zaszyfrowanych kopii zapasowych na serwer zewnętrzny z deduplikacją danych
 
 ### Wymagania niefunkcjonalne
 
@@ -182,7 +182,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
-| F5 | Solidna dzięki praktyce 3-2-1, zgodna z oryginałem, kopia zapasowa | Kopie są cykliczne i zdrowe | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
+| F5 | Solidna, zgodna z oryginałem, kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają tylko dane zaszyfrowane lub ich metadane | Sprawdzenie przepływu ruchu sieciowego |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawiera w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium jedynym źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
