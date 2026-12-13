@@ -1,6 +1,6 @@
 # Technologie
 
-Projekt był tworzony mając cztery kluczowe cechy wraz z ich weryfikowalnym wymogiem, sortując istotnością malejąco: prywatność, dostępność, trwałość danych oraz bezpieczeństwo dostępu. Dodatkową cechą jest również roczny koszt utrzymania, który chciałem utrzymać poniżej dwukrotności sumy subskrypcji.
+Projekt był tworzony mając cztery kluczowe cechy wraz z ich weryfikowalnym wymogiem, sortując istotnością malejąco: prywatność, dostępność, trwałość danych oraz bezpieczeństwo dostępu. Dodatkową cechą jest również roczny koszt utrzymania, który miał pozostać poniżej dwukrotności sumy subskrypcji.
 
 ## Wymagania
 
@@ -39,12 +39,12 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu,
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami, ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
 - Konfiguracja routera domowego zostaje poza kodem
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
-- Zaufanie do używanych serwisów zewnętrznych --- zakładamy, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
+- Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 - Budżet --- nie powinien przekroczyć 2374,24 zł/rok.
 
 ## Wybór technologii
 
-Dzięki postawionym wymaganiom jak deklaratywność oraz granicom jak koszt licencji, jesteśmy w stanie teraz przejść przez dostępne technologie i upewnić się, że wybierzemy odpowiednie narzędzie do zadania.
+Dzięki postawionym wymaganiom jak deklaratywność oraz granicom jak koszt licencji, można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
 
 Należy jednak zwrócić uwagę na to, że część z tych technologii została wybrana jako pozostałość po poprzednich implementacjach z racji wcześniejszej ich znajomości, takich jak Cloudflare albo Traefik.
 
@@ -52,7 +52,7 @@ Należy jednak zwrócić uwagę na to, że część z tych technologii została 
 
 Został wybrany ze względu na szerokie wsparcie społeczności, skrupulatną dokumentację, ale przede wszystkim dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
 
-#### Alternatywy dla Proxmox VE
+**Alternatywy:**
 
 Poprzednio używany Ubuntu z Docker Compose wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje.
 Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powodu braku darmowej wersji lub Unraid, gdzie limity dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
@@ -63,7 +63,7 @@ W celu uzyskania wysokiej dostępności, nawet podczas aktualizacji, wybór był
 
 Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
-#### Alternatywy dla Kubernetes
+**Alternatywy:**
 
 - Docker Compose --- jak wyżej
 - Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa
@@ -72,7 +72,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
 
-#### Alternatywy dla Talos Linux
+**Alternatywy:**
 
 - Flatcar z `kubeadm` --- Flatcar to tylko system, do którego i tak trzeba doinstalować Kubernetes, co dokłada pracy oraz skomplikowania [@flatcar-k8s].
 
@@ -86,7 +86,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 - przydział i ogłaszanie adresów typu LoadBalancer w sieci lokalnej [@cilium-l2]
 - udostępnianie logów przepływów sieciowych w klastrze [@cilium-intro]
 
-#### Alternatywy dla Cilium
+**Alternatywy:**
 
 - Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
 - ServiceLB --- pozostałość z k3s, odrzucony z tych samych powodów
@@ -96,7 +96,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
 
-#### Alternatywy dla Terraform
+**Alternatywy:**
 
 - OpenTofu --- brak backendu stanu dla OCI [@opentofu-backends]
 - Ansible --- gorsze zarządzanie stanem oraz implementacja do tworzenia i zarządzania zasobami
@@ -106,7 +106,7 @@ W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymagany
 
 Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu implementowania zmian i zdrowia stanu synchronizacji klastra [@argocd-docs].
 
-#### Alternatywy dla Argo CD
+**Alternatywy:**
 
 - Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
 - Fleet --- narzuca użycie innego systemu Kubernetes --- Ranchera [@rancher-fleet]
@@ -116,9 +116,9 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 Pomimo że ten projekt trzyma się założeń IaC, to po powyższym widać, że i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
 
-Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager jest już w cenie zwykłej subskrypcji Bitwarden, za którą i tak już płaciłem, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
+Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager jest już w cenie zwykłej subskrypcji Bitwarden, za którą i tak już płacono, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
-#### Alternatywy dla BWS + ESO
+**Alternatywy:**
 
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
 - Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
@@ -131,7 +131,7 @@ Kopia zapasowa, niezależnie od tego, jak duża, najlepiej jakby była: tania w 
 
 Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo parodniowe sekwencje odzyskiwania danych [@borg-docs].
 
-#### Alternatywy dla Borg + Hetzner
+**Alternatywy:**
 
 - Restic --- Storage Box Hetznera nie wspiera go natywnie [@restic-docs]
 - Velero --- wymaga magazynu obiektowego, a Storage Box to zwykły dysk sieciowy [@velero-fsb]
@@ -140,7 +140,7 @@ Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezp
 
 Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostępny z każdego miejsca, gdzie jest internet, z różnicą, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
 
-#### Alternatywy dla Authentika
+**Alternatywy:**
 
 - Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny z ograniczonymi opcjami do grupowania użytkowników
 - oauth2-proxy --- brak wsparcia OIDC kluczowego dla niektórych serwisów
@@ -149,16 +149,16 @@ Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostę
 
 W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
 
-#### Alternatywy dla Tailscale
+**Alternatywy:**
 
-- Headscale --- własny serwer dla Tailscale, więc nie zyskujemy nic, bo połączenie i tak jest szyfrowane, a musimy zarządzać serwerem własnoręcznie [@headscale-features]
+- Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
 - Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413].
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, często w wersjach wczesnych alpha
 
 ## Weryfikacja potrzeb
 
-Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy teraz sprawdzić wytyczne, którymi się kierowaliśmy przy ich wyborze:
+Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy teraz sprawdzić wytyczne, którymi się kierowano przy ich wyborze:
 
 - Test na dostępność do danych przez wykonywanie zapytań sieciowych na konkretne serwisy
 - Monitorowanie sieci przez Hubble przez przynajmniej 24 h
@@ -188,8 +188,8 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 
 Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
 
-Monitorowane serwisy są ograniczone tylko do całej maszyny. Nie zapisujemy metryk od nas niezależnych, takich jak:
+Monitorowane serwisy są ograniczone tylko do całej maszyny. Nie zapisuje się metryk niezależnych od systemu, takich jak:
 
 - Dostępność łącza --- niezależnie od tego, czy wina leży po stronie operatora czy routera
 - Nadrzędny serwer DNS Cloudflare
-- Stan włączenia maszyny --- nie możemy czegoś zapisać, jeżeli sam serwis jest wyłączony
+- Stan włączenia maszyny --- nie można niczego zapisać, jeżeli sam serwis jest wyłączony

@@ -4,7 +4,7 @@
 
 ### Subskrypcje i indywidualne usługi chmurowe
 
-Z każdym rokiem coraz bardziej możemy zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one od nas ciągłych płatności, które prędzej czy później przekraczają koszt poprzednio dostępnych jednorazowych płatności [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
+Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt poprzednio dostępnych jednorazowych płatności [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
 Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie kontroli nad własnymi danymi lub ich migracji pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji [@ue-2023-2854, motyw 88]. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
@@ -36,10 +36,10 @@ Praca została podzielona na następujące rozdziały:
 
 Jak przenieść jak największą część usług na zasoby własne, tracąc przy tym jak najmniej czasu, pieniędzy oraz funkcji, umożliwiając kontrolę całości kodem?
 
-Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w moim przypadku jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
+Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
 Drugim zadaniem jest utrzymanie wszystkiego jako _Infrastructure as Code_, co zapewnia deklaratywność systemu oraz jedno źródło prawdy.
 
-Odpowiedź na postawione pytanie uzyskamy, weryfikując wymagania dotyczące prywatności, dostępności, trwałości danych, kosztu oraz zgodności z kodem.
+Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, kosztu oraz zgodności z kodem.
 
 ### Priorytet
 
@@ -48,7 +48,7 @@ _W tym przypadku priorytetem była prywatność danych osobistych._
 ### Pozostałe motywacje
 
 Przy zarządzaniu takim systemem własnoręcznie, aby „przesiadka” była jak najbardziej bezbolesna, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Niezależnie od tego, jak bardzo byśmy chcieli się uniezależnić, przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
-Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskujemy dostęp oraz trzymamy te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
+Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- miesięcznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
 
@@ -112,13 +112,13 @@ Najdokładniejszą specyfikacją GitOps jest wersja grupy GitOps Working Group n
 
 ### Zasada przechowania danych 3-2-1
 
-To złota zasada upewnienia się, że niezależnie od przyczyny nie stracimy danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
+To złota zasada upewnienia się, że niezależnie od przyczyny nie dojdzie do utraty danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
 
-- 3 kopie danych, które próbujemy chronić
+- 3 kopie chronionych danych
 - na 2 różnych typach nośników danych
 - gdzie 1 powinna być w innym fizycznym miejscu, na przykład w innym mieście lub chmurze
 
-Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026] podjęto decyzję o utrzymaniu pochodnego typu 2-2-1, gdzie mamy tylko 2 kopie danych, pomijając drugą kopię lokalną.
+Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026] podjęto decyzję o utrzymaniu pochodnego typu 2-2-1, gdzie istnieją tylko 2 kopie danych, pomijając drugą kopię lokalną.
 
 ## Podobne rozwiązania
 
@@ -131,7 +131,7 @@ Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone nastę
 - utrzymuje kopię zapasową poza domem
 - umożliwia dostęp z internetu
 
-Udało mi się znaleźć dwa projekty najbliższe mojemu:
+Udało się znaleźć dwa projekty najbliższe opisywanemu:
 
 - `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm`, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
 - `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 mini komputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast BWS. Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
