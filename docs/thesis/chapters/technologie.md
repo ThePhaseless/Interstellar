@@ -59,7 +59,7 @@ Bezpośrednimi alternatywami do Proxmoxa są VMware ESXi, który odpadł z powod
 
 ### Kubernetes
 
-W celu uzyskania wysokiej dostępności, nawet podczas aktualizacji, wybór był praktycznie oczywisty [@kubernetes-overview]. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu oraz szeroką popularność, dużo wyższą niż alternatywy.
+W celu uzyskania wysokiej dostępności, nawet podczas aktualizacji, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy.
 
 Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
@@ -121,7 +121,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager jest już w ce
 #### Alternatywy dla BWS + ESO
 
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
-- Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych [@openbao-seal]
+- Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
 - SOPS --- nie podobał mi się koncept trzymania sekretów w repo, nawet jeżeli zaszyfrowanych [@sops-docs]
 - 1Password --- dodatkowe i płatne konto do utrzymania
 
@@ -133,12 +133,12 @@ Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezp
 
 #### Alternatywy dla Borg + Hetzner
 
-- Restic --- Storage Box Hetznera nie wspiera go natywnie [@hetzner-storage-box; @restic-docs]
+- Restic --- Storage Box Hetznera nie wspiera go natywnie [@restic-docs]
 - Velero --- wymaga magazynu obiektowego, a Storage Box to zwykły dysk sieciowy [@velero-fsb]
 
 ### Authentik
 
-Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostępny z każdego miejsca, gdzie jest internet, z różnicą, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia [@authentik-proxy]. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
+Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostępny z każdego miejsca, gdzie jest internet, z różnicą, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
 
 #### Alternatywy dla Authentika
 
@@ -147,12 +147,12 @@ Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostę
 
 ### Tailscale
 
-W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how; @tailscale-acl]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
+W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
 
 #### Alternatywy dla Tailscale
 
 - Headscale --- własny serwer dla Tailscale, więc nie zyskujemy nic, bo połączenie i tak jest szyfrowane, a musimy zarządzać serwerem własnoręcznie [@headscale-features]
-- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413].
+- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413].
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, często w wersjach wczesnych alpha
 
@@ -182,7 +182,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawiera w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium jedynym źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
 | N4 | Dostępność SLO | minimum 99% | Narzędzia Grafana i Mimir |
-| N5 | Koszt | <=2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
+| N5 | Koszt | $\le$ 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
 ### Wymagania nie sprawdzane
 
