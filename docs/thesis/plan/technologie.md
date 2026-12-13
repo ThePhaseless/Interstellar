@@ -377,9 +377,9 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
-## Część 4: metoda weryfikacji (~150 słów + tabela)
+## Część 4: metoda weryfikacji (~165 słów + tabela)
 
-### Akapit 1: zasada (6 zdań, ~90 słów)
+### Akapit 1: zasada (7 zdań, ~105 słów)
 
 **Po co:** czytelnik dostaje mapę: który pomiar sprawdza które wymaganie. Wytyczne wymagają, żeby każdy test w weryfikacji wracał do wymagania z tego rozdziału, a każde wymaganie miało test albo jawne „bez testu”.
 
@@ -388,6 +388,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 - N4 i F1 → dostępność z Grafany i Mimira wobec SLO 99%, okres od pierwszej próbki (2026-11-17) do eksportu w tygodniu 5. N3 → dwie awarie z historii: naprawa przez kod czy ręcznie.
 - F5 → inwentarz kopii według 3-2-1 (liczba kopii, różne nośniki, kopia poza domem, dla każdej kategorii danych) i próbne odtworzenie próbki z Borga z porównaniem skrótów SHA-256 z oryginałami (decyzja 10, 2026-12-12).
 - N5 → koszt roczny wobec 2374,24 zł, w rozdziale o kosztach.
+- F2, F3, N2 → pojedyncze sprawdzenia z zewnątrz (pytanie 4, rozstrzygnięte 2026-12-12): F2 = zapytanie bez logowania z serwera poza domem do każdego publicznego hosta; F3 = próba połączenia z portami API i SSH z internetu i z tailnetu; N2 = skaner sekretów (gitleaks) po całej historii repo i liczba sekretów klastra pobieranych z Bitwardena.
 - F4 i N3 → dryf w dwóch przebiegach (tydzień 1, tydzień 5): kod 0 z `terraform plan -detailed-exitcode` w obu katalogach Terraform, `app-of-apps` w Argo CD Synced i Healthy. To sprawdzenie członu IaC z tytułu.
 
 **Rozkład na zdania:**
@@ -397,6 +398,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 4. F5: inwentarz kopii i próbne odtworzenie próbki.
 5. N5: koszt wobec progu, w osobnym rozdziale.
 6. F4 i N3: dryf dwa razy.
+7. F2, F3, N2: jednorazowe sprawdzenia z zewnątrz (zapytania bez logowania, próby połączeń, skaner historii repo).
 
 **Nie pisz:** poleceń, dat przebiegów i kolejności testów w czasie, bo to weryfikacja (część 1); testu odbudowy, RTO i liczby kroków ręcznych, bo wypadły z pracy; wyników.
 
@@ -409,13 +411,13 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 **Po co:** recenzent szuka luk w weryfikacji; lepiej, żeby znalazł je nazwane przez ciebie. Każda luka wraca potem jako ograniczenie we wnioskach.
 
 **Treść do przekazania:**
-- Bez pomiaru w minimum: F2, F3, N2 (pytanie 4); opisuje je tylko projekt.
+- F2, F3 i N2 sprawdzone raz, w jednej chwili (2026-12-12), z jednego punktu w internecie (VPS w Oracle Cloud): to zdjęcie stanu, nie stały pomiar. Nie sprawdzono ruchu gier po UDP ani portu 50001 z tailnetu. gitleaks znajduje tylko sekrety pasujące do jego reguł, więc „0 trafień” nie dowodzi braku sekretów [wniosek].
 - F5 sprawdzone na próbce: odtworzenie do katalogu tymczasowego, bez odtwarzania całych danych do PVC i baz i bez uruchomienia usługi na odtworzonych danych; zrzut bazy tylko odczytany (`pg_restore --list`), bo nie ma oryginału do porównania. Procedurę przywracania do PVC i baz usunięto z `SETUP.md` 2026-12-11 jako niewykonalną.
 - Ślepe pole metryk z klastra: łącze, router, DNS; brak próbek, gdy klaster leży.
 - Krótki okres danych: od 2026-11-17 do eksportu w tygodniu 5; retencja Mimira 90 dni → eksport przed 2027-02-15.
 
 **Rozkład na zdania:**
-1. Wymagania bez pomiaru (F2, F3, N2) i dlaczego (minimum); F5 tylko na próbce, bez odtwarzania do PVC i baz.
+1. Granice pomiarów: F2, F3, N2 sprawdzone jednorazowo z jednego miejsca; F5 tylko na próbce, bez odtwarzania do PVC i baz.
 2. Ślepe pole metryk: łącze, router, DNS, awaria całego klastra.
 3. Krótki okres danych, z datami.
 
@@ -423,9 +425,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** pytanie 4. Opcja A: F2, F3, N2 zostają wymaganiami z jawnym „bez testu” (zdanie 1 jak wyżej). Opcja B: przenosisz je do projektu jako cechy systemu; wtedy w części 1 zostaje siedem wymagań, a zdanie 1 mówi tylko o granicy próbki F5.
-
-**Dowody:** [próbka F5 i jej granice](weryfikacja.md), [procedura przywracania usunięta](../knowledge-base/odtwarzanie-i-koszty.md), [pierwsza próbka i termin eksportu](README.md), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [ślepe pole metryk](../knowledge-base/struktura-pracy.md)
+**Dowody:** [granice pomiaru F2, F3, N2](../knowledge-base/dane/wymagania-f2-f3-n2.md), [próbka F5 i jej granice](weryfikacja.md), [procedura przywracania usunięta](../knowledge-base/odtwarzanie-i-koszty.md), [pierwsza próbka i termin eksportu](README.md), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [ślepe pole metryk](../knowledge-base/struktura-pracy.md)
 
 ## Pytania do autora
 
@@ -462,4 +462,4 @@ Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (ha
 | N4 | dostępność | SLO 99% | Grafana i Mimir, od 2026-11-17 do eksportu w tygodniu 5 | weryfikacja, część 3 |
 | N5 | koszt | ≤ 2374,24 zł/rok (2 × 1187,12 zł) | koszt roczny wobec 2 × koszyk | koszty, część 5 |
 
-Wiersze F2, F3, N2 zmieniają się po odpowiedzi na pytanie 4; wiersz F1 po pytaniu 7.
+Wiersz F1 zmienia się po pytaniu 7.
