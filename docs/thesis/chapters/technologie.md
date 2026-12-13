@@ -34,7 +34,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
     - GitHub --- kod publicznego repozytorium z logami GitHub Actions
     - Discord --- treść powiadomień
 - **N2** --- Sekrety trzymane są oddzielnie od kodu
-- **N3** --- Repozytorium jako jedyne źródło prawdy
+- **N3** --- Repozytorium jako źródło prawdy
 - **N4** --- Dostępność na poziomie przynajmniej 99%
 - **N5** --- Koszt całkowity utrzymania nie przekracza dwukrotności sumy subskrypcji serwisów odpowiadających hostowanym serwisom
 
@@ -188,8 +188,8 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego |
-| N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawiera w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
-| N3 | Repozytorium jedynym źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
+| N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
+| N3 | Repozytorium źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
 | N4 | Dostępność SLO | Minimum 99% | Narzędzia Grafana i Mimir |
 | N5 | Koszt | <= 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
