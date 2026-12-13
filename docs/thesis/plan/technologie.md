@@ -377,7 +377,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
-## Część 4: metoda weryfikacji (~165 słów + tabela)
+## Część 4: metoda weryfikacji (~150 słów + tabela)
 
 ### Akapit 1: zasada (7 zdań, ~105 słów)
 
@@ -406,23 +406,21 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Dowody:** [decyzje i harmonogram pomiarów](README.md), [inwentarz](zrodla/07-weryfikacja.md), [CI z `-detailed-exitcode`](../../../.github/workflows/terraform.yaml), [app-of-apps](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [retencja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [kopie Borg](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [weryfikacja, przewodnik](weryfikacja.md)
 
-### Akapit 2: czego metoda nie sprawdza (3 zdania, ~60 słów)
+### Akapit 2: czego metoda nie sprawdza (3 zdania, ~45 słów)
 
 **Po co:** recenzent szuka luk w weryfikacji; lepiej, żeby znalazł je nazwane przez ciebie. Każda luka wraca potem jako ograniczenie we wnioskach.
 
-**Treść do przekazania** (każdy punkt to rzecz niesprawdzona; wszystkie wymagania mają jakiś pomiar, więc akapit mówi, czego te pomiary nie obejmują):
-- Dostęp (F2, F3): nie sprawdzono ruchu gier po UDP ani portu 50001 z tailnetu; nie sprawdzano dostępu w czasie, tylko jednej chwili (2026-12-12) z jednego miejsca w internecie.
-- Sekrety (N2): sekretów, których gitleaks nie rozpoznaje swoimi regułami, nie szukano [wniosek].
+**Treść do przekazania** (każdy punkt to rzecz niesprawdzona, która może osłabić wniosek; wszystkie wymagania mają jakiś pomiar, więc akapit mówi, czego te pomiary nie obejmują):
 - Kopie (F5): nie odtwarzano całych danych do PVC i baz, nie uruchamiano usługi na odtworzonych danych, nie porównano zrzutu bazy z oryginałem (tylko odczyt `pg_restore --list`, bo oryginału do porównania nie ma). Procedurę przywracania do PVC i baz usunięto z `SETUP.md` 2026-12-11 jako niewykonalną.
 - Dostępność (N4): metryki z klastra nie widzą łącza, routera ani DNS i nie mają próbek, gdy klaster leży.
 - Okres: nic sprzed 2026-11-17 (pierwsza próbka); retencja Mimira 90 dni → eksport przed 2027-02-15.
 
 **Rozkład na zdania:**
-1. Czego nie sprawdzono przy dostępie, sekretach i kopiach (UDP gier, jednorazowy pomiar, sekrety poza regułami skanera, odtwarzanie do PVC i baz).
+1. Kopie sprawdzone tylko na próbce: bez odtworzenia do PVC i baz i bez uruchomienia usługi na odtworzonych danych.
 2. Czego nie widzą metryki: łącze, router, DNS, awaria całego klastra.
 3. Okres bez danych: przed 2026-11-17.
 
-**Nie pisz:** obietnicy testu, którego nie zrobisz; odtwarzalności od zera, bo wypadła z celu i jest ograniczeniem w podsumowaniu.
+**Nie pisz:** luk, które wynikają z kodu albo z innych pomiarów (ruch gier po UDP to jawny wyjątek F2; port 50001 z tailnetu wynika z ACL w repo; jednorazowość F2 i F3 pokrywa dryf sprawdzany dwa razy; ograniczenia reguł gitleaksa, bo werdykt N2 i tak brzmi „częściowo”); obietnicy testu, którego nie zrobisz; odtwarzalności od zera, bo wypadła z celu i jest ograniczeniem w podsumowaniu.
 
 **Cytuj:** nic.
 
