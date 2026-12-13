@@ -105,9 +105,9 @@ resource "authentik_source_oauth" "google" {
 }
 
 # Tried left to right per user: the Google picture once the mapping has captured one,
-# Gravatar for accounts that have not signed in since, generated initials otherwise.
+# generated initials otherwise. No Gravatar: the server would send each user's e-mail hash to it.
 resource "authentik_system_settings" "default" {
-  avatars = "attributes.avatar,gravatar,initials"
+  avatars = "attributes.avatar,initials"
 }
 
 # Only seeds admins at creation (users is ignored after), so the owner must have
