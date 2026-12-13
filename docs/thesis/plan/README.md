@@ -72,6 +72,7 @@ Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmien
 5. Stos mediów w zakresie pracy ([wstep.md](wstep.md), pytanie 5).
 6. Czy odnośnik do publicznego repozytorium z hashem commita wystarczy zamiast dodatku z pełnym kodem.
 7. Termin: 31.01 albo 30.06 zależnie od semestru ([RS] §34 ust. 1); przedłużenie do 6 miesięcy na wniosek zaopiniowany przez promotora ([RS] §34 ust. 2).
+8. Czy sekcja „Motywacja” we wstępie może zostać w pierwszej osobie, skoro reszta pracy jest bezosobowa.
 
 ## 2. Granice: gdzie trafia który fakt
 
@@ -113,7 +114,7 @@ Twardy termin ma tylko eksport z Mimira.
 - Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
 - Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
 - Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).
-- Jedna forma osoby w całej pracy: bezosobowa („założono”, „zakłada się”), decyzja autora 2026-12-13.
+- Jedna forma osoby w całej pracy: bezosobowa („założono”, „zakłada się”), decyzja autora 2026-12-13. Wyjątek: sekcja „Motywacja” we wstępie (osobista geneza projektu) zostaje w pierwszej osobie (pytanie 8 w §1).
 - Bez wersji narzędzi w tekście (ustalenie z 2026-12-08). Wersja w materiałach to tło, gdy tłumaczy ograniczenie.
 - Każde twierdzenie o narzędziu ma cytowanie; klucze są w [literatura.md](literatura.md), wpisy przenosisz do `bibliography.bib`.
 - Niczego nie powtarzasz między plikami, tylko odsyłasz (§2).
