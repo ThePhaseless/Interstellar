@@ -68,7 +68,7 @@ Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskry
   - Hetzner: kopie jako szyfrogram (szyfrowanie po stronie domu).
   - Reszta podmiotów poza domem (baza wiedzy, lista „co zostało w chmurze”): poczta (skrzynki z domeną u hostowanego dostawcy [autor uzupełnia: u kogo, weryfikacja.md pytanie 7], wysyłka przez OCI Email Delivery), OCI (VPS, bucket ze stanem Terraformu), Tailscale, Bitwarden, GitHub, Discord (powiadomienia). Kto co widzi: wynik inwentarza, nie treść wymagania.
   - Miara: inwentarz przepływu danych.
-- N2, sekrety poza repozytorium, jedno źródło (Bitwarden Secrets Manager). Powód wagi: repo publiczne.
+- N2, sekrety poza repozytorium, jedno źródło (Bitwarden Secrets Manager). Powód wagi: repo publiczne. Próg (autor, 2026-12-13): repozytorium i jego historia bez **aktywnych** sekretów, sekrety klastra tylko z Bitwardena. Próg ustalony po pomiarze z 2026-12-12, więc w weryfikacji piszesz wprost, że w historii są stare, nieaktywne sekrety.
 - N3, zmiany i naprawy tylko przez repo, kroki poza kodem spisane. Sprawdzenie: dryf i dwie awarie z historii, nie test odbudowy.
 - N4, dostępność. Próg (autor, 2026-12-11): SLO 99%. SLO: docelowy % czasu albo żądań z działającą usługą; 99% w 30 dniach ≈ 7,2 h dopuszczalnej przerwy [wniosek, rachunek]. Dane: Grafana i Mimir, bez sondy spoza klastra (decyzja 2026-12-08).
 - N5, koszt roczny ≤ 2 × koszyk subskrypcji = 2374,24 zł/rok; to próg zaliczenia, a dążenie z wstępu to koszt jak najbliżej koszyka (decyzja 5, doprecyzowana 2026-12-12). Tło, nie do tekstu (skład koszyka jest w koszty.md, część 4): koszyk A = Google AI Plus 2 TB 469,99 zł + NextDNS Pro 88,32 zł + G-Portal Valheim 628,81 zł = 1187,12 zł/rok.
@@ -313,7 +313,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 4. Alternatywa: SOPS.
 5. Powód odrzucenia (twój motyw albo [wniosek] po potwierdzeniu).
 
-**Nie pisz:** listy sekretów i nazw kont maszynowych, bo to implementacja; wycieków sekretów z historii repo, bo to wynik, a N2 nie ma pomiaru.
+**Nie pisz:** listy sekretów i nazw kont maszynowych, bo to implementacja; wycieków sekretów z historii repo, bo to wynik (weryfikacja).
 
 **Cytuj:** `eso-bitwarden` (§ Prerequisites): oficjalny dostawca ESO; `bitwarden-sm`: szyfrowanie po stronie klienta; `sops-docs` tylko przy zdaniu o alternatywie.
 
@@ -456,7 +456,7 @@ Jedna tabela w części 4: wymaganie → sprawdzenie. Kolumny: ID, wymaganie (ha
 | F4 | stan w repo, dryf cofany | kod 0 z `terraform plan -detailed-exitcode` w obu katalogach; `app-of-apps` Synced i Healthy | dryf, przebieg w tygodniu 1 i w tygodniu 5 | weryfikacja, część 6 |
 | F5 | codzienna kopia poza domem | dane osobiste spełniają 3-2-1 albo luka nazwana; próbka odtworzona z kopii zgodna z oryginałem bajt w bajt (SHA-256) | inwentarz kopii według 3-2-1; próbne odtworzenie próbki z Borga (`borg check`, odtworzenie do katalogu tymczasowego, porównanie skrótów) | weryfikacja, część 5 |
 | N1 | prywatność | zero treści jawnie u podmiotów zewnętrznych; metadane spisane | inwentarz przepływu danych, ruch wychodzący z 24 h | weryfikacja, część 2 |
-| N2 | sekrety poza repo, jedno źródło | 0 prawdziwych sekretów w repo; sekrety klastra tylko z Bitwardena | skaner gitleaks po całej historii i liczba ExternalSecret, wynik 2026-12-12: częściowo (drzewo czyste, w historii 7 starych sekretów) ([wymagania-f2-f3-n2.md](../knowledge-base/dane/wymagania-f2-f3-n2.md)) | weryfikacja |
+| N2 | sekrety poza repo, jedno źródło | repo i historia bez aktywnych sekretów; sekrety klastra tylko z Bitwardena (próg z 2026-12-13, po pomiarze) | skaner gitleaks po całej historii i liczba ExternalSecret, wynik 2026-12-12: spełnione (drzewo czyste; w historii 7 starych sekretów, wszystkie nieaktywne) ([wymagania-f2-f3-n2.md](../knowledge-base/dane/wymagania-f2-f3-n2.md)) | weryfikacja |
 | N3 | zmiany i naprawy przez repo | jak F4; naprawa awarii w kodzie | dryf; dwie awarie z historii | weryfikacja, części 4 i 6 |
 | N4 | dostępność | SLO 99% | Grafana i Mimir, od 2026-11-17 do eksportu w tygodniu 5 | weryfikacja, część 3 |
 | N5 | koszt | ≤ 2374,24 zł/rok (2 × 1187,12 zł) | koszt roczny wobec 2 × koszyk | koszty, część 5 |
