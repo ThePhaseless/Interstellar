@@ -182,7 +182,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawiera w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium jedynym źródłem prawdy | CI/CD cofa zmiany niezapisane w tej kopii kodu | Tak samo jak F4 |
 | N4 | Dostępność SLO | minimum 99% | Narzędzia Grafana i Mimir |
-| N5 | Koszt | $\le$ 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
+| N5 | Koszt | <= 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
 ### Wymagania nie sprawdzane
 

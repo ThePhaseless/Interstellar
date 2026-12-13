@@ -86,7 +86,7 @@ Podczas tworzenia i rozwijania tego projektu szybko okazało się, że kompletna
 
 W tej części zakładam, że deweloper używa środowiska bazującego na UNIX (Unix-like), czyli MacOS lub dowolna popularna dystrybucja Linux'a bazująca na Debian/Ubuntu albo Fedora a samo repozytorium jest już na dysku użytkownika.
 
-Z racji, że projekt był tworzony na dużej ilości maszyn, od laptopów z MacOS, przez tablety z Windowsem, po komputery z Linux'em, zależało mi również na przenośnej i deklaracyjnej metodzie utrzymania również środowiska deweloperskiego. Po wielu próbach, ostatecznie najwygodniejszym wyborem okazał się `mise`\cite{mise}, który wraz ze standardowym `git`'em jest właśnie jedynym wymaganiem na systemie dewelopera, aby móc kontynuować.
+Z racji, że projekt był tworzony na dużej ilości maszyn, od laptopów z MacOS, przez tablety z Windowsem, po komputery z Linux'em, zależało mi również na przenośnej i deklaracyjnej metodzie utrzymania również środowiska deweloperskiego. Po wielu próbach, ostatecznie najwygodniejszym wyborem okazał się `mise` [@mise], który wraz ze standardowym `git`'em jest właśnie jedynym wymaganiem na systemie dewelopera, aby móc kontynuować.
 
 Dwoma komendami - `mise trust & mise install` - instalujemy wszelkie zależności narzędziowe projektu (zdeklarowane wcześniej w `.mise.toml` i `mise.lock`). Uzupełniamy w pliku `.env` skopiowanym z `.env.example` pole `BWS_ACCESS_TOKEN=...` jednym z naszych wcześniej wygenerowanych sekretów do Bitwarden Secrets Manager'a **z permisją do zapisu**.
 
