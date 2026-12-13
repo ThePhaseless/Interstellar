@@ -113,7 +113,7 @@ Twardy termin ma tylko eksport z Mimira.
 - Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
 - Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
 - Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).
-- Jedna forma osoby w całej pracy.
+- Jedna forma osoby w całej pracy: bezosobowa („założono”, „zakłada się”), decyzja autora 2026-12-13.
 - Bez wersji narzędzi w tekście (ustalenie z 2026-12-08). Wersja w materiałach to tło, gdy tłumaczy ograniczenie.
 - Każde twierdzenie o narzędziu ma cytowanie; klucze są w [literatura.md](literatura.md), wpisy przenosisz do `bibliography.bib`.
 - Niczego nie powtarzasz między plikami, tylko odsyłasz (§2).
