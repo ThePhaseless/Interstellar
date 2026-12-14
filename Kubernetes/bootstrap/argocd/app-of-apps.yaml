@@ -23,5 +23,8 @@ spec:
       selfHeal: true
     syncOptions:
       - PruneLast=true
+    # A fresh cluster fails its first syncs (CRDs not established, ESO webhook not serving);
+    # keep retrying (5s doubling, at most 3m) and move on to newer commits.
     retry:
-      limit: 5
+      limit: -1
+      refresh: true

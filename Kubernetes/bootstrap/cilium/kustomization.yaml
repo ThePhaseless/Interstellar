@@ -101,7 +101,3 @@ patches:
         name: any
         annotations:
           argocd.argoproj.io/sync-options: Prune=false,Delete=false
-  - target: { kind: Job } # hash-named; the old one must prune when the chart bumps
-    patch: |-
-      - op: remove
-        path: /metadata/annotations/argocd.argoproj.io~1sync-options
