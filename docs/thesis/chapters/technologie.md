@@ -116,7 +116,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 **Alternatywy:**
 
 - Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
-- Fleet --- narzuca użycie innego systemu Kubernetes --- Ranchera [@rancher-fleet]
+- Fleet --- nie posiada własnego interfejsu graficznego [@rancher-fleet]
 - Helmfile --- nie działa bezpośrednio w klastrze, wymaga budowy własnego systemu monitorowania stanu
 
 ### Bitwarden Secrets Manager + External Secrets Operator
