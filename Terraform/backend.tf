@@ -66,5 +66,9 @@ terraform {
       source  = "magodo/restful"
       version = ">= 0.25.0"
     }
+    kustomization = {
+      source  = "kbst/kustomization"
+      version = ">= 0.9.8"
+    }
   }
 }

@@ -227,7 +227,7 @@ data "talos_machine_configuration" "controlplane" {
           advertisedSubnets = [var.cluster_network]
         }
 
-        # CNI and kube-proxy replacement come from Cilium in Kubernetes/bootstrap/cilium, owned by ArgoCD.
+        # CNI and kube-proxy replacement come from Cilium in Kubernetes/bootstrap/cilium, which kubernetes.tf installs.
         network = {
           cni = {
             name = "none"

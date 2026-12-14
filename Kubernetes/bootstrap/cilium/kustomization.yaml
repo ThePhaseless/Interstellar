@@ -89,15 +89,3 @@ helmCharts:
               - '{"source_label":["reserved:world"],"destination_pod":["pelican/"]}'
             fileMaxSizeMb: 10
             fileMaxBackups: 1 # tmpfs: about 20 MB of RAM per node at most
-
-# No fallback datapath (Talos has cni: none), so ArgoCD must never prune or cascade-delete Cilium.
-# Metadata-only patch: commonAnnotations would also hit pod templates and roll every agent.
-patches:
-  - target: { name: ".*" }
-    patch: |-
-      apiVersion: v1
-      kind: any
-      metadata:
-        name: any
-        annotations:
-          argocd.argoproj.io/sync-options: Prune=false,Delete=false

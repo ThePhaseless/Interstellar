@@ -32,27 +32,8 @@ patches:
     target:
       kind: ConfigMap
       name: argocd-rbac-cm
-  - target:
-      labelSelector: app.kubernetes.io/component=redis-secret-init
+  # Terraform keeps the completed Job; with a TTL it would vanish and plan a re-create every run.
+  - target: { kind: Job, name: argocd-redis-secret-init }
     patch: |-
-      - op: replace
-        path: /metadata/annotations/helm.sh~1hook-delete-policy
-        value: before-hook-creation,hook-succeeded
-  # Metadata-only, like Cilium's: commonAnnotations would also hit pod templates and roll every pod.
-  - target: { name: ".*" }
-    patch: |-
-      apiVersion: v1
-      kind: any
-      metadata:
-        name: any
-        annotations:
-          argocd.argoproj.io/sync-options: Prune=false,Delete=false
-  # The chart's CRDs need server-side apply (too large for the client-side annotation); keep it.
-  - target: { kind: CustomResourceDefinition }
-    patch: |-
-      apiVersion: v1
-      kind: any
-      metadata:
-        name: any
-        annotations:
-          argocd.argoproj.io/sync-options: ServerSideApply=true,Prune=false,Delete=false
+      - op: remove
+        path: /spec/ttlSecondsAfterFinished
