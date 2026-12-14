@@ -35,7 +35,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
     - Discord --- treść powiadomień
 - **N2** --- Sekrety trzymane są oddzielnie od kodu
 - **N3** --- Repozytorium jako źródło prawdy
-- **N4** --- Dostępność na poziomie przynajmniej 99%
+- **N4** --- Dostępność wszystkich serwisów z F1 na poziomie przynajmniej 99%
 - **N5** --- Koszt całkowity utrzymania nie przekracza dwukrotności sumy subskrypcji serwisów odpowiadających hostowanym serwisom
 
 ## Założenia i ograniczenia
@@ -190,7 +190,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
-| N4 | Dostępność SLO | Minimum 99% | Narzędzia Grafana i Mimir |
+| N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
 | N5 | Koszt | <= 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
 ### Wymagania niesprawdzane
