@@ -105,9 +105,9 @@ W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymagany
 
 **Alternatywy:**
 
-- OpenTofu --- brak backendu stanu dla OCI [@opentofu-backends]
+- OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends]
 - Ansible --- gorsze zarządzanie stanem oraz implementacja do tworzenia i zarządzania zasobami
-- Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak backendu stanu dla OCI [@pulumi-backends]
+- Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak natywnego backendu stanu dla OCI [@pulumi-backends]
 
 ### Argo CD
 
