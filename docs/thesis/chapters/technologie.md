@@ -85,7 +85,7 @@ Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od 
 
 ### Cilium
 
-Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić również każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
+Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić również każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
 
 - sieć między podami
 - sieć pomiędzy usługami
