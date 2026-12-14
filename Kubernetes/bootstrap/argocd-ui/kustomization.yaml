@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Argo CD's UI route and OIDC secret need Traefik's and ESO's CRDs, so Argo CD applies them;
+# Terraform installs Argo CD itself from bootstrap/argocd.
+namespace: argocd
+
+resources:
+  - ingress.yaml
+  - externalsecret.yaml

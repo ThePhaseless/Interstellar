@@ -6,8 +6,6 @@ namespace: argocd
 resources:
   - namespace.yaml
   - app-of-apps.yaml
-  - ingress.yaml
-  - externalsecret.yaml
 
 helmCharts:
   - name: argo-cd
