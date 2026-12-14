@@ -101,7 +101,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Pozwala deklaratywnie, w plikach przypominających format json, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez potrzeby deklarowania ich [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
+Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
 
 **Alternatywy:**
 
