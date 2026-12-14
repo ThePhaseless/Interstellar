@@ -106,7 +106,7 @@ Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan
 **Alternatywy:**
 
 - OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends], Oracle odradza użycie S3 do przechowywania stanu [@oci-terraform-state]
-- Ansible --- gorsze zarządzanie stanem oraz brak narzędzi do tworzenia zasobów w serwisach
+- Ansible --- gorsze zarządzanie stanem oraz brak narzędzi do tworzenia zasobów w serwisach. Ansible jest użyte do innego celu w tym projektcie
 - Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak natywnego backendu stanu dla OCI [@pulumi-backends]
 
 ### Argo CD
@@ -118,6 +118,19 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 - Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
 - Fleet --- nie posiada własnego interfejsu graficznego [@rancher-fleet]
 - Helmfile --- nie działa bezpośrednio w klastrze [@helmfile-docs], brak wbudowanego systemu ciągłej detekcji dryfu
+
+### Traefik
+
+To jeden z tych serwisów, która zostałaby wybrana nawet gdyby nie byłaby pozostałością z poprzednich implementacji. Traefik pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnych na na przykład poddomenie.
+
+**Alternatywy:**
+
+### Longhorn
+
+Bardzo popularny, w pełni otwarto-źródłowy system do tworzenia wolumenów, które potrafią migrować pomiędzy węzłami kubernetes, co pomaga utrzymać zasadę zbędności.
+
+**Alternatywy:**
+
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
