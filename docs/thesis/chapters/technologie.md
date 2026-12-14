@@ -142,6 +142,10 @@ Bardzo popularny, lekki, w pełni otwarto-źródłowy system do tworzenia wolume
 
 ### Grafana
 
+Jedno miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarządzania powiadomnień o awariach oraz statusach systemu
+
+**Alternatywy:**
+
 
 
 ### Bitwarden Secrets Manager + External Secrets Operator
