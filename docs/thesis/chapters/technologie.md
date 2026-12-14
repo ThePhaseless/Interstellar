@@ -1,6 +1,6 @@
 # Technologie
 
-Projekt był tworzony mając cztery kluczowe cechy wraz z ich weryfikowalnym wymogiem, sortując istotnością malejąco: prywatność, dostępność, trwałość danych oraz bezpieczeństwo dostępu. Dodatkową cechą jest również roczny koszt utrzymania, który miał pozostać poniżej dwukrotności sumy subskrypcji.
+Projekt był tworzony mając pięć kluczowych cech wraz z ich weryfikowalnym wymogiem, sortując istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Dodatkową cechą jest również roczny koszt utrzymania, który miał pozostać poniżej dwukrotności sumy subskrypcji.
 
 ## Wymagania
 
