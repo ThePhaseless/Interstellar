@@ -198,7 +198,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 
 Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
 
-Monitorowane serwisy są ograniczone tylko do całej maszyny. Nie zapisuje się metryk niezależnych od systemu, takich jak:
+Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje się również metryk niezależnych od systemu, takich jak:
 
 - Dostępność łącza --- niezależnie od tego, czy wina leży po stronie operatora czy routera
 - Nadrzędny serwer DNS Cloudflare
