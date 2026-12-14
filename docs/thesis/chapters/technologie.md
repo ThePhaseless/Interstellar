@@ -121,15 +121,27 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, która zostałaby wybrana nawet gdyby nie byłaby pozostałością z poprzednich implementacji. Traefik pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnych na na przykład poddomenie.
+To jeden z tych serwisów, która zostałaby wybrana nawet gdyby nie byłaby pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnych na na przykład poddomenie. Żadna z nich jednak nie posiada wbudowanego narzędzia do certyfikatu TLS na każdą subdomenę na raz przez wyzwanie DNS w Cloudflare.
 
 **Alternatywy:**
+
+- Envoy Gateway - wymaga cert-managera do zarządzania certyfikatami TLS
+- `ingress-nfinx` - wycofany
+- Caddy - wymaga własnego obrazu dla wsparcia Cloudflare
+- HAProxy - TLS Wildcard przez DNS oznaczony jako eksperymentalny
 
 ### Longhorn
 
-Bardzo popularny, w pełni otwarto-źródłowy system do tworzenia wolumenów, które potrafią migrować pomiędzy węzłami kubernetes, co pomaga utrzymać zasadę zbędności.
+Bardzo popularny, lekki, w pełni otwarto-źródłowy system do tworzenia wolumenów, które potrafią migrować pomiędzy węzłami kubernetes na ich dyski przed ich użytkiem, co pomaga utrzymać zasadę zbędności zachowując wydajność.
 
 **Alternatywy:**
+
+- Rook-Ceph - Dokumentacja wymaga min. 12GiB RAM + 100 GB per węzeł
+- OpenEBS Mayasttor - wysokie wymagania CPU
+- democratic-csi - wymaga skonfigorowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
+
+### Grafana
+
 
 
 ### Bitwarden Secrets Manager + External Secrets Operator
