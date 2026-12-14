@@ -43,7 +43,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu, zostały świadomie postawione następujące granice:
 
 - Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
-- Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami, ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
+- Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
 - Konfiguracja routera domowego zostaje poza kodem
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
 - Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
@@ -57,7 +57,7 @@ Należy jednak zwrócić uwagę na to, że część z tych technologii została 
 
 ### Proxmox VE
 
-Został wybrany ze względu na szerokie wsparcie społeczności, skrupulatną dokumentację, ale przede wszystkim dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
+Został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
 
 **Alternatywy:**
 
@@ -66,14 +66,14 @@ Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powo
 
 ### Kubernetes
 
-W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy.
+W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
 
 Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
 **Alternatywy:**
 
 - Docker Compose --- jak wyżej
-- Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa
+- Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa [@nomad-intro; @docker-swarm]
 
 ### Talos Linux
 
@@ -117,7 +117,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 - Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
 - Fleet --- nie posiada własnego interfejsu graficznego [@rancher-fleet]
-- Helmfile --- nie działa bezpośrednio w klastrze, wymaga budowy własnego systemu monitorowania stanu
+- Helmfile --- nie działa bezpośrednio w klastrze [@helmfile-docs], wymaga budowy własnego systemu monitorowania stanu
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
@@ -130,13 +130,13 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
 - Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
 - SOPS --- nie podobał mi się koncept trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
-- 1Password --- dodatkowe i płatne konto do utrzymania
+- 1Password --- dodatkowe i płatne konto do utrzymania [@1password-cennik]
 
 ### Borg + Hetzner Storage Box
 
 Kopia zapasowa, niezależnie od tego, jak duża, najlepiej jakby była: tania w przechowaniu, szybko tworzona, szyfrowalna, wersjonowana oraz tania i szybka w odzyskaniu.
 
-Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo parodniowe sekwencje odzyskiwania danych [@borg-docs].
+Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych [@hetzner-storage-box-ceny] wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo parodniowe sekwencje odzyskiwania danych [@borg-docs].
 
 **Alternatywy:**
 
@@ -155,7 +155,7 @@ Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, 
 
 ### Tailscale
 
-W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
+W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 
