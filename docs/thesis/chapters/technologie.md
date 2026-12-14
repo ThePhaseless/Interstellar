@@ -62,7 +62,7 @@ Został wybrany ze względu na szerokie wsparcie społeczności, skrupulatną do
 **Alternatywy:**
 
 Poprzednio używany Ubuntu z Docker Compose wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje.
-Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powodu braku darmowej wersji lub Unraid, gdzie limity dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
+Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powodu braku wspieranej darmowej wersji [@vmware-vsphere9-faq], lub Unraid, gdzie limity w wersji najtańszej dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
 
 ### Kubernetes
 
