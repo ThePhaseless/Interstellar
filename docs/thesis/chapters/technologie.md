@@ -123,7 +123,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 Pomimo że ten projekt trzyma się założeń IaC, to po powyższym widać, że i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
 
-Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager jest już w cenie zwykłej subskrypcji Bitwarden, za którą i tak już płacono, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
+Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza per maszyna do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
 **Alternatywy:**
 
