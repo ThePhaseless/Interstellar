@@ -97,7 +97,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 - Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
 - ServiceLB --- pozostałość z k3s, odrzucony z tych samych powodów
-- Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP bez zachowania źródła zapytań [@calico-lbipam]
+- Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP [@calico-lbipam]
 
 ### Terraform
 
