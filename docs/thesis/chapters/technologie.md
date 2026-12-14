@@ -150,7 +150,7 @@ Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostę
 **Alternatywy:**
 
 - Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny z ograniczonymi opcjami do grupowania użytkowników
-- oauth2-proxy --- brak wsparcia OIDC kluczowego dla niektórych serwisów
+- oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w serwisach, które implementują własne logowanie
 
 ### Tailscale
 
