@@ -145,10 +145,11 @@ Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezp
 
 ### Authentik
 
-Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
+Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu oraz zintegrowane proxy `forward-auth`.
 
 **Alternatywy:**
 
+- Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu
 - Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny z ograniczonymi opcjami do grupowania użytkowników
 - oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w serwisach, które implementują własne logowanie
 
