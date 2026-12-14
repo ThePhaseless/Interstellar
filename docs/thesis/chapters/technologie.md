@@ -96,7 +96,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 **Alternatywy:**
 
 - Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
-- ServiceLB --- pozostałość z k3s, odrzucony z tych samych powodów
+- ServiceLB --- pozostałość z poprzedniej implementacji sprzed Talos Linux, nie wspiera wspólnego wirtualnego adresu IP [@k3s-servicelb]
 - Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP [@calico-lbipam]
 
 ### Terraform
@@ -117,7 +117,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 - Flux CD --- brak wbudowanego graficznego panelu WWW [@flux-ecosystem]
 - Fleet --- nie posiada własnego interfejsu graficznego [@rancher-fleet]
-- Helmfile --- nie działa bezpośrednio w klastrze [@helmfile-docs], wymaga budowy własnego systemu monitorowania stanu
+- Helmfile --- nie działa bezpośrednio w klastrze [@helmfile-docs], brak wbudowanego systemu ciągłej detekcji dryfu
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
@@ -150,7 +150,7 @@ Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, 
 **Alternatywy:**
 
 - Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu
-- Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny z ograniczonymi opcjami do grupowania użytkowników
+- Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny, sekrety lub zmienne środowiskowe [@authelia-config-methods] z ograniczonymi opcjami do grupowania użytkowników
 - oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w serwisach, które implementują własne logowanie
 
 ### Tailscale
@@ -162,7 +162,7 @@ W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolow
 - Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
 - Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413].
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
-- NetBird --- młodszy ekosystem, często w wersjach wczesnych alpha
+- NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
 
 ## Weryfikacja potrzeb
 
