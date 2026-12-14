@@ -166,18 +166,18 @@ W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolow
 
 ## Weryfikacja potrzeb
 
-Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy teraz sprawdzić wytyczne, którymi się kierowano przy ich wyborze:
+Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy teraz sprawdzić wymagania, którymi się kierowano przy ich wyborze:
 
-- Test na dostępność do danych przez wykonywanie zapytań sieciowych na konkretne serwisy
-- Monitorowanie sieci przez Hubble przez przynajmniej 24 h
-- Sprawdzenie szyfrowania danych przepływających przez serwisy zewnętrzne
-- Zapis dostępności serwisów wobec SLO, wliczając w to awarie
-- Zliczanie sumarycznej kwoty utrzymania projektu
-- Weryfikacja nieoczekiwanego dryfu w systemie
-- Próby połączenia do API oraz przez SSH przez Tailscale, które powinno zezwalać na dostęp, oraz internetu, które powinno odrzucić połączenia
-- Zweryfikowanie całej historii w celu znalezienia sekretów zapisanych bezpośrednio w kodzie lub gicie
+- Test na dostępność do danych przez wykonywanie zapytań sieciowych na konkretne serwisy (F1)
+- Monitorowanie sieci przez Hubble przez przynajmniej 24 h (N1)
+- Sprawdzenie szyfrowania danych przepływających przez serwisy zewnętrzne (N1)
+- Zapis dostępności serwisów wobec SLO, wliczając w to awarie (N4)
+- Zliczanie sumarycznej kwoty utrzymania projektu (N5)
+- Weryfikacja nieoczekiwanego dryfu w systemie (F4)
+- Próby połączenia do API oraz przez SSH przez Tailscale, które powinno zezwalać na dostęp, oraz internetu, które powinno odrzucić połączenia (F3)
+- Zweryfikowanie całej historii w celu znalezienia sekretów zapisanych bezpośrednio w kodzie lub gicie (N2)
 - Sprawdzenie zgodności z praktyką utrzymania kopii zapasowych 3-2-1
-- Udane odtworzenie danych z kopii i porównanie jej z oryginałem
+- Udane odtworzenie danych z kopii i porównanie jej z oryginałem (F5)
 
 ### Tabelka wymagań
 
@@ -188,7 +188,7 @@ Aby poprawnie sprawdzić, czy narzędzia zostały dobrane poprawnie, należy ter
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
-| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego |
+| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
