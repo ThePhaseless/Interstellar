@@ -17,7 +17,7 @@ helmCharts:
     releaseName: external-secrets
     namespace: external-secrets
     valuesInline:
-      installCRDs: false
+      installCRDs: true
       replicaCount: 2
       resources:
         requests:
@@ -28,3 +28,15 @@ helmCharts:
           memory: 256Mi
       bitwarden-sdk-server:
         enabled: true
+
+patches:
+  # Two ESO CRDs are too large for client-side apply's annotation, and deleting any ESO CRD
+  # deletes its objects and every Secret ESO created from them: apply server-side, never prune.
+  - target: { kind: CustomResourceDefinition }
+    patch: |-
+      apiVersion: v1
+      kind: any
+      metadata:
+        name: any
+        annotations:
+          argocd.argoproj.io/sync-options: ServerSideApply=true,Prune=false,Delete=false
