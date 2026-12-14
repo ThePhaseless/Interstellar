@@ -145,7 +145,7 @@ Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezp
 
 ### Authentik
 
-Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostępny z każdego miejsca, gdzie jest internet, z różnicą, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
+Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu.
 
 **Alternatywy:**
 
@@ -154,7 +154,7 @@ Dostęp do serwisów oraz dostęp do API infrastruktury miał być zawsze dostę
 
 ### Tailscale
 
-W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
+W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu.
 
 **Alternatywy:**
 
