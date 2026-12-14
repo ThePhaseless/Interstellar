@@ -42,7 +42,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 
 Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu, zostały świadomie postawione następujące granice:
 
-- Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku.
+- Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami, ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
 - Konfiguracja routera domowego zostaje poza kodem
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
