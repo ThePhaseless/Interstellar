@@ -140,7 +140,7 @@ Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezp
 
 **Alternatywy:**
 
-- Restic --- Storage Box Hetznera nie wspiera go natywnie [@restic-docs]
+- Restic --- Storage Box Hetznera nie uruchamia go bezpośrednio u siebie, więc dane musiałyby przejść w obie strony podczas przepakowania [@restic-docs]
 - Velero --- wymaga magazynu obiektowego, a Storage Box to zwykły dysk sieciowy [@velero-fsb]
 
 ### Authentik
