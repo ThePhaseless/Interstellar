@@ -101,12 +101,12 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma wszystkich wymaganych dla tego projektu funkcji swojego pierwowzoru.
+Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci`.
 
 **Alternatywy:**
 
-- OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends]
-- Ansible --- gorsze zarządzanie stanem oraz implementacja do tworzenia i zarządzania zasobami
+- OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends], Oracle odradza użycie S3 do przechowywania stanu [@oci-terraform-state]
+- Ansible --- gorsze zarządzanie stanem oraz brak narzędzi do tworzenia zasobów
 - Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak natywnego backendu stanu dla OCI [@pulumi-backends]
 
 ### Argo CD
