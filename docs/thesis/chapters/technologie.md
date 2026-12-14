@@ -66,7 +66,7 @@ Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powo
 
 ### Kubernetes
 
-W celu uzyskania wysokiej dostępności, nawet podczas aktualizacji, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy.
+W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy.
 
 Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
