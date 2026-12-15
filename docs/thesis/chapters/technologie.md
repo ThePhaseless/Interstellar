@@ -35,7 +35,7 @@ Serwisy zewnętrzne i dane, które mogą odczytywać (N1):
 - Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
 - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
 - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
-- Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
+- Pozostałe serwisy, których użycie wymaga udostępnienia części danych do poprawnego działania:
   - CrowdSec --- informacje o wykrytych atakach
   - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
   - Tailscale --- lista i informacje o urządzeniach
@@ -55,7 +55,7 @@ Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje s
 
 ## Założenia i ograniczenia
 
-Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu, zostały świadomie postawione następujące granice:
+Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu zostały świadomie postawione następujące granice:
 
 - Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
@@ -65,7 +65,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu,
 
 ## Wybór technologii
 
-Dzięki postawionym wymaganiom jak deklaratywność oraz granicom jak koszt licencji, można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
+Dzięki postawionym wymaganiom jak deklaratywność oraz granicom jak koszt licencji można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
 
 Należy jednak zwrócić uwagę na to, że część z tych technologii została wybrana jako pozostałość po poprzednich implementacjach z racji wcześniejszej ich znajomości, takich jak Cloudflare albo Traefik.
 
@@ -136,7 +136,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, który zostałby wybrany, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada wbudowanego narzędzia do certyfikatu TLS na każdą subdomenę na raz przez wyzwanie DNS w Cloudflare [@traefik-acme].
+To jeden z tych serwisów, który zostałby wybrany, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
 
 **Alternatywy:**
 
@@ -151,13 +151,13 @@ W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym
 
 **Alternatywy:**
 
-- Rook-Ceph --- Dokumentacja dla tej konfiguracji wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
+- Rook-Ceph --- dokumentacja dla tej konfiguracji wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
 - OpenEBS Mayastor --- wysokie wymagania CPU
 - democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarządzania powiadomień o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack].
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack].
 
 **Alternatywy:**
 
@@ -168,7 +168,7 @@ Grafana to miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarząd
 
 Pomimo że ten projekt trzyma się założeń IaC, to i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
 
-Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza per maszyna do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
+Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza na maszynę do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
 **Alternatywy:**
 
@@ -179,7 +179,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 ### Borg + Hetzner Storage Box
 
-Kopia zapasowa, niezależnie od tego, jak duża, powinna być: tania w przechowaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
+Kopia zapasowa, niezależnie od tego, jak duża, powinna być tania w przechowywaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
 
 Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs]. Wybór potwierdza niska cena oraz bezpłatny odczyt i zapis danych Hetznera [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych Borga.
 
@@ -206,5 +206,5 @@ W tym samym czasie dostęp do API przez swoją naturę nie może być kontrolowa
 
 - Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
 - Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc serwis widzi jawny ruch sieciowy [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
-- ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
+- ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH, oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
