@@ -111,23 +111,23 @@ Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dy
 
 ## Podobne rozwiązania
 
-Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania:
-
-| Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
-| --- | --- | --- | --- |
-| Utrzymuje zasadę Infrastructure as Code |  |  |  |
-| Używa narzędzi GitOps |  |  |  |
-| Kod zawiera logikę nadmiarowości węzłów |  |  |  |
-| Deklaratywnie zarządza sekretami |  |  |  |
-| Utrzymuje kopię zapasową poza domem |  |  |  |
-| Umożliwia dostęp z internetu |  |  |  |
-
-: Porównanie z podobnymi projektami
-
-Udało się znaleźć dwa projekty najbliższe opisywanemu:
+Udało się znaleźć dwa projekty najbliższe opisywanemu^[Aktualne na dzień 2026-12-12]:
 
 - `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm`, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
 - `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 mini komputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast BWS. Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
+
+Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania oraz zostało sprawdzone, jak projekty je implementują:
+
+| Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
+| --- | --- | --- | --- |
+| Utrzymuje zasadę Infrastructure as Code | Terraform, Ansible | OpenTofu, Ansible | Talos, Flux |
+| Używa narzędzi GitOps | Argo CD | Argo CD | Flux |
+| Kod zawiera logikę nadmiarowości węzłów | 3 maszyny wirtualne na 1 hoście | 5 serwerów, Ceph | 3 komputery, Rook |
+| Deklaratywnie zarządza sekretami | Bitwarden SM, ESO | SOPS, Vault | 1Password, ESO |
+| Utrzymuje kopię zapasową poza domem | Hetzner Storage Box | Cloudflare R2 | Cloudflare R2 |
+| Umożliwia dostęp z internetu | publiczne IP | Cloudflare Tunnel | Cloudflare Tunnel |
+
+: Porównanie z podobnymi projektami
 
 ## Cechy unikatowe
 
