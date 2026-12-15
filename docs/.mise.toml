@@ -20,6 +20,7 @@ pdflatex main
 # bez żadnego cytowania BibTeX kończy się błędem, więc do pierwszego cytowania go pomijamy
 # (\\include zapisuje cytowania rozdziałów w chapters/*.aux, nie w main.aux)
 if grep -qF '\\citation' main.aux chapters/*.aux; then bibtex main; fi
+if grep -qF '\\citation' gsi.aux; then bibtex gsi; fi
 pdflatex main && pdflatex main
 """
 
