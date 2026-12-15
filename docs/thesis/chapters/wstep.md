@@ -10,7 +10,7 @@ Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przyp
 
 ### Self-hosting i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Jest to bezpośrednia alternatywa dla serwisów.
+Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496].
 
 Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
@@ -40,10 +40,7 @@ Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli
 Drugim zadaniem jest utrzymanie wszystkiego jako _Infrastructure as Code_, co zapewnia deklaratywność systemu oraz jedno źródło prawdy.
 
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem.
-
-### Priorytet
-
-_W tym przypadku priorytetem była prywatność danych osobistych._
+W tym przypadku priorytetem była prywatność danych osobistych.
 
 ### Pozostałe motywacje
 
@@ -86,8 +83,6 @@ Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z 
 - częściowa --- podejście przyjęte w tym projekcie: użytkownik sam wybiera, w których częściach systemu może polegać na usługach innych firm, a w których zależy mu na samodzielności.
 
 Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. koszt, bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy --- są coraz częściej pożądane w kontekście użytkowników indywidualnych [@roslan-2026].
-
-Ten temat będzie wspomniany w późniejszej części pracy między innymi w kosztach.
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 
