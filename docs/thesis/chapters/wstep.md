@@ -47,9 +47,9 @@ Narzędzie brało udział w:
 Natomiast narzędzie miało kompletny zakaz:
 
 - pisania całych zdań
-- dokładania nowej zawartości projektu, żeby dopełnić pracę
+- dokładania nowej zawartości projektu bez powodu, np. żeby dopełnić pracę
 - tworzenia całych akapitów
-- tworzenia tabel oraz wykresów
+- wypełniania tabel oraz tworzenia wykresów
 
 ## Cel
 
