@@ -100,7 +100,7 @@ Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekś
 
 Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 3].
 
-Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie maszyn wirtualnych, zasobów, zależności oraz ich konfigurowanie [@rahman-2019].
+Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie instancji lokalnych oraz zdalnych, zależności oraz ich konfigurowanie [@rahman-2019].
 
 Pojęciami nieodłącznymi od tej praktyki są:
 
