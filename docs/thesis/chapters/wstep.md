@@ -59,8 +59,9 @@ Aby całość można było zweryfikować, trzeba było znaleźć odpowiednie met
 1. Prywatność: pokategoryzować dane ze względu na typ (np. zdjęcia, pliki, zapytania DNS, kopie zapasowe). Potem każdą z kategorii prześledzić, w którym miejscu w systemie i dla kogo jest jawna, zaszyfrowana, ma widoczne tylko metadane lub jest niedostępna.
 2. Dostępność: monitorować i zapisywać czasy pozytywnego testu dostępności strony przez wyznaczoną liczbę dni, przekraczając poziom określonej dostępności w tym okresie.
 3. Trwałość danych: pomyślne kopie zapasowe, powiadamianie o problemach w zdrowiu dysków oraz macierzy RAIDZ.
-4. Koszt: mierzenie zużycia prądu z gniazdka oraz podliczanie opłat za zewnętrzne serwisy pomocnicze, podzielone przez koszt roczny subskrypcji o porównywalnych funkcjach i limitach.
-5. Infrastruktura jako kod: wielokrotne przebiegi integracyjne w systemie powinny zawsze zwracać brak zmian lub tylko zamierzone zmiany, bez rozbieżności systemu z kodem w czasie.
+4. Bezpieczeństwo dostępu: niezalogowane zapytania do serwisów domyślnie przekierowują na stronę logowania, wykluczając wyjątki, a dostęp do API Kubernetesa, panelu Proxmoxa i SSH tylko z sieci prywatnej.
+5. Koszt: mierzenie zużycia prądu z gniazdka oraz podliczanie opłat za zewnętrzne serwisy pomocnicze, podzielone przez koszt roczny subskrypcji o porównywalnych funkcjach i limitach.
+6. Infrastruktura jako kod: wielokrotne przebiegi integracyjne w systemie powinny zawsze zwracać brak zmian lub tylko zamierzone zmiany, bez rozbieżności systemu z kodem w czasie.
 
 ## Zakres
 
