@@ -57,7 +57,7 @@ Należy jednak zwrócić uwagę na to, że część z tych technologii została 
 
 ### Proxmox VE
 
-Został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
+Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
 
 **Alternatywy:**
 
@@ -78,7 +78,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 ### Talos Linux
 
-Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
+Talos idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
 
 **Alternatywy:**
 
@@ -102,7 +102,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci`.
+Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci`.
 
 **Alternatywy:**
 
