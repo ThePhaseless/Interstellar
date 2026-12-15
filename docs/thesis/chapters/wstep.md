@@ -62,7 +62,7 @@ Pozostałe informacje dostępne są w wykazie narzędzi generatywnej sztucznej i
 Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
 
 Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
-Drugim zadaniem jest utrzymanie wszystkiego jako _Infrastructure as Code_, co zapewnia deklaratywność systemu oraz jedno źródło prawdy.
+Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_, co zapewnia odtwarzalność systemu oraz jedno źródło prawdy.
 
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, tabela wymagań).
 W tym przypadku priorytetem była prywatność danych osobistych.
@@ -105,7 +105,7 @@ Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie
 
 Pojęciami nieodłącznymi od tej praktyki są:
 
-- deklaratywność --- oznacza określanie samego stanu docelowego, gdzie kroki, które osiągają ten stan, są definiowane wcześniej w samym narzędziu, więc użytkownik nie musi posiadać wiedzy potrzebnej do uzyskania tego stanu [@kumara-2021, rozdz. 5.2.2].
+- deklaratywność --- oznacza określanie samego stanu docelowego, gdzie kroki, które osiągają ten stan, są definiowane wcześniej w samym narzędziu [@kumara-2021, rozdz. 5.2.2].
 - idempotencja --- uzyskiwanie tego samego wyniku przy wielokrotnym uruchomieniu tych samych kroków [@kumara-2021, rozdz. 5.2.1].
 
 ### GitOps
