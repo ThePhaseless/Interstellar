@@ -1,7 +1,7 @@
 # Przewodnik: chapters/technologie.md
 
 Rola: ten rozdział to „założenia metodyczne”, obowiązkowy element pracy inżynierskiej SGGW: zamienia cechy celu i kryterium kosztu na 10 wymagań (F1–F5, N1–N5), podaje granice projektu i uzasadnia 8 wyborów technologii, każdy z główną alternatywą (inne do wyboru w punkcie „Inne alternatywy”). Kończy się mapą „wymaganie → pomiar”, z której korzystają weryfikacja i koszty; jak system zbudowano, mówią projekt i implementacja, a plik `chapters/technologie.md` jest dziś pusty.
-Budżet: około 1300 słów (250 + 100 + 800 + 150), 70–75 zdań, plus tabela.
+Budżet: około 1900 słów (podniesiony 2026-12-15: recenzja dodała sekcje o Traefiku, Longhornie i monitoringu oraz listy wymagań; budżety akapitów bez zmian), plus tabela.
 Kiedy: tydzień 2, 15–21.12 (razem z inwentarzem prywatności i cenami subskrypcji). Najpierw, w tygodniu 1 (11–14.12): wersja robocza celu i zakresu we wstępie (część 2), bo wymagania wychodzą z cech celu, i pierwszy przebieg dryfu. Przed częścią 1 odpowiedz na pytanie 1 (a przed akapitem 2 na pytania 6 i 7), przed częścią 3 na pytanie 3, przed częścią 4 na pytanie 4.
 
 ## Część 1: wymagania (~250 słów)

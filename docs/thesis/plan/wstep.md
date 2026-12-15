@@ -1,7 +1,7 @@
 # Przewodnik: chapters/wstep.md
 
 Rola: wstęp mówi, skąd wziął się projekt (domowe usługi w chmurze z danymi u dostawcy, domowy serwer stawiany ręcznie i kilka razy tracony), na jakie pytanie odpowiada praca, jaki ma cel, jak go sprawdzisz i czego nie obejmuje. W minimum ten plik mieści też cel i zakres oraz krótki przegląd literatury: definicje repatriacji, IaC, GitOps i reguły 3-2-1 oraz porównanie z dwoma podobnymi repozytoriami ([Z100] §7 ust. 1 pkt 1 nazywa to „wstęp z elementami przeglądu literatury”). Opisu własnego systemu i okresów E1–E5 tu nie ma.
-Budżet: około 1210 słów (350 + 350 + 510), 65–70 zdań.
+Budżet: około 1550 słów (podniesiony 2026-12-15 do stanu tekstu po recenzji; budżety akapitów bez zmian), 65–70 zdań.
 Kiedy: część 2 w tygodniu 1 (11–14.12) jako wersja robocza, razem z pierwszym przebiegiem dryfu, bo z niego bierzesz commit do części 2, akapit 4. Część 3 w tygodniu 5 (05–11.01), po lekturze źródeł z bloków „Cytuj”. Część 1 w tygodniu 6 (12–18.01), po wnioskach i po odpowiedziach na pytania 1–4 i 6; w tym tygodniu cała praca idzie do promotora. Jeśli praca wyjdzie za długa, tniesz najpierw część 3.
 Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 

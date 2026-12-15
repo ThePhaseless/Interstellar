@@ -12,15 +12,15 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 
 | Przewodnik | Plik w pracy | Słowa | Strony | Rysunki, tabele, listingi |
 | --- | --- | --- | --- | --- |
-| [wstep.md](wstep.md) | `chapters/wstep.md` | 1210 | 4–5 | opcjonalnie tabela repozytoriów |
-| [technologie.md](technologie.md) | `chapters/technologie.md` | 1300 | 5 | tabela wymaganie → sprawdzenie |
+| [wstep.md](wstep.md) | `chapters/wstep.md` | 1550 | 6 | opcjonalnie tabela repozytoriów |
+| [technologie.md](technologie.md) | `chapters/technologie.md` | 1900 | 7–8 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1000 | 5 | 2 rysunki |
 | [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
 | [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1170 | 5–6 | 4 tabele (jedna mała) albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 7075 | 30–32 | |
+| Razem | | 8015 | 34–37 | |
 
 Strony to szacunek z około 280 słów na stronę. Pierwszy build (2026-12-12) dał mniej: wstęp z 1920 słowami zajmuje strony 9–16, czyli około 250 słów na stronę przy 12 pt, interlinii 1,5 i nagłówkach klasy SGGW [pomiar]. Przy 250 słowach 7075 słów to około 28 stron samego tekstu, plus rysunki i tabele, więc kolumna „Strony” jest zaniżona o około 10%. Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -54,6 +54,7 @@ Autora, wiążące:
 11. (2026-12-12) Kolejność cech i sprawdzeń w całej pracy jak w szkicu autora: prywatność → dostępność → (awarie) → trwałość → koszt → IaC i dryf. Części `weryfikacja.md` mają tę kolejność: 1 przebieg pomiarów, 2 prywatność, 3 dostępność, 4 awarie, 5 trwałość, 6 dryf.
 12. (2026-12-12) Stała zmiana `adguard_config.main` w planie `Terraform/apps` to znany błąd providera `gmichels/adguard` (DHCP i puste listy dostępu), nie błąd projektu; aktualizacja providera ani AdGuarda jej nie usuwa. Zostaje bez naprawy i bez obejścia w kodzie, a przebieg dryfu raportuje ją z przyczyną ([dryf-przebieg-1.md](../knowledge-base/dane/dryf-przebieg-1.md)).
 13. (2026-12-12) Trzeciej kopii nie dokładasz: system zostaje przy 2 kopiach (oryginał w domu, Borg w Storage Boxie), a brak trzeciej to nazwana luka, czyli świadome odstępstwo od 3-2-1 z uzasadnieniem: koszt i skala domowa ([weryfikacja.md](weryfikacja.md), część 5, akapit 1). Kryterium F5 („albo luka jest nazwana”, decyzja 10) to dopuszcza. Migawki Storage Boxa, RAIDZ1 i repliki Longhorna nadal nie liczą się jako kopie. Pytanie 11 w `weryfikacja.md` (kopia na telefonach) zostaje otwarte, bo może dać trzecią kopię bez zmian w systemie.
+14. (2026-12-15) Długości nie skracasz do pierwotnych budżetów: technologie mają ok. 1900 słów, wstęp ok. 1550. Budżety w tabeli wyżej podniesione do stanu tekstu; minimum z decyzji 1 to dolna granica, górnej regulamin nie podaje. Prognoza całości: ok. 58–60 stron PDF ze stroną tytułową, spisami i bibliografią.
 
 Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
