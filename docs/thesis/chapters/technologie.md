@@ -140,14 +140,14 @@ Bardzo popularny, lekki, w pełni otwarto-źródłowy system do tworzenia wolume
 - OpenEBS Mayasttor - wysokie wymagania CPU
 - democratic-csi - wymaga skonfigorowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
-### Grafana + Mimir + Prometheus
+### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarządzania powiadomień o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Mimirem jako bazą metryk [@grafana-stack].
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarządzania powiadomień o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack].
 
 **Alternatywy:**
 
 - Thanos --- stworzony do skalowania na wielu maszynach. Dokumentacja zaleca Prometheusa do jednej instancji [@thanos-quick-tutorial]
-- Alertmanager --- dodatkowy zasób do zarządzania i utrzymania [@prometheus-alerting]
+- Prometheus + Alertmanager --- dodatkowy zasób powiadomień do zarządzania i utrzymania [@prometheus-alerting]
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
