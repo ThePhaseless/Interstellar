@@ -126,6 +126,9 @@ Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech gł
 
 ### SLI i SLO
 
+- SLI (_Service Level Indicator_, wskaźnik poziomu serwisu) --- mierzalna forma działania usługi [@sre-book, rozdz. 4]
+- SLO (_Service Level Objective_, cel poziomu serwisu) --- cel SLI, który ma zostać osiągnięty [@sre-book, rozdz. 4]
+
 ### Zasada przechowania danych 3-2-1
 
 To podstawowa zasada upewnienia się, że niezależnie od przyczyny nie dojdzie do utraty danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
