@@ -6,7 +6,7 @@
 
 Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt jednorazowych płatności, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
-Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji [@ue-2023-2854, motyw 88]. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
+Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie migracji danych pomiędzy alternatywnymi serwisami [@ue-2023-2854, motywy 79, 82], zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
 ### Self-hosting, homelab i repatriacja
 
@@ -14,7 +14,7 @@ Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi 
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy jednak przyjęta jest bardziej potoczna definicja, czyli system w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
-Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
+Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych [@roslan-2026, s. 410] to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
 ## Motywacja
 
