@@ -60,3 +60,8 @@ import {
   to = jellyfin_api_key.seerr
   id = "Seerr"
 }
+
+import {
+  to = jellyfin_enhanced_plugin_configuration.this
+  id = "f69e946a4b3c4e9a8f0a8d7c1b2c4d9b"
+}

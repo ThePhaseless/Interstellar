@@ -105,6 +105,17 @@ resource "jellyfin_restart" "jellyfin_security" {
   # which takes longer than the default 120s.
   timeout = 300
 
+  # On a fresh server every plugin loads only after this restart.
+  depends_on = [
+    jellyfin_plugin.anidb,
+    jellyfin_plugin.anilist,
+    jellyfin_plugin.thetvdb,
+    jellyfin_plugin.tmdb_box_sets,
+    jellyfin_plugin.intro_skipper,
+    jellyfin_plugin.jellyfin_enhanced,
+    jellyfin_plugin.file_transformation,
+  ]
+
   triggers = {
     plugin_version = jellyfin_plugin.jellyfin_security.version
   }
@@ -156,6 +167,39 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
     authentik = authentik_provider_oauth2.jellyfin.client_secret
   }
   oidc_client_secrets_wo_version = 1
+}
+
+# Settings left out keep the value the plugin has, its API keys included.
+resource "jellyfin_enhanced_plugin_configuration" "this" {
+  plugin_id  = jellyfin_plugin.jellyfin_enhanced.id
+  depends_on = [jellyfin_restart.jellyfin_security]
+
+  activity_feed_enabled        = true
+  calendar_page_enabled        = true
+  calendar_use_native_tab      = true
+  calendar_time_format         = "17:00/17:30"
+  downloads_page_enabled       = true
+  downloads_use_native_tab     = true
+  downloads_history_admin_only = true
+  recommendations_page_enabled = true
+  show_release_dates           = true
+
+  spoiler_strip_series_overview = true
+  mdblist_ratings_sources       = "tmdb,tomatoes,popcorn,imdb,trakt,metacritic,metacriticuser,letterboxd,rogerebert,myanimelist,anilist,master"
+
+  jellyseerr_enabled                            = true
+  jellyseerr_urls                               = "http://seerr:5055"
+  jellyseerr_url_mappings                       = "https://watch.${var.authentik_domain}|https://add.${var.authentik_domain}"
+  jellyseerr_auto_import_users                  = true
+  jellyseerr_available_poster_links_to_jellyfin = true
+  jellyseerr_search_exclude_library_items       = true
+  jellyseerr_use_more_info_modal                = false
+  auto_movie_request_fallback_on_4k             = true
+  trigger_seerr_scan_on_item_added              = true
+
+  sonarr_url            = "http://sonarr:8989"
+  radarr_url            = "http://radarr:7878"
+  arr_tags_sync_enabled = true
 }
 
 resource "jellyfin_networking_configuration" "this" {
