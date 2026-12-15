@@ -36,13 +36,12 @@ Serwisy zewnętrzne i dane, które mogą odczytywać (N1):
 - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
 - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
 - Pozostałe serwisy, których użycie wymaga udostępnienia części danych do poprawnego działania:
-  - Serwery gier
   - CrowdSec --- informacje o wykrytych atakach
   - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
   - Tailscale --- lista i informacje o urządzeniach
   - Bitwarden --- zaszyfrowane sekrety
   - GitHub --- kod publicznego repozytorium z logami GitHub Actions i token do BWS
-  - Fastly i GitHub --- niektóre serwisy pobierają stamtąd dane
+  - Fastly i GitHub --- 
   - Discord --- treść powiadomień
 
 ### Wymagania niesprawdzane
