@@ -14,7 +14,7 @@ Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi 
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_, gdzie głównym powodem takiego laboratorium było przeprowadzanie obliczeń oraz badań na własnym sprzęcie. W tej pracy jednak przyjęta jest bardziej potoczna definicja, czyli system w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
-Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
+Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
 ## Motywacja
 
@@ -94,7 +94,7 @@ Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z 
 - pełna --- niezależność całkowita: cała infrastruktura bądź system działa bez polegania na serwisach zewnętrznych, niezależnie od tego, jak obciążające jest takie podejście,
 - częściowa --- podejście przyjęte w tym projekcie: użytkownik sam wybiera, w których częściach systemu może polegać na usługach innych firm, a w których zależy mu na samodzielności.
 
-Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. koszt, bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy --- są coraz częściej pożądane w kontekście użytkowników indywidualnych [@roslan-2026].
+Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. koszt, bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy [@roslan-2026, s. 410] --- są coraz częściej pożądane w kontekście użytkowników indywidualnych.
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 
