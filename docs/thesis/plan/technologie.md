@@ -377,35 +377,36 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 
 **Dowody:** [koniec ograniczeń po IP, commit cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [logowanie tylko Google, commit 2b33dec](https://github.com/ThePhaseless/Interstellar/commit/2b33dec), [ACL Tailscale](../../../Tailscale/policy.hujson), [cytaty](literatura.md), [inne alternatywy](../knowledge-base/alternatywy-technologii.md)
 
-### Akapit 10: monitoring, Grafana + VictoriaMetrics (5 zdań, ~95 słów)
+### Akapit 10: monitoring, Grafana + Mimir (5 zdań, ~95 słów)
 
 **Po co:** czytelnik dowiaduje się, skąd system wie o swoich awariach i skąd pochodzą liczby do N4 (dostępność). Monitoring = zbieranie metryk (liczb w czasie, np. liczby żądań) i logów (zapisów zdarzeń) oraz alerty, gdy coś przekroczy próg. Magazyn metryk = baza, która trzyma te liczby przez określony czas.
 
 **Treść do przekazania:**
 - Grafana: otwarte oprogramowanie do zapytań, wykresów i alertów na metrykach i logach z różnych źródeł; sama niczego nie przechowuje, tylko pyta źródła danych.
-- Źródła w projekcie: metryki z VictoriaMetrics (podpięte jak Prometheus, zapytania w PromQL), logi z Lokiego.
-- Skąd dane: Alloy na każdym węźle zbiera metryki i wysyła je do VictoriaMetrics (`remote_write`, czyli wysyłka zamiast pobierania przez magazyn); logi podów trafiają do Lokiego.
+- Źródła w projekcie: metryki z Mimira (podpięte jak Prometheus, zapytania w PromQL), logi z Lokiego.
+- Skąd dane: Alloy na każdym węźle zbiera metryki i wysyła je do Mimira (`remote_write`, czyli wysyłka zamiast pobierania przez magazyn); logi podów trafiają do Lokiego.
+- Mimir: magazyn metryk zgodny z Prometheusem; tu w trybie monolitycznym, czyli jako jeden proces z danymi na wolumenie Longhorna; trzyma metryki 90 dni.
 - Co Grafana pokazuje: 9 paneli (przegląd klastra, Traefik, Longhorn, CrowdSec, incydenty bezpieczeństwa, mapa i analiza adresów IP, stos multimediów, przeglądarka logów).
 - Alerty: 22 reguły w Grafanie, 19 na metrykach i 3 na logach; wszystkie na Discord, krytyczne dodatkowo e-mailem. Grafana sama rozsyła powiadomienia.
-- Rola w pracy: z metryk liczona jest dostępność do N4 (odpowiedzi 5xx w Traefiku i gotowość podów); okres przechowywania co najmniej 90 dni, bo tyle obejmuje pomiar.
+- Rola w pracy: z metryk liczona jest dostępność do N4 (odpowiedzi 5xx w Traefiku i gotowość podów).
 - Dlaczego Grafana (alerty w jednym miejscu): reguła Grafany może pytać różne źródła danych; bez niej reguły metryk siedziałyby w Prometheusie, reguły logów w Lokim, a powiadomienia w osobnym Alertmanagerze, bo Prometheus sam powiadomień nie wysyła.
-- Dlaczego VictoriaMetrics, a nie sam Prometheus: przyjmuje `remote_write` jako zwykłą ścieżkę („Prometheus remote_write API”), a dokumentacja Prometheusa odradza jego odbiornik `remote_write` jako zastępstwo dla pobierania metryk („not suitable for replacing the ingestion via scraping”). Jeden proces, okres przechowywania jedną flagą (`-retentionPeriod`).
+- Dlaczego Mimir: jeden stos jednego producenta. Grafana Labs wymienia Mimira (metryki) i Lokiego (logi) jako elementy tego samego stosu z Grafaną; w repo Loki i Mimir mają ten sam układ konfiguracji (dane na dysku, jedna replika). Do tego Mimir przyjmuje wysyłkę z Alloya jako zwykłą ścieżkę, a dokumentacja Prometheusa odradza jego odbiornik `remote_write` jako zastępstwo dla pobierania metryk („not suitable for replacing the ingestion via scraping”).
 - Alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
-  - Prometheus z Alertmanagerem: powody w dwóch punktach wyżej (alerty rozbite na trzy miejsca, odbiornik `remote_write` odradzany).
-  - Thanos, Mimir: systemy do rozkładania Prometheusa na wiele maszyn i magazyn obiektowy; sam Thanos pisze, że pojedynczy Prometheus wystarcza, dopóki nie trzeba skalować („A single Prometheus instance is already efficient”). Tu jest jeden klaster na jednym hoście, więc nie ma czego skalować.
+  - Prometheus z Alertmanagerem: alerty rozbite na trzy miejsca i odbiornik `remote_write` odradzany przez sam Prometheus.
+  - Thanos: rozkłada Prometheusa na wiele maszyn i magazyn obiektowy; sam Thanos pisze, że pojedynczy Prometheus wystarcza, dopóki nie trzeba skalować („A single Prometheus instance is already efficient”).
 
 **Rozkład na zdania:**
 1. Czym jest Grafana i co robi w projekcie (zapytania, wykresy, alerty; dwa źródła: metryki i logi).
-2. Skąd dane: Alloy na węzłach, wysyłka metryk do VictoriaMetrics, logi do Lokiego.
+2. Skąd dane: Alloy na węzłach, wysyłka metryk do Mimira, logi do Lokiego; Mimir jako jeden proces.
 3. Co z tego wynika dla pracy: alerty o awariach i liczby do N4.
 4. Dlaczego Grafana: alerty z metryk i logów w jednym miejscu, z powiadomieniami, bez osobnego Alertmanagera.
-5. Dlaczego VictoriaMetrics: przyjmuje wysyłkę z Alloya, której Prometheus jako odbiorca nie zaleca; jedna alternatywa (Thanos albo Mimir) z powodem.
+5. Dlaczego Mimir: jeden stos z Grafaną i Lokim, przyjmuje wysyłkę z Alloya; jedna alternatywa z powodem.
 
-**Nie pisz:** listy wszystkich 9 paneli i 22 reguł, bo wystarczą liczby; nazw metryk i zapytań SLI, bo to weryfikacja (część 3); że VictoriaMetrics zużywa mniej pamięci niż Prometheus, bo to deklaracja producenta, nie pomiar w tym projekcie; nazwy zbieracza logów, bo zostanie zastąpiony Alloyem; wersji narzędzi.
+**Nie pisz:** że Mimir jest wydajniejszy albo lepszy od Prometheusa, bo tu działa jako jeden proces i nie korzysta z cech, którymi się wyróżnia (skalowanie poziome, wielu najemców, magazyn obiektowy); skalowalności jako zalety z tego samego powodu; listy wszystkich 9 paneli i 22 reguł, bo wystarczą liczby; nazw metryk i zapytań SLI, bo to weryfikacja (część 3); nazwy zbieracza logów, bo zostanie zastąpiony Alloyem; wersji narzędzi.
 
-**Cytuj:** `grafana-intro` przy zdaniu 1; `grafana-alert-rules` i `prometheus-alerting` przy zdaniu 4; `victoriametrics-single` i `prometheus-api` przy zdaniu 5; `thanos-quick-tutorial` przy alternatywie.
+**Cytuj:** `grafana-intro` przy zdaniu 1; `mimir-docs` i `mimir-deployment-modes` przy zdaniu 2; `grafana-alert-rules` i `prometheus-alerting` przy zdaniu 4; `grafana-stack` i `prometheus-api` przy zdaniu 5; `thanos-quick-tutorial` przy alternatywie.
 
-**Dowody:** [panele](../../../Kubernetes/bootstrap/observability/dashboards), [reguły alertów i powiadomienia](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [źródła danych Grafany](../../../Kubernetes/bootstrap/observability/config/grafana-datasources.yaml), [Alloy](../../../Kubernetes/bootstrap/observability/config/alloy.alloy), [argumenty ze źródłami](../knowledge-base/dane/mimir-uzasadnienie.md)
+**Dowody:** [panele](../../../Kubernetes/bootstrap/observability/dashboards), [reguły alertów i powiadomienia](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [źródła danych Grafany](../../../Kubernetes/bootstrap/observability/config/grafana-datasources.yaml), [Alloy](../../../Kubernetes/bootstrap/observability/config/alloy.alloy), [konfiguracja Mimira](../../../Kubernetes/bootstrap/observability/config/mimir.yaml), [argumenty ze źródłami](../knowledge-base/dane/mimir-uzasadnienie.md)
 
 ## Część 4: metoda weryfikacji (~150 słów + tabela)
 

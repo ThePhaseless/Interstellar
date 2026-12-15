@@ -140,7 +140,7 @@ Bardzo popularny, lekki, w pełni otwarto-źródłowy system do tworzenia wolume
 - OpenEBS Mayasttor - wysokie wymagania CPU
 - democratic-csi - wymaga skonfigorowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
-### Grafana
+### Grafana + VictoriaMetrics
 
 Jedno miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarządzania powiadomnień o awariach oraz statusach systemu
 
