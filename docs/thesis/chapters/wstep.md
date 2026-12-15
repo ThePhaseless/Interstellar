@@ -4,7 +4,7 @@
 
 ### Subskrypcje i indywidualne usługi chmurowe
 
-Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt poprzednio dostępnych jednorazowych płatności [np. @microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
+Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt poprzednio dostępnych jednorazowych płatności, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
 Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji [@ue-2023-2854, motyw 88]. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
@@ -20,7 +20,7 @@ Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekret�
 
 W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem, szybko się domyśliłem i przez internet upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem z wymaganiami w repozytorium ówczesnego Ubuntu, zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
-Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose, umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml`. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
+Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
 
 ## Układ pracy
 
@@ -104,8 +104,8 @@ Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie
 
 Pojęciami nieodłącznymi od tej praktyki są:
 
-- deklaratywność --- oznacza określanie samego stanu docelowego, gdzie kroki, które osiągają ten stan, są definiowane wcześniej w samym narzędziu, więc użytkownik nie musi posiadać wiedzy potrzebnej do uzyskania tego stanu.
-- idempotencja --- uzyskiwanie tego samego wyniku przy wielokrotnym uruchomieniu tych samych kroków.
+- deklaratywność --- oznacza określanie samego stanu docelowego, gdzie kroki, które osiągają ten stan, są definiowane wcześniej w samym narzędziu, więc użytkownik nie musi posiadać wiedzy potrzebnej do uzyskania tego stanu [@kumara-2021, rozdz. 5.2.2].
+- idempotencja --- uzyskiwanie tego samego wyniku przy wielokrotnym uruchomieniu tych samych kroków [@kumara-2021, rozdz. 5.2.1].
 
 ### GitOps
 
