@@ -12,13 +12,13 @@ Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przyp
 
 Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Jest to bezpośrednia alternatywa dla serwisów.
 
-Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy zapalnik dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
+Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
 ## Motywacja
 
 W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem, szybko się domyśliłem i przez internet upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem z wymaganiami w repozytorium ówczesnego Ubuntu, zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
-Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose, umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml`. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wyklikać swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
+Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose, umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml`. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
 
 ## Układ pracy
 
@@ -26,7 +26,7 @@ Praca została podzielona na następujące rozdziały:
 
 1. Wstęp --- motywacja i cel projektu
 2. Technologie --- wymagania, argumentacja doboru technologii oraz kryteria sukcesu projektu
-3. Projekt --- jak aktualnie wygląda system
+3. Projekt --- aktualny stan systemu
 4. Implementacja --- przygotowanie, budowa i utrzymanie systemu
 5. Weryfikacja --- sprawdzenie warunków postawionych w rozdziale _Technologie_
 6. Koszty --- porównanie kosztów utrzymania miesięcznego usług lokalnych z sumą odpowiadających im subskrypcji
@@ -47,7 +47,7 @@ _W tym przypadku priorytetem była prywatność danych osobistych._
 
 ### Pozostałe motywacje
 
-Przy zarządzaniu takim systemem własnoręcznie, aby „przesiadka” była jak najbardziej bezbolesna, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Niezależnie od tego, jak bardzo byśmy chcieli się uniezależnić, przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
+Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Niezależnie od tego, jak bardzo byśmy chcieli się uniezależnić, przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
 Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- miesięcznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
@@ -84,13 +84,13 @@ Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z 
 - pełna --- niezależność całkowita: cała infrastruktura bądź system działa bez polegania na serwisach zewnętrznych, niezależnie od tego, jak obciążające jest takie podejście,
 - częściowa --- podejście przyjęte w tym projekcie: użytkownik sam wybiera, w których częściach systemu może polegać na usługach innych firm, a w których zależy mu na samodzielności.
 
-Pomimo że według Roslana wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. koszt, bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy --- są coraz częściej pożądane w kontekście użytkowników indywidualnych [@roslan-2026].
+Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. koszt, bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy --- są coraz częściej pożądane w kontekście użytkowników indywidualnych [@roslan-2026].
 
 Ten temat będzie wspomniany w późniejszej części pracy między innymi w kosztach.
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 
-Bardzo dobre wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 3].
+Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 3].
 
 Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie maszyn wirtualnych, zasobów, zależności oraz ich konfigurowanie [@rahman-2019].
 
@@ -112,7 +112,7 @@ Najdokładniejszą specyfikacją GitOps jest wersja grupy GitOps Working Group n
 
 ### Zasada przechowania danych 3-2-1
 
-To złota zasada upewnienia się, że niezależnie od przyczyny nie dojdzie do utraty danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
+To podstawowa zasada upewnienia się, że niezależnie od przyczyny nie dojdzie do utraty danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
 
 - 3 kopie chronionych danych
 - na 2 różnych typach nośników danych
