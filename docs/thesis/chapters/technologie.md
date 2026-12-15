@@ -6,37 +6,52 @@ Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym w
 
 Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało również ustanowić wymagania w postaci:
 
-### Wymagania funkcjonalne
+| ID | Wymaganie | Próg | Sprawdzenie |
+| ------ | ------------------------ | ------------------------------ | ------------------------------ |
+| F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
+| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
+| F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
+| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
+| F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
+| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
+| N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
+| N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
+| N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
+| N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
-- **F1** --- Jednej wspólnej domeny `nerine.dev` na serwisy dla zdjęć, plików, DNS i serwerów gier
-- **F2** --- Dostępu zabezpieczonego logowaniem do wszystkich publicznych adresów aplikacji z możliwością dodawania wyjątków:
-  - Strona główna
-  - Strona logowania
-  - Publiczny folder z plikami `/public`
-  - Aplikacje posiadające własny system logowania
-  - Serwery gier
-- **F3** --- Dostępu do interfejsów API Kubernetesa i Talosa, panelu Proxmoxa i SSH tylko przez sieci lokalne lub prywatne
-- **F4** --- Stanu docelowego opisanego w kodzie z cofanym dryfem
-- **F5** --- Codziennych zaszyfrowanych kopii zapasowych na serwer zewnętrzny z deduplikacją danych
+: Wymagania z progami i sposobem sprawdzenia
 
-### Wymagania niefunkcjonalne
+Wyjątki od F2:
 
-- **N1** --- Zewnętrzne serwisy mogą odczytywać (tam, gdzie to możliwe, zaszyfrowane) dane i metadane:
-  - Google --- obsługuje logowanie. Przechowuje i jest traktowane jako źródło imienia, nazwiska, e-maila oraz ikony
-  - Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
-  - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
-  - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
-  - Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
-    - CrowdSec --- informacje o wykrytych atakach
-    - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
-    - Tailscale --- lista i informacje o urządzeniach
-    - Bitwarden --- zaszyfrowane sekrety
-    - GitHub --- kod publicznego repozytorium z logami GitHub Actions
-    - Discord --- treść powiadomień
-- **N2** --- Sekrety trzymane są oddzielnie od kodu
-- **N3** --- Repozytorium jako źródło prawdy
-- **N4** --- Dostępność wszystkich serwisów z F1 na poziomie przynajmniej 99%
-- **N5** --- Koszt prądu i serwisów zewnętrznych nie przekracza dwukrotności sumy subskrypcji serwisów odpowiadających hostowanym serwisom
+- Strona główna
+- Strona logowania
+- Publiczny folder z plikami `/public`
+- Aplikacje posiadające własny system logowania
+- Serwery gier
+
+Serwisy zewnętrzne i dane, które mogą odczytywać (N1):
+
+- Google --- obsługuje logowanie. Przechowuje i jest traktowane jako źródło imienia, nazwiska, e-maila oraz ikony
+- Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
+- Hetzner --- przechowuje zaszyfrowane kopie zapasowe
+- Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
+- Pozostałe serwisy, których użytek wymaga udostępnienia części danych do poprawnego działania:
+  - CrowdSec --- informacje o wykrytych atakach
+  - Let's Encrypt --- nazwy domen, na które są wydawane certyfikaty (`nerine.dev`)
+  - Tailscale --- lista i informacje o urządzeniach
+  - Bitwarden --- zaszyfrowane sekrety
+  - GitHub --- kod publicznego repozytorium z logami GitHub Actions
+  - Discord --- treść powiadomień
+
+### Wymagania niesprawdzane
+
+Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
+
+Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje się również metryk niezależnych od systemu, takich jak:
+
+- Dostępność łącza --- niezależnie od tego, czy wina leży po stronie operatora czy routera
+- Nadrzędny serwer DNS Cloudflare
+- Stan włączenia maszyny --- nie można niczego zapisać, jeżeli sam serwis jest wyłączony
 
 ## Założenia i ograniczenia
 
@@ -194,47 +209,3 @@ W tym samym czasie dostęp do API przez swoją naturę nie może być kontrolowa
 - Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc serwis widzi jawny ruch sieciowy [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
-
-## Weryfikacja potrzeb
-
-Aby poprawnie zweryfikować wymagania, stworzono następującą listę warunków:
-
-- Test na dostępność do danych przez wykonywanie zapytań sieciowych na konkretne serwisy (F1)
-- Monitorowanie sieci przez Hubble przez przynajmniej 24 h (N1)
-- Sprawdzenie szyfrowania danych przepływających przez serwisy zewnętrzne (N1)
-- Zapis dostępności serwisów wobec SLO, wliczając w to awarie (N4)
-- Zliczanie sumarycznej kwoty utrzymania projektu (N5)
-- Weryfikacja nieoczekiwanego dryfu w systemie (F4)
-- Próby połączenia do API oraz przez SSH przez Tailscale, które powinno zezwalać na dostęp, oraz internetu, które powinno odrzucić połączenia (F3)
-- Zweryfikowanie całej historii w celu znalezienia sekretów zapisanych bezpośrednio w kodzie lub gicie (N2)
-- Sprawdzenie zgodności z praktyką utrzymania kopii zapasowych 3-2-1 (F5)
-- Udane odtworzenie danych z kopii i porównanie jej z oryginałem (F5)
-- Wykluczając wyjątki, osoby niezalogowane wracają na ekran logowania (F2)
-- Każda awaria jest naprawiona w miarę możliwości w kodzie lub w innych przypadkach, udokumentowana (N3)
-
-### Tabela wymagań
-
-| ID | Wymaganie | Próg | Sprawdzenie |
-| ------ | ------------------------ | ------------------------------ | ------------------------------ |
-| F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
-| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
-| F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
-| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
-| F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
-| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
-| N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
-| N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
-| N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
-| N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
-
-: Wymagania z progami i sposobem sprawdzenia
-
-### Wymagania niesprawdzane
-
-Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
-
-Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje się również metryk niezależnych od systemu, takich jak:
-
-- Dostępność łącza --- niezależnie od tego, czy wina leży po stronie operatora czy routera
-- Nadrzędny serwer DNS Cloudflare
-- Stan włączenia maszyny --- nie można niczego zapisać, jeżeli sam serwis jest wyłączony
