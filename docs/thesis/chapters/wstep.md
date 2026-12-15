@@ -113,12 +113,16 @@ Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dy
 
 Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania:
 
-- utrzymuje zasadę Infrastructure as Code
-- używa narzędzi GitOps
-- kod zawiera logikę nadmiarowości węzłów
-- deklaratywnie zarządza sekretami
-- utrzymuje kopię zapasową poza domem
-- umożliwia dostęp z internetu
+| Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
+| --- | --- | --- | --- |
+| Utrzymuje zasadę Infrastructure as Code |  |  |  |
+| Używa narzędzi GitOps |  |  |  |
+| Kod zawiera logikę nadmiarowości węzłów |  |  |  |
+| Deklaratywnie zarządza sekretami |  |  |  |
+| Utrzymuje kopię zapasową poza domem |  |  |  |
+| Umożliwia dostęp z internetu |  |  |  |
+
+: Porównanie z podobnymi projektami
 
 Udało się znaleźć dwa projekty najbliższe opisywanemu:
 
@@ -129,7 +133,7 @@ Udało się znaleźć dwa projekty najbliższe opisywanemu:
 
 Ten projekt ma jednak cechy, których żaden z porównanych projektów nie spełnia:
 
-- dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel bądź Authelii
+- dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel do wystawiania serwisów oraz Authelii do logowania
 - użycie Bitwarden Secrets Manager zamiast 1Password lub SOPS + Vault
 - żaden z wymienionych projektów nie deklaruje repatriacji lub kosztu jako jednego ze swoich celów
 
