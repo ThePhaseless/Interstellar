@@ -98,7 +98,7 @@ Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech gł
 - deklaratywności
 - wersjonowania i niezmienności
 - automatycznie pobieranego stanu
-- ciągle utrzymywanego stanu
+- ciągle utrzymywanego stanu z cofaniem dryfu
 
 ### Zasada przechowania danych 3-2-1
 
