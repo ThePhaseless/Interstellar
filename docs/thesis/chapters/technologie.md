@@ -72,7 +72,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 **Alternatywy:**
 
-- Docker Compose --- jak wyżej
+- Docker Compose --- działa w założeniu na jednej maszynie, bez możliwości rozłożenia pracy na większą liczbę maszyn
 - Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa [@nomad-intro; @docker-swarm]
 
 ### Talos Linux
@@ -151,7 +151,7 @@ Grafana to miejsce do wyświetlania statystyk z wielu miejsc na raz oraz zarząd
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
-Pomimo że ten projekt trzyma się założeń IaC, to po powyższym widać, że i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
+Pomimo że ten projekt trzyma się założeń IaC, to i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
 
 Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza per maszyna do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
@@ -159,12 +159,12 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
 - Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
-- SOPS --- nie podobał mi się koncept trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
+- SOPS --- wymaga trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
 - 1Password --- dodatkowe i płatne konto do utrzymania [@1password-cennik]
 
 ### Borg + Hetzner Storage Box
 
-Kopia zapasowa, niezależnie od tego, jak duża, najlepiej jakby była: tania w przechowaniu, szybko tworzona, szyfrowalna, wersjonowana oraz tania i szybka w odzyskaniu.
+Kopia zapasowa, niezależnie od tego, jak duża, powinna być: tania w przechowaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
 
 Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych [@hetzner-storage-box-ceny] wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs].
 
@@ -190,7 +190,7 @@ W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolow
 **Alternatywy:**
 
 - Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
-- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
+- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc serwis widzi jawny ruch sieciowy [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
 
