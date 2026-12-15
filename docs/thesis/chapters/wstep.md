@@ -32,6 +32,8 @@ Praca została podzielona na następujące rozdziały:
 6. Koszty --- porównanie kosztów utrzymania rocznego usług lokalnych z sumą odpowiadających im subskrypcji
 7. Podsumowanie --- ocena celów i ich ograniczenia
 
+## Użycie generatywnej sztucznej inteligencji
+
 ## Cel
 
 Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
