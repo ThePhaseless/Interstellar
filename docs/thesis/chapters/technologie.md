@@ -1,6 +1,6 @@
 # Technologie
 
-Projekt był tworzony mając pięć kluczowych cech wraz z ich weryfikowalnym wymogiem, sortując istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Dodatkową cechą jest również roczny koszt utrzymania, który miał pozostać poniżej dwukrotności sumy subskrypcji.
+Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Dodatkową cechą jest również roczny koszt utrzymania, który miał pozostać poniżej dwukrotności sumy subskrypcji.
 
 ## Wymagania
 
@@ -78,7 +78,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 ### Talos Linux
 
-Talos idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
+Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc, jest to wybór stworzony właśnie na takie wymagania [@talos-what; @talos-philosophy].
 
 **Alternatywy:**
 
