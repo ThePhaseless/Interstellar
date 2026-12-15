@@ -103,7 +103,7 @@ Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy ty
 
 Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie instancji lokalnych oraz zdalnych, zależności oraz ich konfigurowanie [@rahman-2019].
 
-Pojęciami nieodłącznymi od tej praktyki są:
+Pojęciami związanymi z tą praktyką są:
 
 - deklaratywność --- oznacza określanie samego stanu docelowego, gdzie kroki, które osiągają ten stan, są definiowane wcześniej w samym narzędziu [@kumara-2021, rozdz. 5.2.2].
 - idempotencja --- uzyskiwanie tego samego wyniku przy wielokrotnym uruchomieniu tych samych kroków [@kumara-2021, rozdz. 5.2.1].
