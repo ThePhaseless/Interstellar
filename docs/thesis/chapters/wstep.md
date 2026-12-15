@@ -85,6 +85,8 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
 
 ## Pojęcia
 
+### Homelab
+
 ### Repatriacja chmurowa --- częściowa i pełna
 
 Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z chmury publicznej do chmury prywatnej, własnej infrastruktury albo chmury hybrydowej [@roslan-2026, s. 410]. Czynność ta może zostać podzielona na skalę takiego przeniesienia:
@@ -121,6 +123,8 @@ Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech gł
 - wersjonowania i niezmienności
 - automatycznie pobieranego stanu
 - ciągle utrzymywanego stanu z cofaniem dryfu
+
+### SLI i SLO
 
 ### Zasada przechowania danych 3-2-1
 
