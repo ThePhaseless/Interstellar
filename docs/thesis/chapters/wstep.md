@@ -89,10 +89,9 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
 
 ### Repatriacja chmurowa --- częściowa i pełna
 
-Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z chmury publicznej do chmury prywatnej, własnej infrastruktury albo chmury hybrydowej [@roslan-2026, s. 410]. Czynność ta może zostać podzielona na skalę takiego przeniesienia, bazując na definicjach Roslana:
+Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z chmury publicznej do chmury prywatnej, własnej infrastruktury albo chmury hybrydowej [@roslan-2026, s. 410]. W tej pracy czynność ta została podzielona na podkategorie:
 
 - pełna --- niezależność całkowita: cała infrastruktura bądź system działa bez polegania na serwisach zewnętrznych, niezależnie od tego, jak obciążające jest takie podejście.
-  - Roslan nie określa tego terminu [@roslan-2026, s. 417].
 - częściowa --- podejście przyjęte w tym projekcie: użytkownik sam wybiera, w których częściach systemu może polegać na usługach innych firm, a w których zależy mu na samodzielności.
   - Roslan określa ją jako „selektywna” [@roslan-2026, s. 418] --- tam przenoszenie wynika z opóźnień, a w tej pracy przenoszenie ze względów kosztowych i prywatnościowych
 
