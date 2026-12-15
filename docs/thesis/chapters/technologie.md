@@ -13,7 +13,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
-| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
+| N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane tylko te wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
