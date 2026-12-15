@@ -40,7 +40,9 @@ Narzędzie brało udział w:
 
 - planowaniu podziału materiału na rozdziały i podrozdziały
 - tworzeniu i używaniu bazy wiedzy
+  - każdy fakt z bazy został zweryfikowany z historią repozytorium
 - wyszukiwaniu oraz wstępnym doborze literatury
+  - wszystkie cytowane fragmenty zostały przeczytane
 - wstępnym recenzowaniu rozdziałów
 - poprawianiu literówek oraz interpunkcji
 
@@ -50,6 +52,8 @@ Natomiast narzędzie miało kompletny zakaz:
 - dokładania nowej zawartości projektu bez powodu, np. żeby dopełnić pracę
 - tworzenia całych akapitów
 - wypełniania tabel oraz tworzenia wykresów
+
+Pozostałe informacje dostępne są w wykazie narzędzi generatywnej sztucznej inteligencji na końcu pracy.
 
 ## Cel
 
