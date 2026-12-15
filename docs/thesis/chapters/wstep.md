@@ -47,7 +47,7 @@ _W tym przypadku priorytetem była prywatność danych osobistych._
 
 ### Pozostałe motywacje
 
-Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Niezależnie od tego, jak bardzo byśmy chcieli się uniezależnić, przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
+Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
 Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- miesięcznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
