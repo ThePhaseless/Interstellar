@@ -106,7 +106,7 @@ Pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan
 **Alternatywy:**
 
 - OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends], Oracle odradza użycie S3 do przechowywania stanu [@oci-terraform-state]
-- Ansible --- gorsze zarządzanie stanem oraz brak narzędzi do tworzenia zasobów w serwisach. Ansible jest użyte do innego celu w tym projektcie
+- Ansible --- brak stanu, więc brak możliwości porównania przed zmianą (planowania) i usuwania wcześniej stworzonych zasobów. Ansible jest użyty do innego celu w tym projekcie
 - Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak natywnego backendu stanu dla OCI [@pulumi-backends]
 
 ### Argo CD
