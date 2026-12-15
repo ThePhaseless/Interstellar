@@ -54,12 +54,10 @@ Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak na
 Projekt miał kilka założeń, które musiały być spełnione, żeby zakres nie rósł bez końca. Te ograniczenia, jednocześnie tworzące wyłączenia i zakres tej pracy, to:
 
 - Stan kodu oraz implementacji jest aktualny na dzień 2026-12-12
-- Tylko jedna fizyczna maszyna jako host z Proxmoxem, który zawiera 3 maszyny wirtualne na klaster Kubernetes
 - Użytek zewnętrznych serwisów jest dozwolony, gdy:
   - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
   - pozostałe systemy zewnętrzne wymagają reputacji, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
 - Brak pełnego testu odbudowy spowodowany brakiem możliwości odtworzenia identycznych warunków bez tracenia aktualnych danych
-- Brak wielu fizycznych maszyn jako forma wysokiej dostępności przez swój duży nakład finansowy
 - Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium
 
 ## Pojęcia
