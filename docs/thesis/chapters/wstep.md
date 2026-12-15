@@ -59,7 +59,6 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
   - pozostałe systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
   - serwis używa danych, które już posiada
 - Brak pełnego testu odbudowy spowodowany brakiem możliwości odtworzenia identycznych warunków bez tracenia aktualnych danych
-- Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium
 
 ## Pojęcia
 

@@ -59,7 +59,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu,
 
 - Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
-- Konfiguracja routera domowego zostaje poza kodem
+- Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
 - Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 - Budżet --- nie powinien przekroczyć 2374,24 zł/rok.
