@@ -86,14 +86,19 @@ Pojęciami nieodłącznymi od tej praktyki są:
 
 ### GitOps
 
-GitOps to zbiór praktyk zdefiniowanych przez szeroką społeczność, które nazywają sposób, w jaki zmiany z repozytorium Git są przenoszone i utrzymywane w klastrze.
+GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenGitOps) [@opengitops-v1], które nazywają sposób, w jaki zmiany z repozytorium Git są przenoszone i utrzymywane w systemie.
 
 Najważniejszymi pojęciami w tym temacie są:
 
 - wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie
 - stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-v1]
 
-Najdokładniejszą specyfikacją GitOps jest wersja grupy GitOps Working Group nazwana OpenGitOps, składająca się z czterech głównych zasad [@opengitops-v1].
+Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
+
+- deklaratywności
+- wersjonowania i niezmienności
+- automatycznie pobieranego stanu
+- ciągle utrzymywanego stanu
 
 ### Zasada przechowania danych 3-2-1
 
