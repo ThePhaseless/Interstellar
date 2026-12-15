@@ -13,7 +13,7 @@ Zanim jednak przejdziemy do bezpośredniego stawiania w.w. infrastruktury, musim
   - `./` - Deklaracje stanu systemów oraz zasobów zarówno w chmurze: m.in. `oracle OCI`, `proxmox`, `tailscale` oraz `bitwarden-secrets`
 - `Ansible/` - W momencie gdy czegoś nie dało się "zadeklarować" w terraformie a nie należy to do bezpośrednich serwisów których będziemy używać (np. zależności do uruchomienia serwisów), to powstawały tzw. _Playbooki Ansible_ - czyli zestaw instrukcji pozwalający dojść do oczekiwanego stanu maszyny poprzez sprawdzanie i zmianę ustawień w określonych warunkach.
 
-### Zmiany wdrażane przez system CI/CD AgroCD oraz Reloader
+### Zmiany wdrażane przez system CI/CD Argo CD oraz Reloader
 
 - `Kubernetes/` - Folder zawierający zasoby w postaci plików YAML bezpośrednio działające na klustrze oraz pliki konfiguracyjne serwisów gdy nie mają swojego providera `Terraform` (`Ansible` służy do przygotowania środowiska a nie konfigurowania go podczas samego użytkowania)
   - `boostrap/` - Usługi z których korzystają serwisy - nie są to rzeczy które są bezpośrednio używane przez użytkownika poza `Traefik`iem, `ArgoCD` oraz `Authentik`iem
