@@ -61,8 +61,9 @@ Został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych
 
 **Alternatywy:**
 
-Poprzednio używany Ubuntu z Docker Compose wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje.
-Bezpośrednimi alternatywami dla Proxmoxa są VMware ESXi, który odpadł z powodu braku wspieranej darmowej wersji [@vmware-vsphere9-faq], lub Unraid, gdzie limity w wersji najtańszej dotyczące między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik].
+- Ubuntu z Docker Compose --- wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje
+- VMware ESXi --- odpadł z powodu braku wspieranej darmowej wersji [@vmware-vsphere9-faq]
+- Unraid --- limity w wersji najtańszej, między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji, znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik]
 
 ### Kubernetes
 
@@ -166,7 +167,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 Kopia zapasowa, niezależnie od tego, jak duża, powinna być: tania w przechowaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
 
-Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych [@hetzner-storage-box-ceny] wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs].
+Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs]. Wybór potwierdza niska cena oraz bezpłatny odczyt i zapis danych Hetznera [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych Borga.
 
 **Alternatywy:**
 
@@ -185,7 +186,7 @@ Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, 
 
 ### Tailscale
 
-W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę, bo docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem zamiast weryfikować go w trakcie zapytania [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
+W tym samym czasie dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 
