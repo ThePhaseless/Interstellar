@@ -115,12 +115,12 @@ Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone nastę
 
 | Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
 | --- | --- | --- | --- |
-| Utrzymuje zasadę Infrastructure as Code | tak (Terraform, Ansible) | tak (OpenTofu, Ansible) | tak (Talos, Flux) |
-| Używa narzędzi GitOps | tak (Argo CD) | tak (Argo CD) | tak (Flux) |
-| Kod zawiera logikę nadmiarowości węzłów | tak (3 maszyny wirtualne na 1 hoście) | tak (5 serwerów, Ceph) | tak (3 komputery, Rook) |
-| Deklaratywnie zarządza sekretami | tak (Bitwarden SM, ESO) | tak (SOPS, Vault) | tak (1Password, ESO) |
-| Utrzymuje kopię zapasową poza domem | tak (Hetzner Storage Box) | tak (Cloudflare R2) | tak (Cloudflare R2) |
-| Umożliwia dostęp z internetu | tak (publiczne IP) | tak (Cloudflare Tunnel) | tak (Cloudflare Tunnel) |
+| Utrzymuje zasadę Infrastructure as Code |  |  |  |
+| Używa narzędzi GitOps |  |  |  |
+| Kod zawiera logikę nadmiarowości węzłów |  |  |  |
+| Deklaratywnie zarządza sekretami |  |  |  |
+| Utrzymuje kopię zapasową poza domem |  |  |  |
+| Umożliwia dostęp z internetu |  |  |  |
 
 : Porównanie z podobnymi projektami
 
