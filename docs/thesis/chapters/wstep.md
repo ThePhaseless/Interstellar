@@ -8,9 +8,11 @@ Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych
 
 Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie kontroli nad własnymi danymi lub ich migracji pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji [@ue-2023-2854, motyw 88]. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
-### Self-hosting i repatriacja
+### Self-hosting, homelab i repatriacja
 
 Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496].
+
+Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_, gdzie głównym powodem takiego laboratorium było przeprowadzanie obliczeń oraz badań na własnym sprzęcie. W tej pracy jednak przyjęta jest bardziej potoczna definicja, czyli system w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
 Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
@@ -84,8 +86,6 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
 - Brak pełnego testu odbudowy spowodowany brakiem możliwości odtworzenia identycznych warunków bez tracenia aktualnych danych
 
 ## Pojęcia
-
-### Homelab
 
 ### Repatriacja chmurowa --- częściowa i pełna
 
