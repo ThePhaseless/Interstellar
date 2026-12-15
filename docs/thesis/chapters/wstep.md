@@ -34,7 +34,7 @@ Praca została podzielona na następujące rozdziały:
 
 ## Cel
 
-Jak przenieść jak największą część usług na zasoby własne, tracąc przy tym jak najmniej czasu, pieniędzy oraz funkcji, umożliwiając kontrolę całości kodem?
+Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
 
 Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
 Drugim zadaniem jest utrzymanie wszystkiego jako _Infrastructure as Code_, co zapewnia deklaratywność systemu oraz jedno źródło prawdy.
