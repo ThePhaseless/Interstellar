@@ -132,11 +132,11 @@ To jeden z tych serwisów, który zostałby wybrany, nawet gdyby nie był pozost
 
 ### Longhorn
 
-Bardzo popularny, lekki, w pełni otwartoźródłowy system do tworzenia wolumenów, które potrafią migrować pomiędzy węzłami Kubernetesa na ich dyski przed ich użytkiem, co pomaga utrzymać zasadę nadmiarowości, zachowując wydajność [@longhorn-concepts].
+W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym węźle, co pomaga utrzymać zasadę nadmiarowości, zachowując wydajność [@longhorn-concepts].
 
 **Alternatywy:**
 
-- Rook-Ceph --- Dokumentacja wymaga min. 12GiB RAM + 100 GB per węzeł [@ceph-minimum-hardware]
+- Rook-Ceph --- Dokumentacja dla tej konfiguracji wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
 - OpenEBS Mayastor --- wysokie wymagania CPU
 - democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
