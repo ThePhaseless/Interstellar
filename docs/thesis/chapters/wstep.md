@@ -34,6 +34,23 @@ Praca została podzielona na następujące rozdziały:
 
 ## Użycie generatywnej sztucznej inteligencji
 
+Podczas tworzenia tej pracy użyto narzędzi Claude Code jako wsparcia do jej pisania, narzucono jednak pewne zasady, aby upewnić się, że projekt jest ciągle stworzony z prawdziwego problemu oraz autor pracy miał wpływ, podejmował decyzje oraz rozumiał, co dzieje się w pracy.
+
+Narzędzie brało udział w:
+
+- planowaniu podziału materiału na rozdziały i podrozdziały
+- tworzeniu i używaniu bazy wiedzy
+- wyszukiwaniu oraz wstępnym doborze literatury
+- wstępnym recenzowaniu rozdziałów
+- poprawianiu literówek oraz interpunkcji
+
+Natomiast narzędzie miało kompletny zakaz:
+
+- pisania całych zdań
+- dokładania nowej zawartości projektu żeby dopełnić pracę
+- tworzenia całych akapitów
+- tworzenia tabel oraz wykresów
+
 ## Cel
 
 Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
