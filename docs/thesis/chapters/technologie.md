@@ -62,7 +62,6 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu,
 - Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
 - Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
-- Budżet --- nie powinien przekroczyć 2374,24 zł/rok.
 
 ## Wybór technologii
 
