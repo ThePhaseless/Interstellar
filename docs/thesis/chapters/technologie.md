@@ -81,7 +81,7 @@ Idealnie wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od 
 
 **Alternatywy:**
 
-- Flatcar z `kubeadm` --- Flatcar to tylko system, do którego i tak trzeba doinstalować Kubernetes, co dokłada pracy oraz skomplikowania [@flatcar-k8s].
+- Flatcar z `kubeadm` --- Flatcar to tylko system, do którego i tak trzeba doinstalować Kubernetes, co dokłada pracy oraz skomplikowania [@flatcar-k8s]
 
 ### Cilium
 
@@ -95,7 +95,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 **Alternatywy:**
 
-- Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage].
+- Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage]
 - ServiceLB --- pozostałość z poprzedniej implementacji sprzed Talos Linux, nie wspiera wspólnego wirtualnego adresu IP [@k3s-servicelb]
 - Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP [@calico-lbipam]
 
@@ -165,7 +165,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 Kopia zapasowa, niezależnie od tego, jak duża, najlepiej jakby była: tania w przechowaniu, szybko tworzona, szyfrowalna, wersjonowana oraz tania i szybka w odzyskaniu.
 
-Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych [@hetzner-storage-box-ceny] wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo parodniowe sekwencje odzyskiwania danych [@borg-docs].
+Połączenie serwisu Hetzner Storage Box, który zapewnia niską cenę oraz bezpłatny odczyt i zapis danych [@hetzner-storage-box-ceny] wraz z programem Borg pozwalającym na wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych daje nam bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs].
 
 **Alternatywy:**
 
@@ -189,7 +189,7 @@ W tym samym czasie, dostęp do API przez swoją naturę nie może być kontrolow
 **Alternatywy:**
 
 - Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
-- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413].
+- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc istnieje szansa podejrzenia czystego ruchu sieciowego [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
 
@@ -210,20 +210,22 @@ Aby poprawnie zweryfikować wymagania, stworzono następującą listę warunków
 - Wykluczając wyjątki, osoby niezalogowane wracają na ekran logowania (F2)
 - Każda awaria jest naprawiona w miarę możliwości w kodzie lub w innych przypadkach, udokumentowana (N3)
 
-### Tabelka wymagań
+### Tabela wymagań
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
 | F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
-| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
+| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione w N1 | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
 | N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
+
+: Wymagania z progami i sposobem sprawdzenia
 
 ### Wymagania niesprawdzane
 
