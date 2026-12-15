@@ -39,7 +39,7 @@ Jak przenieść jak największą część usług na zasoby własne, minimalizuj�
 Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
 Drugim zadaniem jest utrzymanie wszystkiego jako _Infrastructure as Code_, co zapewnia deklaratywność systemu oraz jedno źródło prawdy.
 
-Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem.
+Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, „Tabela wymagań”).
 W tym przypadku priorytetem była prywatność danych osobistych.
 
 ### Pozostałe motywacje
@@ -48,17 +48,6 @@ Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najba
 Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- miesięcznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
-
-### Sprawdzenie wyników
-
-Aby całość można było zweryfikować, trzeba było znaleźć odpowiednie metryki. Ostatecznie jako odpowiednie zostały wybrane:
-
-1. Prywatność: pokategoryzować dane ze względu na typ (np. zdjęcia, pliki, zapytania DNS, kopie zapasowe). Potem każdą z kategorii prześledzić, w którym miejscu w systemie i dla kogo jest jawna, zaszyfrowana, ma widoczne tylko metadane lub jest niedostępna.
-2. Dostępność: monitorować i zapisywać czasy pozytywnego testu dostępności strony przez wyznaczoną liczbę dni, przekraczając poziom określonej dostępności w tym okresie.
-3. Trwałość danych: pomyślne kopie zapasowe, powiadamianie o problemach w zdrowiu dysków oraz macierzy RAIDZ.
-4. Bezpieczeństwo dostępu: niezalogowane zapytania do serwisów domyślnie przekierowują na stronę logowania, wykluczając wyjątki, a dostęp do API Kubernetesa, panelu Proxmoxa i SSH tylko z sieci prywatnej.
-5. Koszt: mierzenie zużycia prądu z gniazdka oraz podliczanie opłat za zewnętrzne serwisy pomocnicze, podzielone przez koszt roczny subskrypcji o porównywalnych funkcjach i limitach.
-6. Infrastruktura jako kod: wielokrotne przebiegi integracyjne w systemie powinny zawsze zwracać brak zmian lub tylko zamierzone zmiany, bez rozbieżności systemu z kodem w czasie.
 
 ## Zakres
 
