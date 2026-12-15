@@ -129,7 +129,7 @@ Udało się znaleźć dwa projekty najbliższe opisywanemu:
 
 Ten projekt ma jednak cechy, których żaden z porównanych projektów nie spełnia:
 
-- dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel bądź Authelii z WireGuardem
+- dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel bądź Authelii
 - użycie Bitwarden Secrets Manager zamiast 1Password lub SOPS + Vault
 - żaden z wymienionych projektów nie deklaruje repatriacji lub kosztu jako jednego ze swoich celów
 
