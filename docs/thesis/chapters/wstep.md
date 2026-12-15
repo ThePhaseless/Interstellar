@@ -34,7 +34,7 @@ Praca została podzielona na następujące rozdziały:
 
 ## Użycie generatywnej sztucznej inteligencji
 
-Podczas tworzenia tej pracy użyto narzędzi Claude Code jako wsparcia do jej pisania. Narzucono jednak pewne zasady, aby upewnić się, że projekt jest ciągle stworzony z prawdziwego problemu oraz autor pracy miał odpowiedzialność twórczą, podejmował decyzje świadomie i osobiście oraz rozumiał, co dzieje się w pracy.
+Podczas tworzenia tej pracy użyto narzędzia Claude Code \citegsi{claude-code} jako wsparcia do jej pisania. Narzucono jednak pewne zasady, aby upewnić się, że projekt jest ciągle stworzony z prawdziwego problemu oraz autor pracy miał odpowiedzialność twórczą, podejmował decyzje świadomie i osobiście oraz rozumiał, co dzieje się w pracy.
 
 Narzędzie brało udział w:
 
@@ -47,7 +47,7 @@ Narzędzie brało udział w:
 Natomiast narzędzie miało kompletny zakaz:
 
 - pisania całych zdań
-- dokładania nowej zawartości projektu żeby dopełnić pracę
+- dokładania nowej zawartości projektu, żeby dopełnić pracę
 - tworzenia całych akapitów
 - tworzenia tabel oraz wykresów
 
