@@ -11,7 +11,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 | F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
-| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
+| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
