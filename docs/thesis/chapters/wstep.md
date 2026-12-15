@@ -10,7 +10,7 @@ Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przyp
 
 ### Self-hosting, homelab i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Takie osoby nie są jednak wyjątkami. Według późniejszych prac, osoby, które własnoręcznie zarządzają swoimi serwisami, nie są bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako usługi utrzymywane pod własną kontrolą zamiast usług współdzielonych od stron trzecich, których głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszych prac osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_, gdzie głównym powodem takiego laboratorium było przeprowadzanie obliczeń oraz badań na własnym sprzęcie. W tej pracy jednak przyjęta jest bardziej potoczna definicja, czyli system w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
