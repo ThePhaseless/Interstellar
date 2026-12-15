@@ -121,14 +121,14 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, która zostałaby wybrana nawet gdyby nie byłaby pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnych na na przykład poddomenie. Żadna z nich jednak nie posiada wbudowanego narzędzia do certyfikatu TLS na każdą subdomenę na raz przez wyzwanie DNS w Cloudflare.
+To jeden z tych serwisów, który zostałby wybrany, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada wbudowanego narzędzia do certyfikatu TLS na każdą subdomenę na raz przez wyzwanie DNS w Cloudflare [@traefik-acme].
 
 **Alternatywy:**
 
-- Envoy Gateway - wymaga cert-managera do zarządzania certyfikatami TLS
-- `ingress-nfinx` - wycofany
-- Caddy - wymaga własnego obrazu dla wsparcia Cloudflare
-- HAProxy - TLS Wildcard przez DNS oznaczony jako eksperymentalny
+- Envoy Gateway --- wymaga cert-managera do zarządzania certyfikatami TLS
+- `ingress-nginx` --- wycofany [@k8s-ingress-nginx-retirement]
+- Caddy --- wymaga własnego obrazu dla wsparcia Cloudflare
+- HAProxy --- TLS wildcard przez DNS oznaczony jako eksperymentalny
 
 ### Longhorn
 
