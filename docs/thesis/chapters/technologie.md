@@ -158,11 +158,11 @@ W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack].
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania Alloy (oprogramowania do zbierania danych) pchający dane, co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
 
 **Alternatywy:**
 
-- Thanos --- stworzony do skalowania na wielu maszynach. Dokumentacja zaleca Prometheusa do jednej instancji [@thanos-quick-tutorial]
+- Thanos --- dokumentacja zaleca Prometheusa do jednej instancji [@thanos-quick-tutorial]
 - Prometheus + Alertmanager --- dodatkowy zasób powiadomień do zarządzania i utrzymania [@prometheus-alerting]
 
 ### Bitwarden Secrets Manager + External Secrets Operator
@@ -205,7 +205,7 @@ W tym samym czasie dostęp do API przez swoją naturę nie może być kontrolowa
 
 **Alternatywy:**
 
-- Headscale --- własny serwer dla Tailscale, więc nie zyskuje się nic, bo połączenie i tak jest szyfrowane, a trzeba zarządzać serwerem własnoręcznie [@headscale-features]
+- Headscale --- pozwala na uniknięcie wysyłania danych do Tailscale, ale wymaga przygotowania sieci pod pełną funkcjonalność [@headscale-features]
 - Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc serwis widzi jawny ruch sieciowy [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH, oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
