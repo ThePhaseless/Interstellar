@@ -136,9 +136,9 @@ To podstawowa zasada upewnienia się, że niezależnie od przyczyny nie dojdzie 
 
 - 3 kopie chronionych danych
 - na 2 różnych typach nośników danych
-- gdzie 1 powinna być w innym fizycznym miejscu, na przykład w innym mieście lub chmurze
+- gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze [@ruggiero-2012, s. 5]
 
-Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026] podjęto decyzję o utrzymaniu pochodnego typu 2-2-1, gdzie istnieją tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--2] --- pomijając drugą kopię lokalną.
+Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026] podjęto decyzję o utrzymaniu pochodnego typu 2-2-1, gdzie istnieją tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając drugą kopię lokalną.
 
 ## Podobne rozwiązania
 
