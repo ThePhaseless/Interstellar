@@ -149,7 +149,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 - wiersz 16: `\album{000000} % TODO: numer albumu`, do uzupełnienia;
 - wiersz 18: `\course{Informatyka}`;
 - wiersz 19: `\promotor{dra inż.\ Artura Krupy}`, uzupełnione 2026-12-11;
-- wiersz 20: `\pworkplace{Instytut Informatyki Technicznej\\Katedra Sztucznej Inteligencji}`; czy to jednostka promotora, nie potwierdzono.
+- wiersz 20: `\pworkplace{Katedra Sztucznej Inteligencji}`; promotor potwierdził 2026-12-16, że Instytutu Informatyki Technicznej już nie ma, jest tylko katedra.
 - Krój: klasa ładuje `mathptmx` (Times, wiersz 198 klasy), a zaraz potem `lmodern` (wiersz 199), więc tekst wychodzi w Latin Modern; [Z100] wymaga Times New Roman 12 pt. Streszczenie wychodzi w 12 pt (klasa: `report` z `12pt`, wiersz 194), a wzór strony 5 podaje 10 pt [wniosek z kodu klasy, PDF-u nie zbudowano].
 - Oświadczenia: `\statementpage` (wiersz 67) składa oświadczenie promotora i autora tymi samymi zdaniami co wzór [Z100] zał. 2 (różnica tylko w szyku: klasa „spełnia ona”, wzór „spełnia”). Żaden wzór nie ma zdania o GSI; ujawnienie GSI idzie przez wstęp, oznaczenia i wykaz (część 5).
 - Zgoda: `\beforelastpage` (wiersz 93) daje zgodę na udostępnienie w czytelniach Biblioteki SGGW i Archiwum Prac Dyplomowych od razu. Z argumentem w nawiasie kwadratowym klasa dopisuje na końcu „po roku” i treść argumentu. Wzór wiąże wariant „po roku” z klauzulą tajności interesariuszy zewnętrznych. Klasa sama stawia tę stronę na nieparzystej i dokłada pustą ostatnią.
@@ -212,7 +212,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 
 ## Pytania do autora
 
-1. Numer albumu (`main.tex`, wiersz 16) i czy „Instytut Informatyki Technicznej, Katedra Sztucznej Inteligencji” to jednostka promotora (wiersz 20)? Tytuł promotora w dopełniaczu: ustalone 2026-12-11, „dra inż.\ Artura Krupy” (wiersz 19, commit `92d4b12`).
+1. Numer albumu: 223281 (`main.tex`, wiersz 16). Jednostka promotora: sama „Katedra Sztucznej Inteligencji”, bez instytutu (promotor, 2026-12-16; wiersz 20). Tytuł promotora w dopełniaczu: ustalone 2026-12-11, „dra inż.\ Artura Krupy” (wiersz 19, commit `92d4b12`).
 2. ~~Czy studia kończą się semestrem zimowym, czyli termin to 31.01.2027?~~ Ustalone 2026-12-11 (decyzja 1 w [README.md](README.md) §0): termin 31.01.2027.
 3. Do promotora: WII czy WZIM, Times czy Latin Modern, 10 czy 12 pt w streszczeniu, 1000 znaków ze spacjami czy bez?
 4. Do promotora: jakie zasady i forma oznaczeń GSI (tekst i kod)? Od ciebie: narzędzia GSI przy pracy (dostawca, wersja, model, daty); modele z transkrypcji są w części 5, brakuje wersji Claude Code, Copilota i dat sprzed 2026-11-27.

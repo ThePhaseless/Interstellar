@@ -61,7 +61,7 @@ Punkty do napisania:
    - wiersz 16 `\album{000000}` z `TODO`;
    - wiersz 18 `\course{Informatyka}`;
    - wiersz 19 `\promotor{Artura Krupy}` z `TODO`: tytuł naukowy w dopełniaczu;
-   - wiersz 20 `\pworkplace{Instytut Informatyki Technicznej\\Katedra Sztucznej Inteligencji}`; zgodność z jednostką promotora: [nieznane].
+   - wiersz 20 `\pworkplace{Katedra Sztucznej Inteligencji}`; potwierdzone przez promotora 2026-12-16 (IIT już nie istnieje).
 2. Strona [WII] (2026-12-08) linkuje szablon [lchmiel/SGGW-Thesis-LaTeX](https://github.com/lchmiel/SGGW-Thesis-LaTeX) jako „Wzorzec pracy dyplomowej w systemie LaTeX”, ten sam, z którego pochodzi klasa w repo [plik [`docs/thesis/README.md`](../../README.md)].
 3. Układ stron [Z100] zał. 1 pkt 1 ppkt 1:
    - strony 1–5 drukuje się jednostronnie, bez numeracji: s. 1 tytułowa, s. 3 oświadczenia, s. 5 streszczenia; strony 2 (przy pracy jednego autora), 4 i 6 oraz ostatnia zostają puste;
@@ -247,7 +247,7 @@ Oddanie:
 
 Tylko pytania, na które odpowiedź znasz ty, promotor albo dziekanat. Kursywą miejsce w [pytania-do-autora.md](../../knowledge-base/pytania-do-autora.md) albo [KB [struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §8], jeśli pytanie tam jest.
 
-1. Numer albumu i tytuł naukowy promotora w dopełniaczu (`main.tex:16`, `main.tex:19`); czy „Instytut Informatyki Technicznej, Katedra Sztucznej Inteligencji” to jednostka promotora (`main.tex:20`)? *Brak w obu plikach.*
+1. Numer albumu i tytuł naukowy promotora w dopełniaczu (`main.tex:16`, `main.tex:19`); jednostka promotora (`main.tex:20`): sama „Katedra Sztucznej Inteligencji” (promotor, 2026-12-16). *Brak w obu plikach.*
 2. W którym semestrze kończysz studia: termin 31.01.2027 czy 30.06.2027? *[struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §8 pkt 6; [plan/README.md](../README.md) §1 pkt 1.*
 3. Do promotora: stopka WII czy WZIM; Times New Roman czy Latin Modern; czy streszczenie ma być w 10 pt jak we wzorze. *[struktura-pracy.md](../../knowledge-base/struktura-pracy.md) §8 pkt 2–3; rozmiar streszczenia brak.*
 4. Do promotora: czy 1000 znaków liczy się ze spacjami? *Brak w obu plikach.*
