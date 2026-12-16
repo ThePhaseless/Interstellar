@@ -112,7 +112,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 **Alternatywy:**
 
 - Flannel i MetalLB --- dwa oddzielne zasoby, brak możliwości uzyskania oryginalnego adresu IP przy wspólnym adresie IP pomiędzy serwisami [@metallb-usage]
-- ServiceLB --- pozostałość z poprzedniej implementacji sprzed Talos Linux, nie wspiera wspólnego wirtualnego adresu IP [@k3s-servicelb]
+- ServiceLB --- pozostałość z poprzedniej implementacji sprzed Talos Linux, nie wspiera wirtualnych adresów IP [@k3s-servicelb]
 - Calico z eBPF --- brak możliwości przypisania wielu serwisów do jednego wirtualnego adresu IP [@calico-lbipam]
 
 ### Terraform
@@ -123,7 +123,7 @@ Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklar
 
 - OpenTofu --- brak natywnego backendu stanu dla OCI [@opentofu-backends], Oracle odradza użycie S3 do przechowywania stanu [@oci-terraform-state]
 - Ansible --- brak stanu, więc brak możliwości porównania przed zmianą (planowania) i usuwania wcześniej stworzonych zasobów. Ansible jest użyty do innego celu w tym projekcie
-- Pulumi --- potrzeba przepisania plików definiujących stan na język programowania, brak natywnego backendu stanu dla OCI [@pulumi-backends]
+- Pulumi --- brak natywnego backendu stanu dla OCI [@pulumi-backends]
 
 ### Argo CD
 
