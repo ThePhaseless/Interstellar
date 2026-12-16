@@ -114,9 +114,9 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 
 Najważniejszymi pojęciami w tym temacie są:
 
-- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie, w przypadku zaciąganie zmian odbywa się dzięki GitOps implementowane przez oprogramowanie
+- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie, w przypadku zaciąganie zmian odbywa się dzięki GitOps i CICD implementowane przez oprogramowanie
 - stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-v1]
-- dryf --- różnica między aktualnym stanem systemu, a tym zdefiniowanym [@opengitops-v1]
+- dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-v1]
 
 Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
 
