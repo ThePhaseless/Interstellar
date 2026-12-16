@@ -452,7 +452,7 @@ Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
   box/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
   db/.style={box, cylinder, shape border rotate=90, aspect=0.15},
   grp/.style={draw, dashed, inner sep=6pt, rounded corners},
-  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt, align=left},
+  lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
   every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
   % źródło zmiany
   \node[box] (autor) at (3.4,0) {Autor\\commit, lokalny\\plan i apply};
@@ -479,10 +479,10 @@ Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
   \node[grp, fit=(gha)(ans)(tfa), label={[font=\scriptsize, anchor=south east]north east:Push, po zdarzeniu}] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[box, text width=3.7cm] (carbon) at (12.2,-4.6) {carbon};
+  \node[box, text width=3.7cm] (carbon) at (12.2,-4.6) {carbon\\(SSH przez tailnet)};
   \node[box, text width=3.7cm] (infra)  at (12.2,-6.5) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
   \node[box, text width=3.7cm] (apps)   at (12.2,-8.4) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
-  \draw[->] (ans) -- node[lbl, above] {tailnet} (carbon);
+  \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
@@ -491,7 +491,7 @@ Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
   \draw[->] (tfi.east) -- ++(0.5,0) |- (state.east);
   \node[db] (bw)  at (5.2,-10.6) {Bitwarden};
   \node[box] (eso) at (1.0,-9.8) {External Secrets\\w klastrze};
-  \draw[->] (bw) -- node[lbl, right, pos=0.35] {odczyt i zapis} (gha);
+  \draw[->] (bw) -- node[lbl, left, pos=0.1] {odczyt i zapis} (gha);
   \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {tylko odczyt} (eso);
 \end{tikzpicture}%
 ```
