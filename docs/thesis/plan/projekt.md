@@ -452,6 +452,7 @@ Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
   box/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
   db/.style={box, cylinder, shape border rotate=90, aspect=0.15},
   grp/.style={draw, dashed, inner sep=6pt, rounded corners},
+  ttl/.style={font=\scriptsize\itshape, align=left, anchor=north west, inner sep=0pt},
   lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
   every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
   % źródło zmiany
@@ -463,35 +464,39 @@ Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
   \draw[->] (renov) -- (pr);
   \draw[->] (pr) -- (main);
   % pull
-  \node[box] (argo)  at (1.0,-5.0) {Argo CD\\w klastrze};
-  \node[box] (k8s)   at (1.0,-7.0) {Klaster\\Kubernetes};
+  \node[ttl] (pt)    at (1.15,-4.25) {Pull,\\w sposób ciągły};
+  \node[box] (argo)  at (1.0,-5.3) {Argo CD\\w klastrze};
+  \node[box] (k8s)   at (1.0,-7.3) {Klaster\\Kubernetes};
   \draw[->] (argo) -- node[lbl, right] (ps) {prune,\\selfHeal} (k8s);
-  \node[grp, fit=(argo)(k8s)(ps), label={[font=\scriptsize]below:Pull, w sposób ciągły}] {};
+  \node[grp, fit=(pt)(argo)(k8s)(ps)] {};
   \draw[->] (main.west) -| node[lbl, pos=0.3, above] {odpytywanie} (argo);
   % push
-  \node[box] (gha)   at (5.2,-6.5) {GitHub\\Actions};
-  \node[box] (ans)   at (8.2,-4.6) {Ansible\\host};
-  \node[box] (tfi)   at (8.2,-6.5) {Terraform\\infrastruktura};
-  \node[box] (tfa)   at (8.2,-8.4) {Terraform\\konfiguracja\\aplikacji};
+  \node[ttl] (ut)    at (5.35,-4.25) {Push,\\po zdarzeniu};
+  \node[box] (gha)   at (5.2,-7.0) {GitHub\\Actions};
+  \node[box] (ans)   at (8.2,-5.3) {Ansible\\host};
+  \node[box] (tfi)   at (8.2,-7.0) {Terraform\\infrastruktura};
+  \node[box] (tfa)   at (8.2,-8.9) {Terraform\\konfiguracja\\aplikacji};
   \draw[->] (gha.east) -- ++(0.3,0) |- (ans);
   \draw[->] (gha) -- (tfi);
   \draw[->] (gha.east) -- ++(0.3,0) |- (tfa);
-  \node[grp, fit=(gha)(ans)(tfa), label={[font=\scriptsize, anchor=south east]north east:Push, po zdarzeniu}] {};
+  \fill (gha.east) ++(0.3,0) circle (1.5pt); % kropka: rozgałęzienie jednej strzałki
+  \node[grp, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[box, text width=3.7cm] (carbon) at (12.2,-4.6) {carbon\\(SSH przez tailnet)};
-  \node[box, text width=3.7cm] (infra)  at (12.2,-6.5) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
-  \node[box, text width=3.7cm] (apps)   at (12.2,-8.4) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
+  \node[box, text width=3.7cm] (carbon) at (12.2,-5.3) {carbon\\(SSH przez tailnet)};
+  \node[box, text width=3.7cm] (infra)  at (12.2,-7.0) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
+  \node[box, text width=3.7cm] (apps)   at (12.2,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
-  \node[db] (state) at (8.2,-10.6) {Stan Terraformu\\Oracle Cloud\\Object Storage};
+  \node[db] (state) at (8.2,-11.3) {Stan Terraformu\\Oracle Cloud\\Object Storage};
   \draw[->] (tfa) -- (state);
-  \draw[->] (tfi.east) -- ++(0.5,0) |- (state.east);
-  \node[db] (bw)  at (5.2,-10.6) {Bitwarden};
-  \node[box] (eso) at (1.0,-9.8) {External Secrets\\w klastrze};
-  \draw[->] (bw) -- node[lbl, left, pos=0.1] {odczyt i zapis} (gha);
+  % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
+  \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
+  \node[db] (bw)  at (5.2,-11.8) {Bitwarden};
+  \node[box] (eso) at (1.0,-10.6) {External Secrets\\w klastrze};
+  \draw[->] (bw) -- node[lbl, left, pos=0.2] {odczyt\\i zapis} (gha);
   \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {tylko odczyt} (eso);
 \end{tikzpicture}%
 ```
