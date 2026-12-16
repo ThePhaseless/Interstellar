@@ -1,0 +1,27 @@
+\begin{tikzpicture}[
+  x=2.35cm, y=1.85cm,
+  box/.style={draw, align=center, font=\footnotesize, inner sep=1pt,
+              minimum height=1.75cm, anchor=south west},
+  lab/.style={rotate=90, font=\scriptsize\bfseries, align=center}]
+  % \blk{kolumna}{wiersz}{liczba kolumn}{treść}
+  \newcommand{\blk}[4]{\node[box, minimum width=#3*2.35cm-0.1cm,
+    text width=#3*2.35cm-0.1cm-2pt] at (#1,#2) {#4};}
+  \node[lab] at (-0.2,4.47) {Aplikacje};
+  \blk{0}{4}{1}{media}\blk{1}{4}{1}{utilities}\blk{2}{4}{1}{home}
+  \blk{3}{4}{1}{printing}\blk{4}{4}{1}{pelican}\blk{5}{4}{1}{pelican-servers}
+  \node[lab] at (-0.2,3.47) {Platforma};
+  \blk{0}{3}{1}{Sieć\\Cilium}\blk{1}{3}{1}{Dane\\Longhorn}\blk{2}{3}{1}{Sekrety\\External Secrets}
+  \blk{3}{3}{1}{Wejście\\Traefik, CrowdSec, Authentik}\blk{4}{3}{1}{Administracja\\Argo CD, operator Tailscale}
+  \blk{5}{3}{1}{Metryki i logi\\Grafana, Loki, Mimir}
+  \node[lab] at (-0.2,2.47) {VM (Talos)};
+  \blk{0}{2}{2}{talos-1\\control plane + worker\\GPU z hosta}
+  \blk{2}{2}{2}{talos-2\\control plane + worker\\drukarka USB z hosta}
+  \blk{4}{2}{2}{talos-3\\control plane + worker}
+  \node[lab] at (-0.2,1.47) {Pamięć};
+  \blk{0}{1}{2}{Storage\\RAIDZ1, 5 $\times$ HDD\\media, zdjęcia, pobrane}
+  \blk{2}{1}{2}{rpool\\lustro NVMe\\system, dyski VM}
+  \blk{4}{1}{1}{SSDStage\\NVMe\\pobierane}
+  \blk{5}{1}{1}{serwer NFS + mergerfs\\wolumeny dla podów}
+  \node[lab] at (-0.2,0.47) {Host};
+  \blk{0}{0}{6}{carbon: Proxmox VE}
+\end{tikzpicture}%
