@@ -143,7 +143,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 
 **Dane w `main.tex` (stan 2026-12-11):**
 - wiersz 4: `\INZYNIERSKAtrue` (praca inżynierska), dobrze;
-- wiersze 9–10: `%\WIItrue` zakomentowane, `\WZIMtrue` włączone, więc strona tytułowa dostaje stopkę `stopka_WZIM.png`. WZIM już nie istnieje: Informatykę prowadzi Wydział Inżynierii i Informatyki (WII), a obie stopki leżą w katalogu pracy. Upstream szablonu przeszedł na `\WIItrue`;
+- wiersz 9: `\WIItrue`, stopka `stopka_WII.png` z napisem „Wydział Informatyki i Inżynierii” (WII; WZIM już nie istnieje). Pod promotorem szablon WII przewiduje jedno pole „Miejsce zatrudnienia promotora (Katedra/zakład)” ([szablon WII 2026-11](https://wii.sggw.edu.pl/wp-content/uploads/sites/15/2026/11/Wzor-Praca-inzynierska-szablon-WII.docx)).
 - wiersze 12–13: tytuł PL i EN; temat zatwierdzony, nie zmieni się;
 - wiersz 14: autor; wiersz 15: `\date{2027}`;
 - wiersz 16: `\album{000000} % TODO: numer albumu`, do uzupełnienia;

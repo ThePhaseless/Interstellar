@@ -16,7 +16,7 @@ Stan na 2026-12-08. Wszystkie źródła sprawdzono tego dnia.
 | [WII] | Strona wydziału „Praca i egzamin dyplomowy” oraz wzór pracy inżynierskiej w DOCX. [strona](https://wii.sggw.edu.pl/strefa-studenta/praca-i-egzamin-dyplomowy/), [wzór](https://wii.sggw.edu.pl/wp-content/uploads/sites/15/2026/11/Wzor-Praca-inzynierska-szablon-WII.docx) | wymagania wydziału, oddanie pracy |
 | [DOD] | Dodatek A wzorca [lchmiel/SGGW-Thesis-LaTeX](https://github.com/lchmiel/SGGW-Thesis-LaTeX), plik `Dodatek/dodatek.tex`, commit `7c04710` | poradnik autora szablonu; nie jest aktem uczelni |
 
-**WZIM już nie istnieje.** Wydział Inżynierii i Informatyki (WII) powstał „z połączenia: Instytutu Inżynierii Mechanicznej, Instytutu Informatyki Technicznej, Wydziału Inżynierii Produkcji i Wydziału Zastosowań Informatyki i Matematyki” ([historia wydziału](https://wii.sggw.edu.pl/historia-wydzialu/)). Informatykę inżynierską prowadzi teraz WII ([kierunki](https://wii.sggw.edu.pl/kandydat/kierunki-studiow/)). `main.tex:10` ma nadal `\WZIMtrue`, więc strona tytułowa dostaje stopkę WZIM (patrz sekcja 8).
+**WZIM już nie istnieje.** Wydział Informatyki i Inżynierii (WII) powstał „z połączenia: Instytutu Inżynierii Mechanicznej, Instytutu Informatyki Technicznej, Wydziału Inżynierii Produkcji i Wydziału Zastosowań Informatyki i Matematyki” ([historia wydziału](https://wii.sggw.edu.pl/historia-wydzialu/)). Informatykę inżynierską prowadzi teraz WII ([kierunki](https://wii.sggw.edu.pl/kandydat/kierunki-studiow/)). `main.tex:9` ma `\WIItrue`, więc strona tytułowa dostaje stopkę `stopka_WII.png` z napisem „Wydział Informatyki i Inżynierii”.
 
 ## 2. Kolejność elementów pracy
 
