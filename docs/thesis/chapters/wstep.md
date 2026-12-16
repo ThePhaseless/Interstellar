@@ -6,7 +6,7 @@
 
 Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt jednorazowych płatności, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
-Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82] bądź, w szczególnych przypadkach, uniemożliwienie migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
+Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82] bądź, w szczególnych przypadkach, uniemożliwienie [@syrmoudis-2021, s. 360, 364] migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
 ### Self-hosting, homelab i repatriacja
 
