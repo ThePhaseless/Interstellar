@@ -154,8 +154,8 @@ Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone nastę
 | Utrzymuje zasadę Infrastructure as Code | Terraform, Ansible | OpenTofu, Ansible | Talos, Flux |
 | Używa narzędzi GitOps | Argo CD | Argo CD | Flux |
 | Kod zawiera logikę nadmiarowości węzłów | 3 maszyny wirtualne na 1 hoście | 5 serwerów, Ceph | 3 komputery, Rook |
-| Deklaratywnie zarządza sekretami | Bitwarden SM, ESO | SOPS, Vault | 1Password, ESO |
-| Utrzymuje kopię zapasową poza domem | Hetzner Storage Box | Cloudflare R2 | Cloudflare R2 |
+| Deklaratywnie zarządza sekretami | Bitwarden SM, ESO | SOPS, Vault, ESO | 1Password, ESO |
+| Utrzymuje kopię zapasową poza domem | Hetzner Storage Box | Backblaze B2 | Cloudflare R2 |
 | Umożliwia dostęp z internetu | publiczne IP | Cloudflare Tunnel | Cloudflare Tunnel |
 
 : Porównanie z podobnymi projektami
