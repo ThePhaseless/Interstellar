@@ -381,7 +381,7 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 ## Rysunki i tabele
 
-Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/images/<nazwa>.tex`, wstawione do rozdziału surowym LaTeX-em z podpisem (sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
+Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/images/<nazwa>.tex`, wstawione do rozdziału zwykłą składnią obrazu Markdown, `![Podpis](warstwy.tex){#fig:warstwy}` (filtr `figures.lua` rozpoznaje `.tex`; sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
 
 **Co na rysunku, a co w tekście.** Rysunek pokazuje, co jest i jak jest ułożone lub połączone (nazwy, warstwy, kierunki). Tekst mówi to, czego rysunek nie pokaże: po co, liczby, wyjątki, skutki i wnioski. Tekst odsyła do rysunku i nie przepisuje jego bloków; wspólne są tylko nazwy głównych elementów.
 

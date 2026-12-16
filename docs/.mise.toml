@@ -12,7 +12,7 @@ run = """
 set -e
 for f in chapters/*.md; do
   pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
-    --natbib --wrap=preserve --syntax-highlighting=none --lua-filter=arrows.lua
+    --natbib --wrap=preserve --syntax-highlighting=none --lua-filter=arrows.lua --lua-filter=figures.lua
   # twarda spacja po "s." w [@klucz, s. 12], żeby numer strony nie przechodził do nowej linii
   sed -i 's/\\\\citep\\[s\\. /\\\\citep[s.~/g' "${f%.md}.tex"
 done
