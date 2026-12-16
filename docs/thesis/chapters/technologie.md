@@ -19,7 +19,7 @@ Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało równie
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
 | N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
-: Wymagania z progami i sposobem sprawdzenia; [DO UZUPEŁNIENIA: objaśnienie oznaczeń F i N]
+: Wymagania z progami i sposobem sprawdzenia; F -- wymaganie funkcjonalne, N -- wymaganie niefunkcjonalne
 
 Wyjątki od F2:
 
