@@ -67,7 +67,7 @@ Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastr
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, tabela wymagań).
 W tym przypadku priorytetem była prywatność danych osobistych.
 
-### Pozostałe motywacje
+**Pozostałe motywacje**
 
 Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
 Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
