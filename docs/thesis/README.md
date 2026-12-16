@@ -56,6 +56,20 @@ W Markdownie twarda spacja to ukośnik i spacja: `w\ procesie`, `Terraform\ \cit
 
 Plik leży w `images/` i jest w formacie PNG, JPG albo PDF (pdflatex nie czyta SVG). Pandoc robi z tego `figure` z podpisem i etykietą `fig:schemat`. Obraz bez `width` zostaje zmniejszony do szerokości i wysokości strony, jeśli się nie mieści. Przypis w podpisie (`![Podpis[^1]](…)`) działa.
 
+Schemat rysowany w TikZ leży w `images/<nazwa>.tex` (sam `tikzpicture`, zakończony `\end{tikzpicture}%`, bo koniec linii bez `%` dokleja spację i rysunek na pełną szerokość wychodzi poza kolumnę). W rozdziale wstawia się go surowym LaTeX-em:
+
+````markdown
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\input{images/warstwy}
+\caption{Podpis}\label{fig:warstwy}
+\end{figure}
+```
+````
+
+Pakiet `tikz` z bibliotekami `fit`, `arrows.meta` i `shapes.geometric` wczytuje `main.tex`. Rysunek nie może być szerszy niż kolumna tekstu (15 cm); budowanie zgłasza wtedy `Overfull \hbox`.
+
 ### Tabele
 
 Tabelę pisze się jako tabelę z kreskami, a pod nią linię podpisu:

@@ -381,7 +381,7 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 ## Rysunki i tabele
 
-Oba rysunki w Mermaid, zapisane do `docs/thesis/images/` jako PDF albo PNG i wstawione do rozdziału jako zwykły obrazek z podpisem. Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
+Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/images/<nazwa>.tex`, wstawione do rozdziału surowym LaTeX-em z podpisem (sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
 
 **Co na rysunku, a co w tekście.** Rysunek pokazuje, co jest i jak jest ułożone lub połączone (nazwy, warstwy, kierunki). Tekst mówi to, czego rysunek nie pokaże: po co, liczby, wyjątki, skutki i wnioski. Tekst odsyła do rysunku i nie przepisuje jego bloków; wspólne są tylko nazwy głównych elementów.
 
@@ -408,50 +408,90 @@ Część 2 (rysunek 2):
 | | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
 | | | słabe miejsce: blokada stanu, apply bez ponowienia |
 
-**Typ diagramu.**
-- Rysunek 1: `block-beta` (pasy pełnej szerokości, VM obok siebie). Nie `flowchart`: szkic z `komponenty-platforma.md`, sekcja 1.1, w `flowchart` daje plątaninę krzyżujących się strzałek (wyrenderowane 2026-12-16). Bez strzałek: w `block-beta` strzałki idą na skos przez inne bloki; relacje (GPU, USB, dyski VM, wolumeny dla podów) są w etykietach bloków i w tekście.
-- Rysunek 2: `flowchart LR`, dwie gałęzie w podgrafach.
+**Dlaczego TikZ.** TikZ jest już w TinyTeX, więc budowanie nie potrzebuje nowych narzędzi; rysunek jest wektorowy i ma czcionkę pracy. Mermaid odpadł (sprawdzone 2026-12-16): `mermaid-cli` potrzebuje Node i Chromium, a `mmdr` przez `uv` ucina litery w rysunku 1 (`block-beta`). Rysunek 1 nie ma strzałek: relacje (GPU, USB, dyski VM, wolumeny dla podów) są w etykietach bloków i w tekście.
 
-**Szkice** (GSI: Claude Code, 2026-12-16). Użyte w pracy bez zmian albo po przeróbce wymagają odnośnika z [PO9] §3 w podpisie; narysowane od nowa przez autora nie wymagają. Treść zgodna z listami w przewodniku (pasy z części 1, przepływ z części 2).
+**Szkice** (GSI: Claude Code, 2026-12-16). Użyte w pracy bez zmian albo po przeróbce wymagają odnośnika z [PO9] §3 w podpisie; narysowane od nowa przez autora nie wymagają. Treść zgodna z listami w przewodniku (pasy z części 1, przepływ z części 2). Oba skompilowane w szablonie pracy 2026-12-16: mieszczą się w 15 cm kolumny, bez nachodzących bloków.
 
-Rysunek 1, warstwy:
+Rysunek 1, warstwy (`images/warstwy.tex`):
 
-```mermaid
-block-beta
-  columns 7
-  L5["Aplikacje\n(przestrzenie nazw)"] NS1["media"] NS2["utilities"] NS3["home"] NS4["printing"] NS5["pelican"] NS6["pelican-servers"]
-  L4["Platforma\nKubernetes"] P1["Sieć:\nCilium"] P2["Dane:\nLonghorn"] P3["Sekrety:\nExternal Secrets"] P4["Wejście:\nTraefik, CrowdSec,\nAuthentik"] P5["Administracja:\nArgo CD,\noperator Tailscale"] P6["Obserwowalność:\nGrafana, Loki, Mimir"]
-  L3["Maszyny wirtualne\nTalos Linux"] T1["talos-1\ncontrol plane + worker\nGPU z hosta"]:2 T2["talos-2\ncontrol plane + worker\ndrukarka USB z hosta"]:2 T3["talos-3\ncontrol plane + worker"]:2
-  L2["Pamięć hosta\nZFS, NFS"] Z1["Storage\nRAIDZ1, 5 × HDD\nmedia, zdjęcia, pobrane"]:2 Z2["rpool\nlustro NVMe\nsystem, dyski VM"]:2 Z3["SSDStage\nNVMe\npobierane"] Z4["serwer NFS\n+ mergerfs\nwolumeny dla podów"]
-  L1["Host"] H["carbon: Proxmox VE"]:6
-  classDef lab fill:#fff,stroke:#fff,font-weight:bold
-  class L1,L2,L3,L4,L5 lab
+```latex
+\begin{tikzpicture}[
+  x=2.35cm, y=1.85cm,
+  box/.style={draw, align=center, font=\footnotesize, inner sep=1pt,
+              minimum height=1.75cm, anchor=south west},
+  lab/.style={rotate=90, font=\scriptsize\bfseries, align=center}]
+  % \blk{kolumna}{wiersz}{liczba kolumn}{treść}
+  \newcommand{\blk}[4]{\node[box, minimum width=#3*2.35cm-0.1cm,
+    text width=#3*2.35cm-0.1cm-2pt] at (#1,#2) {#4};}
+  \node[lab] at (-0.2,4.47) {Aplikacje};
+  \blk{0}{4}{1}{media}\blk{1}{4}{1}{utilities}\blk{2}{4}{1}{home}
+  \blk{3}{4}{1}{printing}\blk{4}{4}{1}{pelican}\blk{5}{4}{1}{pelican-servers}
+  \node[lab] at (-0.2,3.47) {Platforma};
+  \blk{0}{3}{1}{Sieć\\Cilium}\blk{1}{3}{1}{Dane\\Longhorn}\blk{2}{3}{1}{Sekrety\\External Secrets}
+  \blk{3}{3}{1}{Wejście\\Traefik, CrowdSec, Authentik}\blk{4}{3}{1}{Administracja\\Argo CD, operator Tailscale}
+  \blk{5}{3}{1}{Metryki i logi\\Grafana, Loki, Mimir}
+  \node[lab] at (-0.2,2.47) {VM (Talos)};
+  \blk{0}{2}{2}{talos-1\\control plane + worker\\GPU z hosta}
+  \blk{2}{2}{2}{talos-2\\control plane + worker\\drukarka USB z hosta}
+  \blk{4}{2}{2}{talos-3\\control plane + worker}
+  \node[lab] at (-0.2,1.47) {Pamięć};
+  \blk{0}{1}{2}{Storage\\RAIDZ1, 5 $\times$ HDD\\media, zdjęcia, pobrane}
+  \blk{2}{1}{2}{rpool\\lustro NVMe\\system, dyski VM}
+  \blk{4}{1}{1}{SSDStage\\NVMe\\pobierane}
+  \blk{5}{1}{1}{serwer NFS + mergerfs\\wolumeny dla podów}
+  \node[lab] at (-0.2,0.47) {Host};
+  \blk{0}{0}{6}{carbon: Proxmox VE}
+\end{tikzpicture}%
 ```
 
-Rysunek 2, przepływ zmiany:
+Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
 
-```mermaid
-flowchart LR
-  A["Autor:\ncommit, lokalny plan i apply"] --> PR["Pull request"]
-  R["Renovate"] --> PR
-  PR --> M["Gałąź main\nna GitHubie"]
-  subgraph PULL["Pull, w sposób ciągły"]
-    ARGO["Argo CD\nw klastrze"] -->|"prune, selfHeal"| K["Klaster Kubernetes"]
-  end
-  subgraph PUSH["Push, po zdarzeniu"]
-    GHA["GitHub Actions"] --> TI["Terraform:\ninfrastruktura"]
-    GHA --> TA["Terraform:\nkonfiguracja aplikacji"]
-    GHA --> AN["Ansible:\nhost"]
-  end
-  M -->|"odpytywanie"| ARGO
-  M --> GHA
-  TI --> C1["Proxmox, Talos, Cloudflare, Tailscale,\nBitwarden, Oracle Cloud, Hetzner, GitHub"]
-  TA --> C2["Authentik, *arr, Jellyfin,\nAdGuard, CrowdSec"]
-  AN -->|"tailnet"| C3["carbon"]
-  BW[("Bitwarden")] -->|"odczyt i zapis"| GHA
-  BW -->|"tylko odczyt"| ESO["External Secrets\nw klastrze"]
-  TI --> ST[("Stan Terraformu:\nOracle Cloud Object Storage")]
-  TA --> ST
+```latex
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth,
+  box/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
+  db/.style={box, cylinder, shape border rotate=90, aspect=0.15},
+  grp/.style={draw, dashed, inner sep=6pt, rounded corners},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt, align=left},
+  every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
+  % źródło zmiany
+  \node[box] (autor) at (3.4,0) {Autor\\commit, lokalny\\plan i apply};
+  \node[box] (renov) at (7.0,0) {Renovate};
+  \node[box] (pr)    at (5.2,-1.6) {Pull request};
+  \node[box] (main)  at (5.2,-3.1) {Gałąź main\\na GitHubie};
+  \draw[->] (autor) -- (pr);
+  \draw[->] (renov) -- (pr);
+  \draw[->] (pr) -- (main);
+  % pull
+  \node[box] (argo)  at (1.0,-5.0) {Argo CD\\w klastrze};
+  \node[box] (k8s)   at (1.0,-7.0) {Klaster\\Kubernetes};
+  \draw[->] (argo) -- node[lbl, right] (ps) {prune,\\selfHeal} (k8s);
+  \node[grp, fit=(argo)(k8s)(ps), label={[font=\scriptsize]below:Pull, w sposób ciągły}] {};
+  \draw[->] (main.west) -| node[lbl, pos=0.3, above] {odpytywanie} (argo);
+  % push
+  \node[box] (gha)   at (5.2,-6.5) {GitHub\\Actions};
+  \node[box] (ans)   at (8.2,-4.6) {Ansible\\host};
+  \node[box] (tfi)   at (8.2,-6.5) {Terraform\\infrastruktura};
+  \node[box] (tfa)   at (8.2,-8.4) {Terraform\\konfiguracja\\aplikacji};
+  \draw[->] (gha.east) -- ++(0.3,0) |- (ans);
+  \draw[->] (gha) -- (tfi);
+  \draw[->] (gha.east) -- ++(0.3,0) |- (tfa);
+  \node[grp, fit=(gha)(ans)(tfa), label={[font=\scriptsize, anchor=south east]north east:Push, po zdarzeniu}] {};
+  \draw[->] (main) -- (gha);
+  % cele
+  \node[box, text width=3.7cm] (carbon) at (12.2,-4.6) {carbon};
+  \node[box, text width=3.7cm] (infra)  at (12.2,-6.5) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
+  \node[box, text width=3.7cm] (apps)   at (12.2,-8.4) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
+  \draw[->] (ans) -- node[lbl, above] {tailnet} (carbon);
+  \draw[->] (tfi) -- (infra);
+  \draw[->] (tfa) -- (apps);
+  % stan i sekrety
+  \node[db] (state) at (8.2,-10.6) {Stan Terraformu\\Oracle Cloud\\Object Storage};
+  \draw[->] (tfa) -- (state);
+  \draw[->] (tfi.east) -- ++(0.5,0) |- (state.east);
+  \node[db] (bw)  at (5.2,-10.6) {Bitwarden};
+  \node[box] (eso) at (1.0,-9.8) {External Secrets\\w klastrze};
+  \draw[->] (bw) -- node[lbl, right, pos=0.35] {odczyt i zapis} (gha);
+  \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {tylko odczyt} (eso);
+\end{tikzpicture}%
 ```
-
-**Renderowanie** (sprawdzone 2026-12-16 na tej maszynie): `mermaid-cli` z przeglądarką Chromium z Playwrighta. Plik `pp.json`: `{"executablePath": "<ścieżka do chrome-headless-shell z ~/.cache/ms-playwright>", "args": ["--no-sandbox"]}`; polecenie `npx -y @mermaid-js/mermaid-cli -p pp.json -i rysunek.mmd -o ../images/rysunek.png -s 3` (skala 3 daje ostry druk). W rozdziale: `![Podpis](images/rysunek.png)`.
