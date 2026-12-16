@@ -93,7 +93,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 ### Talos Linux
 
-Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc. [@talos-what; @talos-philosophy].
+Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc [@talos-what; @talos-philosophy].
 
 **Alternatywy:**
 
@@ -137,7 +137,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, który zostałby wybrany, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
+To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
 
 **Alternatywy:**
 
@@ -158,7 +158,7 @@ W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączone z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania Alloy (oprogramowania do zbierania danych) pchający dane, co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączona z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania Alloy (oprogramowania do zbierania danych) pchający dane, co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
 
 **Alternatywy:**
 

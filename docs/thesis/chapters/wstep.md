@@ -62,7 +62,7 @@ Pozostałe informacje dostępne są w wykazie narzędzi generatywnej sztucznej i
 Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
 
 Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
-Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_, co zapewnia odtwarzalność systemu oraz jedno źródło prawdy.
+Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_ (IaC), co zapewnia odtwarzalność systemu oraz jedno źródło prawdy.
 
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, tabela wymagań).
 W tym przypadku priorytetem była prywatność danych osobistych.
@@ -114,7 +114,7 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 
 Najważniejszymi pojęciami w tym temacie są:
 
-- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD implementowanym przez oprogramowanie
+- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD (_Continuous Integration/Continuous Delivery_) implementowanym przez oprogramowanie
 - stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-v1]
 - dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-v1]
 
@@ -145,7 +145,7 @@ Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dy
 Udało się znaleźć dwa projekty najbliższe opisywanemu^[Aktualne na dzień 2026-12-12]:
 
 - `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm`, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
-- `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 mini komputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast BWS. Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
+- `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 mini komputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
 
 Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania oraz zostało sprawdzone, jak projekty je implementują:
 
