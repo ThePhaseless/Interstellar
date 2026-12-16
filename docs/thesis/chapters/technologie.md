@@ -93,7 +93,7 @@ Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednic
 
 ### Talos Linux
 
-Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa. Od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparcie aktualizacji przez Terraform kończąc [@talos-what; @talos-philosophy].
+Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa -- od wstępnej konfiguracji, przez deklaratywne zarządzanie rozszerzeniami na wsparciu aktualizacji przez Terraform kończąc [@talos-what; @talos-philosophy].
 
 **Alternatywy:**
 
