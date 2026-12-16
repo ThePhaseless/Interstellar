@@ -4,7 +4,7 @@ Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym w
 
 ## Wymagania
 
-Aby jednak projekt był intuicyjny i przyjazny użytkownikom, należało również ustanowić wymagania w postaci:
+Aby jednak dało się ustalić zasady osiągnięcia celów, należało również ustanowić wymagania w postaci:
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
