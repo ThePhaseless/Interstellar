@@ -114,9 +114,9 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 
 Najważniejszymi pojęciami w tym temacie są:
 
-- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie, w przypadku GitOps i CI/CD robione przez oprogramowanie
+- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie, w przypadku zaciąganie zmian odbywa się dzięki GitOps implementowane przez oprogramowanie
 - stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-v1]
-- dryf --- aktualny stan systemu, który różni się od zdefiniowanego [@opengitops-v1]
+- dryf --- różnica między aktualnym stanem systemu, a tym zdefiniowanym [@opengitops-v1]
 
 Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
 
@@ -132,7 +132,7 @@ Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech gł
 
 ### Zasada przechowania danych 3-2-1
 
-To podstawowa zasada upewnienia się, że niezależnie od przyczyny nie dojdzie do utraty danych poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
+To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najniższe, poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
 
 - 3 kopie chronionych danych
 - na 2 różnych typach nośników danych
