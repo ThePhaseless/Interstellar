@@ -381,7 +381,7 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 ## Rysunki i tabele
 
-Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/images/<nazwa>.tex`, wstawione do rozdziału zwykłą składnią obrazu Markdown, `![Podpis](warstwy.tex){#fig:warstwy}` (filtr `figures.lua` rozpoznaje `.tex`; sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
+Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/chapters/figures/<nazwa>.tex`, wstawione do rozdziału zwykłą składnią obrazu Markdown, `![Podpis](figures/warstwy.tex){#fig:warstwy}` (filtr `figures.lua` rozpoznaje `.tex`; sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
 
 **Co na rysunku, a co w tekście.** Rysunek pokazuje, co jest i jak jest ułożone lub połączone (nazwy, warstwy, kierunki). Tekst mówi to, czego rysunek nie pokaże: po co, liczby, wyjątki, skutki i wnioski. Tekst odsyła do rysunku i nie przepisuje jego bloków; wspólne są tylko nazwy głównych elementów.
 
@@ -410,9 +410,9 @@ Część 2 (rysunek 2):
 
 **Dlaczego TikZ.** TikZ jest już w TinyTeX, więc budowanie nie potrzebuje nowych narzędzi; rysunek jest wektorowy i ma czcionkę pracy. Mermaid odpadł (sprawdzone 2026-12-16): `mermaid-cli` potrzebuje Node i Chromium, a `mmdr` przez `uv` ucina litery w rysunku 1 (`block-beta`). Rysunek 1 nie ma strzałek: relacje (GPU, USB, dyski VM, wolumeny dla podów) są w etykietach bloków i w tekście.
 
-**Szkice** (GSI: Claude Code, 2026-12-16). Użyte w pracy bez zmian albo po przeróbce wymagają odnośnika z [PO9] §3 w podpisie; narysowane od nowa przez autora nie wymagają. Treść zgodna z listami w przewodniku (pasy z części 1, przepływ z części 2). Oba skompilowane w szablonie pracy 2026-12-16: mieszczą się w 15 cm kolumny, bez nachodzących bloków. Wstawione do pracy 2026-12-16 (decyzja autora): `images/warstwy.tex` i `images/przeplyw.tex`, w `chapters/projekt.md` z podpisem i odnośnikiem GSI; podpisy (część przed odnośnikiem) do zmiany przez autora.
+**Szkice** (GSI: Claude Code, 2026-12-16). Użyte w pracy bez zmian albo po przeróbce wymagają odnośnika z [PO9] §3 w podpisie; narysowane od nowa przez autora nie wymagają. Treść zgodna z listami w przewodniku (pasy z części 1, przepływ z części 2). Oba skompilowane w szablonie pracy 2026-12-16: mieszczą się w 15 cm kolumny, bez nachodzących bloków. Wstawione do pracy 2026-12-16 (decyzja autora): `chapters/figures/warstwy.tex` i `chapters/figures/przeplyw.tex`, w `chapters/projekt.md` z podpisem i odnośnikiem GSI; podpisy (część przed odnośnikiem) do zmiany przez autora.
 
-Rysunek 1, warstwy (`images/warstwy.tex`):
+Rysunek 1, warstwy (`chapters/figures/warstwy.tex`):
 
 ```latex
 \begin{tikzpicture}[
@@ -444,7 +444,7 @@ Rysunek 1, warstwy (`images/warstwy.tex`):
 \end{tikzpicture}%
 ```
 
-Rysunek 2, przepływ zmiany (`images/przeplyw.tex`):
+Rysunek 2, przepływ zmiany (`chapters/figures/przeplyw.tex`):
 
 ```latex
 \begin{tikzpicture}[

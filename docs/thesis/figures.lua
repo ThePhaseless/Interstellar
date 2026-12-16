@@ -1,10 +1,11 @@
--- ![Podpis](plik.tex){#fig:etykieta}: plik z images/ wybrany po rozszerzeniu.
--- .tex (np. sam tikzpicture) wchodzi do rysunku przez \input{images/plik};
+-- ![Podpis](figures/plik.tex){#fig:etykieta} w chapters/*.md: plik wybrany po rozszerzeniu.
+-- .tex (np. sam tikzpicture, w chapters/figures/) wchodzi do rysunku przez \input,
+-- ścieżką względem rozdziału (main.tex buduje z katalogu nadrzędnego, stąd prefiks chapters/);
 -- inne rozszerzenia (PNG, JPG, PDF) zostają zwykłym \includegraphics z \graphicspath{{images/}}
 function Image(img)
   local name = img.src:match('^(.*)%.tex$')
   if name then
-    return pandoc.RawInline('latex', '\\input{images/' .. name .. '}')
+    return pandoc.RawInline('latex', '\\input{chapters/' .. name .. '}')
   end
 end
 
