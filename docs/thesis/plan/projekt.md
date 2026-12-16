@@ -22,7 +22,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 2. Co host, pamięć hosta i VM dają warstwom wyżej.
 3. Co platforma daje aplikacjom, plus fakt: całość na jednym hoście.
 
-**Nie pisz:** historii dojścia do tego układu (Docker Compose, k3s w LXC), bo to `implementacja.md`, część 7; wersji narzędzi, bo decyzja 8 w README planu; szczegółów warstw, bo to akapity 2–4.
+**Nie pisz:** historii dojścia do tego układu (Docker Compose, k3s w LXC), bo to `implementacja.md`, część 7; wersji narzędzi, bo decyzja 8 w README planu; szczegółów warstw, bo to akapity 2–4; nazw wszystkich bloków z rysunku 1 (komponenty, przestrzenie nazw), bo czytelnik widzi je na rysunku, a tekst nazywa warstwy i mówi to, czego rysunek nie pokazuje (co która warstwa daje wyższej; rysunek nie ma strzałek).
 
 **Cytuj:** nic.
 
@@ -103,7 +103,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 2. Przestrzenie nazw aplikacji z przykładami.
 3. Co typowa aplikacja bierze od platformy.
 
-**Nie pisz:** opisu narzędzi i powodów ich wyboru, bo to `technologie.md`, część 3; stosu mediów (*arr, qBittorrent) i usług pobocznych (Pagewire) szerzej niż nazwa, dopóki promotor nie rozstrzygnie zakresu (`wstep.md`, pytanie 5, i `technologie.md`, pytanie 7; Pelican jest w koszyku kosztu jako para z G-Portal, więc go to nie dotyczy [wniosek z decyzji 9]); MetalLB, bo nie jest wdrożony.
+**Nie pisz:** opisu narzędzi i powodów ich wyboru, bo to `technologie.md`, część 3; stosu mediów (*arr, qBittorrent) i usług pobocznych (Pagewire) szerzej niż nazwa, dopóki promotor nie rozstrzygnie zakresu (`wstep.md`, pytanie 5, i `technologie.md`, pytanie 7; Pelican jest w koszyku kosztu jako para z G-Portal, więc go to nie dotyczy [wniosek z decyzji 9]); MetalLB, bo nie jest wdrożony; pełnej listy 15 komponentów ani wszystkich aplikacji w przestrzeniach, bo bloki są na rysunku 1 (w tekście grupy i najważniejsze nazwy).
 
 **Cytuj:** nic.
 
@@ -381,13 +381,77 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 ## Rysunki i tabele
 
-Oba rysunki jako PNG albo PDF w `docs/thesis/images/`, z podpisem; bez modelu CPU, bez wersji narzędzi, bez ścieżek plików.
+Oba rysunki w Mermaid, zapisane do `docs/thesis/images/` jako PDF albo PNG i wstawione do rozdziału jako zwykły obrazek z podpisem. Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
 
-- Rysunek 1, warstwy (szkic: Mermaid w bazie wiedzy, `komponenty-platforma.md`, sekcja 1.1, podgrafy HOST i K8S). Pięć pasów od dołu:
-  1. `carbon`, Proxmox VE.
-  2. Pule: `Storage` (RAIDZ1, 5 HDD: media, zdjęcia, pobrane), `rpool` (lustro NVMe: system, dyski VM, `/SSDStorage`), `SSDStage` (NVMe: pobierane); obok serwer NFS i mergerfs (`/srv/downloads` = `SSDStage` + `Storage`).
-  3. Trzy VM: talos-1 (GPU), talos-2 (drukarka USB), talos-3; każda control plane + worker.
-  4. Platforma: Cilium, Longhorn, External Secrets, Traefik + CrowdSec + Authentik, Argo CD, operator Tailscale, obserwowalność.
-  5. Przestrzenie: `media`, `utilities`, `home`, `printing`, `pelican`, `pelican-servers`.
-  Strzałki: `rpool` → dyski VM (system + Longhorn); pule → NFS → 4 statyczne wolumeny → pody; GPU → talos-1; USB → talos-2.
-- Rysunek 2, przepływ zmiany (kroki: `komponenty-platforma.md`, sekcja 1.3). Lewo: autor (commit, lokalny `terraform plan` i `apply`) i Renovate (PR) → PR → `main` na GitHubie. Gałąź pull, ciągła: Argo CD w klastrze odpytuje `main` → klaster (prune, selfHeal). Gałąź push, po zdarzeniu: GitHub Actions → `terraform.yaml` (Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub), `terraform-apps.yaml` (Authentik, *arr, Jellyfin, AdGuard, CrowdSec), `ansible.yaml` → `carbon` przez tailnet. Z boku: Bitwarden → CI (odczyt i zapis) i → External Secrets w klastrze (tylko odczyt); stan Terraformu → Oracle Cloud Object Storage.
+**Co na rysunku, a co w tekście.** Rysunek pokazuje, co jest i jak jest ułożone lub połączone (nazwy, warstwy, kierunki). Tekst mówi to, czego rysunek nie pokaże: po co, liczby, wyjątki, skutki i wnioski. Tekst odsyła do rysunku i nie przepisuje jego bloków; wspólne są tylko nazwy głównych elementów.
+
+Część 1 (rysunek 1):
+
+| Tylko na rysunku | Na rysunku i w tekście | Tylko w tekście |
+|---|---|---|
+| nazwy 6 przestrzeni nazw | 5 warstw od dołu | sprzęt: CPU, RAM, B580, 5 × HDD 3 TB |
+| rozmieszczenie komponentów platformy w 6 grupach | 3 pule ZFS (nazwa, nośnik) | rozmiary: 10,77 TiB, rozmiary wolumenów NFS |
+| | 3 VM w obu rolach, GPU na talos-1, USB na talos-2 | adresy IP, VIP 192.168.1.100 |
+| | grupy komponentów (sieć, dane, sekrety, wejście, administracja, obserwowalność) | co która warstwa daje wyższej (rysunek nie ma strzałek) |
+| | | Talos bez CNI, więc bez Ciliuma nie działa nic; co daje Cilium |
+| | | kolejność zapisu w mergerfs, Pod Security, 4 statyczne wolumeny |
+| | | wnioski: wszystko na jednym hoście; kworum przeżywa utratę VM, nie hosta |
+
+Część 2 (rysunek 2):
+
+| Tylko na rysunku | Na rysunku i w tekście | Tylko w tekście |
+|---|---|---|
+| autor i Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
+| trzy przebiegi CI i ich cele | | prune i selfHeal, dwa wyjątki (Cilium, dane gier) z powodami |
+| Bitwarden z boku: do CI odczyt i zapis, do ESO tylko odczyt | | plan w PR, apply na `main` tylko przy zmianach, lokalny plan przed pushem |
+| stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
+| | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
+| | | słabe miejsce: blokada stanu, apply bez ponowienia |
+
+**Typ diagramu.**
+- Rysunek 1: `block-beta` (pasy pełnej szerokości, VM obok siebie). Nie `flowchart`: szkic z `komponenty-platforma.md`, sekcja 1.1, w `flowchart` daje plątaninę krzyżujących się strzałek (wyrenderowane 2026-12-16). Bez strzałek: w `block-beta` strzałki idą na skos przez inne bloki; relacje (GPU, USB, dyski VM, wolumeny dla podów) są w etykietach bloków i w tekście.
+- Rysunek 2: `flowchart LR`, dwie gałęzie w podgrafach.
+
+**Szkice** (GSI: Claude Code, 2026-12-16). Użyte w pracy bez zmian albo po przeróbce wymagają odnośnika z [PO9] §3 w podpisie; narysowane od nowa przez autora nie wymagają. Treść zgodna z listami w przewodniku (pasy z części 1, przepływ z części 2).
+
+Rysunek 1, warstwy:
+
+```mermaid
+block-beta
+  columns 7
+  L5["Aplikacje\n(przestrzenie nazw)"] NS1["media"] NS2["utilities"] NS3["home"] NS4["printing"] NS5["pelican"] NS6["pelican-servers"]
+  L4["Platforma\nKubernetes"] P1["Sieć:\nCilium"] P2["Dane:\nLonghorn"] P3["Sekrety:\nExternal Secrets"] P4["Wejście:\nTraefik, CrowdSec,\nAuthentik"] P5["Administracja:\nArgo CD,\noperator Tailscale"] P6["Obserwowalność:\nGrafana, Loki, Mimir"]
+  L3["Maszyny wirtualne\nTalos Linux"] T1["talos-1\ncontrol plane + worker\nGPU z hosta"]:2 T2["talos-2\ncontrol plane + worker\ndrukarka USB z hosta"]:2 T3["talos-3\ncontrol plane + worker"]:2
+  L2["Pamięć hosta\nZFS, NFS"] Z1["Storage\nRAIDZ1, 5 × HDD\nmedia, zdjęcia, pobrane"]:2 Z2["rpool\nlustro NVMe\nsystem, dyski VM"]:2 Z3["SSDStage\nNVMe\npobierane"] Z4["serwer NFS\n+ mergerfs\nwolumeny dla podów"]
+  L1["Host"] H["carbon: Proxmox VE"]:6
+  classDef lab fill:#fff,stroke:#fff,font-weight:bold
+  class L1,L2,L3,L4,L5 lab
+```
+
+Rysunek 2, przepływ zmiany:
+
+```mermaid
+flowchart LR
+  A["Autor:\ncommit, lokalny plan i apply"] --> PR["Pull request"]
+  R["Renovate"] --> PR
+  PR --> M["Gałąź main\nna GitHubie"]
+  subgraph PULL["Pull, w sposób ciągły"]
+    ARGO["Argo CD\nw klastrze"] -->|"prune, selfHeal"| K["Klaster Kubernetes"]
+  end
+  subgraph PUSH["Push, po zdarzeniu"]
+    GHA["GitHub Actions"] --> TI["Terraform:\ninfrastruktura"]
+    GHA --> TA["Terraform:\nkonfiguracja aplikacji"]
+    GHA --> AN["Ansible:\nhost"]
+  end
+  M -->|"odpytywanie"| ARGO
+  M --> GHA
+  TI --> C1["Proxmox, Talos, Cloudflare, Tailscale,\nBitwarden, Oracle Cloud, Hetzner, GitHub"]
+  TA --> C2["Authentik, *arr, Jellyfin,\nAdGuard, CrowdSec"]
+  AN -->|"tailnet"| C3["carbon"]
+  BW[("Bitwarden")] -->|"odczyt i zapis"| GHA
+  BW -->|"tylko odczyt"| ESO["External Secrets\nw klastrze"]
+  TI --> ST[("Stan Terraformu:\nOracle Cloud Object Storage")]
+  TA --> ST
+```
+
+**Renderowanie** (sprawdzone 2026-12-16 na tej maszynie): `mermaid-cli` z przeglądarką Chromium z Playwrighta. Plik `pp.json`: `{"executablePath": "<ścieżka do chrome-headless-shell z ~/.cache/ms-playwright>", "args": ["--no-sandbox"]}`; polecenie `npx -y @mermaid-js/mermaid-cli -p pp.json -i rysunek.mmd -o ../images/rysunek.png -s 3` (skala 3 daje ostry druk). W rozdziale: `![Podpis](images/rysunek.png)`.
