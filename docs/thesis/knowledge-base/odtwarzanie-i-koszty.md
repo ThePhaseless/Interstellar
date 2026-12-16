@@ -404,7 +404,7 @@ Ceny katalogowe sprzętu (tylko jako punkt odniesienia, gdy brakuje faktur): Ryz
 16. Jakie płatne usługi chmurowe autor miał przed repatriacją (np. Google One lub Zdjęcia Google, Netflix, Disney+, VPN, NextDNS, Dropbox) i w jakich cenach? Kiedy z nich zrezygnował?
 17. U którego rejestratora jest domena `nerine.dev` i ile kosztuje rocznie?
 18. Na jakich planach są Cloudflare, Tailscale i Bitwarden Secrets Manager (darmowe czy płatne)?
-19. Czy konto Oracle jest w trybie Free Tier czy Pay As You Go? Od 2026-06-15 [niepotwierdzone] Always Free obejmuje 2 OCPU i 12 GB dla A1, a VM `compute` ma 4 OCPU i 24 GB: czy OCI nalicza za nią opłaty i czy budżet `free-tier-guard` zgłosił przekroczenie?
+19. Czy konto Oracle jest w trybie Free Tier czy Pay As You Go? Od 2026-06-15 [niepotwierdzone] Always Free obejmuje 2 OCPU i 12 GB dla A1, a VM `compute` ma 4 OCPU i 24 GB: czy OCI nalicza za nią opłaty i czy budżet `free-tier-guard` zgłosił przekroczenie? Odpowiedź autora (2026-12-16): OCI nic nie nalicza, koszt Oracle = 0 zł.
 20. Który sprzedawca i dystrybutor energii oraz która taryfa (G11, G12, G12w) obowiązuje w lokalizacji serwera? Jaka jest cena z faktury?
 21. Który zakres testu odtworzenia jest akceptowalny: S1 (jeden węzeł), S2 (cały klaster), S3 (host na zapasowym dysku)? Czy w trakcie testu dopuszczalny jest przestój dla innych użytkowników?
 
