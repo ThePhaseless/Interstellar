@@ -10,7 +10,7 @@ Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82
 
 ### Self-hosting, homelab i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszych prac osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszej pracy osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
@@ -18,7 +18,7 @@ Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekret�
 
 ## Motywacja
 
-W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem, szybko się domyśliłem i przez internet upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem z wymaganiami w repozytorium ówczesnego Ubuntu, zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
+W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem szybko się domyśliłem i przez internet upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem a wymaganiami w repozytorium ówczesnego Ubuntu zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
 Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
 
@@ -79,7 +79,7 @@ Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak na
 Projekt miał kilka założeń, które musiały być spełnione, żeby zakres nie rósł bez końca. Te ograniczenia, jednocześnie tworzące wyłączenia i zakres tej pracy, to:
 
 - Stan kodu oraz implementacji jest aktualny na dzień 2026-12-12
-- Użytek zewnętrznych serwisów jest dozwolony, gdy:
+- Użycie zewnętrznych serwisów jest dozwolony, gdy:
   - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
   - pozostałe systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
   - serwis używa danych, które już posiada
@@ -99,9 +99,9 @@ Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekś
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 
-Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 3].
+Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 2--3].
 
-Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie instancji lokalnych oraz zdalnych, zależności oraz ich konfigurowanie [@rahman-2019].
+Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie instancji lokalnych oraz zdalnych, zależności oraz ich konfigurowanie [@rahman-2019, s. 65].
 
 Pojęciami związanymi z tą praktyką są:
 
@@ -115,8 +115,8 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 Najważniejszymi pojęciami w tym temacie są:
 
 - wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD (_Continuous Integration/Continuous Delivery_) implementowanym przez oprogramowanie
-- stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-v1]
-- dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-v1]
+- stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-glossary]
+- dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-glossary]
 
 Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
 
@@ -145,7 +145,7 @@ Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dy
 Udało się znaleźć dwa projekty najbliższe opisywanemu^[Aktualne na dzień 2026-12-12]:
 
 - `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm`, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
-- `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 mini komputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
+- `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 minikomputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
 
 Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania oraz zostało sprawdzone, jak projekty je implementują:
 

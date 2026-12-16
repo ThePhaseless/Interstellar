@@ -60,7 +60,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu 
 
 - Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
-- Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium
+- Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium.
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
 - Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 
@@ -77,7 +77,7 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 **Alternatywy:**
 
 - Ubuntu z Docker Compose --- wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje
-- VMware ESXi --- odpadł z powodu braku wspieranej darmowej wersji [@vmware-vsphere9-faq]
+- VMware ESXi --- odpadł z powodu braku darmowej wersji [@vmware-vsphere9-faq]
 - Unraid --- limity w wersji najtańszej, między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji, znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik]
 
 ### Kubernetes
@@ -182,7 +182,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 Kopia zapasowa, niezależnie od tego, jak duża, powinna być tania w przechowywaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
 
-Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych [@borg-docs]. Wybór potwierdza niska cena oraz bezpłatny odczyt i zapis danych Hetznera [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych Borga.
+Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych. Wybór potwierdza niska cena oraz bezpłatny odczyt i zapis danych Hetznera [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych Borga [@borg-docs].
 
 **Alternatywy:**
 
