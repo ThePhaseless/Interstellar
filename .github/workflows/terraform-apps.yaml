@@ -15,6 +15,14 @@ on:
       - ".github/workflows/terraform-apps.yaml"
   workflow_dispatch:
 
+# One run per Terraform state at a time, in arrival order: a PR plan waits for a running
+# apply instead of failing after -lock-timeout, and queue: max keeps every waiting run
+# (the default cancels all but the newest, which could drop a main apply).
+concurrency:
+  group: terraform-apps-state
+  cancel-in-progress: false
+  queue: max
+
 env:
   TF_WORKING_DIR: "./Terraform/apps"
   TF_PLUGIN_CACHE_DIR: "${{ github.workspace }}/.terraform.d/plugin-cache-apps"
