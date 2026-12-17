@@ -20,7 +20,8 @@ Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie k
     - `/srv/downloads` - zunifikowany, przy pomocy `mergerfs`, folder łączący `SSDStage` oraz `Storage` z priorytetem na `SSDStage`
 3. Maszyny wirtualne: 3 maszyny Talos Linux `talos-1` - `talos-3`
     - `talos-1` dostaje GPU Intel Arc
-    - 120GB z `rpool` na system i wolumeny PVC Kubernetes
+    - 120GB z `rpool` na wolumeny PVC Kubernetes
+    - 64GB z `rpool` na system
 4. Klaster Kubernetes
 5. Serwisy podzielone na tzw. Namespace'y
 
@@ -30,7 +31,7 @@ gdzie występują następujące zależności:
 - 2->3: Dyski przypisane dla węzłów, na których trzymane są repliki wolumenów serwisów
 - 2->4: Wspólny dysk sieciowy NFS na duże pliki dla klastra gdzie pody mają bezpośredni dostęp
 - 3->4: Klaster stworzony z węzłów z maszyn wirtualnych
-- 4->5: Dane do metryk z logami
+- 4->5: Dane do metryk z logami, sieć Cilium, sekrety, internet oraz wolumeny
 
 ![Warstwy systemu od sprzętu do aplikacji](figures/warstwy.tex){#fig:warstwy}
 
