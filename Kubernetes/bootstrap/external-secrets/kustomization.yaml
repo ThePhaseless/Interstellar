@@ -8,8 +8,8 @@ resources:
   - bitwarden-store.yaml
   - bitwarden-store-generated.yaml
 
-# The bundled Bitwarden SDK subchart needs its TLS certs to exist before this
-# is applied: ./scripts/generate-bitwarden-tls.sh
+# The bundled Bitwarden SDK subchart mounts Secret bitwarden-tls-certs, which Terraform/kubernetes.tf
+# creates before Argo CD exists and renews.
 helmCharts:
   - name: external-secrets
     repo: https://charts.external-secrets.io

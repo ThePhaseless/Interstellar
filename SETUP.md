@@ -60,7 +60,7 @@ Create the GitHub App on the repository owner's account with repository permissi
 
 1. Domain in Cloudflare, Oracle Cloud account, Proxmox VE 8+ (IOMMU), Bitwarden SM, Tailscale, Hetzner Cloud, Google Cloud OAuth
 2. **mise** installed and activated in your shell (for zsh: `eval "$(mise activate zsh)"`; replace `zsh` with your shell as needed)
-3. System CLIs not managed by this repo: `tailscale`, `openssl` and `gh`
+3. System CLIs not managed by this repo: `tailscale` and `gh`
 
 Mise installs the pinned repo toolchain (`terraform`, `bws`, `kubectl`, `kustomize`, `helm`, `jq`, `talosctl`, `tflint`, `kube-linter`, `yq`, `uv`), and `mise run install` syncs the Python-based tools from `uv.lock` into `.venv`.
 
@@ -105,6 +105,8 @@ terraform apply
 
 The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. `backend_override.tf` is gitignored and keeps state local until step C.
 
+Once the cluster answers, the same apply installs Cilium and Argo CD with `app-of-apps` (`Terraform/kubernetes.tf`), rendering `Kubernetes/bootstrap/cilium` and `Kubernetes/bootstrap/argocd` with the Helm 3 that mise pins. Before Argo CD, it creates the `external-secrets` namespace, the Bitwarden token and the `bitwarden-sdk-server` TLS certificate (Secret `bitwarden-tls-certs`, renewed by later applies). Argo CD then syncs the rest of `Kubernetes/` from `main` by itself.
+
 #### B. Ansible
 
 ```bash
@@ -124,81 +126,26 @@ EOF
 terraform init -migrate-state -backend-config=backend.auto.hcl  # type "yes"
 ```
 
-#### D. Bitwarden SDK TLS certificates
+#### D. Wait for Argo CD
 
 ```bash
 cd ..
 ./scripts/setup-kubeconfig.sh
-bash scripts/generate-bitwarden-tls.sh
+kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.sync.status}'=Synced --timeout=30m
+kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.health.status}'=Healthy --timeout=30m
 ```
 
-`setup-kubeconfig.sh` writes `~/.talos/config` and `~/.kube/config` from the `talosconfig` secret. The TLS script needs them, because it stores its certificates in the cluster with `kubectl`.
+`setup-kubeconfig.sh` writes `~/.talos/config` and `~/.kube/config` from the `talosconfig` secret. Argo CD applies all of `Kubernetes/` in one sync, CRDs first. The first attempts fail while the CRDs are being established and the ESO webhook starts; `app-of-apps` retries every failed sync, at most every 3 minutes, on the newest commit ([auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)), so nothing needs re-running.
 
-#### E. Kubernetes bootstrap
-
-Talos ships no CNI and no kube-proxy here, so the nodes stay NotReady until Phase 0 installs Cilium. Run Phase 0 from the repo root, inside the mise-trusted checkout that provides `kustomize`, `helm` and `yq`. If step A's `terraform apply` is still waiting for the cluster to become healthy, run Phase 0 from a second shell.
-
-The `yq` step stamps each object with the tracking ID that ArgoCD would set, so ArgoCD takes the objects over later. When ArgoCD first syncs in step H, `app-of-apps` must point at a revision that contains `Kubernetes/bootstrap/cilium`. If it does not, ArgoCD prunes Cilium and the pod network goes down. Install Cilium only this way: `apply-kubernetes.sh` would apply it without the tracking ID, and ArgoCD would never own or prune those objects.
+#### E. Configure apps via Terraform
 
 ```bash
-# Phase 0 — CNI
-kustomize build --enable-helm Kubernetes/bootstrap/cilium \
-  | yq '.metadata.annotations["argocd.argoproj.io/tracking-id"] = "app-of-apps:" + (.apiVersion | sub("^[^/]*$"; "") | sub("/[^/]*$"; "")) + "/" + .kind + ":" + (.metadata.namespace // "argocd") + "/" + .metadata.name' \
-  | kubectl apply --server-side -f -
-kubectl -n kube-system rollout status ds/cilium --timeout=5m
-
-cd Kubernetes
-
-# Phase 1 — Foundation
-kubectl -n kube-system rollout status deploy/cilium-operator --timeout=5m # the operator registers the LB-IPAM CRDs
-kubectl wait --for=condition=established crd/ciliumloadbalancerippools.cilium.io crd/ciliuml2announcementpolicies.cilium.io --timeout=120s
-../scripts/apply-kubernetes.sh bootstrap/cilium-lb
-../scripts/apply-kubernetes.sh bootstrap/reloader
-
-# Phase 2 — Storage & Secrets
-../scripts/apply-kubernetes.sh bootstrap/longhorn
-../scripts/apply-kubernetes.sh bootstrap/external-secrets
-kubectl -n external-secrets wait --for=condition=ready pod -l app.kubernetes.io/name=external-secrets --timeout=180s
-../scripts/apply-kubernetes.sh bootstrap/external-secrets
-
-# Phase 3 — Networking & Security
-../scripts/apply-kubernetes.sh bootstrap/traefik
-../scripts/apply-kubernetes.sh bootstrap/crowdsec
-../scripts/apply-kubernetes.sh bootstrap/tailscale-operator
-
-# Phase 4 — Identity, Observability & Workloads
-../scripts/apply-kubernetes.sh bootstrap/longhorn   # re-apply for IngressRoute
-../scripts/apply-kubernetes.sh bootstrap/intel-gpu-operator
-../scripts/apply-kubernetes.sh bootstrap/observability
-../scripts/apply-kubernetes.sh bootstrap/metrics-server
-../scripts/apply-kubernetes.sh bootstrap/authentik
-../scripts/apply-kubernetes.sh bootstrap/coredns-override
-```
-
-#### F. Deploy applications
-
-```bash
-../scripts/apply-kubernetes.sh apps
-```
-
-On a fresh volume, AdGuard's init container writes a minimal config, so AdGuard skips its install wizard and step G configures it.
-
-#### G. Configure apps via Terraform
-
-```bash
-../scripts/port-forward-apps.sh &
-cd ../Terraform/apps
+./scripts/port-forward-apps.sh &
+cd Terraform/apps
 terraform init -backend-config=../backend.auto.hcl && terraform apply
 ```
 
-`../backend.auto.hcl` is the file step C wrote; its `bucket` and `namespace` override the values hard-coded in `backend.tf`. On a fresh Jellyfin, the provider completes the startup wizard and creates the admin `admin` with the `jellyfin-admin-password` secret the first time the apps root runs (plan or apply).
-
-#### H. Bootstrap ArgoCD
-
-```bash
-cd ../../Kubernetes
-../scripts/apply-kubernetes.sh bootstrap/argocd
-```
+This step stays manual because it configures the running apps over their HTTP APIs, through the port-forwards. `../backend.auto.hcl` is the file step C wrote; its `bucket` and `namespace` override the values hard-coded in `backend.tf`. On a fresh Jellyfin, the provider completes the startup wizard and creates the admin `admin` with the `jellyfin-admin-password` secret the first time the apps root runs (plan or apply). On a fresh volume, AdGuard's init container writes a minimal config, so AdGuard skips its install wizard and this step configures it.
 
 ### 3. Validation
 

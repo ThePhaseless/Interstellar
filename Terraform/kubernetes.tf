@@ -33,6 +33,72 @@ resource "kubernetes_secret_v1" "bitwarden_access_token_kubernetes" {
   }
 }
 
+# bitwarden-sdk-server serves HTTPS only, and both ClusterSecretStores trust ca.crt from this Secret
+# (caProvider). It cannot come from Bitwarden through ESO, because ESO needs it to reach Bitwarden.
+# Renewal: an apply inside a cert's last year (early_renewal_hours) re-issues it with the same key,
+# and Reloader (autoReloadAll) rolls bitwarden-sdk-server onto the new Secret. The keys live in the OCI state.
+resource "tls_private_key" "bitwarden_sdk_ca" {
+  algorithm = "RSA"
+  rsa_bits  = 2048
+}
+
+resource "tls_self_signed_cert" "bitwarden_sdk_ca" {
+  private_key_pem       = tls_private_key.bitwarden_sdk_ca.private_key_pem
+  is_ca_certificate     = true
+  validity_period_hours = 87600 # 10 years
+  early_renewal_hours   = 8760
+  allowed_uses          = ["cert_signing", "crl_signing"]
+
+  subject {
+    organization = "external-secrets.io"
+    common_name  = "bitwarden-sdk-server-ca"
+  }
+}
+
+resource "tls_private_key" "bitwarden_sdk_server" {
+  algorithm = "RSA"
+  rsa_bits  = 2048
+}
+
+resource "tls_cert_request" "bitwarden_sdk_server" {
+  private_key_pem = tls_private_key.bitwarden_sdk_server.private_key_pem
+  dns_names = [
+    "bitwarden-sdk-server.external-secrets.svc.cluster.local",
+    "bitwarden-sdk-server.external-secrets.svc",
+    "bitwarden-sdk-server.external-secrets",
+    "bitwarden-sdk-server",
+    "localhost",
+  ]
+  ip_addresses = ["127.0.0.1"]
+
+  subject {
+    organization = "external-secrets.io"
+    common_name  = "bitwarden-sdk-server"
+  }
+}
+
+resource "tls_locally_signed_cert" "bitwarden_sdk_server" {
+  cert_request_pem      = tls_cert_request.bitwarden_sdk_server.cert_request_pem
+  ca_private_key_pem    = tls_private_key.bitwarden_sdk_ca.private_key_pem
+  ca_cert_pem           = tls_self_signed_cert.bitwarden_sdk_ca.cert_pem
+  validity_period_hours = 26280 # 3 years
+  early_renewal_hours   = 8760
+  allowed_uses          = ["digital_signature", "key_encipherment", "server_auth"]
+}
+
+resource "kubernetes_secret_v1" "bitwarden_tls_certs" {
+  metadata {
+    name      = "bitwarden-tls-certs"
+    namespace = kubernetes_namespace_v1.external_secrets.metadata[0].name
+  }
+
+  data = {
+    "ca.crt"  = tls_self_signed_cert.bitwarden_sdk_ca.cert_pem
+    "tls.crt" = tls_locally_signed_cert.bitwarden_sdk_server.cert_pem
+    "tls.key" = tls_private_key.bitwarden_sdk_server.private_key_pem_pkcs8
+  }
+}
+
 # Talos runs with CNI none, and Argo CD needs a pod network, so Terraform installs Cilium and
 # Argo CD (with app-of-apps) and owns them; Argo CD syncs the rest of Kubernetes/. Renovate bumps
 # the charts in these two directories, and the Terraform workflow applies them.
@@ -99,8 +165,8 @@ locals {
 }
 
 # kbst waits for each object's kind and namespace itself, so no priority tiers are needed.
-# The ESO namespace and token come first: Argo CD would otherwise create the namespace before
-# Terraform does, and Terraform's create would fail.
+# The ESO namespace, token and TLS Secret come first: Argo CD would otherwise create the namespace
+# before Terraform does, and Terraform's create would fail; ESO then starts with its certificate.
 resource "kustomization_resource" "bootstrap" {
   for_each = setsubtract(keys(local.bootstrap_manifests), local.bootstrap_protected_ids)
 
@@ -112,7 +178,7 @@ resource "kustomization_resource" "bootstrap" {
     update = "15m"
   }
 
-  depends_on = [terraform_data.kubernetes_api, kubernetes_secret_v1.bitwarden_access_token_kubernetes]
+  depends_on = [terraform_data.kubernetes_api, kubernetes_secret_v1.bitwarden_access_token_kubernetes, kubernetes_secret_v1.bitwarden_tls_certs]
 }
 
 resource "kustomization_resource" "bootstrap_protected" {
@@ -126,7 +192,7 @@ resource "kustomization_resource" "bootstrap_protected" {
     update = "15m"
   }
 
-  depends_on = [terraform_data.kubernetes_api, kubernetes_secret_v1.bitwarden_access_token_kubernetes]
+  depends_on = [terraform_data.kubernetes_api, kubernetes_secret_v1.bitwarden_access_token_kubernetes, kubernetes_secret_v1.bitwarden_tls_certs]
 
   lifecycle {
     prevent_destroy = true
