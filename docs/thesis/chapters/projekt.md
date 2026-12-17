@@ -127,6 +127,7 @@ Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie pr
 Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyznach:
 
 - Znana lista szkodliwych IP, na bieżąco aktualizowana przez CrowdSec nigdy nie jest wpuszczana
+- Ruch sieciowy pomiędzy serwisami jest zabroniony i zezwalany na poziomie każdej aplikacji na konkretnych portach
 - WAF który weryfikuje lokalnie zawartość zapytań na podstawie schematów w CrowdSec
 - limit 500 jednoczesnych zapytań do każdej usługi
 - Każde nowe konto na Authentiku musi zostać potwierdzone przez dowolnego członka z grupy `admins`
@@ -142,3 +143,19 @@ Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszaj
 - writers - osoby z możliwością wgrywania plików do Copyparty
 - photos - osoby z dostępem do tworzenia własnego konta w Immich
 - gamers - osoby zarządzające serwerami gier
+
+## Administracja i dostęp do klastra
+
+Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia mogą łączyć się do tych zasobów. Zasady dotyczące dostępu administracyjnego do API i SSH:
+
+- Proxmox: panel na porcie `8006` oraz SSH na porcie `22`, autoryzowany przez usługę Tailscale SSH
+- Talos: API na porcie `50000`
+- Kubernetes: API na porcie `6443` przez IP Tailscale lub lokalny adres wirtualny `192.168.1.100`
+
+Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraform'a poprzez utrzymanie go z plikiem `Tailscale/policy.hujson` w repozytorium:
+
+- nieotagowane urządzenia właściciela mają dostęp do każdej maszyny na każdym porcie
+- nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika - operatora Tailscale w klastrze ze wszelkimi uprawnieniami
+- tag `ci` dla maszyn GitHub Actions z ograniczonym dostępem do pozostałych urządzeń niż host Proxmox i maszyny wirtualne z Talosem
+- Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 - DNS dla AdGuard Home
+- usługa Funnel jest wyłączona dla infrastruktury (węzły, usługi, Proxmox)
