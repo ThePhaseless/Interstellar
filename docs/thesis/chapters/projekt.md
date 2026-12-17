@@ -48,34 +48,27 @@ gdzie występują następujące zależności:
 
 Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze trzeba było również stworzyć łączniki pomiędzy klastrem a warstwami wyżej:
 
-- Sieć
-  - Cilium - pomiędzy podami
-  - Cilium LB - wirtualne adresy IP w sieci lokalnej
-  - Tailscale - dostęp spoza sieci lokalnej
-- Miejsce na dane: wolumeny Longhorn
-- Sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
-- Urządzenia:
-  - dodatki do Talosa `intel-gpu-operator` oraz `generic-device-plugin`
-- Utrzymanie:
-  - ArgoCD
-  - Reloader
-  - descheduler
-- Obserwacja:
-  - Grafana
-  - Loki
-  - Mimir
-  - Alloy
-  - Promtail
-  - `talos-kmsg-shipper`
-  - `node-exporter`
-- Namespace'y:
+- Platforma:
+  - `kube-system`
+    - Sieć: Cilium pomiędzy podami, Cilium LB - wirtualne adresy IP w sieci lokalnej
+    - Urządzenia: `generic-device-plugin` (USB)
+    - Utrzymanie: descheduler
+  - `intel-device-plugins`, `node-feature-discovery` - urządzenia: `intel-gpu-operator` (GPU)
+  - `tailscale` - sieć: operator Tailscale, dostęp spoza sieci lokalnej
+  - `traefik`, `crowdsec`, `authentik` - wejście: Traefik, CrowdSec, Authentik
+  - `longhorn-system` - miejsce na dane: wolumeny Longhorn
+  - `external-secrets` - sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
+  - `argocd` - utrzymanie: ArgoCD
+  - `reloader` - utrzymanie: Reloader
+  - `observability` - obserwacja: Grafana, Loki, Mimir, Alloy, Promtail, `talos-kmsg-shipper`, `node-exporter`
+- Serwisy:
   - `media`: Jellyfin, Sonarr, Seerr
   - `utilities`: copyparty, Immich, borgbackup
   - `home`: AdGuard Home
   - `printing`: Pagewire
   - `pelican`: Pelican
   - `pelican-servers`: Serwery gier, np. Valheim
-  - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
+- Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu
 
