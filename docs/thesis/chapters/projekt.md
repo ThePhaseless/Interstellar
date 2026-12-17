@@ -104,9 +104,13 @@ Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w mo
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS w panelu Cloudflare na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszytkie adresy IP z których przychodzą zapytania sieciowe.
+Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS w panelu Cloudflare na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszystkie adresy IP z których przychodzą zapytania sieciowe.
 
-W routerze domowym stworzono również regułę na otwarcie portów 80 i 443 na IP rozgłaszanego przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
+Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS podczas gdy terraform tylko tworzy rekordy z wartością wstępną.
+
+W routerze domowym stworzono również regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszanego przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
+
+Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania, ponieważ router rozwiązuje takie zapytania bezpośrednio według najkrótszej ścieżki
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
