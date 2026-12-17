@@ -77,17 +77,30 @@ Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa 
 
 W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy zrobić zmianę i przy pomocy gita wypchnąć zmianę. W zależności od zmiany (rysunek \ref{fig:przeplyw}), zadzieje się jedna z 3 rzeczy:
 
-- Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
-- Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions oraz zestawy instrukcji wykonują się na wyznaczonych maszynach
-- Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
-  - cały katalog jest zapisany jako `app-of-apps` i obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartym
-  - opcja `prune: true`: usuwa obiekty, których nie ma w gitcie
-  - opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
-  - wyjątki:
-    - Cilium (bez Load Balancera) - ze względu na specyfikę zależności, jest on utrzymywany przez terraforma
-    - cały namespace `pelican-servers` - zarządzany przez pelicana, pozwala pominąć definicje tymczasowych serwerów w gitcie
+### Terraform
+
+Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
+
+Adekwatnie implementowane są zmiany w podfolderze Terraforma `Terraform/apps/`dedykowanym aplikacjom już działającym na klastrze, takie jak Sonarr, Jellyfin, AdGuard Home.
+
+### Ansible
+
+Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions oraz zestawy instrukcji wykonują się na wyznaczonych maszynach przez SSH używając Tailscale, tam gdzie to możliwe.
+
+### Kubernetes
+
+Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
+
+- cały katalog jest zapisany jako `app-of-apps` i obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartym
+- opcja `prune: true`: usuwa obiekty, których nie ma w gicie
+- opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
+- wyjątki:
+  - Cilium (bez Load Balancera) - ze względu na specyfikę zależności, jest on utrzymywany przez terraforma
+  - cały namespace `pelican-servers` - zarządzany przez pelicana, pozwala pominąć definicje tymczasowych serwerów w gicie
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
+
+Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w momencie integracji zmian w przeciwieństwie do ArgoCD który stale monitoruje stan i go koryguje.
 
 ## Sieć i dostęp
 
@@ -96,3 +109,5 @@ Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}
 W routerze domowym stworzono również regułę na otwarcie portów 80 i 443 na IP rozgłaszanego przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
+
+## 
