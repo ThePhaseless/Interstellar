@@ -81,7 +81,7 @@ W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy zro
 
 Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
 
-Adekwatnie implementowane są zmiany w podfolderze Terraforma `Terraform/apps/`dedykowanym aplikacjom już działającym na klastrze, takie jak Sonarr, Jellyfin, AdGuard Home.
+Adekwatnie implementowane są zmiany w podfolderze Terraforma `Terraform/apps/` dedykowanym aplikacjom już działającym na klastrze, takie jak Sonarr, Jellyfin, AdGuard Home.
 
 ### Ansible
 
