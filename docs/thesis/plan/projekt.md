@@ -288,7 +288,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 **Treść do przekazania:**
 - Dane masowe (media, zdjęcia, pobrane pliki) na `Storage` (HDD), pliki osobiste na `/SSDStorage` (`rpool`); do podów przez NFS.
 - Stan aplikacji (konfiguracje, bazy Postgres Immicha i Authentika, dane Grafany, Loki, Mimira) na wolumenach Longhorna, czyli na dyskach VM w `rpool`.
-- Repliki Longhorna: inne VM, ale to samo lustro NVMe → ochrona przed utratą jednej VM, nie hosta ani `rpool` [wniosek].
+- Repliki Longhorna: 3, po jednej na każdej VM (domyślna klasa `longhorn` ma `numberOfReplicas: 3`, wszystkie 20 wolumenów ma 3 repliki; pomiar `kubectl` 2026-12-18; ustawienie `default-replica-count: 2` dotyczy tylko wolumenów tworzonych poza klasą), ale to samo lustro NVMe → ochrona przed utratą jednej VM, nie hosta ani `rpool` [wniosek].
 - W chmurze zostaje: logowanie (Google), publiczny DNS (Cloudflare), certyfikat (Let's Encrypt), sieć administracyjna (Tailscale), sekrety (Bitwarden Secrets Manager), stan Terraformu i VPS (Oracle Cloud), poczta wychodząca (OCI Email Delivery), kopie (Hetzner Storage Box), repozytorium i CI (GitHub), powiadomienia (Discord).
 - Zasada podziału [wniosek bazy wiedzy, nie twój zapisany motyw]: w chmurze to, co musi przeżyć awarię domu (stan, sekrety, kopie, repo), albo czego łącze domowe nie da (autorytatywny DNS, reputacja adresu do poczty). Motyw zapisany w repo mają tylko `proxied = false` i poczta („No self-hosting”).
 - Pary usługa domowa ↔ odpowiednik chmurowy (tylko odesłanie, ceny w `koszty.md`, część 4): Immich i copyparty ↔ Google AI Plus 2 TB, AdGuard Home ↔ NextDNS Pro, Pelican (Valheim) ↔ G-Portal Valheim.
@@ -300,7 +300,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 4. Co zostało w chmurze: wyliczenie usług z rolą w nawiasie.
 5. Zasada podziału w kilku słowach i odesłania: pary do `koszty.md`, ocena prywatności do `weryfikacja.md`.
 
-**Nie pisz:** replik jako kopii zapasowej, bo nią nie są; liczby replik Longhorna, bo repo ma sprzeczne zapisy (`defaultReplicaCount: 2`, komentarz o 3 replikach), a liczba 3 to [wniosek]; podaj ją dopiero po `kubectl get storageclass longhorn -o yaml`; oceny prywatności (kto co widzi), bo to `weryfikacja.md`, część 2; cen, bo to `koszty.md`; zasady podziału jako twojego motywu, dopóki jej nie potwierdzisz.
+**Nie pisz:** replik jako kopii zapasowej, bo nią nie są; oceny prywatności (kto co widzi), bo to `weryfikacja.md`, część 2; cen, bo to `koszty.md`; zasady podziału jako twojego motywu, dopóki jej nie potwierdzisz.
 
 **Cytuj:** nic.
 
