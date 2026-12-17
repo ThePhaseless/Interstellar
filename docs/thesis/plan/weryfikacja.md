@@ -377,7 +377,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 - Porównanie kodu w repo z żywym stanem w dwóch miejscach: Terraform (infrastruktura) i Argo CD (aplikacje w Kubernetesie).
 - Dwa rooty Terraformu (root = osobny katalog z własnym stanem): `Terraform/` (maszyny wirtualne i Talos, Tailscale, Cloudflare, Oracle, Hetzner, GitHub, sekrety generowane) i `Terraform/apps/` (konfiguracja aplikacji: Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard, CrowdSec).
 - `terraform plan -detailed-exitcode`: kod 0 = brak zmian, 1 = błąd, 2 = plan ma zmiany; te same flagi co CI (`-detailed-exitcode -lock-timeout=10m`).
-- Argo CD: w repo jest jedna aplikacja, `app-of-apps`, która wdraża resztę; mierzysz jej stan (Synced/Healthy) i listę zasobów poza Synced. Reguła zdrowia w Lua w `argocd-cm` oznacza `app-of-apps` jako Degraded, gdy którykolwiek zasób (poza czekającymi na usunięcie) nie jest Synced.
+- Argo CD: w repo jest jedna aplikacja, `app-of-apps`, która wdraża resztę; mierzysz jej stan (Synced/Healthy) i listę zasobów poza Synced. Cilium i Argo CD nie należą do `app-of-apps`: instaluje je Terraform, więc ich dryf pokazuje `terraform plan` z punktu wyżej, nie Argo CD.
 - Pomiar tylko czyta: żadnego `apply`, oba przebiegi tą samą procedurą.
 
 **Rozkład na zdania:**
@@ -390,7 +390,7 @@ Pomiar (w obu przebiegach tak samo, bez `apply`; polecenia nie trafiają do teks
 
 **Cytuj:** `zajaczkowska-2025` (s. 37): definicja dryfu konfiguracji w IaC, gdy stan rzeczywisty odbiega od kodu przez ręczne zmiany albo aktualizacje z zewnątrz; `opengitops-v1` (zasada 4): agenty stale obserwują stan i próbują doprowadzić go do pożądanego, czyli to, co robi Argo CD.
 
-**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode -lock-timeout=10m`), [terraform-apps.yaml](../../../.github/workflows/terraform-apps.yaml), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml) (reguła zdrowia `app-of-apps`), [07-weryfikacja.md](zrodla/07-weryfikacja.md) (temat 2, pkt 1)
+**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml) (`-detailed-exitcode -lock-timeout=10m`), [terraform-apps.yaml](../../../.github/workflows/terraform-apps.yaml), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [07-weryfikacja.md](zrodla/07-weryfikacja.md) (temat 2, pkt 1)
 
 ### Akapit 2: wynik (5 zdań, ~90 słów + tabela)
 

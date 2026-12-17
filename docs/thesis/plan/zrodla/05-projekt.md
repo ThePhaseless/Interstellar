@@ -91,9 +91,9 @@ Punkty do napisania:
 5. Talos i Kubernetes:
    - wersje (tło dla ciebie, w tekście pracy bez wersji: [plan/README.md](../README.md) §5): Talos `v1.14.7`, Kubernetes `1.37.3`, kontrakt konfiguracji `v1.13.9`; VIP API `192.168.1.100` [plik [`Terraform/variables.tf`](../../../../Terraform/variables.tf)]; Cilium `1.20.5` [plik [`Kubernetes/bootstrap/cilium/kustomization.yaml`](../../../../Kubernetes/bootstrap/cilium/kustomization.yaml)];
    - każdy węzeł control plane + worker; trzy członki etcd, więc kworum przeżywa utratę jednej VM [wniosek]; motyw trzech CP: Od ciebie;
-   - Talos bez CNI i bez kube-proxy (`cni.name none`, `proxy.disabled true`); sieć daje dopiero Cilium, więc jest warunkiem wszystkiego w klastrze, łącznie z Argo CD [commit [`1b214f1`](https://github.com/ThePhaseless/Interstellar/commit/1b214f1)], [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §1.1];
+   - Talos bez CNI i bez kube-proxy (`cni.name none`, `proxy.disabled true`); sieć daje dopiero Cilium, więc jest warunkiem wszystkiego w klastrze, łącznie z Argo CD; dlatego oba instaluje Terraform zaraz po utworzeniu klastra [plik [`Terraform/kubernetes.tf`](../../../../Terraform/kubernetes.tf)], [commit [`1b214f1`](https://github.com/ThePhaseless/Interstellar/commit/1b214f1)], [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §1.1];
    - rozszerzenia `iscsi-tools` i `util-linux-tools` [plik [`Terraform/variables.tf`](../../../../Terraform/variables.tf)] oraz dysk `scsi1` dla Longhorna [plik [`Terraform/talos.tf`](../../../../Terraform/talos.tf)].
-6. Komponenty klastra według tego, co dają aplikacjom (15 katalogów w [`Kubernetes/bootstrap/kustomization.yaml`](../../../../Kubernetes/bootstrap/kustomization.yaml)):
+6. Komponenty klastra według tego, co dają aplikacjom (14 katalogów w [`Kubernetes/bootstrap/kustomization.yaml`](../../../../Kubernetes/bootstrap/kustomization.yaml) oraz `bootstrap/cilium` i `bootstrap/argocd`, które wgrywa Terraform):
    - sieć: Cilium (CNI, zastąpienie kube-proxy, NetworkPolicy, Hubble), `cilium-lb` (adresy LoadBalancer, ARP), `coredns-override`;
    - dane: Longhorn;
    - sekrety: External Secrets Operator z `bitwarden-sdk-server`;
@@ -378,7 +378,7 @@ Cechy (hasła):
 - bezpieczeństwo dostępu: brak sekretów w publicznym repo; CI dostaje identyfikatory, nie wartości;
 - prywatność: sekrety u zewnętrznego dostawcy; wartości generowane leżą też w stanie Terraformu w OCI [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) B.2]; czy Bitwarden SM szyfruje po stronie klienta: [nieznane, sprawdzić w dokumentacji Bitwardena przed pisaniem].
 
-Ograniczenia (hasła): zależność od chmury Bitwardena przy starcie od zera; certyfikaty TLS dla `bitwarden-sdk-server` przed instalacją ESO [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §2.13].
+Ograniczenia (hasła): zależność od chmury Bitwardena przy starcie od zera; CA i certyfikat `bitwarden-sdk-server` wystawia Terraform (`hashicorp/tls`) i zapisuje w Secrecie `external-secrets/bitwarden-tls-certs` przed instalacją Argo CD, więc oba klucze prywatne leżą w stanie Terraformu w OCI, a certyfikat odnawia dopiero `terraform apply` w ostatnim roku ważności (CA 10 lat, serwer 3 lata) [plik [`Terraform/kubernetes.tf`](../../../../Terraform/kubernetes.tf)], [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §2.13].
 
 Rysunki i tabele:
 - Tab. korzeni zaufania (punkt 5). Opcjonalnie strzałki sekretów na rysunku przepływu zmiany (temat 7).
@@ -398,8 +398,8 @@ Punkty do napisania:
 
    | Zmiana | Model | Kto stosuje | Wykrywanie dryfu |
    | --- | --- | --- | --- |
-   | A. Kubernetes | pull | Argo CD w klastrze: jedna `Application` `app-of-apps` na całe `Kubernetes/`, `prune`, `selfHeal`, `PruneLast`, 5 ponowień; odpytywanie w domyślnym cyklu [wniosek: brak webhooka i `timeout.reconciliation`] | ciągłe |
-   | B. infrastruktura (`Terraform/`) | push | lokalnie `plan`/`apply`, potem CI: na `main` apply niepustego planu z `-auto-approve` | tylko przy uruchomieniu `plan` |
+   | A. Kubernetes | pull | Argo CD w klastrze: jedna `Application` `app-of-apps` na `Kubernetes/` poza `bootstrap/cilium` i `bootstrap/argocd` (te dwa katalogi należą do B), `prune`, `selfHeal`, `PruneLast`, ponawianie bez limitu na najnowszym commicie (`retry: {limit: -1, refresh: true}`); odpytywanie w domyślnym cyklu [wniosek: brak webhooka i `timeout.reconciliation`] | ciągłe |
+   | B. infrastruktura (`Terraform/`, w klastrze Cilium i Argo CD) | push | lokalnie `plan`/`apply`, potem CI: na `main` apply niepustego planu z `-auto-approve`; workflow uruchamia też zmiana w `Kubernetes/bootstrap/cilium` i `Kubernetes/bootstrap/argocd` | tylko przy uruchomieniu `plan` |
    | C. konfiguracja aplikacji (`Terraform/apps/`) | push | jak B, osobny workflow `terraform-apps.yaml`; lokalnie i w CI przez `scripts/port-forward-apps.sh` (w CI `kubectl` przez tailnet); aplikacja musi już działać | jak B |
    | D. host (Ansible) | push | CI przez Tailscale SSH po pushu w plikach playbooka | tylko przy uruchomieniu |
    | E. zależności | PR | Renovate: reszta według presetu `local>ThePhaseless/renovate-config` [wniosek: preset poza repo]; minor/major Kubernetesa i Ciliuma, wtyczka bouncera ręcznie | nie dotyczy |
@@ -408,13 +408,14 @@ Punkty do napisania:
 3. Kto ma poświadczenia: Argo CD czyta publiczne repo z wnętrza klastra; CI ma `tag:ci` (porty z tematu 3), token Bitwardena, token GitHub App; stacja robocza ma wszystko [KB [technologie/02](../../knowledge-base/technologie/02-iac-gitops-ci.md) §11, „Porównanie”].
 4. Reguła pracy: lokalny `terraform plan` przed pushem jako kontrola dryfu, CI tylko potwierdza [plik [`AGENTS.md`](../../../../AGENTS.md), sekcja Workflow].
 5. Zabezpieczenia przed skutkami `prune`:
-   - obiekty Ciliuma, przestrzeń `pelican-servers` i CRD pelican-k8s z `Prune=false` (Cilium także `Delete=false`) [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) B.5], [plik [`AGENTS.md`](../../../../AGENTS.md)];
+   - pule `cilium-lb`, przestrzeń `pelican-servers`, CRD pelican-k8s i CRD ESO z `Prune=false` (pule i CRD ESO także `Delete=false`) [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) B.5], [plik [`AGENTS.md`](../../../../AGENTS.md)], [plik [`Kubernetes/AGENTS.md`](../../../../Kubernetes/AGENTS.md)];
+   - Cilium i Argo CD poza Argo CD: należą do Terraformu, a DaemonSet Ciliuma, przestrzeń i CRD Argo CD oraz `app-of-apps` mają `prevent_destroy` [plik [`Terraform/kubernetes.tf`](../../../../Terraform/kubernetes.tf)];
    - zasada: zasobów Argo CD nie usuwa się i nie tworzy od nowa, a `app-of-apps` i jej aplikacji nie przemianowuje ani nie przebudowuje [plik [`AGENTS.md`](../../../../AGENTS.md), gotchas „NEVER recreate…” i „Never rename or restructure ArgoCD's app-of-apps…”]; incydent utraty danych, z którego wzięła się zasada, opisuje [KB [historia/04](../../knowledge-base/historia/04-przebudowa-gitops.md) §9B] (punkt „Critical incident history” usunięty z `AGENTS.md` PR-em porządków z 2026-12-11, #820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a));
    - finalizer na `app-of-apps`: usunięcie tej aplikacji kasuje kaskadowo wszystko poza obiektami z `Delete=false` [wniosek KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §2.12].
 6. Zestawienie z OpenGitOps v1.0.0 (brzmienie zasad ze źródła):
    - deklaratywność, wersjonowanie: wszystkie warstwy od VM w górę;
    - automatyczne pobieranie i ciągłe uzgadnianie: tylko Kubernetes;
-   - odstępstwa: Terraform i Ansible w modelu push; Cilium w fazie 0 i pierwsza instalacja Argo CD ręcznie ([plan/06](06-implementacja.md) temat 2); host bazowy i router poza repo.
+   - odstępstwa: Terraform i Ansible w modelu push, w tym instalacja i aktualizacje Ciliuma i Argo CD przez Terraform ([plan/06](06-implementacja.md) temat 2); host bazowy i router poza repo.
 7. Słabe miejsce: CI na `main` pada na blokadzie stanu w OCI (`412`/`404`) i nikt go nie ponawia, więc scalona zmiana może zostać niezastosowana [plik [`AGENTS.md`](../../../../AGENTS.md)]; automerge + auto-apply może zmienić system bez człowieka [wniosek KB [technologie/02](../../knowledge-base/technologie/02-iac-gitops-ci.md) §11 E].
 
 Cechy (hasła):
@@ -425,10 +426,10 @@ Cechy (hasła):
 Ograniczenia (hasła):
 - push dla Terraformu i Ansible, więc dryf widać tylko przy uruchomieniu `plan` (pkt 2, 6);
 - brak ponowień CI przy blokadzie stanu; automerge bez człowieka (pkt 7);
-- Cilium w fazie 0 i host bazowy poza pętlą uzgadniania.
+- Cilium i Argo CD uzgadniane tylko przy `terraform apply`, host bazowy poza pętlą uzgadniania.
 
 Rysunki i tabele:
-- Rys. przepływu zmiany: commit → pre-commit/lint → (A) Argo CD pull → klaster; (B) Terraform → Proxmox, Talos, OCI, Cloudflare, Tailscale, Bitwarden, Hetzner, GitHub; (C) `Terraform/apps` przez port-forward; (D) Ansible → `carbon`; Renovate jako źródło PR; sekrety z Bitwardena. Dane: tabela z punktu 2; Mermaida w KB brak (lista kroków w [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §1.3]).
+- Rys. przepływu zmiany: commit → pre-commit/lint → (A) Argo CD pull → klaster; (B) Terraform → Proxmox, Talos, Cilium i Argo CD w klastrze, OCI, Cloudflare, Tailscale, Bitwarden, Hetzner, GitHub; (C) `Terraform/apps` przez port-forward; (D) Ansible → `carbon`; Renovate jako źródło PR; sekrety z Bitwardena. Dane: tabela z punktu 2; Mermaida w KB brak (lista kroków w [KB [komponenty-platforma.md](../../knowledge-base/komponenty-platforma.md) §1.3]).
 - Tab. dróg zmiany (punkt 2). Tab. OpenGitOps (punkt 6).
 
 Pułapki:
@@ -498,7 +499,7 @@ Uwaga: tylko decyzje o tym, jak składniki są połączone. Wybór narzędzia i 
 | default-deny ingress w przestrzeniach aplikacji | płaska sieć | RCE przez qBittorrent, podszycie w copyparty | [commit [`a7d5281`](https://github.com/ThePhaseless/Interstellar/commit/a7d5281)] | 3 |
 | `hostAliases` dla Jellyfina | nadpisanie CoreDNS | zmiana tylko tam, gdzie trzeba | [plik [`AGENTS.md`](../../../../AGENTS.md)] | 3 |
 | jedna `Application` na całe `Kubernetes/` | ApplicationSets | [nieznane] (odstępstwo od planu) | [KB [historia/04](../../knowledge-base/historia/04-przebudowa-gitops.md) §10] | 7 |
-| `Prune=false` dla Ciliuma i `pelican-servers` | domyślny prune | usunięcie DaemonSetu wyłącza sieć; usunięcie przestrzeni kasuje światy gier | [plik [`AGENTS.md`](../../../../AGENTS.md)], [plik [`Kubernetes/AGENTS.md`](../../../../Kubernetes/AGENTS.md)] | 7 |
+| Cilium i Argo CD w Terraformie (`prevent_destroy`), `Prune=false` dla `pelican-servers` i CRD ESO | Cilium wgrywany ręcznie i przejmowany przez Argo CD; domyślny prune | Argo CD nie wstanie bez sieci podów, a usunięcie DaemonSetu wyłącza sieć; usunięcie przestrzeni kasuje światy gier; usunięcie CRD ESO kasuje Secrety | [plik [`AGENTS.md`](../../../../AGENTS.md)], [plik [`Kubernetes/AGENTS.md`](../../../../Kubernetes/AGENTS.md)], [plik [`Terraform/kubernetes.tf`](../../../../Terraform/kubernetes.tf)] | 7 |
 | dwa rooty Terraformu, stan obu w OCI | jeden root | provider zależny od zasobu z tego samego planu [wniosek] | [KB [technologie/02](../../knowledge-base/technologie/02-iac-gitops-ci.md) §3] | 7 |
 | Borg z migawkami po stronie Hetznera | sam Borg | klucz poda nie usunie migawek | [commit [`b6b0e81`](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81)] | 5 |
 | Borg zamiast kopii Longhorna | backup target Longhorna | deduplikacja i `zstd` | [commit [`59a11a8`](https://github.com/ThePhaseless/Interstellar/commit/59a11a8)] | 5 |

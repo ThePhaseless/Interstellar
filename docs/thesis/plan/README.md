@@ -84,7 +84,7 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 | [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
 | [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
 | [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i mechanizm kopii (F5), sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów, ocena 3-2-1 i wynik odtworzenia |
-| [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–H), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
+| [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–E), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
 | [weryfikacja.md](weryfikacja.md) | inwentarz prywatności, dostępność, awarie z historii, trwałość (inwentarz kopii według 3-2-1 z oceną, próbne odtworzenie z Borga), dryf jako sprawdzenie IaC | koszty, historia zmian, odbudowa od zera |
 | [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
 | [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |

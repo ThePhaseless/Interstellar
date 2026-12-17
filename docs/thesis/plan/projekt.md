@@ -72,7 +72,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 3. Talos bez własnej sieci podów, sieć daje Cilium; co dokładnie daje.
 4. etcd i Longhorn na jednym lustrze, kworum przeżywa VM, nie hosta.
 
-**Nie pisz:** wersji Talosa, Kubernetesa, Ciliuma (decyzja 8); liczby vCPU (4/6/6) i RAM węzłów; ręcznej instalacji Ciliuma w fazie 0, bo to `implementacja.md`, część 6; powodów wyboru Talosa i Ciliuma, bo to `technologie.md`, część 3, akapity 3–4.
+**Nie pisz:** wersji Talosa, Kubernetesa, Ciliuma (decyzja 8); liczby vCPU (4/6/6) i RAM węzłów; instalacji Ciliuma przez Terraform, bo to `implementacja.md`, część 5; powodów wyboru Talosa i Ciliuma, bo to `technologie.md`, część 3, akapity 3–4.
 
 **Cytuj:** nic.
 
@@ -117,8 +117,8 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Treść do przekazania:**
 - Jedno źródło stanu: publiczne repozytorium na GitHubie, gałąź `main` (widoczność PUBLIC, `gh repo view`, 2026-12-11).
-- Kubernetes w modelu pull: Argo CD w klastrze śledzi katalog `Kubernetes/` na `main`.
-- Terraform (VM, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub) i Ansible (host) w modelu push: zmianę stosuje GitHub Actions po pushu.
+- Kubernetes w modelu pull: Argo CD w klastrze śledzi katalog `Kubernetes/` na `main`, poza katalogami Ciliuma i samego Argo CD.
+- Terraform (VM, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub, a w klastrze Cilium i Argo CD) i Ansible (host) w modelu push: zmianę stosuje GitHub Actions po pushu.
 - Skutek [wniosek]: przy pull klaster nie wystawia nikomu poświadczeń do wdrażania aplikacji; przy push CI potrzebuje dostępu do tailnetu i sekretów.
 
 **Rozkład na zdania:**
@@ -130,37 +130,37 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Cytuj:** `opengitops-v1`, zasada 3 („Software agents automatically pull the desired state declarations from the source.”): model pull; definicja jest we wstępie, tu tylko odesłanie.
 
-**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [terraform.yaml](../../../.github/workflows/terraform.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [02-iac-gitops-ci.md](../knowledge-base/technologie/02-iac-gitops-ci.md) (sekcja 11), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3)
+**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [terraform.yaml](../../../.github/workflows/terraform.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [kubernetes.tf](../../../Terraform/kubernetes.tf) (Cilium i Argo CD), [02-iac-gitops-ci.md](../knowledge-base/technologie/02-iac-gitops-ci.md) (sekcja 11), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3)
 
 ### Akapit 2: pull, Argo CD (4 zdania, ~70 słów)
 
-**Po co:** pokazuje mechanizm F4 (stan w repo, dryf wykrywany i cofany) dla Kubernetesa i dwa celowe wyjątki. Prune = usuwanie z klastra obiektów, których nie ma już w gicie; selfHeal = cofanie ręcznej zmiany w klastrze do stanu z gita.
+**Po co:** pokazuje mechanizm F4 (stan w repo, dryf wykrywany i cofany) dla Kubernetesa i celowe wyjątki. Prune = usuwanie z klastra obiektów, których nie ma już w gicie; selfHeal = cofanie ręcznej zmiany w klastrze do stanu z gita.
 
 **Treść do przekazania:**
-- Jedna aplikacja Argo CD `app-of-apps` → cały katalog `Kubernetes/` (platforma, aplikacje, sam Argo CD i Cilium); renderowanie: Kustomize z Helmem.
-- `prune: true`, `selfHeal: true`, `PruneLast`, do 5 ponowień.
+- Jedna aplikacja Argo CD `app-of-apps` → katalog `Kubernetes/` (platforma i aplikacje) poza `bootstrap/cilium` i `bootstrap/argocd`, które instaluje i aktualizuje Terraform; renderowanie: Kustomize z Helmem.
+- `prune: true`, `selfHeal: true`, `PruneLast`; nieudana synchronizacja ponawiana bez limitu, najwyżej co 3 minuty, zawsze na najnowszym commicie (`retry: {limit: -1, refresh: true}`).
 - Odpytywanie repo: domyślny cykl Argo CD, bez webhooka GitHuba i bez własnego odstępu w repo [wniosek].
-- Wyjątek sieć: obiekty Ciliuma i `cilium-lb` z `Prune=false,Delete=false`; usunięcie DaemonSetu Ciliuma wyłącza sieć na każdym węźle.
-- Wyjątek dane gier: przestrzeń `pelican-servers` i definicje zasobów (CRD) pelican-k8s z `Prune=false`; usunięcie przestrzeni kasuje każdy wolumen gry, usunięcie CRD kasuje każdy serwer gry.
+- Wyjątek sieć: Cilium jest poza Argo CD (Terraform, DaemonSet z `prevent_destroy`), a pule adresów `cilium-lb` mają `Prune=false,Delete=false`; usunięcie DaemonSetu Ciliuma wyłącza sieć na każdym węźle.
+- Wyjątek dane: przestrzeń `pelican-servers` i definicje zasobów (CRD) pelican-k8s z `Prune=false`, CRD ESO z `Prune=false,Delete=false`; usunięcie przestrzeni kasuje każdy wolumen gry, usunięcie CRD pelican-k8s kasuje każdy serwer gry, usunięcie CRD ESO kasuje każdy ExternalSecret i każdy Secret, który ESO utworzył.
 
 **Rozkład na zdania:**
-1. Jedna aplikacja nadrzędna obejmuje cały katalog klastra.
+1. Jedna aplikacja nadrzędna obejmuje katalog klastra, poza siecią i samym Argo CD, które instaluje Terraform.
 2. Usuwanie obiektów spoza gita i cofanie ręcznych zmian (F4), odpytywanie repo.
-3. Wyjątek sieć: obiekty Ciliuma nigdy nie są usuwane, z powodem.
-4. Wyjątek dane gier: przestrzeń serwerów i ich definicje nie są usuwane, z powodem.
+3. Wyjątek sieć: Cilium poza Argo CD, pule adresów nigdy nie są usuwane, z powodem.
+4. Wyjątek dane: przestrzeń serwerów gier, ich definicje i definicje ESO nie są usuwane, z powodem.
 
-**Nie pisz:** fazy 0 (ręczne wgranie Ciliuma) i kolejności bootstrapu, bo to `implementacja.md`, część 6; stanu Synced/Healthy jako wyniku, bo to `weryfikacja.md`, część 6.
+**Nie pisz:** kolejności budowy (Terraform wgrywa Cilium i Argo CD, Argo CD resztę), bo to `implementacja.md`, części 5 i 6; stanu Synced/Healthy jako wyniku, bo to `weryfikacja.md`, część 6.
 
 **Cytuj:** nic.
 
-**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [cilium/kustomization.yaml](../../../Kubernetes/bootstrap/cilium/kustomization.yaml), [cilium-lb/kustomization.yaml](../../../Kubernetes/bootstrap/cilium-lb/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml), [pelican-k8s/kustomization.yaml](../../../Kubernetes/apps/pelican-k8s/kustomization.yaml), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: pruning Ciliuma), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3, 2.12)
+**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [kubernetes.tf](../../../Terraform/kubernetes.tf) (`prevent_destroy`), [cilium-lb/kustomization.yaml](../../../Kubernetes/bootstrap/cilium-lb/kustomization.yaml), [external-secrets/kustomization.yaml](../../../Kubernetes/bootstrap/external-secrets/kustomization.yaml) (łata CRD), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml), [pelican-k8s/kustomization.yaml](../../../Kubernetes/apps/pelican-k8s/kustomization.yaml), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: Terraform instaluje Cilium i Argo CD), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3, 2.12)
 
 ### Akapit 3: push, Terraform i Ansible (4 zdania, ~75 słów)
 
 **Po co:** druga droga zmiany, dla wszystkiego poza klastrem; czytelnik widzi, że tu dryf nie jest pilnowany ciągle. Root Terraformu = osobny katalog z własnym stanem i własnym planem.
 
 **Treść do przekazania:**
-- Root `Terraform/`: workflow `terraform.yaml`; na PR tylko plan, na `main` (push albo ręczne uruchomienie) `apply -auto-approve`, i to tylko gdy plan ma zmiany (`has_changes`).
+- Root `Terraform/`: workflow `terraform.yaml`; na PR tylko plan, na `main` (push albo ręczne uruchomienie) `apply -auto-approve`, i to tylko gdy plan ma zmiany (`has_changes`); uruchamia go też zmiana w `Kubernetes/bootstrap/cilium` albo `Kubernetes/bootstrap/argocd`, bo te dwa katalogi wgrywa Terraform.
 - Reguła pracy: najpierw lokalny `terraform plan` i `apply`, CI tylko potwierdza; lokalny plan wykrywa dryf, zanim CI zastosuje zmianę na żywej infrastrukturze.
 - Drugi root `Terraform/apps/`: konfiguruje działające już aplikacje przez ich API (Authentik, Sonarr/Radarr/Prowlarr, Jellyfin, AdGuard, CrowdSec); osobny workflow `terraform-apps.yaml`, który najpierw otwiera połączenia do aplikacji (`scripts/port-forward-apps.sh`). Stan obu rootów w Oracle Cloud Object Storage.
 - Ansible: workflow `ansible.yaml` po pushu w plikach playbooka hosta (albo ręcznie), łączy się z `carbon` przez tailnet (SSH).
@@ -402,7 +402,7 @@ Część 2 (rysunek 2):
 | Tylko na rysunku | Na rysunku i w tekście | Tylko w tekście |
 |---|---|---|
 | autor i Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
-| trzy przebiegi CI i ich cele | | prune i selfHeal, dwa wyjątki (Cilium, dane gier) z powodami |
+| trzy przebiegi CI i ich cele | | prune i selfHeal, wyjątki (Cilium i Argo CD poza Argo CD, pule `cilium-lb`, dane gier, CRD ESO) z powodami |
 | Bitwarden z boku: do CI odczyt i zapis, do ESO tylko odczyt | | plan w PR, apply na `main` tylko przy zmianach, lokalny plan przed pushem |
 | stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
 | | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
@@ -495,9 +495,9 @@ Rysunek 2, przepływ zmiany (`chapters/figures/przeplyw.tex`):
   \node[grp, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[box, text width=3.7cm] (carbon) at (12.2,-5.3) {carbon\\(SSH przez tailnet)};
-  \node[box, text width=3.7cm] (infra)  at (12.2,-7.0) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
-  \node[box, text width=3.7cm] (apps)   at (12.2,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
+  \node[box, text width=4.1cm] (carbon) at (12.4,-5.3) {carbon\\(SSH przez tailnet)};
+  \node[box, text width=4.1cm] (infra) at (12.4,-7.0) {Proxmox, Talos, Cilium, Argo CD, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
+  \node[box, text width=4.1cm] (apps) at (12.4,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);

@@ -269,7 +269,7 @@ Każdy akapit: warstwa → wybrane → główna alternatywa → powód; „Inne 
 - Usuwanie i samonaprawa w Argo CD: domyślnie wyłączone → tu włączone świadomie.
 - Alternatywa = stan poprzedni, push z CI: od 2025-09-12 workflow GitHub Actions `kubernetes.yaml` z `kubectl apply` na klastrze.
 - Plan migracji z 2025-12-17: cel „GitOps with ArgoCD”, zapis „Will eventually be automated by ArgoCD on Git push”; w tym samym commicie usunięty workflow `kubernetes.yaml`.
-- Powód: dryf wykrywany i cofany stale (F4); wg dokumentacji Argo CD potok CI nie potrzebuje dostępu do API serwera Argo CD. Dziś żaden workflow nie wgrywa manifestów (brak `kubectl apply`), ale CI ma dostęp do klastra: `terraform-apps.yaml` robi kubeconfig przez `talosctl` i `kubectl port-forward`, a ACL daje `tag:ci` port 6443.
+- Powód: dryf wykrywany i cofany stale (F4); wg dokumentacji Argo CD potok CI nie potrzebuje dostępu do API serwera Argo CD. Dziś jedyne manifesty wgrywane z CI to Cilium i Argo CD, które `terraform.yaml` stosuje przez provider `kbst/kustomization`; reszta przychodzi z Argo CD. CI ma też dostęp do klastra przez inne drogi: `terraform-apps.yaml` robi kubeconfig przez `talosctl` i `kubectl port-forward`, a ACL daje `tag:ci` port 6443.
 - Twój motyw wyboru Argo CD [autor, 2026-12-12]: panel WWW, w którym widać stan każdej aplikacji (alternatywa Flux takiego panelu w standardzie nie ma [wniosek]).
 - Inne alternatywy (do wyboru; przy budżecie ~95 słów zmieści się najwyżej jedna obok głównej):
   - Flux CD: bez własnego panelu WWW (strona Fluxa odsyła po interfejs do osobnych projektów), czyli przeczy twojemu motywowi.

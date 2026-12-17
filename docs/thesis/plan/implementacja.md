@@ -1,6 +1,6 @@
 # Przewodnik: chapters/implementacja.md
 
-Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–H z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026) i na granicę: twój kod, konfiguracja cudzych narzędzi, udział agentów AI. Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
+Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026) i na granicę: twój kod, konfiguracja cudzych narzędzi, udział agentów AI. Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
 Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
 Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0). Najpierw muszą być: `projekt.md` (tydzień 3), bo tu tylko odsyłasz do warstw, przepływu zmiany i modelu sekretów; `technologie.md` (tydzień 2), bo tam są powody wyboru narzędzi; pierwszy przebieg dryfu (tydzień 1), bo jego commit jest „stanem opisu” całej pracy i trafia do podpisów listingów (`plan/README.md`, §5). Po pierwszym buildzie LaTeX-a zmierz na tym rozdziale, ile słów mieści się na stronie (`plan/README.md`, §0).
 
@@ -15,7 +15,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 - Powód: przed repozytorium usługi stawiałeś wiele razy od zera, ręcznie, po utracie danych bez kopii [autor, 2026-12-08]. Konfiguracja w kodzie = mniej wiedzy, którą trzeba pamiętać.
 - IaC (Infrastructure as Code) = konfigurację infrastruktury opisuje kod w repozytorium. Definicja jest we wstępie (część 3), tu tylko odesłanie.
 - Pełny kod: publiczne repozytorium `github.com/ThePhaseless/Interstellar`, opis według jednego commita `main` `191ce85f` z 2026-12-12 (przebieg 1: 2026-12-12, 00:44–00:47 CET).
-- Zakres kodu: maszyny na Proxmoxie + część chmurowa (Oracle Cloud, Cloudflare, Hetzner, Tailscale, Bitwarden, GitHub); wszystko w jednym katalogu `Terraform/` (12 providerów w jednym roocie).
+- Zakres kodu: maszyny na Proxmoxie + część chmurowa (Oracle Cloud, Cloudflare, Hetzner, Tailscale, Bitwarden, GitHub); wszystko w jednym katalogu `Terraform/` (13 providerów w jednym roocie).
 - Podział pracy między rozdziałami: `projekt.md` mówi, co i dlaczego; ten rozdział mówi, jak to jest zrobione w plikach i poleceniach.
 
 **Rozkład na zdania:**
@@ -28,7 +28,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Cytuj:** `morris-iac-3` (s. 2, dosłowna definicja IaC) tylko jeśli przy odesłaniu powtarzasz pojęcie; zwykle wystarczy odesłanie do wstępu.
 
-**Dowody:** [os-czasu.md](../knowledge-base/os-czasu.md) (wiersz „Przed repo”, relacja autora), [historia/01](../knowledge-base/historia/01-start-docker-compose.md), [Terraform/backend.tf](../../../Terraform/backend.tf) (12 providerów), [decyzje w README.md](README.md)
+**Dowody:** [os-czasu.md](../knowledge-base/os-czasu.md) (wiersz „Przed repo”, relacja autora), [historia/01](../knowledge-base/historia/01-start-docker-compose.md), [Terraform/backend.tf](../../../Terraform/backend.tf) (13 providerów), [decyzje w README.md](README.md)
 
 ## Część 2: układ repozytorium (~230 słów; dziś 473 w wierszach 5–43)
 
@@ -39,8 +39,8 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Treść do przekazania:**
 
 - Dwa sposoby wdrażania zmian:
-  - push: zmianę wysyła na infrastrukturę człowiek albo GitHub Actions (`Terraform/`, `Ansible/`);
-  - pull: Argo CD w klastrze sam pobiera stan z gita i go stosuje (`Kubernetes/`).
+  - push: zmianę wysyła na infrastrukturę człowiek albo GitHub Actions (`Terraform/`, `Ansible/`); tą drogą Terraform wgrywa też do klastra Cilium i Argo CD (katalogi `Kubernetes/bootstrap/cilium` i `Kubernetes/bootstrap/argocd`);
+  - pull: Argo CD w klastrze sam pobiera stan z gita i go stosuje (reszta `Kubernetes/`).
 - Obok: `scripts/` (skrypty pomocnicze) i `.github/workflows/` (CI).
 
 **Rozkład na zdania:**
@@ -52,7 +52,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Cytuj:** nic.
 
-**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml)
+**Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml), [Terraform/kubernetes.tf](../../../Terraform/kubernetes.tf)
 
 ### Akapit 2: wiersze 9–14, Terraform i Ansible, popraw (4 zdania, ~60 słów)
 
@@ -88,9 +88,10 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Treść do przekazania:**
 
 - Główny plik `Kubernetes/kustomization.yaml` łączy dwa katalogi:
-  - `bootstrap/`: platforma, 15 komponentów: cilium, cilium-lb, longhorn, external-secrets, intel-gpu-operator, generic-device-plugin, traefik, crowdsec, tailscale-operator, reloader, observability, metrics-server, authentik, coredns-override, argocd;
+  - `bootstrap/`: platforma, 14 komponentów: cilium-lb, longhorn, external-secrets, intel-gpu-operator, generic-device-plugin, traefik, crowdsec, tailscale-operator, reloader, observability, metrics-server, authentik, coredns-override, argocd-ui (trasa i sekret OIDC panelu Argo CD);
   - `apps/`: aplikacje i ich wspólne zasoby (29 katalogów, w tym `common` i `networkpolicies`).
-- Charty Helm: renderowane przez Kustomize (sekcja `helmCharts:`), bez `helm install`; 13 takich kustomizacji (12 w `bootstrap/`, w `apps/` tylko `pelican-k8s`).
+- Poza tym plikiem dwa katalogi w `bootstrap/`: `cilium` i `argocd`; renderuje i wgrywa je Terraform (`Terraform/kubernetes.tf`), bo Argo CD nie wstanie w klastrze bez sieci podów.
+- Charty Helm: renderowane przez Kustomize (sekcja `helmCharts:`), bez `helm install`; 13 takich kustomizacji (12 w `bootstrap/`, w `apps/` tylko `pelican-k8s`), z tego 2 (Cilium, Argo CD) renderuje Terraform.
 - Argo CD: aplikacja `app-of-apps` śledzi gałąź `main`, katalog `Kubernetes`; `prune` = usuwa z klastra to, czego nie ma w gicie; `selfHeal` = cofa ręczne zmiany w klastrze.
 - Reloader: bez wdrażania; tylko restart Deployment / StatefulSet / DaemonSet po zmianie używanego ConfigMap lub Secret (`autoReloadAll`).
 
@@ -105,7 +106,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Cytuj:** `opengitops-v1` (zasada 3: agenci sami pobierają stan ze źródła), tylko jako odesłanie do definicji we wstępie.
 
-**Dowody:** [Kubernetes/kustomization.yaml](../../../Kubernetes/kustomization.yaml), [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml) (`--enable-helm`), [Kubernetes/AGENTS.md](../../../Kubernetes/AGENTS.md) (Reloader, `autoReloadAll`)
+**Dowody:** [Kubernetes/kustomization.yaml](../../../Kubernetes/kustomization.yaml), [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml) (`--enable-helm`), [Terraform/kubernetes.tf](../../../Terraform/kubernetes.tf) (`kustomization_build` dla `cilium` i `argocd`), [Kubernetes/AGENTS.md](../../../Kubernetes/AGENTS.md) (Reloader, `autoReloadAll`)
 
 ### Akapit 4: wiersze 22–25, skrypty i workflow, zostaje, skróć (2 zdania, ~30 słów)
 
@@ -113,7 +114,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Treść do przekazania:**
 
-- `scripts/`: 13 skryptów pomocniczych (1334 linie), np. wczytanie sekretów, kubeconfig, wdrożenie kustomizacji, lintery.
+- `scripts/`: 11 skryptów pomocniczych (1177 linii), np. wczytanie sekretów, kubeconfig, port-forwardy do aplikacji, lintery.
 - `.github/workflows/`: 5 workflow: `terraform.yaml` (plan przy PR, apply na `main`), `terraform-apps.yaml`, `ansible.yaml`, `ansible-lint.yaml`, `kubernetes-lint.yaml`.
 - Sekrety CI: jeden ręczny sekret repozytorium `BW_ACCESS_TOKEN` (token Bitwardena); resztę workflow pobiera z Bitwardena po identyfikatorach `BWS_ID_*`, które zapisuje Terraform → bez kopiowania sekretów na inne urządzenie (twoja myśl z wiersza 25 zostaje).
 
@@ -161,7 +162,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Treść do przekazania:**
 
-- `SETUP.md` w repo (po angielsku, 270 linii): sekcje Secrets, Bootstrap (wymagania, środowisko, kroki A–H, walidacja), Restore from Backups; kolejność rozdziału = kolejność `SETUP.md`.
+- `SETUP.md` w repo (po angielsku, 226 linii): sekcje Secrets, Bootstrap (wymagania, środowisko, kroki A–E, walidacja), Restore from Backups; kolejność rozdziału = kolejność `SETUP.md`.
 - Konta z `SETUP.md` (Prerequisites, pkt 1): domena w Cloudflare (rejestrator: OVH [autor, wiersz 54]), Oracle Cloud, Bitwarden Secrets Manager, Tailscale, Hetzner Cloud, Google Cloud (klient OAuth do logowania), plus GitHub (repo, GitHub App, Actions).
 
 **Rozkład na zdania:**
@@ -284,13 +285,13 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 - System uniksopodobny: macOS albo Linux; repo sklonowane na dysk.
 - Mise instaluje narzędzia z `.mise.toml` i `mise.lock`, m.in. `terraform`, `bws`, `kubectl`, `kustomize`, `helm`, `jq`, `talosctl`, `tflint`, `kube-linter`, `yq`, `uv`; mise musi być aktywowany w powłoce.
-- Poza mise i gitem trzy narzędzia systemowe: `tailscale`, `openssl`, `gh`. Wiersz 89 („jedynym wymaganiem”) jest więc nieprawdziwy.
+- Poza mise i gitem dwa narzędzia systemowe: `tailscale`, `gh`. Wiersz 89 („jedynym wymaganiem”) jest więc nieprawdziwy.
 
 **Rozkład na zdania:**
 
 1. Założenie o systemie: uniksopodobny, repo na dysku.
 2. Mise deklaruje i instaluje narzędzia z plików w repo.
-3. Czego mise nie daje: trzy narzędzia systemowe.
+3. Czego mise nie daje: dwa narzędzia systemowe.
 
 **Nie pisz:** historii „wielu prób” (devcontainer → Nix flake → mise), bo historia jest tylko w części 7 i tam też jest zbędna; „jedynym wymaganiem”; wersji narzędzi (decyzja 8); „Linux'a”, „git'em” (część 9).
 
@@ -468,26 +469,31 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 ### Akapit 7: wiersze 130–132, obiekty w klastrze, popraw (1–2 zdania, ~20 słów)
 
-**Po co:** czytelnik wie, że Terraform wkłada do klastra tylko jeden sekret, a resztę przenosi ESO.
+**Po co:** czytelnik wie, co Terraform wkłada do klastra: tylko fundament, bez którego Argo CD nie wstanie; resztę wgrywa Argo CD, a Secrety przenosi ESO. CNI = wtyczka sieci podów; bez niej węzły mają stan `NotReady` i nic się nie uruchamia.
 
 **Treść do przekazania:**
 
-- Terraform w klastrze: przestrzeń nazw `external-secrets` + Secret `bitwarden-access-token-kubernetes` z tokenem konta ESO (tylko odczyt).
-- Pozostałe Secrety w klastrze → ESO z Bitwardena.
+- Ten sam `terraform apply` z kroku A, gdy API klastra już odpowiada (po `talos_cluster` Terraform odpytuje API, aż odpowie):
+  - przestrzeń nazw `external-secrets` + Secret `bitwarden-access-token-kubernetes` z tokenem konta ESO (tylko odczyt);
+  - Secret `bitwarden-tls-certs`: CA (10 lat) i certyfikat serwera `bitwarden-sdk-server` (3 lata), wystawione providerem `hashicorp/tls`; ESO łączy się z Bitwardenem przez ten serwer tylko po HTTPS, więc certyfikatu nie da się pobrać przez ESO; `apply` w ostatnim roku ważności odnawia certyfikat z tymi samymi kluczami, a Reloader restartuje serwer; oba klucze prywatne leżą w stanie Terraformu w OCI;
+  - Cilium i Argo CD razem z `app-of-apps`: provider `kbst/kustomization` renderuje katalogi `Kubernetes/bootstrap/cilium` i `Kubernetes/bootstrap/argocd` (Kustomize z Helmem 3) i wgrywa każdy obiekt; Terraform zostaje ich właścicielem, a DaemonSet Ciliuma, przestrzeń i CRD Argo CD oraz `app-of-apps` mają `prevent_destroy`.
+- Dlaczego Terraform: Talos ma wyłączone CNI i kube-proxy (`cni.name = "none"`, `proxy.disabled = true`), więc bez Ciliuma nie wstanie żaden pod, także Argo CD; oba Secrety powstają przed Argo CD.
+- Pozostałe Secrety w klastrze → ESO z Bitwardena; reszta `Kubernetes/` → Argo CD (część 6).
 - Wiersz 131 („namespace, który będzie przechowywać sekrety z BWS”) jest nieprawdziwy: tam działa operator, a sekrety aplikacji powstają w ich własnych przestrzeniach nazw.
 
 **Rozkład na zdania:**
 
-1. Jedyny sekret, który Terraform wkłada wprost do klastra.
-2. (opcjonalne) Reszta Secretów przychodzi przez ESO.
+1. Sekrety, których ESO potrzebuje na start: token i certyfikat serwera SDK, z powodem certyfikatu.
+2. Cilium i Argo CD z aplikacją nadrzędną, z powodem (Talos bez CNI).
+3. (opcjonalne) Resztę Secretów przenosi ESO, resztę manifestów Argo CD.
 
-**Nie pisz:** wiersza 131.
+**Nie pisz:** wiersza 131; listy obiektów z renderu, bo to kod; że Argo CD zarządza sobą albo Ciliumem, bo ich właścicielem jest Terraform.
 
 **Cytuj:** nic.
 
-**Dowody:** [kubernetes.tf](../../../Terraform/kubernetes.tf)
+**Dowody:** [kubernetes.tf](../../../Terraform/kubernetes.tf), [talos.tf](../../../Terraform/talos.tf) (`cni.name`, `proxy.disabled`), [SETUP.md](../../../SETUP.md) (krok A), [.mise.toml](../../../.mise.toml) (Helm 3), [external-secrets/bitwarden-store.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml) (`caProvider`)
 
-## Część 6: kroki B–H (~170 słów; dziś pusty nagłówek w wierszu 134)
+## Część 6: kroki B–E (~170 słów; dziś pusty nagłówek w wierszu 134)
 
 ### Akapit 1: krok B, Ansible (3 zdania, ~50 słów)
 
@@ -519,7 +525,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 - Polecenia: `rm backend_override.tf` → plik `backend.auto.hcl` (`bucket = "tf-state"`, `namespace` z sekretu `oci-namespace` przez `bws` i `jq`) → `terraform init -migrate-state -backend-config=backend.auto.hcl` (odpowiedź „yes”).
 - Dopiero teraz, bo bucket `tf-state` i sekret `oci-namespace` powstały w kroku A.
-- `backend.auto.hcl` jest w `.gitignore`; ten sam plik czyta potem `Terraform/apps` w kroku G.
+- `backend.auto.hcl` jest w `.gitignore`; ten sam plik czyta potem `Terraform/apps` w kroku E.
 
 **Rozkład na zdania:**
 
@@ -532,50 +538,53 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [SETUP.md](../../../SETUP.md) (krok C), [Terraform/.gitignore](../../../Terraform/.gitignore), [bitwarden.tf](../../../Terraform/bitwarden.tf) (`oci-namespace`)
 
-### Akapit 3: kroki D–E, kubeconfig, Cilium, bootstrap (3 zdania, ~50 słów)
+### Akapit 3: krok D, czekanie na Argo CD (3 zdania, ~50 słów)
 
-**Po co:** czytelnik wie, jak pusty klaster dostaje sieć i platformę, zanim przejmie go Argo CD. CNI = wtyczka sieci podów; bez niej węzły mają stan `NotReady` i nic się nie uruchamia. Stempel = adnotacja, którą nadałby Argo CD, żeby potem przejął te obiekty.
-
-**Treść do przekazania:**
-
-- Krok D: `./scripts/setup-kubeconfig.sh` zapisuje `~/.talos/config` i `~/.kube/config` z sekretu `talosconfig`; `generate-bitwarden-tls.sh` tworzy CA i certyfikat (10 lat) dla serwera SDK Bitwardena i zapisuje je w klastrze jako Secret `bitwarden-tls-certs`.
-- Krok E, faza 0: Cilium ręcznie, bo Talos ma wyłączone CNI i kube-proxy (`cni.name = "none"`, `proxy.disabled = true`). Polecenie: `kustomize build --enable-helm` → `yq` dopisuje każdemu obiektowi adnotację `argocd.argoproj.io/tracking-id` → `kubectl apply --server-side`. Bez stempla: Argo CD nigdy nie przejmuje tych obiektów; do tego na obiektach Cilium `Prune=false,Delete=false` (ochrona przed usunięciem przez Argo CD).
-- Fazy 1–4 przez `scripts/apply-kubernetes.sh` (14 wywołań w kroku E): 1 adresy LoadBalancer Cilium i Reloader, 2 Longhorn i ESO, 3 Traefik, CrowdSec, operator Tailscale, 4 m.in. obserwowalność, Authentik.
-
-**Rozkład na zdania:**
-
-1. Kubeconfig i certyfikaty dla ESO.
-2. Faza 0: Cilium ręcznie, ze stemplem Argo CD, bo bez CNI węzły stoją.
-3. Fazy 1–4 skryptem, w kolejności zależności.
-
-**Nie pisz:** komponentów faz 1–4 po kolei, bo to `SETUP.md`; pełnego polecenia `yq` (to zapasowy listing).
-
-**Cytuj:** nic.
-
-**Dowody:** [SETUP.md](../../../SETUP.md) (kroki D i E, l. 127–176), [talos.tf](../../../Terraform/talos.tf) (l. 230–237), [cilium/kustomization.yaml](../../../Kubernetes/bootstrap/cilium/kustomization.yaml) (łaty `Prune=false,Delete=false`), [generate-bitwarden-tls.sh](../../../scripts/generate-bitwarden-tls.sh), [apply-kubernetes.sh](../../../scripts/apply-kubernetes.sh), [commit 1b214f1](https://github.com/ThePhaseless/Interstellar/commit/1b214f1)
-
-### Akapit 4: kroki F–H, aplikacje i Argo CD (2–3 zdania, ~40 słów)
-
-**Po co:** czytelnik wie, jak kończy się budowa i od którego momentu zmiany idą już tylko przez git.
+**Po co:** czytelnik wie, że po kroku C człowiek już niczego do klastra nie wgrywa, tylko czeka, aż Argo CD sam wgra resztę. CRD = definicja nowego rodzaju obiektu w Kubernetesie; obiekt danego rodzaju da się utworzyć dopiero, gdy jego CRD jest zarejestrowane.
 
 **Treść do przekazania:**
 
-- F: `apply-kubernetes.sh apps` (aplikacje). G: `port-forward-apps.sh` w tle, potem `terraform init -backend-config=../backend.auto.hcl && terraform apply` w `Terraform/apps` (konfiguracja działających aplikacji, dlatego po F). H: `apply-kubernetes.sh bootstrap/argocd`.
-- Dlaczego Argo CD na końcu: logowanie do niego tylko przez OIDC Authentika (`admin.enabled: "false"`), a sekret klienta (`authentik-argocd-client-secret`) tworzy krok G [wniosek: `SETUP.md` kolejności nie uzasadnia].
-- Po kroku H: Argo CD śledzi cały `Kubernetes/`, także siebie (`app-of-apps`); dalej zmiany tylko przez git. Obiekty fazy 0 przejmuje dzięki stemplowi. Obiekty faz 1–4 (`apply-kubernetes.sh`, bez stempla): według `SETUP.md` (zdanie o Cilium w kroku E) takich obiektów Argo CD nie przejmuje i nie usuwa [wniosek] [do sprawdzenia].
-- Fazy ręczne jako odstępstwo od GitOps: Argo CD bez sieci, sekretów i logowania w pustym klastrze nie działa [wniosek].
+- Polecenia z katalogu głównego repo: `./scripts/setup-kubeconfig.sh` zapisuje `~/.talos/config` i `~/.kube/config` z sekretu `talosconfig` (bez nich `kubectl` nie połączy się z klastrem); potem `kubectl wait`, każdy z limitem 30 minut: najpierw stan Synced aplikacji `app-of-apps`, potem stan Available Deploymentów, z którymi łączy się krok E (Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard, serwer i worker Authentika); stan Healthy `app-of-apps` sprawdza dopiero walidacja po kroku E.
+- Argo CD wgrywa całą resztę `Kubernetes/` (bez `cilium` i `argocd`) w jednej synchronizacji: najpierw przestrzenie nazw i CRD, czekając, aż każde CRD zostanie zarejestrowane, potem resztę obiektów.
+- Pierwsze próby padają, dopóki CRD się rejestrują, a webhook ESO jeszcze nie odpowiada; `app-of-apps` ponawia nieudaną synchronizację bez limitu (`retry.limit: -1`), z rosnącym odstępem (5 s, podwajany, najwyżej 3 minuty), zawsze na najnowszym commicie (`refresh: true`); niczego nie trzeba uruchamiać drugi raz.
+- CRD ESO przychodzą z chartu (`installCRDs: true`), wgrywane po stronie serwera i nigdy nieusuwane (`ServerSideApply=true,Prune=false,Delete=false`): dwa z nich przekraczają limit 256 KiB adnotacji przy zwykłym `kubectl apply`, a usunięcie CRD skasowałoby każdy ExternalSecret i każdy Secret, który ESO utworzył.
+- ExternalSecrety na kluczach, które zapisuje dopiero krok E (klient OIDC Argo CD, Grafany, Immicha, Pelicana, token synchronizacji Pelicana, hasło panelu CrowdSec), do kroku E kończą się błędem, a Argo CD ocenia taki ExternalSecret jako Degraded; dlatego krok D czeka na Synced i na aplikacje kroku E, a nie na Healthy [wniosek z `Terraform/apps` i reguły zdrowia ExternalSecret w Argo CD].
 
 **Rozkład na zdania:**
 
-1. Kroki F, G, H w kolejności, z powodem G po F.
-2. Dlaczego Argo CD na końcu: logowanie przez OIDC z sekretem z kroku G.
-3. (opcjonalne) Od teraz tylko git; ręczne fazy jako odstępstwo od GitOps.
+1. Krok D: kubeconfig, czekanie na synchronizację aplikacji nadrzędnej i na aplikacje, z którymi łączy się krok E.
+2. Argo CD wgrywa resztę klastra w jednej synchronizacji, definicje (CRD) najpierw.
+3. Pierwsze próby padają, a Argo CD ponawia je bez limitu na najnowszym commicie.
 
-**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); że Argo CD przejmuje wszystkie obiekty z faz 1–4, bo bez stempla to niepewne; że `generic-device-plugin` wgrywa któraś faza, bo trafia do klastra dopiero z Argo CD w kroku H [wniosek].
+**Nie pisz:** czasu do stanu Synced jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); że krok D czeka na Healthy, bo ExternalSecrety z kluczami z kroku E czekają na ten krok i Healthy przychodzi dopiero w walidacji.
+
+**Cytuj:** nic (dokumentacja ponawiania: `argocd-auto-sync`, jeśli opisujesz ponawianie szerzej).
+
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok D, 3. Validation), [setup-kubeconfig.sh](../../../scripts/setup-kubeconfig.sh), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh) (aplikacje kroku E), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml) (`retry`), [external-secrets/kustomization.yaml](../../../Kubernetes/bootstrap/external-secrets/kustomization.yaml) (`installCRDs: true`, łata CRD), [Kubernetes/AGENTS.md](../../../Kubernetes/AGENTS.md) (wpisy o CRD ESO i o `retry.limit: -1`), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`bitwarden-secrets_secret`), [auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
+
+### Akapit 4: krok E, konfiguracja aplikacji (2–3 zdania, ~40 słów)
+
+**Po co:** czytelnik wie, jak kończy się budowa, dlaczego ostatni krok zostaje ręczny i od którego momentu zmiany idą już tylko przez git.
+
+**Treść do przekazania:**
+
+- Polecenia z katalogu głównego repo: `./scripts/port-forward-apps.sh &` (połączenia do API aplikacji w tle), `cd Terraform/apps`, `terraform init -backend-config=../backend.auto.hcl && terraform apply`.
+- Dlaczego ręcznie i po kroku D: `Terraform/apps` konfiguruje działające aplikacje przez ich API (Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard, CrowdSec), przez port-forwardy; to jedyny ręczny krok w klastrze.
+- Krok E zakłada m.in. klienta OIDC Argo CD i zapisuje `authentik-argocd-client-secret` w Bitwardenie; ExternalSecret `argocd-oidc-secret` (katalog `Kubernetes/bootstrap/argocd-ui`) daje go Argo CD; logowanie do Argo CD działa tylko przez OIDC Authentika (`admin.enabled: "false"`), więc panel Argo CD jest dostępny dopiero po kroku E [wniosek].
+- Po budowie: Cilium i Argo CD należą do Terraformu (podbicie ich chartów uruchamia workflow Terraformu, model push), resztę `Kubernetes/` Argo CD pobiera z gita sam; dalej zmiany tylko przez git.
+- Odstępstwo od GitOps: Cilium i Argo CD instaluje i aktualizuje Terraform (push), bo Argo CD nie wstanie w klastrze bez sieci podów [wniosek].
+
+**Rozkład na zdania:**
+
+1. Krok E: konfiguracja działających aplikacji przez API, dlatego ręcznie i po kroku D.
+2. Panel Argo CD dopiero po kroku E, bo logowanie idzie przez OIDC z sekretem z tego kroku.
+3. (opcjonalne) Od teraz tylko git; Cilium i Argo CD przez Terraform jako odstępstwo od GitOps.
+
+**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); że Argo CD zarządza sobą albo Ciliumem, bo robi to Terraform.
 
 **Cytuj:** nic.
 
-**Dowody:** [SETUP.md](../../../SETUP.md) (kroki F–H), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
 
 ## Część 7: ewolucja E1–E5 (~180 słów + tabela; dziś brak)
 
@@ -651,7 +660,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 **Treść do przekazania:**
 
 - Wzór [wniosek]: każdy okres usuwa główną słabość poprzedniego: ręczne stawianie → git → automat CI → kod dla hosta i chmury → pull z Argo CD i sekrety w Bitwardenie → wejście bez VPS i nowa sieć klastra.
-- Czego żaden okres nie usunął: kroki ręczne z części 3 i 6 (host, router, konta, sekrety ręczne, fazy przed Argo CD).
+- Czego żaden okres nie usunął: kroki ręczne z części 3 i 6 (host, router, konta, sekrety ręczne, konfiguracja aplikacji w kroku E).
 
 **Rozkład na zdania:**
 
@@ -676,7 +685,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 - Kod własny z liczbą linii:
   - moduł Terraform `talos-node` (53 linie: aktualizacja węzła z bramką Longhorna);
   - wtyczka Traefika `authentik-challenge` w Go (107 linii + test 99 linii): klientom spoza przeglądarki zamienia przekierowanie do Authentika na odpowiedź `401`;
-  - `scripts/`: 13 skryptów, 1334 linie;
+  - `scripts/`: 11 skryptów, 1177 linii;
   - playbook `setup-proxmox.yaml` (658 linii).
 - Własne repozytoria [pomiar 2026-12-12, GitHub API]: `ThePhaseless/terraform-provider-jellyfin` (provider Terraform dla Jellyfina, nie fork, od 2026-03-27; commity: ty 218, Copilot 50, boty Renovate i GitHub Actions 147) i `ThePhaseless/renovate-config` (wspólny preset Renovate, od 2026-11-04, 3 commity, wszystkie twoje). Copilot to agent AI, więc provider należy też do części o udziale AI.
 
@@ -743,4 +752,4 @@ Listingi i tabela poza liczbą słów. Podpis każdego listingu: ścieżka pliku
   - E3 | 2025-07-26 → 2026-01-31 | dryf (serwer commituje zmiany), brak IaC hosta i VPS, brak kopii [wniosek] | Terraform, Ansible; k3s w LXC z `kubectl apply` z CI | `6930efc`, `162b32c`, `06ecf16`
   - E4 | 2026-02-01 → 2026-07-31 | uprzywilejowany LXC, brak prune i wykrywania dryfu, dane bez replikacji, puste sekrety w repo [wniosek] | Talos w 3 VM, Argo CD, Longhorn, Bitwarden + ESO, stan w OCI, auto-apply | `bc91666` → `6757719` → `327eff3`, `e78ea0b`, `ffea00e`
   - E5 | 2026-08-01 → 2026-12-07 | wejście przez VPS z HAProxy, NetworkPolicy bez egzekwowania [wniosek] | wejście na domowym IP, egzekwowane NetworkPolicy, Cilium zamiast Flannela, kube-proxy i MetalLB | `7158f21`, `5d7f26e`, `930e1e8`, `1b214f1`, `55ecd33`, `6781fa7`
-- Zapasowy listing (część 6, akapit 3): polecenie fazy 0 z `SETUP.md`, l. 144–148 (5 linii): `kustomize build --enable-helm` → `yq` ze stemplem `tracking-id` → `kubectl apply --server-side` → `rollout status ds/cilium`.
+- Zapasowy listing (część 5, akapit 7): `Terraform/kubernetes.tf`, blok `resource "kustomization_resource" "bootstrap_protected"` (17 linii; numery linii sprawdź na commicie opisu). Pokazuje: `for_each` po obiektach z renderu Ciliuma i Argo CD, które należą do zbioru chronionego (DaemonSet Ciliuma, przestrzeń i CRD Argo CD, `app-of-apps`), `wait = true`, limity 15 minut, `depends_on` na API i oba Secrety ESO, `prevent_destroy`. Co nieoczywiste: Terraform wgrywa CNI i Argo CD, zanim Argo CD w ogóle istnieje, a `prevent_destroy` chroni tylko obiekty, których usunięcie kładzie klaster. Autor: konfiguracja.

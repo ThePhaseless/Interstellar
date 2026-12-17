@@ -355,7 +355,7 @@ Każde pojęcie: definicja ze źródła, jedno zdanie o tym, gdzie wraca w pracy
 4. Ciągłe uzgadnianie (zasada 4) i różnica wobec wdrażania przez CI.
 5. Gdzie wraca: dryf w weryfikacji; opcjonalnie dane aplikacji poza stanem pożądanym jako most do 3-2-1.
 
-**Nie pisz:** opisu Argo CD, bo to `technologie.md`, część 3, akapit 6; gdzie projekt odstępuje od zasad (ręczny pierwszy start Ciliuma, Terraform z CI w modelu push), bo to opis systemu w `projekt.md`; Beetza i Harrera bez lektury.
+**Nie pisz:** opisu Argo CD, bo to `technologie.md`, część 3, akapit 6; gdzie projekt odstępuje od zasad (Cilium i Argo CD instalowane przez Terraform z CI w modelu push), bo to opis systemu w `projekt.md`; Beetza i Harrera bez lektury.
 
 **Cytuj:** `opengitops-v1` (zasady 1–4 i słownik; przeczytane w pełni, tag v1.0.0).
 

@@ -34,9 +34,9 @@
   \node[grp, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[box, text width=3.7cm] (carbon) at (12.2,-5.3) {carbon\\(SSH przez tailnet)};
-  \node[box, text width=3.7cm] (infra)  at (12.2,-7.0) {Proxmox, Talos, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
-  \node[box, text width=3.7cm] (apps)   at (12.2,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
+  \node[box, text width=4.1cm] (carbon) at (12.4,-5.3) {carbon\\(SSH przez tailnet)};
+  \node[box, text width=4.1cm] (infra) at (12.4,-7.0) {Proxmox, Talos, Cilium, Argo CD, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
+  \node[box, text width=4.1cm] (apps) at (12.4,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
