@@ -258,7 +258,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Reguły tailnetu jako kod (`Tailscale/policy.hujson`, wgrywa Terraform):
   - właściciel (`autogroup:owner`) → wszystko;
   - CI (`tag:ci`) → Proxmox 22 i 8006, węzły 6443 i 50000, DNS (53);
-  - goście z udostępnionym dostępem (`autogroup:shared`) → tylko serwer Minecraft (25565, 8100) i DNS (53);
+  - goście z udostępnionym dostępem (`autogroup:shared`) → w praktyce tylko DNS (53): reguła do serwera Minecraft (25565, 8100) celuje w `tag:minecraft`, którego nie ma żadne urządzenie (`tailscale status`, 2026-12-18), więc nic nie otwiera [wniosek];
   - funnel (publikacja urządzenia w internecie przez Tailscale) zablokowany dla infrastruktury.
 - `kubectl` przez proxy API operatora Tailscale: właściciel tailnetu dostaje w klastrze grupę `system:masters` (pełne uprawnienia), bez wpisywania adresów e-mail w klaster.
 - Panele WWW (Argo CD, Longhorn, Grafana, panel Traefika, qBittorrent) nie są w tailnecie: idą publiczną drogą za Authentikiem; dostęp zależy od tożsamości, nie od adresu źródłowego.
