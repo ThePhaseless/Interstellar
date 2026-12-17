@@ -4,9 +4,23 @@
 
 Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każde następne poziomy korzystają z poprzednich:
 
-1. Host fizyczny: `carbon` z Proxmoxem
+1. Host fizyczny: `carbon` z Proxmoxem i serwerem NFS
+    - Konfigurowany przez Ansible
+    - Zarządzany przez Terraform
+    - AMD Ryzen 9 3950X
+    - Intel Arc B580
+    - 64GB DDR4
+    - 5x3TB HDD
+    - 2x1TB + 256GB SSD
 2. Zasoby dyskowe i pamięciowe: ZFS oraz serwer NFS
-3. Maszyny wirtualne: 3 maszyny Talos Linux
+    - Macierze ZFS:
+      - mirror SSD 1TB - `rpool` - dla systemu Proxmox
+      - RAIDZ1 HDD - `Storage` - jeden dysk można stracić bez utraty danych
+    - SSDStage - Pełny dysk jako cache do pobrania danych. Minimalizuje czas pracy dysków HDD
+    - `/srv/downloads` - zunifikowany, przy pomocy `mergerfs`, folder łączący `SSDStage` oraz `Storage` z priorytetem na `SSDStage`
+3. Maszyny wirtualne: 3 maszyny Talos Linux `talos-1` - `talos-3`
+    - `talos-1` dostaje GPU Intel Arc
+    - 120GB z `rpool` na system i wolumeny PVC Kubernetes
 4. Klaster Kubernetes
 5. Serwisy podzielone na tzw. Namespace'y
 
@@ -16,10 +30,8 @@ gdzie występują następujące zależności:
 - 2->3: Dyski przypisane dla węzłów, na których trzymane są repliki wolumenów serwisów
 - 2->4: Wspólny dysk sieciowy NFS na duże pliki dla klastra gdzie pody mają bezpośredni dostęp
 - 3->4: Klaster stworzony z węzłów z maszyn wirtualnych
-- 1,2,4->5: Dane do metryk z logami
+- 4->5: Dane do metryk z logami
 
 ![Warstwy systemu od sprzętu do aplikacji](figures/warstwy.tex){#fig:warstwy}
-
-
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
