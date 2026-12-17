@@ -184,7 +184,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Renovate: PR z aktualizacjami obrazów, chartów Helm, providerów Terraform i akcji GitHub.
 - Wspólny preset autora poza tym repo (`ThePhaseless/renovate-config`): aktualizacje non-major w jednej grupie z automerge, najwcześniej 3 dni po wydaniu (baza wiedzy, odczyt presetu 2026-11-27).
 - Na człowieka czekają (`automerge: false` w repo): minor i major Kubernetesa (każdy minor Talosa ogranicza wersję Kubernetesa), minor i major Ciliuma (CNI przetacza się po każdym węźle), wtyczka bouncera CrowdSec dla Traefika (gdy się nie załaduje, padają wszystkie trasy).
-- Słabe miejsce: przebieg na `main` (krok planu) vs blokada stanu Terraformu w OCI trzymana przez inny przebieg, np. plan z PR (błąd `412`/`404`) → przebieg pada bez apply, brak automatycznego ponowienia → scalona zmiana niezastosowana.
+- Słabe miejsce: gdy przebieg Terraformu na `main` się nie uda (np. przerwane pobieranie narzędzia w CI albo blokada stanu trzymana ponad 10 minut przez lokalne uruchomienie), kończy się bez apply i nic go nie ponawia, więc scalona zmiana zostaje niezastosowana, dopóki ktoś nie uruchomi go ponownie. Przebiegi CI nie ścigają się już o blokadę: każdy stan Terraformu ma jedną kolejkę (`concurrency` z `queue: max`, od 2026-12-17).
 
 **Rozkład na zdania:**
 1. Kto proponuje aktualizacje i które scalają się same.
