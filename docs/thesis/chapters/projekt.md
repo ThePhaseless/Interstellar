@@ -53,24 +53,22 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
     - Sieć: Cilium pomiędzy podami, Cilium LB - wirtualne adresy IP w sieci lokalnej
     - Urządzenia: `generic-device-plugin` (USB)
     - Utrzymanie: descheduler
-  - `intel-device-plugins` - urządzenia:
-    - `intel-gpu-operator` (GPU)
-  - `tailscale` - sieć: operator Tailscale, dostęp spoza sieci lokalnej
-  - `traefik`, `crowdsec`, `authentik` - wejście: Traefik, CrowdSec, Authentik
-  - `longhorn-system` - miejsce na dane: wolumeny Longhorn
-  - `external-secrets` - sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
-  - `argocd` - utrzymanie: ArgoCD
-  - `reloader` - utrzymanie: Reloader
   - `observability` - obserwacja:
     - Grafana, Loki, Mimir, Alloy, Promtail
     - `talos-kmsg-shipper`, `node-exporter`
+  - Po jednym komponencie, w namespace o jego nazwie:
+    - Sieć: operator Tailscale, dostęp spoza sieci lokalnej
+    - Wejście: Traefik, CrowdSec, Authentik
+    - Miejsce na dane: wolumeny Longhorn (`longhorn-system`)
+    - Sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
+    - Urządzenia: `intel-gpu-operator` (GPU, `intel-device-plugins`)
+    - Utrzymanie: ArgoCD, Reloader
 - Serwisy:
   - `media`: Jellyfin, Sonarr, Seerr
   - `utilities`: copyparty, Immich, borgbackup
-  - `home`: AdGuard Home
-  - `printing`: Pagewire
-  - `pelican`: Pelican
-  - `pelican-servers`: Serwery gier, np. Valheim
+  - Po jednej aplikacji:
+    - `home` (AdGuard Home), `printing` (Pagewire)
+    - `pelican` (Pelican), `pelican-servers` (serwery gier, np. Valheim)
 - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu
