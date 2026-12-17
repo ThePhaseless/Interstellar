@@ -86,7 +86,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Treść do przekazania:**
 - 15 komponentów platformy według tego, co dają:
-  - sieć: Cilium, `cilium-lb` (adresy LoadBalancer), `coredns-override`;
+  - sieć: Cilium, `cilium-lb` (adresy LoadBalancer); `coredns-override` nie daje żadnej funkcji (trzyma w Argo CD domyślny Corefile, żeby Argo CD nie usunął żywej ConfigMapy CoreDNS; po usunięciu nadpisania hairpin NAT 2026-05-14), więc w tekście go nie nazywaj;
   - dane: Longhorn (wolumeny replikowane między VM);
   - sekrety: External Secrets Operator (pobiera sekrety z Bitwardena);
   - wejście: Traefik (proxy i TLS), CrowdSec (bany, WAF), Authentik (logowanie);
