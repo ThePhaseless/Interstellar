@@ -4,8 +4,9 @@
 
 Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każde następne poziomy korzystają z poprzednich:
 
-1. Host fizyczny: `carbon` z Proxmoxem i serwerem NFS
+1. Host fizyczny: `carbon` z Proxmoxem
     - Konfigurowany przez Ansible
+    - Serwer NFS 4.2
     - Zarządzany przez Terraform
     - AMD Ryzen 9 3950X
     - Intel Arc B580
@@ -17,12 +18,17 @@ Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie k
       - mirror SSD 1TB - `rpool` - dla systemu Proxmox
       - RAIDZ1 HDD - `Storage` - jeden dysk można stracić bez utraty danych
     - SSDStage - Pełny dysk jako cache do pobrania danych. Minimalizuje czas pracy dysków HDD
-    - `/srv/downloads` - zunifikowany, przy pomocy `mergerfs`, folder łączący `SSDStage` oraz `Storage` z priorytetem na `SSDStage`
+    - `/srv/downloads` - zunifikowany, przy pomocy `mergerfs`, folder łączący `SSDStage` oraz `Storage` z priorytetem zapisu na `SSDStage`
 3. Maszyny wirtualne: 3 maszyny Talos Linux `talos-1` - `talos-3`
     - `talos-1` dostaje GPU Intel Arc
+    - `talos-2` dostaje drukarkę USB - przeznaczenie poza zakresem pracy
     - 120GB z `rpool` na wolumeny PVC Kubernetes
     - 64GB z `rpool` na system
+    - 192.168.1.\<VMID\> (np. 192.168.1.110)
 4. Klaster Kubernetes
+    - Wirtualne adresy IP dla serwisów z Cilium 192.168.1.11–20
+    - Wspólny wirtualny IP klastra bez potrzeby odpytywania konkretnej maszyny
+    - Nieparzysta liczba pozwala utrzymać większość przy rozjechanym stanie klastra (np. po restarcie albo aktualizacji)
 5. Serwisy podzielone na tzw. Namespace'y
 
 gdzie występują następujące zależności:
