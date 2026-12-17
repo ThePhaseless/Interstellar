@@ -79,6 +79,20 @@ W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy zro
 
 - Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
 - Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions oraz zestawy instrukcji wykonują się na wyznaczonych maszynach
-- Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je
+- Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
+  - cały katalog jest zapisany jako `app-of-apps` i obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartym
+  - opcja `prune: true`: usuwa obiekty, których nie ma w gitcie
+  - opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
+  - wyjątki:
+    - Aplikacje Cilium i jego Load Balancer - ze względu na specyfikę zależności, jest on utrzymywany przez terraforma
+    - cały namespace `pelican-servers` - zarządzany przez pelicana, pozwala pominąć definicje tymczasowych serwerów w gitcie, które zaśmiecały by historię 
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
+
+## Sieć i dostęp
+
+Aby można było dostać się do serwisów z internetu, został utworzony rekord DNS w panelu Cloudflare na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszytkie adresy IP z których przychodzą zapytania sieciowe.
+
+W routerze domowym stworzono również regułę na otwarcie portów 80 i 443 na IP rozgłaszanego przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
+
+![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}

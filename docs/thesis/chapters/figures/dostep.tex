@@ -1,0 +1,49 @@
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth,
+  box/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
+  db/.style={box, cylinder, shape border rotate=90, aspect=0.15},
+  grp/.style={draw, dashed, inner sep=6pt, rounded corners},
+  ttl/.style={font=\scriptsize\itshape, align=left, anchor=north west, inner sep=0pt},
+  lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
+  every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
+  % droga publiczna (F2)
+  \node[ttl] (pt) at (-0.2,0.55) {Droga publiczna (F2)};
+  \node[box] (kl)  at (1.6,-0.3) {Klient\\z internetu lub LAN};
+  \node[db]  (dns) at (6.2,-0.3) {DNS Cloudflare\\nazwa $\rightarrow$ IP domu};
+  \draw[->, dashed] (kl) -- node[lbl, above] {zapytanie} (dns);
+  \node[box] (rt)  at (1.6,-2.0) {Router domowy\\porty 80 i 443};
+  \draw[->] (kl) -- (rt);
+  \node[lbl, anchor=west] at ([xshift=2pt]rt.east) {klient z LAN:\\hairpin NAT};
+  \node[box] (tr)  at (1.6,-3.7) {Traefik, adres\\192.168.1.11, TLS};
+  \draw[->] (rt) -- (tr);
+  \node[box] (fl)  at (1.6,-5.5) {CrowdSec: bany,\\WAF, limit żądań};
+  \draw[->] (tr) -- (fl);
+  \node[lbl, anchor=west] at ([xshift=2pt]fl.east) {LAN i pody\\omijają filtr};
+  \node[box] (fa)  at (0.6,-7.4) {Forward-auth\\Authentika};
+  \node[box] (oi)  at (3.9,-7.4) {Jellyfin, Immich\\(logowanie OIDC)};
+  \draw[->] (fl.south) -- ++(0,-0.4) -| (fa);
+  \draw[->] (fl.south) -- ++(0,-0.4) -| (oi);
+  \fill (fl.south) ++(0,-0.4) circle (1.5pt); % kropka: rozgałęzienie jednej strzałki
+  \node[box] (ap)  at (0.6,-9.3) {Pozostałe\\aplikacje};
+  \draw[->] (fa) -- node[lbl, right] {sesja\\ważna} (ap);
+  \node[lbl, anchor=north, text width=2.6cm, align=center] (pub) at (0.6,-9.85) {katalog \texttt{/public}\\copyparty bez logowania};
+  \node[box] (au)  at (5.9,-9.3) {Authentik};
+  \node[box] (go)  at (5.9,-11.0) {Konto Google};
+  \draw[->, dashed] (fa.south east) -- (au.west);
+  \draw[->, dashed] (oi) -- (au);
+  \draw[->] (au) -- node[lbl, left] {jedyna metoda\\logowania} (go);
+  \node[grp, fit=(pt)(kl)(dns)(fa)(oi)(pub)(go)] {};
+  % administracja (F3)
+  \node[ttl] (at) at (9.0,0.55) {Administracja (F3)};
+  \node[box, text width=4.0cm] (ow) at (11.4,-0.3) {Właściciel, CI\\(GitHub Actions)};
+  \node[box, text width=4.0cm] (ts) at (11.4,-2.0) {Tailnet\\(reguły dostępu w repo)};
+  \draw[->] (ow) -- (ts);
+  \node[box, text width=4.0cm] (cb) at (11.4,-3.7) {carbon: SSH (22),\\Proxmox (8006)};
+  \node[box, text width=4.0cm] (nd) at (11.4,-5.5) {API Kubernetesa (6443)\\i Talosa (50000)};
+  \node[box, text width=4.0cm] (op) at (11.4,-7.4) {\texttt{kubectl} przez\\operator Tailscale};
+  \draw[->] (ts) -- (cb);
+  \draw[->] (ts.west) -- ++(-0.3,0) |- (nd);
+  \draw[->] (ts.west) -- ++(-0.3,0) |- (op);
+  \fill (ts.west) ++(-0.3,0) circle (1.5pt);
+  \node[grp, fit=(at)(ow)(op)] {};
+\end{tikzpicture}%

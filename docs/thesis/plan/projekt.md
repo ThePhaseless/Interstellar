@@ -1,7 +1,7 @@
 # Przewodnik: chapters/projekt.md
 
 Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
-Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 56), plus 2 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 56), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
 Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
@@ -381,7 +381,7 @@ Stan na 2026-12-11: żadne nie ma odpowiedzi.
 
 ## Rysunki i tabele
 
-Oba rysunki w TikZ (decyzja autora 2026-12-16), każdy w osobnym pliku `docs/thesis/chapters/figures/<nazwa>.tex`, wstawione do rozdziału zwykłą składnią obrazu Markdown, `![Podpis](figures/warstwy.tex){#fig:warstwy}` (filtr `figures.lua` rozpoznaje `.tex`; sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
+Wszystkie trzy rysunki w TikZ (decyzja autora 2026-12-16; rysunek 3 do części 3 dodany decyzją autora 2026-12-17), każdy w osobnym pliku `docs/thesis/chapters/figures/<nazwa>.tex`, wstawione do rozdziału zwykłą składnią obrazu Markdown, `![Podpis](figures/warstwy.tex){#fig:warstwy}` (filtr `figures.lua` rozpoznaje `.tex`; sposób: `README.md`, sekcja „Rysunki”). Na rysunkach nie ma modelu CPU, wersji narzędzi ani ścieżek plików; zamiast nazw plików workflow opisy („Terraform: infrastruktura”, „Terraform: konfiguracja aplikacji”, „Ansible: host”).
 
 **Co na rysunku, a co w tekście.** Rysunek pokazuje, co jest i jak jest ułożone lub połączone (nazwy, warstwy, kierunki). Tekst mówi to, czego rysunek nie pokaże: po co, liczby, wyjątki, skutki i wnioski. Tekst odsyła do rysunku i nie przepisuje jego bloków; wspólne są tylko nazwy głównych elementów.
 
@@ -407,6 +407,18 @@ Część 2 (rysunek 2):
 | stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
 | | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
 | | | słabe miejsce: blokada stanu, apply bez ponowienia |
+
+Część 3 (rysunek 3, `chapters/figures/dostep.tex`, „Droga żądania do usług: publiczna i administracyjna”, `{#fig:dostep}`):
+
+| Tylko na rysunku | Na rysunku i w tekście | Tylko w tekście |
+|---|---|---|
+| kolejność kroków drogi publicznej: klient → DNS → router → Traefik → filtr → forward-auth albo logowanie OIDC aplikacji | F2 i F3 jako dwie osobne drogi | dlaczego bez proxy Cloudflare (IP klienta dla CrowdSec); IP domu dynamiczne, aktualizuje `cloudflare-ddns` |
+| tor administracyjny: właściciel i CI → tailnet → porty 22, 8006, 6443, 50000, `kubectl` przez operator Tailscale | Google jako jedyna metoda logowania | grupy dostępu, „bez polityki = zamknięte”, ręczna aktywacja kont |
+| | wyjątki: Jellyfin i Immich (własne OIDC), `/public` copyparty | brak split-horizon i skutek: bez łącza LAN nie dojdzie do usług po nazwie |
+| | LAN i pody omijają filtr | reguły tailnetu (trzy grupy), panele WWW za Authentikiem zamiast w tailnecie |
+| | | domyślna odmowa ruchu między podami i jej powód (commit `a7d5281`) |
+
+Rysunek 3 stoi pod nagłówkiem części 3; akapity 3.1–3.3 odsyłają do niego („rysunek \ref{fig:dostep}”) i nie przepisują kolejności kroków. Wstawiony 2026-12-17 bez dopisku GSI na tej samej zasadzie co rysunki 1 i 2 (do potwierdzenia przez autora i promotora, zadanie z rozmowy o GSI).
 
 **Dlaczego TikZ.** TikZ jest już w TinyTeX, więc budowanie nie potrzebuje nowych narzędzi; rysunek jest wektorowy i ma czcionkę pracy. Mermaid odpadł (sprawdzone 2026-12-16): `mermaid-cli` potrzebuje Node i Chromium, a `mmdr` przez `uv` ucina litery w rysunku 1 (`block-beta`). Rysunek 1 nie ma strzałek: relacje (GPU, USB, dyski VM, wolumeny dla podów) są w etykietach bloków i w tekście.
 
