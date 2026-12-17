@@ -53,14 +53,17 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
     - Sieć: Cilium pomiędzy podami, Cilium LB - wirtualne adresy IP w sieci lokalnej
     - Urządzenia: `generic-device-plugin` (USB)
     - Utrzymanie: descheduler
-  - `intel-device-plugins`, `node-feature-discovery` - urządzenia: `intel-gpu-operator` (GPU)
+  - `intel-device-plugins` - urządzenia:
+    - `intel-gpu-operator` (GPU)
   - `tailscale` - sieć: operator Tailscale, dostęp spoza sieci lokalnej
   - `traefik`, `crowdsec`, `authentik` - wejście: Traefik, CrowdSec, Authentik
   - `longhorn-system` - miejsce na dane: wolumeny Longhorn
   - `external-secrets` - sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
   - `argocd` - utrzymanie: ArgoCD
   - `reloader` - utrzymanie: Reloader
-  - `observability` - obserwacja: Grafana, Loki, Mimir, Alloy, Promtail, `talos-kmsg-shipper`, `node-exporter`
+  - `observability` - obserwacja:
+    - Grafana, Loki, Mimir, Alloy, Promtail
+    - `talos-kmsg-shipper`, `node-exporter`
 - Serwisy:
   - `media`: Jellyfin, Sonarr, Seerr
   - `utilities`: copyparty, Immich, borgbackup
