@@ -1,7 +1,7 @@
 # Przewodnik: chapters/projekt.md
 
 Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
-Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 56), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 55), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
 Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
@@ -155,28 +155,26 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Dowody:** [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml), [kubernetes.tf](../../../Terraform/kubernetes.tf) (`prevent_destroy`), [cilium-lb/kustomization.yaml](../../../Kubernetes/bootstrap/cilium-lb/kustomization.yaml), [external-secrets/kustomization.yaml](../../../Kubernetes/bootstrap/external-secrets/kustomization.yaml) (łata CRD), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml), [pelican-k8s/kustomization.yaml](../../../Kubernetes/apps/pelican-k8s/kustomization.yaml), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: Terraform instaluje Cilium i Argo CD), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (1.3, 2.12)
 
-### Akapit 3: push, Terraform i Ansible (4 zdania, ~75 słów)
+### Akapit 3: push, Terraform i Ansible (3 zdania, ~55 słów)
 
 **Po co:** druga droga zmiany, dla wszystkiego poza klastrem; czytelnik widzi, że tu dryf nie jest pilnowany ciągle. Root Terraformu = osobny katalog z własnym stanem i własnym planem.
 
 **Treść do przekazania:**
 - Root `Terraform/`: workflow `terraform.yaml`; na PR tylko plan, na `main` (push albo ręczne uruchomienie) `apply -auto-approve`, i to tylko gdy plan ma zmiany (`has_changes`); uruchamia go też zmiana w `Kubernetes/bootstrap/cilium` albo `Kubernetes/bootstrap/argocd`, bo te dwa katalogi wgrywa Terraform.
-- Reguła pracy: najpierw lokalny `terraform plan` i `apply`, CI tylko potwierdza; lokalny plan wykrywa dryf, zanim CI zastosuje zmianę na żywej infrastrukturze.
 - Drugi root `Terraform/apps/`: konfiguruje działające już aplikacje przez ich API (Authentik, Sonarr/Radarr/Prowlarr, Jellyfin, AdGuard, CrowdSec); osobny workflow `terraform-apps.yaml`, który najpierw otwiera połączenia do aplikacji (`scripts/port-forward-apps.sh`). Stan obu rootów w Oracle Cloud Object Storage.
 - Ansible: workflow `ansible.yaml` po pushu w plikach playbooka hosta (albo ręcznie), łączy się z `carbon` przez tailnet (SSH).
 - Dryf Terraformu i Ansible widać tylko przy uruchomieniu planu; nic go nie sprawdza ciągle [wniosek].
 
 **Rozkład na zdania:**
 1. Infrastruktura: plan w PR, apply na `main` tylko przy zmianach.
-2. Reguła lokalnego planu przed pushem, CI jako potwierdzenie.
-3. Osobny root dla konfiguracji aplikacji przez API i host przez Ansible po tailnecie.
-4. Granica modelu push: dryf widać tylko przy planie.
+2. Osobny root dla konfiguracji aplikacji przez API i host przez Ansible po tailnecie.
+3. Granica modelu push: dryf widać tylko przy planie.
 
-**Nie pisz:** kroków CI (lint, token GitHub App, pobieranie sekretów), bo to `implementacja.md`; wyników planu, bo to `weryfikacja.md`, część 6.
+**Nie pisz:** kroków CI (lint, token GitHub App, pobieranie sekretów), bo to `implementacja.md`; wyników planu, bo to `weryfikacja.md`, część 6; reguły lokalnego planu przed pushem, bo to zasada pracy agentów w repo, nie cecha systemu (decyzja autora 2026-12-17).
 
 **Cytuj:** nic.
 
-**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml), [terraform-apps.yaml](../../../.github/workflows/terraform-apps.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [Terraform/apps](../../../Terraform/apps/backend.tf), [backend.tf](../../../Terraform/backend.tf), [CLAUDE.md](../../../CLAUDE.md) (sekcja Workflow, lokalny plan)
+**Dowody:** [terraform.yaml](../../../.github/workflows/terraform.yaml), [terraform-apps.yaml](../../../.github/workflows/terraform-apps.yaml), [ansible.yaml](../../../.github/workflows/ansible.yaml), [Terraform/apps](../../../Terraform/apps/backend.tf), [backend.tf](../../../Terraform/backend.tf)
 
 ### Akapit 4: aktualizacje i słabe miejsce (3 zdania, ~50 słów)
 
@@ -403,7 +401,7 @@ Część 2 (rysunek 2):
 |---|---|---|
 | autor i Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
 | trzy przebiegi CI i ich cele | | prune i selfHeal, wyjątki (Cilium i Argo CD poza Argo CD, pule `cilium-lb`, dane gier, CRD ESO) z powodami |
-| Bitwarden z boku: do CI odczyt i zapis, do ESO tylko odczyt | | plan w PR, apply na `main` tylko przy zmianach, lokalny plan przed pushem |
+| Bitwarden z boku: do CI odczyt i zapis, do ESO tylko odczyt | | plan w PR, apply na `main` tylko przy zmianach |
 | stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
 | | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
 | | | słabe miejsce: blokada stanu, apply bez ponowienia |

@@ -406,7 +406,7 @@ Punkty do napisania:
 
    - źródła: [`.github/workflows/terraform.yaml`](../../../../.github/workflows/terraform.yaml), [`.github/workflows/terraform-apps.yaml`](../../../../.github/workflows/terraform-apps.yaml), [`.github/workflows/ansible.yaml`](../../../../.github/workflows/ansible.yaml), [`renovate.json5`](../../../../renovate.json5).
 3. Kto ma poświadczenia: Argo CD czyta publiczne repo z wnętrza klastra; CI ma `tag:ci` (porty z tematu 3), token Bitwardena, token GitHub App; stacja robocza ma wszystko [KB [technologie/02](../../knowledge-base/technologie/02-iac-gitops-ci.md) §11, „Porównanie”].
-4. Reguła pracy: lokalny `terraform plan` przed pushem jako kontrola dryfu, CI tylko potwierdza [plik [`AGENTS.md`](../../../../AGENTS.md), sekcja Workflow].
+4. Reguła lokalnego `terraform plan` przed pushem: zasada pracy agentów w repo, nie w pracy (decyzja autora 2026-12-17).
 5. Zabezpieczenia przed skutkami `prune`:
    - pule `cilium-lb`, przestrzeń `pelican-servers`, CRD pelican-k8s i CRD ESO z `Prune=false` (pule i CRD ESO także `Delete=false`) [KB [odtwarzanie-i-koszty.md](../../knowledge-base/odtwarzanie-i-koszty.md) B.5], [plik [`AGENTS.md`](../../../../AGENTS.md)], [plik [`Kubernetes/AGENTS.md`](../../../../Kubernetes/AGENTS.md)];
    - Cilium i Argo CD poza Argo CD: należą do Terraformu, a DaemonSet Ciliuma, przestrzeń i CRD Argo CD oraz `app-of-apps` mają `prevent_destroy` [plik [`Terraform/kubernetes.tf`](../../../../Terraform/kubernetes.tf)];
