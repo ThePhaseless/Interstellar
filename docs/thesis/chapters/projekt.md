@@ -110,7 +110,7 @@ Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego 
 
 W routerze domowym stworzono również ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
 
-Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Protokoły sieciowe pozwalają na bezpośrednie połączenie, dzięki czemu utrzymujemy łącze do serwera z maksymalną prędkością sieci niezależną od prędkości internetu
+Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router pozwala na bezpośrednie połączenie, dzięki czemu utrzymujemy łącze do serwera z maksymalną prędkością sieci niezależną od prędkości internetu
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
