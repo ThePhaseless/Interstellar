@@ -116,10 +116,29 @@ Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. 
 
 ## Utrzymanie i aktualizacje
 
-Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie automatycznych propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie, repozytorium tworzy propozycje:
+Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie, repozytorium tworzy propozycje:
 
 - min. 3 dni po wyjściu wersji
 - bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
 - kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions
 
+## Bezpieczeństwo dostępu
 
+Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyznach:
+
+- Znana lista szkodliwych IP, na bieżąco aktualizowana przez CrowdSec nigdy nie jest wpuszczana
+- WAF który weryfikuje lokalnie zawartość zapytań na podstawie schematów w CrowdSec
+- limit 500 jednoczesnych zapytań do każdej usługi
+- Każde nowe konto na Authentiku musi zostać potwierdzone przez dowolnego członka z grupy `admins`
+- Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` z następującymi wyjątkami:
+  - Jellyfin i Immich mają własne logowanie, również używające Authentika w postaci OIDC
+  - Copyparty na ścieżce `/public` - zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
+
+Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszając. Aktualnie dostępne są grupy:
+
+- admins - administratorzy projektu
+- vips - osoby z większym zaufaniem bez dostępu do najbardziej kluczowych serwisów
+- watchers - osoby z dostępem do Jellyfin
+- writers - osoby z możliwością wgrywania plików do Copyparty
+- photos - osoby z dostępem do tworzenia własnego konta w Immich
+- gamers - osoby zarządzające serwerami gier

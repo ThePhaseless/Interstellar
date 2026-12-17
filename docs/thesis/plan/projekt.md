@@ -228,7 +228,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 **Po co:** tu pokazujesz, jak system spełnia F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne). Bouncer CrowdSec = wtyczka Traefika, która odrzuca adresy z banem; forward-auth = Traefik przed przepuszczeniem żądania pyta Authentika, czy użytkownik ma sesję.
 
 **Treść do przekazania:**
-- Filtr na każdej trasie HTTPS: łańcuch `public-chain` (Jellyfin: `streaming-chain`, ten sam skład) = bouncer CrowdSec (bany z LAPI) z AppSec (WAF, sprawdza treść żądania) + `inFlightReq` 500 (limit jednoczesnych żądań, nie limit częstotliwości).
+- Filtr na każdej trasie HTTPS: łańcuch `public-chain` (Jellyfin: `streaming-chain`, ten sam skład) = bouncer CrowdSec (bany z LAPI) z AppSec (WAF, sprawdza treść żądania) + `inFlightReq` 500 (limit jednoczesnych żądań, nie limit częstotliwości; liczony na nazwę hosta, czyli na usługę, nie na klienta, bo middleware nie ustawia `sourceCriterion`, a domyślne w Traefiku to `requestHost`).
 - Logowanie: osobny middleware `authentik` (forward-auth do Authentika), dokładany do trasy obok filtra; bez sesji przeglądarka → `auth.nerine.dev`.
 - Jedyna metoda logowania: konto Google (przepływ `google-only-authentication`, bez pól na login i hasło).
 - Dostęp według grup: `admins`, `vips`, `watchers`, `writers`, `photos`, `gamers`; polityki typu `vips-or-admins`.
