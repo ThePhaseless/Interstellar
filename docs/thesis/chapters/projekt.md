@@ -27,8 +27,9 @@ Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie k
     - 192.168.1.\<VMID\> (np. 192.168.1.110)
 4. Klaster Kubernetes
     - Wirtualne adresy IP dla serwisów z Cilium 192.168.1.11–20
+    - Każda maszyna jest jednocześnie kontrolerem i workerem w klastrze
     - Wspólny wirtualny IP klastra bez potrzeby odpytywania konkretnej maszyny
-    - Nieparzysta liczba pozwala utrzymać większość przy rozjechanym stanie klastra (np. po restarcie albo aktualizacji)
+    - Nieparzysta liczba 3 węzłów pozwala utrzymać większość 2 przy rozjechanym stanie klastra (np. po restarcie albo aktualizacji)
 5. Serwisy podzielone na tzw. Namespace'y
 
 gdzie występują następujące zależności:
