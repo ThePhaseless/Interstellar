@@ -15,18 +15,18 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Pięć warstw od dołu: host `carbon` z Proxmox VE → pamięć hosta (pule ZFS, udziały NFS) → trzy maszyny wirtualne z Talos Linux → Kubernetes z komponentami platformy → aplikacje w przestrzeniach nazw.
 - Co niższe warstwy dają wyższym: host → maszyny wirtualne (KVM) i przekazane urządzenia (GPU, USB); pamięć hosta → dyski VM (na puli `rpool`) i udziały plikowe NFS dla podów; VM → węzły klastra.
 - Co platforma daje aplikacjom: sieć, wolumeny, sekrety, wejście z internetu z logowaniem, metryki i logi.
-- Wszystko na jednym komputerze fizycznym, więc awaria hosta zatrzymuje wszystkie warstwy naraz [wniosek].
+- Metryki i logi to usługa platformy (warstwa 4) dla aplikacji, a zbierane są tylko z klastra: node-exporter działa jako DaemonSet na węzłach Talosa; z hosta `carbon` i pul ZFS nic dziś nie trafia do Grafany, więc nie ma zależności host/pamięć → metryki.
 
 **Rozkład na zdania:**
 1. Wyliczenie pięciu warstw od dołu, z odesłaniem do rysunku 1.
 2. Co host, pamięć hosta i VM dają warstwom wyżej.
-3. Co platforma daje aplikacjom, plus fakt: całość na jednym hoście.
+3. Co platforma daje aplikacjom.
 
-**Nie pisz:** historii dojścia do tego układu (Docker Compose, k3s w LXC), bo to `implementacja.md`, część 7; wersji narzędzi, bo decyzja 8 w README planu; szczegółów warstw, bo to akapity 2–4; nazw wszystkich bloków z rysunku 1 (komponenty, przestrzenie nazw), bo czytelnik widzi je na rysunku, a tekst nazywa warstwy i mówi to, czego rysunek nie pokazuje (co która warstwa daje wyższej; rysunek nie ma strzałek).
+**Nie pisz:** historii dojścia do tego układu (Docker Compose, k3s w LXC), bo to `implementacja.md`, część 7; wersji narzędzi, bo decyzja 8 w README planu; szczegółów warstw, bo to akapity 2–4; nazw wszystkich bloków z rysunku 1 (komponenty, przestrzenie nazw), bo czytelnik widzi je na rysunku, a tekst nazywa warstwy i mówi to, czego rysunek nie pokazuje (co która warstwa daje wyższej; rysunek nie ma strzałek); jednego hosta i skutku jego awarii, bo stoi już w `technologie.md` (założenia, „Jeden host fizyczny”).
 
 **Cytuj:** nic.
 
-**Dowody:** [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (sekcja 1.1, szkic Mermaid), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.1, jeden host), [proxmox.tf](../../../Terraform/proxmox.tf), [talos.tf](../../../Terraform/talos.tf), [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml)
+**Dowody:** [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (sekcja 1.1, szkic Mermaid), [node-exporter-values.yaml](../../../Kubernetes/bootstrap/observability/config/node-exporter-values.yaml) (tylko węzły klastra), [proxmox.tf](../../../Terraform/proxmox.tf), [talos.tf](../../../Terraform/talos.tf), [bootstrap/kustomization.yaml](../../../Kubernetes/bootstrap/kustomization.yaml), [namespaces.yaml](../../../Kubernetes/apps/namespaces.yaml)
 
 ### Akapit 2: host, pule ZFS, NFS (4 zdania, ~70 słów)
 
@@ -395,7 +395,7 @@ Część 1 (rysunek 1):
 | | grupy komponentów (sieć, dane, sekrety, wejście, administracja, obserwowalność) | co która warstwa daje wyższej (rysunek nie ma strzałek) |
 | | | Talos bez CNI, więc bez Ciliuma nie działa nic; co daje Cilium |
 | | | kolejność zapisu w mergerfs, Pod Security, 4 statyczne wolumeny |
-| | | wnioski: wszystko na jednym hoście; kworum przeżywa utratę VM, nie hosta |
+| | | wniosek: kworum przeżywa utratę VM, nie hosta |
 
 Część 2 (rysunek 2):
 
