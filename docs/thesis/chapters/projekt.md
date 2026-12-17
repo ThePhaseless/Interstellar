@@ -110,4 +110,12 @@ W routerze domowym stworzono również regułę na otwarcie portów 80 i 443 na 
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
-## 
+## Utrzymanie i aktualizacje
+
+Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie automatycznych propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie, repozytorium tworzy propozycje:
+
+- min. 3 dni po wyjściu wersji
+- bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
+- kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions
+
+
