@@ -132,10 +132,12 @@ terraform init -migrate-state -backend-config=backend.auto.hcl  # type "yes"
 cd ..
 ./scripts/setup-kubeconfig.sh
 kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.sync.status}'=Synced --timeout=30m
-kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.health.status}'=Healthy --timeout=30m
+kubectl -n media wait deploy/sonarr deploy/radarr deploy/prowlarr deploy/jellyfin --for=condition=Available --timeout=30m
+kubectl -n home wait deploy/adguard --for=condition=Available --timeout=30m
+kubectl -n authentik wait deploy/authentik-server deploy/authentik-worker --for=condition=Available --timeout=30m
 ```
 
-`setup-kubeconfig.sh` writes `~/.talos/config` and `~/.kube/config` from the `talosconfig` secret. Argo CD applies all of `Kubernetes/` in one sync, CRDs first. The first attempts fail while the CRDs are being established and the ESO webhook starts; `app-of-apps` retries every failed sync, at most every 3 minutes, on the newest commit ([auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)), so nothing needs re-running.
+`setup-kubeconfig.sh` writes `~/.talos/config` and `~/.kube/config` from the `talosconfig` secret. Argo CD applies all of `Kubernetes/` in one sync, CRDs first. The first attempts fail while the CRDs are being established and the ESO webhook starts; `app-of-apps` retries every failed sync, at most every 3 minutes, on the newest commit ([auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)), so nothing needs re-running. The Deployment waits come after the Synced wait because the Deployments exist only once that sync has applied them. They cover what step E talks to: the apps that `scripts/port-forward-apps.sh` forwards, plus the Authentik worker, which runs the bootstrap blueprint that creates the API token the `authentik` provider signs in with ([automated install](https://docs.goauthentik.io/install-config/automated-install/)). `app-of-apps` turns Healthy only after step E: the ExternalSecrets that read keys `Terraform/apps` writes fail until then, and so do Grafana, Immich, Pelican and the CrowdSec web UI, whose pods need those Secrets to start. Those keys are the OIDC clients of Argo CD, Grafana, Immich and Pelican, the Pelican sync token and the CrowdSec web UI password.
 
 #### E. Configure apps via Terraform
 
@@ -150,6 +152,7 @@ This step stays manual because it configures the running apps over their HTTP AP
 ### 3. Validation
 
 ```bash
+kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.health.status}'=Healthy --timeout=30m
 kubectl get nodes -o wide
 talosctl health
 kubectl get pods --all-namespaces
