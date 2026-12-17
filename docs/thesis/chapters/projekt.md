@@ -57,7 +57,7 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
     - Grafana, Loki, Mimir, Alloy, Promtail
     - `talos-kmsg-shipper`, `node-exporter`
   - Po jednym komponencie, w namespace o jego nazwie:
-    - Sieć: operator Tailscale, dostęp spoza sieci lokalnej
+    - Sieć: operator Tailscale - dostęp spoza sieci lokalnej
     - Wejście: Traefik, CrowdSec, Authentik
     - Miejsce na dane: wolumeny Longhorn (`longhorn-system`)
     - Sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
@@ -72,5 +72,13 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
 - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu
+
+Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub [ThePhaseless/Interstellar](https://github.com/ThePhaseless/Interstellar).
+
+W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy zrobić zmianę i przy pomocy gita wypchnąć zmianę. W zależności od zmiany (rysunek \ref{fig:przeplyw}), zadzieje się jedna z 3 rzeczy:
+
+- Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
+- Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions oraz zestawy instrukcji wykonują się na wyznaczonych maszynach
+- Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
