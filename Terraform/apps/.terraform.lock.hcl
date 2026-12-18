@@ -157,7 +157,7 @@ provider "registry.terraform.io/gmichels/adguard" {
 
 provider "registry.terraform.io/goauthentik/authentik" {
   version     = "2026.11.0"
-  constraints = ">= 2025.12.0"
+  constraints = "~> 2026.11.0"
   hashes = [
     "h1:/QYLX2OlLJ1QAl9TorecvRZAaRqs3oLHf+WDkk6Ya9M=",
     "h1:0XTJwuCraTghRWEd2jTQbqK37bFvjrLf+lqorSUK3Y4=",
