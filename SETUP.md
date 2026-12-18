@@ -4,16 +4,16 @@
 
 ### GitHub Repository Secret
 
-| Secret            | Description                                                                                                       |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `BW_ACCESS_TOKEN` | Token of the Terraform machine account (read and write on both Bitwarden projects). CI plans and applies with it. |
+| Secret            | Description                                                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `BW_ACCESS_TOKEN` | CI's own access token of the Terraform machine account (read and write on both Bitwarden projects). CI plans and applies with it. |
 
 `PROXMOX_VE_API_TOKEN` is written by Terraform (`Terraform/github.tf`), and the `BWS_ID_*` repository variables hold Bitwarden secret IDs that Terraform writes.
 
 ### Bitwarden projects and machine accounts
 
 1. Create the projects `interstellar` (secrets you create by hand) and `interstellar-generated` (secrets Terraform writes). Terraform looks both up by exact name.
-2. Create a machine account for Terraform and CI with read and write on both projects. Its token goes into `.env` as `BWS_ACCESS_TOKEN` and into the GitHub secret `BW_ACCESS_TOKEN`.
+2. Create a machine account for Terraform and CI with read and write on both projects. Give each consumer its own access token, so one can be revoked without the others: one for CI in the GitHub secret `BW_ACCESS_TOKEN`, and one per workstation in its `.env` as `BWS_ACCESS_TOKEN`.
 3. Create a separate machine account for External Secrets with read-only access on both projects. Its token is the value of `bitwarden-access-token-kubernetes`. Nothing in the cluster writes to Bitwarden.
 4. Set `organizationID` and `projectID` in `Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml` (project `interstellar`) and `bitwarden-store-generated.yaml` (project `interstellar-generated`); they are hard-coded there.
 
@@ -203,24 +203,24 @@ borg list "$BORG_REPO" | grep '^jellyfin-'
 
 ### Archive families
 
-| Archive prefix | Contents |
-| --- | --- |
-| `sonarr-*` | Sonarr config |
-| `radarr-*` | Radarr config |
-| `prowlarr-*` | Prowlarr config |
-| `bazarr-*` | Bazarr config |
-| `qbittorrent-*` | qBittorrent config |
-| `pelican-*` | Pelican panel data |
-| `seerr-*` | Seerr config |
-| `jellyfin-*` | Jellyfin config |
-| `utilities-*` | Immich photos, personal library, Immich DB dump, Authentik DB dump |
-| `scans-*` | Pagewire scans (`/Storage/Media/Scans`) |
-| `home-*` | AdGuard Home data |
-| `observability-mimir-*` | Mimir data |
-| `observability-grafana-*` | Grafana data |
-| `observability-loki-*` | Loki data |
-| `traefik-*` | Traefik data (`/data`) |
-| `crowdsec-*` | CrowdSec config and database |
-| `gs-<uuid>-*` | Game server volume `gs-<uuid>` from `pelican-servers`, stored as a tar stream under `data/` |
+| Archive prefix            | Contents                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| `sonarr-*`                | Sonarr config                                                                               |
+| `radarr-*`                | Radarr config                                                                               |
+| `prowlarr-*`              | Prowlarr config                                                                             |
+| `bazarr-*`                | Bazarr config                                                                               |
+| `qbittorrent-*`           | qBittorrent config                                                                          |
+| `pelican-*`               | Pelican panel data                                                                          |
+| `seerr-*`                 | Seerr config                                                                                |
+| `jellyfin-*`              | Jellyfin config                                                                             |
+| `utilities-*`             | Immich photos, personal library, Immich DB dump, Authentik DB dump                          |
+| `scans-*`                 | Pagewire scans (`/Storage/Media/Scans`)                                                     |
+| `home-*`                  | AdGuard Home data                                                                           |
+| `observability-mimir-*`   | Mimir data                                                                                  |
+| `observability-grafana-*` | Grafana data                                                                                |
+| `observability-loki-*`    | Loki data                                                                                   |
+| `traefik-*`               | Traefik data (`/data`)                                                                      |
+| `crowdsec-*`              | CrowdSec config and database                                                                |
+| `gs-<uuid>-*`             | Game server volume `gs-<uuid>` from `pelican-servers`, stored as a tar stream under `data/` |
 
 To restore a game volume, stop the server in the panel. The volume is RWO, so a pod that still mounts it holds it on that pod's node: run the restore pod, which mounts the PVC read-write at `/data`, with `nodeName` set to the node that `kubectl -n pelican-servers get pod -l pelican-k8s.io/server-uuid=<uuid> -o wide` lists (any node when none is listed). Empty `/data` first, because tar never deletes files missing from the archive, then stream `borg export-tar ::<archive> -` into `tar -C / -xf -` in that pod.
