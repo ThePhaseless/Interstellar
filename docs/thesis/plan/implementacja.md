@@ -170,7 +170,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 1. Runbook `SETUP.md` jako źródło kolejności tego rozdziału.
 2. Wyliczenie zewnętrznych kont w jednym zdaniu (zamiast listy z wierszy 52–59).
 
-**Nie pisz:** argumentu o prywatności i „zabezpieczeniach opartych na doświadczeniu firm” (wiersz 50), bo motyw i podział dom/chmura są we wstępie i w `projekt.md`, część 4; „Hetzer” (część 9).
+**Nie pisz:** argumentu o prywatności i „zabezpieczeniach opartych na doświadczeniu firm” (wiersz 50), bo motyw i podział dom/chmura są we wstępie i w `technologie.md` (lista N1); „Hetzer” (część 9).
 
 **Cytuj:** nic.
 

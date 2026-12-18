@@ -1,7 +1,7 @@
 # Przewodnik: chapters/projekt.md
 
 Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
-Budżet: około 1000 słów (250 + 250 + 250 + 250), 55–60 zdań (rozkład niżej daje 55), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Budżet: około 940 słów (250 + 250 + 250 + 190), 50–55 zdań (rozkład niżej daje 51), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
 Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
@@ -279,38 +279,18 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Dowody:** [policy.hujson](../../../Tailscale/policy.hujson), [tailscale.tf](../../../Terraform/tailscale.tf), [tailscale-operator/kustomization.yaml](../../../Kubernetes/bootstrap/tailscale-operator/kustomization.yaml), [networkpolicies](../../../Kubernetes/apps/networkpolicies/kustomization.yaml), [media.yaml](../../../Kubernetes/apps/networkpolicies/media.yaml), [pelican.yaml](../../../Kubernetes/apps/networkpolicies/pelican.yaml), [pelican-k8s/values.yaml](../../../Kubernetes/apps/pelican-k8s/values.yaml), [a7d5281](https://github.com/ThePhaseless/Interstellar/commit/a7d5281), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: porty 80/443)
 
-## Część 4: dane, kopie i sekrety (~250 słów)
+## Część 4: dane, kopie i sekrety (~190 słów)
 
-### Akapit 1: gdzie leżą dane, podział dom / chmura, N1 (5 zdań, ~85 słów)
+### Akapit 1 usunięty (decyzja autora 2026-12-18)
 
-**Po co:** czytelnik wie, gdzie fizycznie leżą dane i co zostało poza domem; to „częściowa” strona częściowej repatriacji. N1 = dane w domu, każdy przepływ na zewnątrz spisany; samą miarę (inwentarz) robisz w `weryfikacja.md`, część 2.
+Miejsca danych są już w części 1 (pule ZFS, NFS, dyski VM na wolumeny), a usługi w chmurze z tym, co widzą, w `technologie.md` (lista N1). Jedyna nowa treść, repliki Longhorna, przeszła do akapitu 2 jako zdanie otwierające. Pary usługa domowa ↔ chmurowa są w `koszty.md`, część 4.
 
-**Treść do przekazania:**
-- Dane masowe (media, zdjęcia, pobrane pliki) na `Storage` (HDD), pliki osobiste na `/SSDStorage` (`rpool`); do podów przez NFS.
-- Stan aplikacji (konfiguracje, bazy Postgres Immicha i Authentika, dane Grafany, Loki, Mimira) na wolumenach Longhorna, czyli na dyskach VM w `rpool`.
-- Repliki Longhorna: 3, po jednej na każdej VM (domyślna klasa `longhorn` ma `numberOfReplicas: 3`, wszystkie 20 wolumenów ma 3 repliki; pomiar `kubectl` 2026-12-18; ustawienie `default-replica-count: 2` dotyczy tylko wolumenów tworzonych poza klasą), ale to samo lustro NVMe → ochrona przed utratą jednej VM, nie hosta ani `rpool` [wniosek].
-- W chmurze zostaje: logowanie (Google), publiczny DNS (Cloudflare), certyfikat (Let's Encrypt), sieć administracyjna (Tailscale), sekrety (Bitwarden Secrets Manager), stan Terraformu i VPS (Oracle Cloud), poczta wychodząca (OCI Email Delivery), kopie (Hetzner Storage Box), repozytorium i CI (GitHub), powiadomienia (Discord).
-- Zasada podziału [wniosek bazy wiedzy, nie twój zapisany motyw]: w chmurze to, co musi przeżyć awarię domu (stan, sekrety, kopie, repo), albo czego łącze domowe nie da (autorytatywny DNS, reputacja adresu do poczty). Motyw zapisany w repo mają tylko `proxied = false` i poczta („No self-hosting”).
-- Pary usługa domowa ↔ odpowiednik chmurowy (tylko odesłanie, ceny w `koszty.md`, część 4): Immich i copyparty ↔ Google AI Plus 2 TB, AdGuard Home ↔ NextDNS Pro, Pelican (Valheim) ↔ G-Portal Valheim.
-
-**Rozkład na zdania:**
-1. Dane masowe i pliki osobiste: pule ZFS przez NFS.
-2. Stan aplikacji na Longhornie w `rpool`.
-3. Co repliki chronią, a czego nie.
-4. Co zostało w chmurze: wyliczenie usług z rolą w nawiasie.
-5. Zasada podziału w kilku słowach i odesłania: pary do `koszty.md`, ocena prywatności do `weryfikacja.md`.
-
-**Nie pisz:** replik jako kopii zapasowej, bo nią nie są; oceny prywatności (kto co widzi), bo to `weryfikacja.md`, część 2; cen, bo to `koszty.md`; zasady podziału jako twojego motywu, dopóki jej nie potwierdzisz.
-
-**Cytuj:** nic.
-
-**Dowody:** [media-pv.yaml](../../../Kubernetes/apps/common/media-pv.yaml), [longhorn/kustomization.yaml](../../../Kubernetes/bootstrap/longhorn/kustomization.yaml), [storageclass.yaml](../../../Kubernetes/bootstrap/longhorn/storageclass.yaml), [a3383c1](https://github.com/ThePhaseless/Interstellar/commit/a3383c1), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.1), [05-aplikacje-i-repatriacja.md](../knowledge-base/technologie/05-aplikacje-i-repatriacja.md) (4.2), [komponenty-platforma.md](../knowledge-base/komponenty-platforma.md) (2.41–2.48), [email-provider-research.md](../../email-provider-research.md), [cloudflare.tf](../../../Terraform/cloudflare.tf)
-
-### Akapit 2: co jest kopiowane, F5 (5 zdań, ~90 słów)
+### Akapit 2: co jest kopiowane, F5 (6 zdań, ~105 słów)
 
 **Po co:** pokazuje mechanizm F5 (codzienna kopia danych poza domem), bez wyników: inwentarz kopii według 3-2-1 i próbne odtworzenie z Borga są w `weryfikacja.md`, część 5 (decyzja 10). Reguła 3-2-1 = trzy kopie, na dwóch rodzajach nośników, jedna poza domem; definicja jest we wstępie.
 
 **Treść do przekazania:**
+- Punkt wyjścia: repliki Longhorna to nie kopia. Są 3, po jednej na każdej VM (domyślna klasa `longhorn` ma `numberOfReplicas: 3`, wszystkie 20 wolumenów ma 3 repliki; pomiar `kubectl` 2026-12-18), ale leżą na tym samym lustrze NVMe, więc chronią przed utratą jednej VM, nie hosta ani `rpool` [wniosek]; stąd kopia poza domem.
 - Borg (deduplikacja, kompresja zstd, szyfrowanie po stronie klienta w trybie `repokey`, więc Hetzner widzi tylko szyfrogram) → jedno repozytorium na Hetzner Storage Box BX11 (1 TB), lokalizacja `fsn1` (Niemcy), przez SSH.
 - 10 CronJobów co noc, 03:00–05:00 UTC (bez ustawionej strefy czasowej; kontroler liczy je w UTC, `lastScheduleTime` 2026-12-11T03:00:00Z [pomiar 2026-12-12]):
   - 03:00: zdjęcia Immich (bez miniatur i transkodów), pliki osobiste (bez historii `.hist` i katalogu `public/` poza `public/safe`), zrzuty `pg_dump` baz Immich i Authentik, skany Pagewire (`/Storage/Media/Scans`, od 2026-12-12);
@@ -326,17 +306,18 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Ocena 3-2-1 nie tutaj: liczenie kopii, nośników i kopii poza domem dla każdej kategorii danych jest w `weryfikacja.md`, część 5, akapit 1; tu tylko odesłanie.
 
 **Rozkład na zdania:**
-1. Co noc, jakie narzędzie i dokąd, z trzema cechami (deduplikacja, kompresja, szyfrowanie po stronie klienta).
-2. Co wchodzi do kopii: zdjęcia, pliki, bazy jako zrzut, konfiguracje aplikacji.
-3. Retencja oraz migawki po stronie Hetznera z powodem.
-4. Co celowo bez kopii i dlaczego (wersja z odpowiedzi na pytanie 4).
-5. Odesłanie: ocena względem 3-2-1 i próbne odtworzenie w rozdziale o weryfikacji, definicja reguły we wstępie.
+1. Repliki Longhorna chronią przed utratą VM, nie hosta, więc potrzebna jest kopia poza domem.
+2. Co noc, jakie narzędzie i dokąd, z trzema cechami (deduplikacja, kompresja, szyfrowanie po stronie klienta).
+3. Co wchodzi do kopii: zdjęcia, pliki, bazy jako zrzut, konfiguracje aplikacji.
+4. Retencja oraz migawki po stronie Hetznera z powodem.
+5. Co celowo bez kopii i dlaczego (wersja z odpowiedzi na pytanie 4).
+6. Odesłanie: ocena względem 3-2-1 i próbne odtworzenie w rozdziale o weryfikacji, definicja reguły we wstępie.
 
 **Nie pisz:** czasu odbudowy ani RTO, bo odtwarzalność wypadła z pracy (decyzja 3 w README planu); RPO, bo go nie mierzysz; oceny 3-2-1 i wyniku próbnego odtworzenia, bo to `weryfikacja.md`, część 5; godzin każdego CronJoba, wystarczy „co noc”.
 
 **Cytuj:** `krogh-dpbestflow`: reguła 3-2-1 („1 copy should be stored offsite (or at least offline).”); definicja jest we wstępie, tu odesłanie.
 
-**Decyzja przed pisaniem:** pytanie 4, które dane są celowo bez kopii poza domem. Bez odpowiedzi zdanie 4 wymienia brak kopii jako fakt, bez „celowo”.
+**Decyzja przed pisaniem:** pytanie 4, które dane są celowo bez kopii poza domem. Bez odpowiedzi zdanie 5 wymienia brak kopii jako fakt, bez „celowo”.
 
 **Dowody:** [borgbackup/cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [observability/backup-cronjob.yaml](../../../Kubernetes/bootstrap/observability/backup-cronjob.yaml), [media-backup](../../../Kubernetes/apps/media-backup/cronjob.yaml), [home-backup](../../../Kubernetes/apps/home-backup/cronjob.yaml), [pelican-backup](../../../Kubernetes/apps/pelican-backup/cronjob.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [variables.tf](../../../Terraform/variables.tf), [b6b0e81](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81), [grafana-alerting.yaml](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [ssd-download-pool.md](../../ssd-download-pool.md), [04-dane-kopie-sekrety-monitoring.md](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) (sekcja 7)
 
