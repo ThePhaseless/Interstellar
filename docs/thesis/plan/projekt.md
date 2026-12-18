@@ -1,7 +1,7 @@
 # Przewodnik: chapters/projekt.md
 
 Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
-Budżet: około 940 słów (250 + 250 + 250 + 190), 50–55 zdań (rozkład niżej daje 51), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Budżet: około 980 słów (250 + 250 + 250 + 230), 50–55 zdań (rozkład niżej daje 53), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
 Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
@@ -279,11 +279,25 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Dowody:** [policy.hujson](../../../Tailscale/policy.hujson), [tailscale.tf](../../../Terraform/tailscale.tf), [tailscale-operator/kustomization.yaml](../../../Kubernetes/bootstrap/tailscale-operator/kustomization.yaml), [networkpolicies](../../../Kubernetes/apps/networkpolicies/kustomization.yaml), [media.yaml](../../../Kubernetes/apps/networkpolicies/media.yaml), [pelican.yaml](../../../Kubernetes/apps/networkpolicies/pelican.yaml), [pelican-k8s/values.yaml](../../../Kubernetes/apps/pelican-k8s/values.yaml), [a7d5281](https://github.com/ThePhaseless/Interstellar/commit/a7d5281), [cf4cbd6](https://github.com/ThePhaseless/Interstellar/commit/cf4cbd6), [CLAUDE.md](../../../CLAUDE.md) (Key Gotchas: porty 80/443)
 
-## Część 4: dane, kopie i sekrety (~190 słów)
+## Część 4: dane, kopie i sekrety (~230 słów)
 
-### Akapit 1 usunięty (decyzja autora 2026-12-18)
+### Akapit 1: zasada N1 (2 zdania, ~40 słów)
 
-Miejsca danych są już w części 1 (pule ZFS, NFS, dyski VM na wolumeny), a usługi w chmurze z tym, co widzą, w `technologie.md` (lista N1). Jedyna nowa treść, repliki Longhorna, przeszła do akapitu 2 jako zdanie otwierające. Pary usługa domowa ↔ chmurowa są w `koszty.md`, część 4.
+**Po co:** każdy akapit rozdziału pokazuje mechanizm jednego wymagania; ten daje go dla N1 (dane w domu, każdy przepływ na zewnątrz spisany). Zastępuje dawny akapit o miejscach danych i podziale dom/chmura (decyzja autora 2026-12-18): miejsca danych są w części 1, a usługi w chmurze z tym, co widzą, w `technologie.md` (lista N1).
+
+**Treść do przekazania:**
+- Zasada [wniosek z repo, wpisz tylko jako swoją]: treści (pliki, zdjęcia, bazy) leżą fizycznie w domu; z domu wychodzą tylko zaszyfrowane po stronie klienta: kopie Borga na Hetznerze (tryb `repokey`, Hetzner widzi szyfrogram) i sekrety w Bitwarden Secrets Manager; poza tym na zewnątrz trafiają tylko metadane (logowanie Google, zapytania DNS, powiadomienia).
+- Wyjątek: stan Terraformu w Oracle Cloud Object Storage zawiera sekrety generowane przez Terraform (m.in. hasło Borga) bez szyfrowania po stronie klienta; szyfruje go tylko Oracle po swojej stronie.
+
+**Rozkład na zdania:**
+1. Zasada: treści w domu, na zewnątrz tylko szyfrogram (kopie, sekrety) i metadane.
+2. Wyjątek (stan Terraformu) i odesłania: lista N1 w rozdziale Technologie, inwentarz w rozdziale Weryfikacja.
+
+**Nie pisz:** listy usług w chmurze ani miejsc danych, bo są w `technologie.md` (lista N1) i w części 1; par usług z cenami, bo to `koszty.md`, część 4; oceny prywatności, bo to `weryfikacja.md`, część 2.
+
+**Cytuj:** nic.
+
+**Dowody:** [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh) (`repokey`), [backend.tf](../../../Terraform/backend.tf), [secrets.tf](../../../Terraform/secrets.tf), [hetzner.tf](../../../Terraform/hetzner.tf)
 
 ### Akapit 2: co jest kopiowane, F5 (6 zdań, ~105 słów)
 
