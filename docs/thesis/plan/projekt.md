@@ -340,24 +340,20 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 **Po co:** tu pokazujesz, jak system spełnia N2 (sekrety poza repo, jedno źródło). Repo jest publiczne, więc żadna wartość sekretu nie może trafić do gita.
 
 **Treść do przekazania:**
-- Jedno źródło: Bitwarden Secrets Manager, dwa projekty:
-  - `interstellar`: 17 sekretów wpisywanych ręcznie przed pierwszym `terraform apply` (np. klucz API Oracle Cloud, klient OAuth Google, klient OAuth Tailscale); Terraform je tylko czyta i zatrzymuje plan, gdy któregoś brak albo jest pusty;
-  - `interstellar-generated`: sekrety tworzone przez Terraform (hasła, klucze SSH, klucze API).
-- Trzech odbiorców: klaster (External Secrets Operator przez `bitwarden-sdk-server`, magazyny `bitwarden-store` i `bitwarden-store-generated`; Reloader restartuje aplikację po zmianie sekretu), CI (sekret repo `BW_ACCESS_TOKEN`; zmienne `BWS_ID_*` to tylko identyfikatory sekretów, nie wartości), stacja robocza (`BWS_ACCESS_TOKEN` w `.env`, `scripts/setup-env.sh`).
-- Dwa konta maszynowe: jedno wspólne dla Terraformu i CI (odczyt i zapis obu projektów), drugie dla klastra (tylko odczyt) → nic w klastrze nie zapisuje do Bitwardena. Token klastra (`bitwarden-access-token-kubernetes`) zakłada w klastrze Terraform („jajko i kura”: ESO potrzebuje tokenu, zanim pobierze jakikolwiek sekret).
-- Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` → blokada commita z kluczem prywatnym.
-- Sekrety generowane: także w stanie Terraformu w Oracle Cloud.
+- Jedno źródło: Bitwarden Secrets Manager, dwa projekty: `interstellar` (sekrety wpisywane ręcznie przed pierwszym `terraform apply`, np. klucz API Oracle Cloud, klient OAuth Google) i `interstellar-generated` (sekrety tworzone przez Terraform: hasła, klucze SSH, klucze API).
+- Trzech odbiorców: klaster (External Secrets Operator), CI (GitHub Actions), stacja robocza; konto klastra ma tylko odczyt, więc nic w klastrze nie zapisuje do Bitwardena.
+- Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` blokuje commit z kluczem prywatnym.
 
 **Rozkład na zdania** (skrócony do 3 zdań, decyzja 2026-12-18; powód wyboru Bitwardena i rola ESO są już w `technologie.md`, więc tu tylko odesłanie):
 1. Jedno źródło sekretów (Bitwarden) i dwa projekty: ręczne i generowane przez Terraform.
 2. Trzech odbiorców (klaster przez ESO, CI, stacja robocza); klaster tylko czyta.
 3. Publiczne repo bez wartości sekretów, hook, który to pilnuje, i odesłanie: wybór narzędzia do `technologie.md`, sprawdzenie `gitleaks` (N2) do `weryfikacja.md`.
 
-**Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”.
+**Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena i roli ESO, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”; szczegółów dostępu (osobne konta maszynowe dla Terraformu i CI oraz dla klastra, token klastra zakładany przez Terraform, `bitwarden-sdk-server`, nazwy magazynów, zmienne `BWS_ID_*`, Reloader), bo to `implementacja.md`; sekretów w stanie Terraformu, bo to wyjątek z akapitu 1 tej części.
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** pytanie 5, gdzie poza infrastrukturą leżą `BWS_ACCESS_TOKEN` i hasło Borga i czy w ogóle o tym piszesz. A: piszesz o tym jednym członem w zdaniu 4 (gdzie leży kopia poza infrastrukturą albo że jej nie ma). B: pomijasz w pracy. Jeśli kopii nie ma i chcesz to pokazać jako ograniczenie w `podsumowanie.md`, wybierz A, bo podsumowanie bierze tylko ograniczenia opisane wcześniej.
+**Decyzja przed pisaniem:** pytanie 5, gdzie poza infrastrukturą leżą `BWS_ACCESS_TOKEN` i hasło Borga i czy w ogóle o tym piszesz. A: piszesz o tym jednym członem w zdaniu 3 (gdzie leży kopia poza infrastrukturą albo że jej nie ma). B: pomijasz w pracy. Jeśli kopii nie ma i chcesz to pokazać jako ograniczenie w `podsumowanie.md`, wybierz A, bo podsumowanie bierze tylko ograniczenia opisane wcześniej.
 
 **Dowody:** [bitwarden.tf](../../../Terraform/bitwarden.tf), [secrets.tf](../../../Terraform/secrets.tf), [hetzner.tf](../../../Terraform/hetzner.tf), [kubernetes.tf](../../../Terraform/kubernetes.tf), [github.tf](../../../Terraform/github.tf), [bitwarden-store.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml), [bitwarden-store-generated.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store-generated.yaml), [SETUP.md](../../../SETUP.md) (Bitwarden projects and machine accounts), [setup-env.sh](../../../scripts/setup-env.sh), [.pre-commit-config.yaml](../../../.pre-commit-config.yaml), [c7e08a1](https://github.com/ThePhaseless/Interstellar/commit/c7e08a1)
 
