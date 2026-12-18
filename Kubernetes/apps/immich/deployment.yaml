@@ -50,7 +50,7 @@ spec:
 
       containers:
         - name: immich-server
-          image: ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+          image: ghcr.io/immich-app/immich-server:v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
           env:
             - name: TZ
               value: Europe/Warsaw
