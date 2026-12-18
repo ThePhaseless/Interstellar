@@ -156,6 +156,36 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraform'a 
 
 - nieotagowane urządzenia właściciela mają dostęp do każdej maszyny na każdym porcie
 - nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika - operatora Tailscale w klastrze ze wszelkimi uprawnieniami
-- tag `ci` dla maszyn GitHub Actions z ograniczonym dostępem do pozostałych urządzeń niż host Proxmox i maszyny wirtualne z Talosem
+- tag `ci` dla maszyn GitHub Actions z zabronionym dostępem do pozostałych urządzeń niż host Proxmox i maszyny wirtualne z Talosem
 - Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 - DNS dla AdGuard Home
 - usługa Funnel jest wyłączona dla infrastruktury (węzły, usługi, Proxmox)
+
+## Dane
+
+Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych powinny zostać trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane tylko w klastrze, lub gdy potrzeba użycia ich gdzie indziej, w BWS. Dostęp do sekretów mają tylko te serwisy zewnętrzne które je potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
+
+Należy pamiętać, że obowiązują wyjątki.
+
+## Kopia zapasowa
+
+Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, to nie możemy traktować tego jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie posiadamy tylko 2 kopie zapasowe ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD oraz przestrzeni sieciowej na Hetznerze. Nad zadaniami czuwają również powiadomienia na Grafanie informujące o braku udanego backup'u od 36 godzin. W kopiach celowo wykluczone dane, które mogą zostać odtworzone, np. miniatury i przekodowane filmy w Immich.
+
+Aktualnie do tej przestrzeni zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
+
+- 03:00: zdjęcia użytkowników Immich, pliki osobiste, skany dokumentów, zrzuty baz danych narzędziami Postgresa
+- 03:30–03:50: Mimir, Grafana, Loki, certyfikaty TLS Traefika, CrowdSec;
+- 04:00: konfiguracje aplikacji mediów (tylko wolumeny z etykietą `backup.interstellar/enabled=true`);
+- 04:30: AdGuard - przez sposób działania, musi zostać wyłączony na czas kopii
+- 04:45: panel Pelican
+- 05:00: serwery gier Pelicana
+
+Kopie trzymane są w następujących partycjach trzymając ostatnie:
+
+- 7 dni
+- 4 tygodnie
+- 6 miesięcy
+
+Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, z włączonym zabezpieczeniem przed usunięciem, więc nawet w przypadku wycieknięcia klucza SSH, żadne dane nie będą utracone.
+
+## Sekrety
+

@@ -335,7 +335,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Dowody:** [borgbackup/cronjob.yaml](../../../Kubernetes/apps/borgbackup/cronjob.yaml), [borg-backup.sh](../../../Kubernetes/apps/borgbackup/scripts/borg-backup.sh), [observability/backup-cronjob.yaml](../../../Kubernetes/bootstrap/observability/backup-cronjob.yaml), [media-backup](../../../Kubernetes/apps/media-backup/cronjob.yaml), [home-backup](../../../Kubernetes/apps/home-backup/cronjob.yaml), [pelican-backup](../../../Kubernetes/apps/pelican-backup/cronjob.yaml), [hetzner.tf](../../../Terraform/hetzner.tf), [variables.tf](../../../Terraform/variables.tf), [b6b0e81](https://github.com/ThePhaseless/Interstellar/commit/b6b0e81), [grafana-alerting.yaml](../../../Kubernetes/bootstrap/observability/config/grafana-alerting.yaml), [ssd-download-pool.md](../../ssd-download-pool.md), [04-dane-kopie-sekrety-monitoring.md](../knowledge-base/technologie/04-dane-kopie-sekrety-monitoring.md) (sekcja 7)
 
-### Akapit 3: sekrety, N2 (4 zdania, ~75 słów)
+### Akapit 3: sekrety, N2 (3 zdania, ~55 słów)
 
 **Po co:** tu pokazujesz, jak system spełnia N2 (sekrety poza repo, jedno źródło). Repo jest publiczne, więc żadna wartość sekretu nie może trafić do gita.
 
@@ -348,11 +348,10 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` → blokada commita z kluczem prywatnym.
 - Sekrety generowane: także w stanie Terraformu w Oracle Cloud.
 
-**Rozkład na zdania:**
-1. Jedno źródło sekretów i dwa projekty: ręczne i generowane.
-2. Trzech odbiorców i jak każdy dostaje sekret.
-3. Uprawnienia kont: klaster tylko czyta.
-4. Publiczne repo bez wartości sekretów i hook, który to pilnuje.
+**Rozkład na zdania** (skrócony do 3 zdań, decyzja 2026-12-18; powód wyboru Bitwardena i rola ESO są już w `technologie.md`, więc tu tylko odesłanie):
+1. Jedno źródło sekretów (Bitwarden) i dwa projekty: ręczne i generowane przez Terraform.
+2. Trzech odbiorców (klaster przez ESO, CI, stacja robocza); klaster tylko czyta.
+3. Publiczne repo bez wartości sekretów, hook, który to pilnuje, i odesłanie: wybór narzędzia do `technologie.md`, sprawdzenie `gitleaks` (N2) do `weryfikacja.md`.
 
 **Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”.
 
