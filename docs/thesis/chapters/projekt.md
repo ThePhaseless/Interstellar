@@ -189,4 +189,10 @@ Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, z włąc
 
 ## Sekrety
 
-ale 
+Jak wspomniane wyżej, wszelkie sekrety klastra powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia które odczytuje sekrety. Takimi urządzeniami są głównie:
+
+- External Secrets Operator w klastrze
+- GitHub Actions CI runner
+- Komputer dewelopera
+
+Zapewniony został również brak sekretów w kodzie dzięki narzędziom stworzonym do wykrywania oraz usuwania sekretów z historii git.
