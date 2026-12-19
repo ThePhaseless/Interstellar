@@ -93,17 +93,13 @@ With mise shell activation enabled, entering the repo auto-loads `.env` and acti
 
 ```bash
 cd Terraform
-cat > backend_override.tf <<'EOF'
-terraform {
-  backend "local" {}
-}
-EOF
+cp backend_override.tf.example backend_override.tf
 terraform init
 terraform import tailscale_acl.main acl
 terraform apply
 ```
 
-The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. `backend_override.tf` is gitignored and keeps state local until step C.
+The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. The copy `backend_override.tf` is gitignored and keeps state local until step C.
 
 Once the cluster answers, the same apply installs Cilium and Argo CD with `app-of-apps` (`Terraform/kubernetes.tf`), rendering `Kubernetes/bootstrap/cilium` and `Kubernetes/bootstrap/argocd` with the Helm 3 that mise pins. Before Argo CD, it creates the `external-secrets` namespace, the Bitwarden token and the `bitwarden-sdk-server` TLS certificate (Secret `bitwarden-tls-certs`, renewed by later applies). Argo CD then syncs the rest of `Kubernetes/` from `main` by itself.
 
