@@ -341,16 +341,16 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 
 **Treść do przekazania:**
 - Jedno źródło dla sekretów, które ustala człowiek albo generuje Terraform: Bitwarden Secrets Manager, dwa projekty: `interstellar` (sekrety wpisywane ręcznie przed pierwszym `terraform apply`, np. klucz API Oracle Cloud, klient OAuth Google) i `interstellar-generated` (sekrety tworzone przez Terraform: hasła, klucze SSH, klucze API).
-- Trzech odbiorców: klaster (External Secrets Operator), CI (GitHub Actions), stacja robocza; konto klastra ma tylko odczyt, więc nic w klastrze nie zapisuje do Bitwardena.
+- Trzech odbiorców: klaster (External Secrets Operator), CI (GitHub Actions), stacja robocza; każdy ma własny token dostępu, więc jeden można unieważnić bez ruszania pozostałych (rotacja 2026-12-18/19). Wszystkie tokeny należą do jednego konta maszynowego `interstellar` z odczytem i zapisem w obu projektach, także token klastra; osobnego konta tylko do odczytu dla klastra nie ma. ESO w praktyce tylko czyta: w klastrze nie ma żadnego `PushSecret` [pomiar 2026-12-19].
 - Nie wszystkie sekrety w klastrze pochodzą z Bitwardena [pomiar `kubectl get secrets -A`, 2026-12-18: 48 obiektów, 27 z ESO]: komponenty same tworzą swoje certyfikaty, tokeny i stan (CA Ciliuma i Hubble, certyfikaty webhooków Longhorna i ESO, sekrety Argo CD, stan urządzeń Tailscale, sekrety serwerów gier od operatora pelican-k8s) i po odbudowie tworzą je od nowa, więc nie potrzebują źródła ani kopii; token klastra do Bitwardena i certyfikat `bitwarden-sdk-server` wpisuje do klastra bezpośrednio Terraform, bo muszą istnieć, zanim ESO pobierze cokolwiek.
-- Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` blokuje commit z kluczem prywatnym.
+- Publiczne repo: bez wartości sekretów; hook pre-commit `detect-private-key` blokuje commit z kluczem prywatnym, ale tylko na maszynie, na której ktoś uruchomił `pre-commit install` (na compute hooków nie ma), a CI go nie uruchamia. Blokady wypchnięcia nie ma: GitHub secret scanning i push protection są wyłączone [`gh api repos/ThePhaseless/Interstellar`, 2026-12-19]. Nic nie usuwa sekretów z historii: `gitleaks` znalazł w niej 7 dawnych sekretów, wszystkie unieważnione, i one tam zostają ([wymagania-f2-f3-n2.md](../knowledge-base/dane/wymagania-f2-f3-n2.md)).
 
 **Rozkład na zdania** (skrócony do 3 zdań, decyzja 2026-12-18; powód wyboru Bitwardena i rola ESO są już w `technologie.md`, więc tu tylko odesłanie):
 1. Jedno źródło (Bitwarden) dla sekretów ustalanych przez człowieka albo Terraform, dwa projekty; sekrety, które komponenty klastra tworzą same, odtwarzają się bez źródła.
-2. Trzech odbiorców (klaster przez ESO, CI, stacja robocza); klaster tylko czyta.
+2. Trzech odbiorców (klaster przez ESO, CI, stacja robocza), każdy z własnym tokenem.
 3. Publiczne repo bez wartości sekretów, hook, który to pilnuje, i odesłanie: wybór narzędzia do `technologie.md`, sprawdzenie `gitleaks` (N2) do `weryfikacja.md`.
 
-**Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena i roli ESO, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”; szczegółów dostępu (osobne konta maszynowe dla Terraformu i CI oraz dla klastra, token klastra zakładany przez Terraform, `bitwarden-sdk-server`, nazwy magazynów, zmienne `BWS_ID_*`, Reloader), bo to `implementacja.md`; sekretów w stanie Terraformu, bo to wyjątek z akapitu 1 tej części.
+**Nie pisz:** listy sekretów, bo to `implementacja.md`, część 3, akapit 4; powodu wyboru Bitwardena i roli ESO, bo to `technologie.md`, część 3, akapit 7; wzorców Terraformu (`precondition`, `random_bytes`), bo to „jak zbudowane”; szczegółów dostępu (konto maszynowe i nazwy tokenów, token klastra zakładany przez Terraform, `bitwarden-sdk-server`, nazwy magazynów, zmienne `BWS_ID_*`, Reloader), bo to `implementacja.md`; sekretów w stanie Terraformu, bo to wyjątek z akapitu 1 tej części.
 
 **Cytuj:** nic.
 
