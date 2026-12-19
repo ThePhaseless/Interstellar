@@ -195,4 +195,4 @@ Jak wspomniane wyżej, wszelkie sekrety klastra powinny być zapisywane i pobier
 - GitHub Actions CI runner
 - Komputer dewelopera
 
-Zapewniony został również brak sekretów w kodzie dzięki narzędziom stworzonym do wykrywania oraz usuwania sekretów z historii git.
+Zapewniony został również brak sekretów w kodzie dzięki narzędziom stworzonym do wykrywania sekretów z historii git oraz blokady wypchnięcia, gdy zmiana może zawierać w sobie sekret.
