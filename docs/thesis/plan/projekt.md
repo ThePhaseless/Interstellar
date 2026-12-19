@@ -392,7 +392,7 @@ Część 2 (rysunek 2):
 |---|---|---|
 | autor i Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
 | trzy przebiegi CI i ich cele | | prune i selfHeal, wyjątki (Cilium i Argo CD poza Argo CD, pule `cilium-lb`, dane gier, CRD ESO) z powodami |
-| Bitwarden z boku: do CI odczyt i zapis, do ESO tylko odczyt | | plan w PR, apply na `main` tylko przy zmianach |
+| Bitwarden z boku: do CI odczyt i zapis, do ESO odczyt | | plan w PR, apply na `main` tylko przy zmianach |
 | stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
 | | | Renovate: co scala się samo, co czeka na człowieka i dlaczego |
 | | | słabe miejsce: blokada stanu, apply bez ponowienia |
@@ -498,6 +498,6 @@ Rysunek 2, przepływ zmiany (`chapters/figures/przeplyw.tex`):
   \node[db] (bw)  at (5.2,-11.8) {Bitwarden};
   \node[box] (eso) at (1.0,-10.6) {External Secrets\\w klastrze};
   \draw[->] (bw) -- node[lbl, left, pos=0.2] {odczyt\\i zapis} (gha);
-  \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {tylko odczyt} (eso);
+  \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {odczyt} (eso);
 \end{tikzpicture}%
 ```
