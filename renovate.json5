@@ -85,7 +85,7 @@
       automerge: false,
     },
     {
-      description: 'A held minor must not hold back the patches of the release in use: Renovate offers only the newest release per bucket, so these get a separate patch update',
+      description: 'Held minors: patches get their own update instead of waiting behind a held minor, and each minor gets its own PR, since Cilium, authentik and Longhorn support only consecutive minors',
       matchDepNames: [
         'cilium',
         'authentik',
@@ -93,13 +93,6 @@
         'grafana/grafana',
       ],
       separateMinorPatch: true,
-    },
-    {
-      description: 'authentik and Longhorn refuse to skip a minor, so each minor gets its own PR instead of the held PR moving on to the newest',
-      matchDepNames: [
-        'authentik',
-        'longhorn',
-      ],
       separateMultipleMinor: true,
     },
     {
