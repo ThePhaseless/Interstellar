@@ -2,7 +2,7 @@
 
 Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Ważny jest również roczny koszt utrzymania, którego warunek zakłada pozostanie poniżej dwukrotności sumy subskrypcji, a celem jest utrzymanie go na poziomie sumy subskrypcji.
 
-## Wymagania
+## Wymagania {#sec:wymagania}
 
 Aby jednak dało się ustalić zasady osiągnięcia celów, należało również ustanowić wymagania w postaci:
 

@@ -164,7 +164,7 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraform'a 
 
 Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych powinny zostać trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane tylko w BWS, skąd klaster pobiera sekrety. Dostęp do sekretów mają tylko te serwisy zewnętrzne które je potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
 
-Należy pamiętać, że obowiązują wyjątki.
+Należy pamiętać, że obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa
 
