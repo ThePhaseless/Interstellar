@@ -18,7 +18,7 @@
   \draw[->] (rt) -- (tr);
   \node[box] (fl)  at (1.6,-5.5) {CrowdSec: bany,\\WAF, limit żądań};
   \draw[->] (tr) -- (fl);
-  \node[lbl, anchor=west] at ([xshift=2pt]fl.east) {LAN i pody\\omijają filtr};
+  \node[lbl, anchor=west] at ([xshift=2pt]fl.east) {pody omijają\\filtr};
   \node[box] (fa)  at (0.6,-7.4) {Forward-auth\\Authentika};
   \node[box] (oi)  at (3.9,-7.4) {Jellyfin, Immich\\(logowanie OIDC)};
   \draw[->] (fl.south) -- ++(0,-0.4) -| (fa);

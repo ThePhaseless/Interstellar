@@ -62,7 +62,7 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
     - Miejsce na dane: wolumeny Longhorn (`longhorn-system`)
     - Sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
     - Urządzenia: `intel-gpu-operator` (GPU, `intel-device-plugins`)
-    - Utrzymanie: ArgoCD, Reloader
+    - Utrzymanie: Argo CD, Reloader
 - Serwisy:
   - `media`: Jellyfin, Sonarr, Seerr
   - `utilities`: copyparty, Immich, borgbackup
@@ -89,7 +89,7 @@ Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Act
 
 ### Kubernetes
 
-Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego ArgoCD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
+Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego Argo CD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
 
 - cały katalog jest zapisany jako `app-of-apps` i obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartym
 - opcja `prune: true`: usuwa obiekty, których nie ma w gicie
@@ -100,11 +100,11 @@ Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Ac
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
 
-Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w momencie integracji zmian w przeciwieństwie do ArgoCD który stale monitoruje stan i go koryguje.
+Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w momencie integracji zmian w przeciwieństwie do Argo CD który stale monitoruje stan i go koryguje.
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS w panelu Cloudflare na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszystkie adresy IP z których przychodzą zapytania sieciowe.
+Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszystkie adresy IP z których przychodzą zapytania sieciowe.
 
 Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS podczas gdy terraform tylko tworzy rekordy z wartością wstępną.
 

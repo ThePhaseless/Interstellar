@@ -7,11 +7,12 @@
   lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
   every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
   % źródło zmiany
-  \node[box] (autor) at (3.4,0) {Autor\\commit, lokalny\\plan i apply};
+  \node[box] (autor) at (3.4,0) {Autor\\commit};
   \node[box] (renov) at (7.0,0) {Renovate};
   \node[box] (pr)    at (5.2,-1.6) {Pull request};
   \node[box] (main)  at (5.2,-3.1) {Gałąź main\\na GitHubie};
   \draw[->] (autor) -- (pr);
+  \draw[->] (autor.south) |- node[lbl, pos=0.25, left] {push} ([yshift=0.2cm]main.west);
   \draw[->] (renov) -- (pr);
   \draw[->] (pr) -- (main);
   % pull

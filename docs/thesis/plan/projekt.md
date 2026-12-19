@@ -236,7 +236,7 @@ Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytani
 - Rejestracja: przepływ `google-source-enrollment` tworzy konto typu `internal` dla każdego, kto zaloguje się kontem Google, ale **nieaktywne**: etap `google-enrollment-user-write` ma `create_users_as_inactive = true` [pomiar 2026-12-12, Authentik `ak shell`; w `authentik.tf` pola nie ma, więc to wartość domyślna providera, wniosek]. Konto zaczyna działać dopiero, gdy aktywujesz je ręcznie w panelu Authentika [autor, 2026-12-12]; 2026-12-12 jedno konto czekało na aktywację. Admini dostają powiadomienie na Discordzie.
 - Wyjątki bez forward-auth: Jellyfin (`watch.nerine.dev`) i Immich (`photos.nerine.dev`) logują własnym OIDC przez Authentika (Jellyfin zostawia też logowanie hasłem jako drogę awaryjną, gdy Authentik nie działa).
 - Wyjątek w ramach forward-auth: copyparty (`files.nerine.dev`) wpuszcza bez logowania do odczytu katalogu `/public` (`skip_path_regex` dostawcy `public-proxy`); reszta tej usługi za logowaniem. Pozostałe wyjątki F2 z `technologie.md`: strona logowania (`auth.nerine.dev`) i domena główna (przekierowanie do listy aplikacji).
-- LAN (`192.168.1.0/24`) i sieć podów (`10.244.0.0/16`) omijają bouncer i WAF (`clientTrustedIPs`), ale nie logowanie.
+- Bouncer i WAF omija tylko sieć podów (`10.244.0.0/16`, `clientTrustedIPs`), i to bez pominięcia logowania. Klienci z LAN wchodzą przez hairpin NAT jako domowy adres publiczny, więc przechodzą przez bany, WAF i limit; whitelista agenta `local/home-ip` tylko chroni ten adres przed banem. `192.168.1.0/24` w `clientTrustedIPs` działa tylko przy bezpośrednim połączeniu z `192.168.1.11`, którego repo nie ustawia [logi Traefika 6 h, 2026-12-19: 333 żądania z adresu publicznego, 57 z podów, 0 z LAN].
 
 **Rozkład na zdania:**
 1. Filtr na każdej trasie: bany, WAF, limit jednoczesnych żądań.
@@ -390,7 +390,7 @@ Część 2 (rysunek 2):
 
 | Tylko na rysunku | Na rysunku i w tekście | Tylko w tekście |
 |---|---|---|
-| autor i Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
+| autor → `main` (push, PR opcjonalny); Renovate → PR → `main` | dwie gałęzie: pull (Argo CD) i push (GitHub Actions) | dlaczego pull: klaster nie wystawia poświadczeń; push potrzebuje tailnetu i sekretów |
 | trzy przebiegi CI i ich cele | | prune i selfHeal, wyjątki (Cilium i Argo CD poza Argo CD, pule `cilium-lb`, dane gier, CRD ESO) z powodami |
 | Bitwarden z boku: do CI odczyt i zapis, do ESO odczyt | | plan w PR, apply na `main` tylko przy zmianach |
 | stan Terraformu w Oracle Cloud Object Storage | | dryf Terraformu i Ansible widać tylko przy planie |
@@ -404,7 +404,7 @@ Część 3 (rysunek 3, `chapters/figures/dostep.tex`, „Droga żądania do usł
 | kolejność kroków drogi publicznej: klient → DNS → router → Traefik → filtr → forward-auth albo logowanie OIDC aplikacji | F2 i F3 jako dwie osobne drogi | dlaczego bez proxy Cloudflare (IP klienta dla CrowdSec); IP domu dynamiczne, aktualizuje `cloudflare-ddns` |
 | tor administracyjny: właściciel i CI → tailnet → porty 22, 8006, 6443, 50000, `kubectl` przez operator Tailscale | Google jako jedyna metoda logowania | grupy dostępu, „bez polityki = zamknięte”, ręczna aktywacja kont |
 | | wyjątki: Jellyfin i Immich (własne OIDC), `/public` copyparty | brak split-horizon i skutek: bez łącza LAN nie dojdzie do usług po nazwie |
-| | LAN i pody omijają filtr | reguły tailnetu (trzy grupy), panele WWW za Authentikiem zamiast w tailnecie |
+| | pody omijają filtr | reguły tailnetu (trzy grupy), panele WWW za Authentikiem zamiast w tailnecie |
 | | | domyślna odmowa ruchu między podami i jej powód (commit `a7d5281`) |
 
 Rysunek 3 stoi pod nagłówkiem części 3; akapity 3.1–3.3 odsyłają do niego („rysunek \ref{fig:dostep}”) i nie przepisują kolejności kroków. Wstawiony 2026-12-17 bez dopisku GSI na tej samej zasadzie co rysunki 1 i 2 (do potwierdzenia przez autora i promotora, zadanie z rozmowy o GSI).
@@ -457,11 +457,12 @@ Rysunek 2, przepływ zmiany (`chapters/figures/przeplyw.tex`):
   lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
   every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
   % źródło zmiany
-  \node[box] (autor) at (3.4,0) {Autor\\commit, lokalny\\plan i apply};
+  \node[box] (autor) at (3.4,0) {Autor\\commit};
   \node[box] (renov) at (7.0,0) {Renovate};
   \node[box] (pr)    at (5.2,-1.6) {Pull request};
   \node[box] (main)  at (5.2,-3.1) {Gałąź main\\na GitHubie};
   \draw[->] (autor) -- (pr);
+  \draw[->] (autor.south) |- node[lbl, pos=0.25, left] {push} ([yshift=0.2cm]main.west);
   \draw[->] (renov) -- (pr);
   \draw[->] (pr) -- (main);
   % pull
