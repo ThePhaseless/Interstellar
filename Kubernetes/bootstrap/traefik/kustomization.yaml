@@ -141,7 +141,7 @@ helmCharts:
           crowdsec-bouncer:
             moduleName: "github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin"
             # renovate: datasource=github-releases depName=maxlerebourg/crowdsec-bouncer-traefik-plugin extractVersion=^(?<version>v.+)$
-            version: "v1.8.3"
+            version: "v1.8.4"
         localPlugins:
           authentik-challenge:
             moduleName: nerine.dev/authentikchallenge
