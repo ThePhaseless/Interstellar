@@ -185,14 +185,14 @@ Kopie trzymane są w następujących partycjach trzymając ostatnie:
 - 4 tygodnie
 - 6 miesięcy
 
-Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, z włączonym zabezpieczeniem przed usunięciem, więc nawet w przypadku wycieknięcia klucza SSH, w najgorszym przypadku stracimy dane tylko z ostatniego tygodnia.
+Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępne przez SSH tylko do odczytu, więc nawet w przypadku wycieknięcia klucza SSH, w najgorszym przypadku stracimy dane tylko z ostatniego tygodnia.
 
 ## Sekrety
 
-Jak wspomniane wyżej, wszelkie sekrety klastra powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia które odczytuje sekrety. Takimi urządzeniami są głównie:
+Jak wspomniane wyżej, wszelkie sekrety klastra ustawiane przez człowieka lub Terraforma powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia które odczytuje sekrety. Takimi urządzeniami są głównie:
 
 - External Secrets Operator w klastrze
 - GitHub Actions CI runner
 - Komputer dewelopera
 
-Zapewniony został również brak sekretów w kodzie dzięki narzędziom stworzonym do wykrywania sekretów z historii git oraz blokady wypchnięcia, gdy zmiana może zawierać w sobie sekret.
+Zapewniony został również brak sekretów w aktualnym kodzie dzięki narzędziom stworzonym do wykrywania sekretów z historii git oraz blokady wypchnięcia, gdy zmiana może zawierać w sobie sekret.
