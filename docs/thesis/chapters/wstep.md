@@ -78,7 +78,7 @@ Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak na
 
 Projekt miał kilka założeń, które musiały być spełnione, żeby zakres nie rósł bez końca. Te ograniczenia, jednocześnie tworzące wyłączenia i zakres tej pracy, to:
 
-- Stan kodu oraz implementacji jest aktualny na dzień 2026-12-12
+- Stan kodu oraz implementacji jest aktualny na dzień 2026-12-20
 - Użycie zewnętrznych serwisów jest dozwolony, gdy:
   - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
   - pozostałe systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
