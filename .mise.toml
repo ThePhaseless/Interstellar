@@ -2,9 +2,9 @@ min_version = "2026.4.28"
 
 [tools]
 python = "3.15.3"
-uv = "0.13.13"
+uv = "0.13.17"
 terraform = "1.17.3"
-kubectl = "1.37.4"
+kubectl = "1.38.0"
 kustomize = "latest"
 helm = "3.22.2" # kbst/kustomization needs Helm 3; back to 4 once kbst ships kustomize api >= v0.21.1 (kbst#269)
 kube-linter = "0.8.3"
@@ -13,7 +13,7 @@ talosctl = "1.14.8"
 bitwarden-secrets-manager = "2.1.0"
 jq = "1.8.2"
 ripgrep = "16.0.0"
-yq = "4.54.3"
+yq = "4.55.1"
 
 [settings]
 python.uv_venv_auto = "create|source"
