@@ -1,8 +1,20 @@
 [tools]
 pandoc = "3.14"
+
+# TinyTeX through the http backend: the registry's vfox-tinytex plugin refuses every Linux arch
+# but x86_64, while TinyTeX also ships linux-arm64 builds.
 # postinstall: LaTeX packages the SGGW class needs on top of TinyTeX; fmtutil because tlmgr
 # does not rebuild the format, so polski would not find the Polish hyphenation patterns
-tinytex = { version = "2026.10", postinstall = "tlmgr update --self && tlmgr install tocbibind polski hyphen-polish doi multibib && fmtutil-sys --byfmt pdflatex" }
+[tools."http:tinytex"]
+version = "2026.10"
+strip_components = 1
+postinstall = "tlmgr update --self && tlmgr install tocbibind polski hyphen-polish doi multibib && fmtutil-sys --byfmt pdflatex"
+
+[tools."http:tinytex".platforms]
+linux-x64 = { url = "https://github.com/rstudio/tinytex-releases/releases/download/v{{ version }}/TinyTeX-linux-x86_64-v{{ version }}.tar.xz", bin_path = "bin/x86_64-linux" }
+linux-arm64 = { url = "https://github.com/rstudio/tinytex-releases/releases/download/v{{ version }}/TinyTeX-linux-arm64-v{{ version }}.tar.xz", bin_path = "bin/aarch64-linux" }
+macos-x64 = { url = "https://github.com/rstudio/tinytex-releases/releases/download/v{{ version }}/TinyTeX-v{{ version }}.tgz", bin_path = "bin/universal-darwin" }
+macos-arm64 = { url = "https://github.com/rstudio/tinytex-releases/releases/download/v{{ version }}/TinyTeX-v{{ version }}.tgz", bin_path = "bin/universal-darwin" }
 
 [tasks.thesis]
 description = "Build docs/thesis/main.pdf"
