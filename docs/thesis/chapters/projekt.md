@@ -119,7 +119,7 @@ Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie pr
 
 - min. 3 dni po wyjściu wersji
 - bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
-- bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa) i Ciliuma (CNI wymienia się na każdym węźle) , minorów authentika, Longhorna i Grafany (migracje bez możliwości powrotu) oraz każdej wersji wtyczki bouncera CrowdSec (błąd wtyczki wyłącza wszystkie trasy)
+- bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa), Ciliuma (CNI wymienia się na każdym węźle), authentika, Longhorna i Grafany (migracje bez możliwości powrotu) oraz każdej wersji wtyczki bouncera CrowdSec (błąd wtyczki wyłącza wszystkie trasy)
 - kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions
 
 ## Bezpieczeństwo dostępu (F2)
