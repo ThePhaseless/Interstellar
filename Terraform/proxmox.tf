@@ -137,6 +137,12 @@ resource "proxmox_virtual_environment_vm" "talos" {
     timeout = "60s"
   }
 
+  # Host shutdown waits this long before hard-stopping the VM (Proxmox default 180s).
+  # Talos drains first (up to 5 min, hardcoded) and then kubelet's graceful shutdown runs (up to 3 min).
+  startup {
+    down_delay = 600
+  }
+
   # For live debugging via `qm terminal`.
   serial_device {}
 
