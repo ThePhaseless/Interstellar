@@ -67,7 +67,7 @@ spec:
                   key: db-password
             - name: REDIS_HOSTNAME
               value: "localhost"
-            - name: IMMICH_MACHINE_LEARNING_URL
+            - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
               value: "http://immich-ml.utilities.svc.cluster.local:3003"
             - name: IMMICH_HOST
               value: "0.0.0.0"
