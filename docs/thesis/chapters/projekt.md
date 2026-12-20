@@ -73,7 +73,7 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
 
 ## Przepływ zmian z kodu do systemu (F4, N3)
 
-Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub [ThePhaseless/Interstellar](https://github.com/ThePhaseless/Interstellar).
+Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub <https://github.com/ThePhaseless/Interstellar>.
 
 W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy zrobić zmianę i przy pomocy gita wypchnąć zmianę. W zależności od zmiany (rysunek \ref{fig:przeplyw}), zadzieje się jedna z 3 rzeczy:
 
