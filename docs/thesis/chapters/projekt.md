@@ -6,41 +6,40 @@
 
 Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każde następne poziomy korzystają z poprzednich:
 
-1. Host fizyczny: `carbon` z Proxmoxem
-    - Konfigurowany przez Ansible
-    - Serwer NFS 4.2
-    - Zarządzany przez Terraform
-    - AMD Ryzen 9 3950X
-    - Intel Arc B580
-    - 64GB DDR4
-    - 5x3TB HDD
-    - 2x1TB + 256GB SSD
-2. Zasoby dyskowe i pamięciowe: ZFS oraz serwer NFS
-    - Macierze ZFS:
-      - mirror SSD 1TB - `rpool` - dla systemu Proxmox
-      - RAIDZ1 HDD - `Storage` - jeden dysk można stracić bez utraty danych
-    - SSDStage - Pełny dysk jako cache do pobrania danych. Minimalizuje czas pracy dysków HDD
-    - `/srv/downloads` - zunifikowany, przy pomocy `mergerfs`, folder łączący `SSDStage` oraz `Storage` z priorytetem zapisu na `SSDStage`
-3. Maszyny wirtualne: 3 maszyny Talos Linux `talos-1` - `talos-3`
-    - `talos-1` dostaje GPU Intel Arc
-    - `talos-2` dostaje drukarkę USB - przeznaczenie poza zakresem pracy
-    - 120GB z `rpool` na wolumeny PVC Kubernetes
-    - 64GB z `rpool` na system
-    - 192.168.1.\<VMID\> (np. 192.168.1.110)
-4. Klaster Kubernetes
-    - Wirtualne adresy IP dla serwisów z Cilium 192.168.1.11–20
-    - Każda maszyna jest jednocześnie kontrolerem i workerem w klastrze
-    - Wspólny wirtualny IP klastra bez potrzeby odpytywania konkretnej maszyny
-    - Nieparzysta liczba 3 węzłów pozwala utrzymać większość 2 przy rozjechanym stanie klastra (np. po restarcie albo aktualizacji)
-5. Serwisy podzielone na tzw. Namespace'y
+#### Host fizyczny
 
-gdzie występują następujące zależności:
+To komputer stacjonarny z zainstalowanym Proxmoxem z nazwą sieciową `carbon`. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2 a maszyny wirtualne są tworzone głównie przez Terraform. Specyfikacja komputera to:
 
-- 1->3: Zasoby CPU, RAM, urządzenia GPU i USB oraz połączenie sieciowe
-- 2->3: Dyski przypisane dla węzłów, na których trzymane są repliki wolumenów serwisów
-- 2->4: Wspólny dysk sieciowy NFS na duże pliki dla klastra gdzie pody mają bezpośredni dostęp
-- 3->4: Klaster stworzony z węzłów z maszyn wirtualnych
-- 4->5: Dane do metryk z logami, sieć Cilium, sekrety, internet oraz wolumeny
+- Procesor: AMD Ryzen 9 3950X
+- Karta graficzna: Intel Arc B580
+- RAM: 64GB DDR4
+- Dyski twarde: 5x3TB
+- Dyski SSD: 2x1TB + 256GB
+
+#### Dyski
+
+Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie macierze:
+
+- Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox
+- 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
+
+Powstał również folder `SSDStage`, który został zunifikowany, przy pomocy `mergerfs`, z folderem `Storage` z priorytetem zapisu na `SSDStage` tworząc `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo przy pobieraniu z wolnym połączeniem, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
+
+#### Maszyny wirtualne
+
+Na wyżej pokazanym Proxmox'ie postawiono przy pomocy terraforma 3 maszyny Talos Linux `talos-1`, `talos-2` oraz `talos-3`. Do `talos-1` przypisano kartę graficzną wymienioną w specyfikacji, natomiast do `talos-2` przypisana została drukarka USB - przeznaczenie poza zakresem pracy. Każda z maszyn otrzymała 120GB z `rpool` na wolumeny PVC Kubernetes oraz 64GB z `rpool` na system. Do każdej z maszyn można również połączyć się m.in. przez lokalny adres IP zależny od ID maszyny - 192.168.1.\<VMID\> (np. 192.168.1.110)
+
+#### Klaster Kubernetes
+
+Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono dla nich wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono również, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość 2 przy rozjechanym stanie klastra (np. po restarcie albo aktualizacji). Serwisy wewnątrz klastra podzielono na tzw. Namespace'y.
+
+### Zależności
+
+- Host fizyczny -> Maszyny wirtualne: Zasoby CPU, RAM, urządzenia GPU i USB oraz połączenie sieciowe
+- Dyski -> Maszyny wirtualne: Dyski przypisane dla węzłów, na których trzymane są repliki wolumenów serwisów
+- Dyski -> Klaster Kubernetes: Wspólny dysk sieciowy NFS na duże pliki dla klastra gdzie pody mają bezpośredni dostęp
+- Maszyny wirtualne -> Klaster Kubernetes: Klaster stworzony z węzłów z maszyn wirtualnych
+- Klaster Kubernetes -> Serwisy: Dane do metryk z logami, sieć Cilium, sekrety, internet oraz wolumeny
 
 ![Warstwy systemu od sprzętu do aplikacji](figures/warstwy.tex){#fig:warstwy}
 
