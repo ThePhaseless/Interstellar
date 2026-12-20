@@ -25,7 +25,7 @@ spec:
           image: ghcr.io/immich-app/immich-machine-learning:v4.0.0-openvino@sha256:14709dda5c57c34d3537eb21c21d4741e22835c5d385d131094097dc4307d75c
           env:
             - name: MACHINE_LEARNING_REQUEST_THREADS
-              value: "1"
+              value: "2"
             - name: MACHINE_LEARNING_MODEL_INTRA_OP_THREADS
               value: "1"
             - name: MACHINE_LEARNING_MODEL_INTER_OP_THREADS
