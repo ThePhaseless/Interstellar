@@ -71,7 +71,7 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
     - `pelican` (Pelican), `pelican-servers` (serwery gier, np. Valheim)
   - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
 
-## Przepływ zmian z kodu do systemu
+## Przepływ zmian z kodu do systemu (F4, N3)
 
 Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub [ThePhaseless/Interstellar](https://github.com/ThePhaseless/Interstellar).
 
@@ -104,13 +104,13 @@ Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w mo
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do naszej maszyny i widzimy wszystkie adresy IP z których przychodzą zapytania sieciowe.
+Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z opcji jednak zrezygnowano na rzecz crowdsec. Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP z których przychodzą zapytania sieciowe.
 
 Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS podczas gdy terraform tylko tworzy rekordy z wartością wstępną.
 
 W routerze domowym stworzono również ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
 
-Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu utrzymujemy łącze do serwera z prędkością niezależną od prędkości internetu.
+Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od prędkości internetu.
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
@@ -123,7 +123,7 @@ Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie pr
 - bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa) i Ciliuma (CNI wymienia się na każdym węźle) oraz każdej wersji wtyczki bouncera CrowdSec (błąd wtyczki wyłącza wszystkie trasy)
 - kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions
 
-## Bezpieczeństwo dostępu
+## Bezpieczeństwo dostępu (F2)
 
 Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyznach:
 
@@ -146,7 +146,7 @@ Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszaj
 - photos - osoby z dostępem do tworzenia własnego konta w Immich
 - gamers - osoby zarządzające serwerami gier
 
-## Administracja i dostęp do klastra
+## Administracja i dostęp do klastra (F3)
 
 Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się do tych zasobów. Zasady dotyczące dostępu administracyjnego do API i SSH:
 
@@ -162,15 +162,15 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraform'a 
 - Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 - DNS dla AdGuard Home
 - usługa Funnel jest wyłączona dla infrastruktury (węzły, usługi, Proxmox)
 
-## Dane
+## Dane (N1)
 
 Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych powinny zostać trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane tylko w BWS, skąd klaster pobiera sekrety. Dostęp do sekretów mają tylko te serwisy zewnętrzne które je potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
 
 Należy pamiętać, że obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
-## Kopia zapasowa
+## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, to nie możemy traktować tego jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie posiadamy tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad zadaniami czuwają również powiadomienia na Grafanie informujące o braku udanego backup'u od 36 godzin. W kopiach celowo wykluczone dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, to nie można traktować tego jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie są tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad zadaniami czuwają również powiadomienia na Grafanie informujące o braku udanego backup'u od 36 godzin. W kopiach celowo wykluczone dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 Aktualnie do tej przestrzeni zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
@@ -187,9 +187,9 @@ Kopie trzymane są w następujących partycjach trzymając ostatnie:
 - 4 tygodnie
 - 6 miesięcy
 
-Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępne przez SSH tylko do odczytu, więc nawet w przypadku wycieknięcia klucza SSH, w najgorszym przypadku stracimy dane tylko z ostatniego tygodnia.
+Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępne przez SSH tylko do odczytu, więc nawet w przypadku wycieknięcia klucza SSH, w najgorszym przypadku utracone zostaną dane tylko z ostatniego tygodnia.
 
-## Sekrety
+## Sekrety (N2)
 
 Jak wspomniane wyżej, wszelkie sekrety klastra ustawiane przez człowieka lub Terraforma powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia które odczytuje sekrety. Takimi urządzeniami są głównie:
 
