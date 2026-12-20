@@ -168,7 +168,7 @@ Należy pamiętać, że obowiązują wyjątki (podrozdział \ref{sec:wymagania})
 
 ## Kopia zapasowa
 
-Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, to nie możemy traktować tego jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie posiadamy tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD oraz przestrzeni sieciowej na Hetznerze. Nad zadaniami czuwają również powiadomienia na Grafanie informujące o braku udanego backup'u od 36 godzin. W kopiach celowo wykluczone dane, które mogą zostać odtworzone, np. miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, to nie możemy traktować tego jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie posiadamy tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad zadaniami czuwają również powiadomienia na Grafanie informujące o braku udanego backup'u od 36 godzin. W kopiach celowo wykluczone dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 Aktualnie do tej przestrzeni zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
