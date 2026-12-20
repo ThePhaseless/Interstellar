@@ -69,7 +69,7 @@ Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze 
   - Po jednej aplikacji:
     - `home` (AdGuard Home), `printing` (Pagewire)
     - `pelican` (Pelican), `pelican-servers` (serwery gier, np. Valheim)
-- Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
+  - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu
 
@@ -89,14 +89,14 @@ Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Act
 
 ### Kubernetes
 
-Jeżeli zmiana dotyczy zasobów Kubernetes, nic nie jest uruchamiane w GitHub Actions. Zamiast tego Argo CD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
+Jeżeli zmiana dotyczy zasobów Kubernetes, GitHub Actions tylko sprawdza poprawność manifestów, bez wdrażania. Zamiast tego Argo CD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
 
 - cały katalog jest zapisany jako `app-of-apps` i obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartym
 - opcja `prune: true`: usuwa obiekty, których nie ma w gicie
 - opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
 - wyjątki:
-  - Cilium (bez Load Balancera) - ze względu na specyfikę zależności, jest on utrzymywany przez terraforma
-  - cały namespace `pelican-servers` - zarządzany przez pelicana, pozwala pominąć definicje tymczasowych serwerów w gicie
+  - Cilium (bez Load Balancera) oraz samo Argo CD - ze względu na specyfikę zależności, są one utrzymywane przez terraforma
+  - serwery gier w namespace `pelican-servers` - tworzone przez pelicana, pozwala pominąć definicje tymczasowych serwerów w gicie
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
 
@@ -110,7 +110,7 @@ Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego 
 
 W routerze domowym stworzono również ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS'a.
 
-Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router pozwala na bezpośrednie połączenie, dzięki czemu utrzymujemy łącze do serwera z maksymalną prędkością sieci niezależną od prędkości internetu
+Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu utrzymujemy łącze do serwera z prędkością niezależną od prędkości internetu.
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
@@ -120,6 +120,7 @@ Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie pr
 
 - min. 3 dni po wyjściu wersji
 - bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
+- bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa) i Ciliuma (CNI wymienia się na każdym węźle) oraz każdej wersji wtyczki bouncera CrowdSec (błąd wtyczki wyłącza wszystkie trasy)
 - kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions
 
 ## Bezpieczeństwo dostępu
@@ -127,13 +128,14 @@ Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie pr
 Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyznach:
 
 - Znana lista szkodliwych IP, na bieżąco aktualizowana przez CrowdSec nigdy nie jest wpuszczana
-- Ruch sieciowy pomiędzy serwisami jest zabroniony i zezwalany na poziomie każdej aplikacji na konkretnych portach
+- Ruch sieciowy przychodzący do serwisów jest zabroniony i zezwalany na poziomie każdej aplikacji na konkretnych portach
 - WAF który weryfikuje lokalnie zawartość zapytań na podstawie schematów w CrowdSec
 - limit 500 jednoczesnych zapytań do każdej usługi
 - Każde nowe konto na Authentiku musi zostać potwierdzone przez dowolnego członka z grupy `admins`
 - Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` z następującymi wyjątkami:
   - Jellyfin i Immich mają własne logowanie, również używające Authentika w postaci OIDC
   - Copyparty na ścieżce `/public` - zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
+  - serwery gier na portach 25565–25600, przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika
 
 Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszając. Aktualnie dostępne są grupy:
 
@@ -146,7 +148,7 @@ Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszaj
 
 ## Administracja i dostęp do klastra
 
-Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia mogą łączyć się do tych zasobów. Zasady dotyczące dostępu administracyjnego do API i SSH:
+Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się do tych zasobów. Zasady dotyczące dostępu administracyjnego do API i SSH:
 
 - Proxmox: panel na porcie `8006` oraz SSH na porcie `22`, autoryzowany przez usługę Tailscale SSH
 - Talos: API na porcie `50000`
