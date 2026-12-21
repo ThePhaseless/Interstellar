@@ -18,7 +18,7 @@ spec:
           restartPolicy: OnFailure
           initContainers:
             - name: pg-dump-immich
-              image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
+              image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
               command: ["/bin/sh", "-c"]
               args:
                 - |
@@ -43,7 +43,7 @@ spec:
                 requests: { cpu: 100m, memory: 256Mi }
                 limits: { cpu: 1000m, memory: 1Gi }
             - name: pg-dump-authentik
-              image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
+              image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
               command: ["/bin/sh", "-c"]
               args:
                 - |
