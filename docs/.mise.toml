@@ -1,5 +1,5 @@
 [tools]
-pandoc = "3.14"
+pandoc = "3.15"
 
 # TinyTeX through the http backend: the registry's vfox-tinytex plugin refuses every Linux arch
 # but x86_64, while TinyTeX also ships linux-arm64 builds.

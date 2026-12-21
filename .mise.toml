@@ -2,7 +2,7 @@ min_version = "2026.4.28"
 
 [tools]
 python = "3.15.3"
-uv = "0.13.17"
+uv = "0.14.0"
 terraform = "1.17.3"
 kubectl = "1.38.0"
 kustomize = "latest"
