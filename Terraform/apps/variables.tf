@@ -76,6 +76,12 @@ variable "prowlarr_provider_url" {
   default     = "http://localhost:9696"
 }
 
+variable "bazarr_provider_url" {
+  type        = string
+  description = "Bazarr URL reachable from Terraform (localhost via scripts/port-forward-apps.sh)"
+  default     = "http://localhost:6767"
+}
+
 variable "adguard_provider_url" {
   type        = string
   description = "AdGuard Home host:port reachable from Terraform (localhost via scripts/port-forward-apps.sh)"
@@ -104,6 +110,12 @@ variable "bitwarden_prowlarr_api_key_name" {
   type        = string
   description = "Bitwarden secret key name for Prowlarr API key"
   default     = "prowlarr-api-key"
+}
+
+variable "bitwarden_bazarr_api_key_name" {
+  type        = string
+  description = "Bitwarden secret key name for Bazarr API key"
+  default     = "bazarr-api-key"
 }
 
 variable "authentik_provider_url" {

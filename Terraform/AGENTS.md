@@ -3,7 +3,7 @@
 ## Directory Structure
 
 - `Terraform/` — Main infrastructure: cluster provisioning, Cilium and Argo CD install, cloud resources, DNS, secrets, CI integration
-- `Terraform/apps/` — App-level configuration via dedicated providers (Sonarr, Radarr, Prowlarr, AdGuard, Authentik, Jellyfin), plus the CrowdSec web UI password (`crowdsec.tf`)
+- `Terraform/apps/` — App-level configuration via dedicated providers (Sonarr, Radarr, Prowlarr, Bazarr, AdGuard, Authentik, Jellyfin), plus the CrowdSec web UI password (`crowdsec.tf`)
 
 Each directory is a separate Terraform root with its own backend and state.
 
@@ -49,7 +49,7 @@ resource "bitwarden-secrets_secret" "sonarr_api_key" {
 }
 ```
 
-Sonarr, Radarr and Prowlarr take their key from the Secret `arr-api-keys` through `<APP>__AUTH__APIKEY`, and Terraform owns the value (`random_bytes.<app>_api_key`). To rotate one: `terraform apply -replace=random_bytes.<app>_api_key` in `Terraform/`, force-sync the ExternalSecret `arr-api-keys` (`kubectl -n media annotate externalsecret arr-api-keys force-sync=$(date +%s) --overwrite`), wait for Reloader to roll the app, then apply `Terraform/apps`. Bazarr and Seerr keep their own copies; update them in their UI.
+Sonarr, Radarr and Prowlarr take their key from the Secret `arr-api-keys` through `<APP>__AUTH__APIKEY`, and Terraform owns the value (`random_bytes.<app>_api_key`). To rotate one: `terraform apply -replace=random_bytes.<app>_api_key` in `Terraform/`, force-sync the ExternalSecret `arr-api-keys` (`kubectl -n media annotate externalsecret arr-api-keys force-sync=$(date +%s) --overwrite`), wait for Reloader to roll the app, then apply `Terraform/apps`. Bazarr takes its key the same way from its own Secret, `bazarr-api-key`, through `DYNACONF_AUTH__APIKEY`; to rotate it, force-sync the ExternalSecret `bazarr-api-key` instead. The apps apply also writes the new Sonarr or Radarr key into Bazarr (`apps/bazarr.tf`), which cannot reach that app until then. Seerr keeps its own copies; update them in its UI.
 
 Use `random_bytes`, whose `.hex` is sensitive: `random_id.hex` is not, so a plan that changes it prints the key into the public CI logs.
 
@@ -59,6 +59,7 @@ Use `random_bytes`, whose `.hex` is sensitive: `random_id.hex` is not, so a plan
 - Read it as `data.bitwarden-secrets_secret.manual["<key>"].value` (or `.id` in `bws_id_map`).
 - The precondition and postcondition on that data block fail the plan when the key is missing or empty.
 - Add the key to SETUP.md's manual table.
+- A manual secret that only the apps root reads stays out of `manual_secret_keys`: look it up in `apps/bitwarden.tf` through `local.secret_key_to_id`, as `data.bitwarden-secrets_secret.bazarr` does for the `bazarr-*` logins.
 
 **Key distinctions:**
 

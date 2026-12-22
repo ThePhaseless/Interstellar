@@ -13,6 +13,11 @@ provider "prowlarr" {
   api_key = data.bitwarden-secrets_secret.prowlarr_api_key.value
 }
 
+provider "bazarr" {
+  endpoint = var.bazarr_provider_url
+  api_key  = data.bitwarden-secrets_secret.bazarr_api_key.value
+}
+
 # AdGuard has no users configured, so it accepts these unread — the provider
 # just refuses to start without a non-empty username and password.
 provider "adguard" {
