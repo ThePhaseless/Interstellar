@@ -21,3 +21,36 @@ spec:
       - main: nerine.dev
         sans:
           - "*.nerine.dev"
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: not-found
+  namespace: traefik
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # Source maps. \b instead of $, because Authentik also serves `x.js.map%2F`.
+    - match: (Host(`auth.nerine.dev`) || Host(`watch.nerine.dev`)) && PathRegexp(`\.map\b`)
+      services:
+        - name: noop@internal
+          kind: TraefikService
+      middlewares:
+        - name: public-chain
+        - name: not-found
+    # Hosts without a route of their own.
+    - match: PathPrefix(`/`)
+      priority: 1
+      services:
+        - name: noop@internal
+          kind: TraefikService
+      middlewares:
+        - name: public-chain
+        - name: not-found
+  tls:
+    certResolver: letsencrypt
+    domains:
+      - main: nerine.dev
+        sans:
+          - "*.nerine.dev"

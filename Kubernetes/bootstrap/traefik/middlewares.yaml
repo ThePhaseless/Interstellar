@@ -119,3 +119,15 @@ spec:
     middlewares:
       - name: crowdsec-bouncer
       - name: timeout-streaming
+---
+# Allows no real client, so every request gets a 404; noop@internal alone answers 418.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: not-found
+  namespace: traefik
+spec:
+  ipAllowList:
+    sourceRange:
+      - 255.255.255.255/32
+    rejectStatusCode: 404

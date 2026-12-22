@@ -74,7 +74,6 @@ helmCharts:
               - "traefik-security-headers@kubernetescrd"
             tls:
               certResolver: letsencrypt
-              options: "nerine-tls@kubernetescrd"
               domains:
                 - main: "nerine.dev"
                   sans:
