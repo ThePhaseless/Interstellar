@@ -26,8 +26,8 @@ spec:
         - name: lapse
           image: ghcr.io/schwponaco-org/lapse:2.6.1@sha256:99198bf8887fe6ddc7a630e5926ebdca9d21eccc743bc25ce3f161e32890c2f8
           env:
-            # Without this LAPSE walks /media on its own and rewrites subtitles;
-            # here it only answers Bazarr's requests.
+            # LAPSE scans the whole library by default; here it only answers
+            # Bazarr's requests.
             - name: SCAN
               value: "0"
           ports:

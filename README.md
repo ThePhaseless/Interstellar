@@ -99,6 +99,7 @@ flowchart TB
 | Radarr      | Authentik | Movie automation                  |
 | Prowlarr    | Authentik | Indexer management                |
 | Bazarr      | Authentik | Subtitle management               |
+| LAPSE       | Internal  | Subtitle sync for Bazarr          |
 | qBittorrent | Authentik | Download client                   |
 | Recyclarr   | Internal  | TRaSH guide sync                  |
 | Decluttarr  | Internal  | Auto-cleanup                      |
