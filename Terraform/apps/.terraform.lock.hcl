@@ -209,6 +209,29 @@ provider "registry.terraform.io/hashicorp/random" {
   ]
 }
 
+provider "registry.terraform.io/thephaseless/bazarr" {
+  version     = "0.1.0"
+  constraints = "0.1.0"
+  hashes = [
+    "h1:jgn4Lxc76Ts+gYV/Hc8Fv/sApZkR8YDz1mk8yrY7gPw=",
+    "h1:nq6yCt7ibWtoaV2j2/l0U0DeFJFq+9G4sK9qhrgTnZ4=",
+    "zh:1517c27466c7862fa3fdd1b49de373038dc26ba58d3614334f40abc051e5c5be",
+    "zh:24c83d76aac3b7cbf73296562d9a5f985a823b768c470078415b851f0e7c2d16",
+    "zh:30248768a5b2f4d350a69a438d6e7d2d5c7cf150d7493f997ad289c38a9bb50b",
+    "zh:381b633eeefacdb5ced4fd3f85c95478e783fef2e227e298633786e6479b5a8c",
+    "zh:526e2426c8142c5362f88e1ce14a86f0a113cce144e3e8e7ff8cd6f59be34e9a",
+    "zh:5d7191b2e608fb2259f5ca0506fd714c8960422f7012c0f82b9840bdeac3a904",
+    "zh:5fd6e2a4be53912dee1f15f2116df127efae00c68956d85bce98a28933a1ffdf",
+    "zh:675b4dc3cbca0717b9e989f90411a34a77847d68139337191e3bd3da94dd101a",
+    "zh:8212fc8c5eda27c23a4074ce341b37873dea03d71abce55f66c235f6a4080540",
+    "zh:8539389b89581a7bbb5ff2874b0d8741059e135a0074785e5575b0176edbf47a",
+    "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
+    "zh:8e604f739b191e638349d711aff6a896ffe885fac044345723822694722728b3",
+    "zh:e31cf6c1abb14e78e9bbe0a3a1fe196626cebd08c2fed73a563eb530dc68abee",
+    "zh:eadf68f648b2a1b42518a4274f98234783998b3e3e5a4d005575480511577620",
+  ]
+}
+
 provider "registry.terraform.io/thephaseless/jellyfin" {
   version     = "0.12.0"
   constraints = "0.12.0"

@@ -40,6 +40,13 @@ Create each of these in project `interstellar` before the first `terraform apply
 | `bitwarden-access-token-kubernetes` | Access token of the read-only External Secrets machine account                                | Never reuse `BWS_ACCESS_TOKEN`.                                                                                                                                                                     |
 | `google-oauth-client-id`            | Google OAuth Client ID                                                                        | [Create in GCP Console](https://console.cloud.google.com/apis/credentials)                                                                                                                          |
 | `google-oauth-client-secret`        | Google OAuth Client Secret                                                                    | Same as above                                                                                                                                                                                       |
+| `bazarr-opensubtitlescom-username`  | OpenSubtitles.com username                                                                    | Bazarr's subtitle provider. The apps root (step E) reads all `bazarr-*` keys of this table.                                                                                                         |
+| `bazarr-opensubtitlescom-password`  | OpenSubtitles.com password                                                                    | -                                                                                                                                                                                                   |
+| `bazarr-addic7ed-username`          | Addic7ed username                                                                             | -                                                                                                                                                                                                   |
+| `bazarr-addic7ed-password`          | Addic7ed password                                                                             | -                                                                                                                                                                                                   |
+| `bazarr-addic7ed-cookies`           | `Cookie` header of a browser logged in to Addic7ed                                            | It expires. It works only with that browser's user agent, set in `Terraform/apps/bazarr.tf`.                                                                                                        |
+| `bazarr-anidb-api-client`           | Name of the API client registered at AniDB                                                    | Client version 1                                                                                                                                                                                    |
+| `bazarr-gemini-api-key`             | Gemini API key                                                                                | For subtitle translation                                                                                                                                                                            |
 
 On a fresh tailnet, first add `"tagOwners": {"tag:ci": ["autogroup:admin"]}` to the tailnet policy in the admin console. Tags exist only once `tagOwners` defines them (https://tailscale.com/docs/features/tags), and the OAuth client needs `tag:ci`. Terraform later replaces the whole policy with `Tailscale/policy.hujson`.
 
@@ -52,7 +59,7 @@ Create the GitHub App on the repository owner's account with repository permissi
 
 ### Auto-generated Secrets
 
-`terraform apply` generates everything else into project `interstellar-generated`, including the Sonarr, Radarr and Prowlarr API keys (the apps read them from the Secret `arr-api-keys`) and `jellyfin-admin-password`, the password of the Jellyfin admin `admin`, which the Jellyfin provider creates the first time the apps root runs (plan or apply). The one value Terraform writes into `interstellar` is `tf-state-bucket` (`tf-state`). See [Terraform/secrets.tf](Terraform/secrets.tf) and [Terraform/bitwarden.tf](Terraform/bitwarden.tf).
+`terraform apply` generates everything else into project `interstellar-generated`, including the Sonarr, Radarr, Prowlarr and Bazarr API keys (the apps read them from the Secrets `arr-api-keys` and `bazarr-api-key`) and `jellyfin-admin-password`, the password of the Jellyfin admin `admin`, which the Jellyfin provider creates the first time the apps root runs (plan or apply). The one value Terraform writes into `interstellar` is `tf-state-bucket` (`tf-state`). See [Terraform/secrets.tf](Terraform/secrets.tf) and [Terraform/bitwarden.tf](Terraform/bitwarden.tf).
 
 ## 🚀 Bootstrap
 
@@ -132,7 +139,7 @@ terraform init -migrate-state -backend-config=backend.auto.hcl  # type "yes"
 cd ..
 ./scripts/setup-kubeconfig.sh
 kubectl -n argocd wait application/app-of-apps --for=jsonpath='{.status.sync.status}'=Synced --timeout=30m
-kubectl -n media wait deploy/sonarr deploy/radarr deploy/prowlarr deploy/jellyfin --for=condition=Available --timeout=30m
+kubectl -n media wait deploy/sonarr deploy/radarr deploy/prowlarr deploy/bazarr deploy/jellyfin --for=condition=Available --timeout=30m
 kubectl -n home wait deploy/adguard --for=condition=Available --timeout=30m
 kubectl -n authentik wait deploy/authentik-server deploy/authentik-worker --for=condition=Available --timeout=30m
 ```

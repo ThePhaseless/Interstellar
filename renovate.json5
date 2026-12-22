@@ -113,6 +113,21 @@
       automerge: false,
     },
     {
+      description: 'Each Bazarr provider release supports one Bazarr version and fails the whole apps plan when the server lacks a setting it knows; patches add settings too, so every version of the pair waits for a human. The plan can stay red until the new image runs',
+      matchPackageNames: [
+        'linuxserver/bazarr',
+        'ThePhaseless/bazarr',
+      ],
+      matchUpdateTypes: [
+        'patch',
+        'minor',
+        'major',
+      ],
+      groupName: 'bazarr',
+      groupSlug: 'bazarr',
+      automerge: false,
+    },
+    {
       description: 'Longhorn minors cannot be rolled back and need manual checks first (no Faulted volumes or failed BackingImages, a system backup); longhorn-manager crash-loops on a skipped minor',
       matchDatasources: [
         'helm',
