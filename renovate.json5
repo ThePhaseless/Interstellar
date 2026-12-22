@@ -153,9 +153,10 @@
       pinDigests: false,
     },
     {
-      description: 'kbst/kustomization renders Cilium and Argo CD in Terraform with kustomize api v0.20.1, which runs `helm version -c`; Helm 4 removed -c. Drop once kbst ships kustomize api >= v0.21.1 (kbst#269)',
+      description: 'kbst/kustomization renders Cilium and Argo CD in Terraform (locally through mise, in CI through azure/setup-helm) with kustomize api v0.20.1, which runs `helm version -c`; Helm 4 removed -c. Drop once kbst ships kustomize api >= v0.21.1 (kbst#269)',
       matchManagers: [
         'mise',
+        'github-actions',
       ],
       matchDepNames: [
         'helm',
