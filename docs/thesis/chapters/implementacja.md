@@ -37,10 +37,6 @@ Są to pliki leżące w głównym (zerowym/root) folderze lub `scripts/` które 
 - `renovate.json5` - definiuje zasady zarządzające systemem automatycznych aktualizacji
 - `.pre-commit-config.yaml` - konfiguruje `precommit` w sposób uniemożliwiający wypuszczenie kodu niespełniającego konkretnych wymagać poza kopie lokalną.
 
-### Pozostałe pliki (?)
-
-TODO: idk czy warto
-
 ## Stawianie środowiska
 
 Instrukcje do poprawnego postawienia środowiska zostały już opisane w ramach przejścia na IaC w pliku `SETUP.md` po angielsku w repozytorium projektu, ale na potrzeby tej pracy opiszę je poniżej:
