@@ -25,7 +25,7 @@ terraform {
     }
     jellyfin = {
       source  = "ThePhaseless/jellyfin"
-      version = "0.9.0"
+      version = "0.12.0"
     }
     bitwarden-secrets = {
       source  = "bitwarden/bitwarden-secrets"

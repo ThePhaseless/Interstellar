@@ -1,6 +1,4 @@
 locals {
-  jellyfin_security_plugin_repository_url = "https://raw.githubusercontent.com/ZL154/JellyfinSecurity/main/manifest.json"
-
   # Artwork, NFOs and trickplay go to /config (Longhorn, SSD) instead of next
   # to the media, so browsing never has to spin up the HDD pool behind /media.
   # Existing NFOs are still read; only Jellyfin's own writes move.
@@ -31,16 +29,72 @@ resource "jellyfin_library" "tv_shows" {
   library_options = local.jellyfin_media_library_options
 }
 
+resource "jellyfin_plugin_repository" "jellyfin_stable" {
+  name = "Jellyfin Stable"
+  url  = "https://repo.jellyfin.org/files/plugin/manifest.json"
+}
+
 resource "jellyfin_plugin_repository" "jellyfin_security" {
   name = "Jellyfin Security"
-  url  = local.jellyfin_security_plugin_repository_url
+  url  = "https://raw.githubusercontent.com/ZL154/JellyfinSecurity/main/manifest.json"
+}
+
+resource "jellyfin_plugin_repository" "intro_skipper" {
+  name = "intro-skipper"
+  url  = "https://intro-skipper.org/manifest.json"
+}
+
+resource "jellyfin_plugin_repository" "n00bcodr" {
+  name = "n00bcodr"
+  url  = "https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/10.11/manifest.json"
+}
+
+resource "jellyfin_plugin_repository" "iamparadox" {
+  name = "iamparadox"
+  url  = "https://www.iamparadox.dev/jellyfin/plugins/manifest.json"
 }
 
 resource "jellyfin_plugin" "jellyfin_security" {
   name = "Jellyfin Security"
   # Unpinned: Jellyfin's own plugin auto-update installs the newest build for
   # the running server's ABI, and each refresh adopts the installed version.
-  repository_url = local.jellyfin_security_plugin_repository_url
+  repository = jellyfin_plugin_repository.jellyfin_security
+}
+
+# Unpinned like Jellyfin Security: Jellyfin's plugin auto-update owns the version.
+resource "jellyfin_plugin" "anidb" {
+  name       = "AniDB"
+  repository = jellyfin_plugin_repository.jellyfin_stable
+}
+
+resource "jellyfin_plugin" "anilist" {
+  name       = "AniList"
+  repository = jellyfin_plugin_repository.jellyfin_stable
+}
+
+resource "jellyfin_plugin" "thetvdb" {
+  name       = "TheTVDB"
+  repository = jellyfin_plugin_repository.jellyfin_stable
+}
+
+resource "jellyfin_plugin" "tmdb_box_sets" {
+  name       = "TMDb Box Sets"
+  repository = jellyfin_plugin_repository.jellyfin_stable
+}
+
+resource "jellyfin_plugin" "intro_skipper" {
+  name       = "Intro Skipper"
+  repository = jellyfin_plugin_repository.intro_skipper
+}
+
+resource "jellyfin_plugin" "jellyfin_enhanced" {
+  name       = "Jellyfin Enhanced"
+  repository = jellyfin_plugin_repository.n00bcodr
+}
+
+resource "jellyfin_plugin" "file_transformation" {
+  name       = "File Transformation"
+  repository = jellyfin_plugin_repository.iamparadox
 }
 
 # Jellyfin loads plugins only at startup, so a version change, including one
@@ -50,6 +104,17 @@ resource "jellyfin_restart" "jellyfin_security" {
   # restart, so the pod comes back through the kubelet and the startup probe,
   # which takes longer than the default 120s.
   timeout = 300
+
+  # On a fresh server every plugin loads only after this restart.
+  depends_on = [
+    jellyfin_plugin.anidb,
+    jellyfin_plugin.anilist,
+    jellyfin_plugin.thetvdb,
+    jellyfin_plugin.tmdb_box_sets,
+    jellyfin_plugin.intro_skipper,
+    jellyfin_plugin.jellyfin_enhanced,
+    jellyfin_plugin.file_transformation,
+  ]
 
   triggers = {
     plugin_version = jellyfin_plugin.jellyfin_security.version
@@ -104,6 +169,39 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
   oidc_client_secrets_wo_version = 1
 }
 
+# Settings left out keep the value the plugin has, its API keys included.
+resource "jellyfin_enhanced_plugin_configuration" "this" {
+  plugin_id  = jellyfin_plugin.jellyfin_enhanced.id
+  depends_on = [jellyfin_restart.jellyfin_security]
+
+  activity_feed_enabled        = true
+  calendar_page_enabled        = true
+  calendar_use_native_tab      = true
+  calendar_time_format         = "17:00/17:30"
+  downloads_page_enabled       = true
+  downloads_use_native_tab     = true
+  downloads_history_admin_only = true
+  recommendations_page_enabled = true
+  show_release_dates           = true
+
+  spoiler_strip_series_overview = true
+  mdblist_ratings_sources       = "tmdb,tomatoes,popcorn,imdb,trakt,metacritic,metacriticuser,letterboxd,rogerebert,myanimelist,anilist,master"
+
+  jellyseerr_enabled                            = true
+  jellyseerr_urls                               = "http://seerr:5055"
+  jellyseerr_url_mappings                       = "https://watch.${var.authentik_domain}|https://add.${var.authentik_domain}"
+  jellyseerr_auto_import_users                  = true
+  jellyseerr_available_poster_links_to_jellyfin = true
+  jellyseerr_search_exclude_library_items       = true
+  jellyseerr_use_more_info_modal                = false
+  auto_movie_request_fallback_on_4k             = true
+  trigger_seerr_scan_on_item_added              = true
+
+  sonarr_url            = "http://sonarr:8989"
+  radarr_url            = "http://radarr:7878"
+  arr_tags_sync_enabled = true
+}
+
 resource "jellyfin_networking_configuration" "this" {
   known_proxies                  = ["10.244.0.0/16"]
   published_server_uri_by_subnet = ["all=https://watch.${var.authentik_domain}"]
@@ -128,6 +226,10 @@ resource "jellyfin_system_configuration" "this" {
   # Every write sends each known attribute, so leaving this unmanaged would let
   # a stale state value re-enable the legacy auth Jellyfin 12 turned off.
   enable_legacy_authorization = false
+}
+
+resource "jellyfin_api_key" "seerr" {
+  app_name = "Seerr"
 }
 
 # Sonarr and Radarr's Jellyfin connections (servarr.tf) authenticate with this key.
