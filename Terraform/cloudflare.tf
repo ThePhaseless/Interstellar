@@ -54,6 +54,13 @@ resource "cloudflare_dns_record" "wildcard" {
   }
 }
 
+# The DS record is set by hand at the registrar (OVH). Remove it there before disabling
+# DNSSEC here, or validating resolvers answer SERVFAIL for the whole zone.
+resource "cloudflare_zone_dnssec" "main" {
+  zone_id = data.cloudflare_zone.main.id
+  status  = "active"
+}
+
 output "cloudflare_zone_id" {
   description = "Cloudflare zone ID"
   value       = data.cloudflare_zone.main.id
