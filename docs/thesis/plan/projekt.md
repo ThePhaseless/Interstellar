@@ -1,7 +1,7 @@
 # Przewodnik: chapters/projekt.md
 
 Rola: rozdział pokazuje, jak system wygląda dziś, w stanie jednego commita `main` (tego z pierwszego przebiegu dryfu): z czego się składa od hosta `carbon` po aplikacje, jak zmiana z gita trafia do systemu, jak ruch z internetu dochodzi do usług i gdzie leżą dane, kopie i sekrety. Tylko tutaj opisujesz trzy wymagania, które w minimum nie mają pomiaru (`technologie.md`, część 4, akapit 2): F2 (usługi z internetu tylko po zalogowaniu, wyjątki jawne), F3 (administracja tylko przez sieć prywatną), N2 (sekrety poza repo, jedno źródło), oraz podział dom / chmura; F4 (dryf wykrywany i cofany), N3 (zmiany tylko przez repo) i F5 (codzienna kopia poza domem) pokazujesz tylko jako mechanizm, wyniki są w `weryfikacja.md` (F5: część 5, decyzja 10). Dlaczego wybrano dane narzędzie jest w `technologie.md`, jak system zbudowano w `implementacja.md`, pomiary w `weryfikacja.md`.
-Budżet: około 980 słów (250 + 250 + 250 + 230), 50–55 zdań (rozkład niżej daje 53), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
+Budżet: około 1750 słów (podniesiony 2026-12-22 do stanu tekstu; budżety części i akapitów niżej bez zmian, razem 980 słów i 53 zdania), plus 3 rysunki. Ścieżki plików tylko dla ciebie, nie w tekście pracy.
 Kiedy: tydzień 3, 22–28.12 („Architektura z dwoma rysunkami”). Wcześniej gotowe: `technologie.md` z tygodnia 2 (numery F1–F5 i N1–N5 oraz definicja zero trust, do których tu odsyłasz; tam też pytanie 4: czy F2, F3, N2 nazywasz wymaganiami bez testu, czy cechami projektu) i hash commita z pierwszego przebiegu dryfu z tygodnia 1 (ten stan opisujesz). Pytania 1–5 z końca pliku rozstrzygnij przed tygodniem 3.
 Literatura: tylko klucze z `plan/literatura.md`, cytujesz dopiero po przeczytaniu źródła.
 
