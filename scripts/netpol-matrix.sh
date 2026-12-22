@@ -51,12 +51,14 @@ ROWS="
 2  default                      svc  media/jellyfin                                       8096/tcp  deny
 2  default                      svc  media/qbittorrent                                    8080/tcp  deny
 2  default                      svc  media/byparr                                         8191/tcp  deny
+2  default                      svc  media/lapse                                          8080/tcp  deny
 3  media-decluttarr             svc  media/sonarr                                         8989/tcp  allow
 3  media-decluttarr             svc  media/radarr                                         7878/tcp  allow
 3  media-decluttarr             svc  media/qbittorrent                                    8080/tcp  allow
 3  media-decluttarr             svc  media/jellyfin                                       8096/tcp  deny
 3  media-decluttarr             svc  media/prowlarr                                       9696/tcp  deny
 3  media-decluttarr             svc  media/byparr                                         8191/tcp  deny
+3  media-decluttarr             svc  media/lapse                                          8080/tcp  deny
 4  media-nettest                svc  media/sonarr                                         8989/tcp  deny
 4  media-nettest                svc  media/qbittorrent                                    8080/tcp  deny
 5  traefik                      svc  home/adguard                                         3000/tcp  allow

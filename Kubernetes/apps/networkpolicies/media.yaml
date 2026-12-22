@@ -116,6 +116,23 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  name: allow-lapse-from-bazarr
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app: lapse
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: bazarr
+      ports:
+        - {port: 8080}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: allow-jellyfin-from-media-apps
   namespace: media
 spec:

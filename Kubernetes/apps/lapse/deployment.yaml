@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lapse
+  namespace: media
+  labels:
+    app: lapse
+spec:
+  selector:
+    matchLabels:
+      app: lapse
+  template:
+    metadata:
+      labels:
+        app: lapse
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: lapse
+          image: ghcr.io/schwponaco-org/lapse:2.6.1@sha256:99198bf8887fe6ddc7a630e5926ebdca9d21eccc743bc25ce3f161e32890c2f8
+          env:
+            # LAPSE scans the whole library by default; here it only answers
+            # Bazarr's requests.
+            - name: SCAN
+              value: "0"
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            # Bazarr sends the video's path, so this must match Bazarr's mount.
+            - name: media
+              mountPath: /media
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /api/version
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/version
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media-pvc
+        # Only a cache of what LAPSE learned about each video.
+        - name: data
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
