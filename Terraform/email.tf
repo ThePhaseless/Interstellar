@@ -48,6 +48,15 @@ resource "cloudflare_dns_record" "spf" {
   comment = "SPF record for OCI Email Delivery"
 }
 
+resource "cloudflare_dns_record" "dmarc" {
+  zone_id = data.cloudflare_zone.main.id
+  name    = "_dmarc.${var.cluster_domain}"
+  content = "v=DMARC1; p=none"
+  type    = "TXT"
+  ttl     = 300
+  comment = "DMARC policy: no enforcement, no reports collected"
+}
+
 resource "bitwarden-secrets_secret" "smtp_host" {
   key        = "smtp-host"
   value      = "smtp.email.${local.oci_region}.oci.oraclecloud.com"
