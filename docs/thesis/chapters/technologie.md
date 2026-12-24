@@ -1,6 +1,6 @@
 # Technologie
 
-Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Ważny jest również roczny koszt utrzymania, którego warunek zakłada pozostanie poniżej dwukrotności sumy subskrypcji, a celem jest utrzymanie go na poziomie sumy subskrypcji.
+Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Ważny jest również roczny koszt utrzymania, którego celem jest poziom sumy subskrypcji, a warunek zakłada pozostanie poniżej jej dwukrotności.
 
 ## Wymagania {#sec:wymagania}
 
@@ -85,9 +85,11 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 
 ### Kubernetes
 
-W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
+W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes pozwala na uruchamianie serwisów na różnych maszynach, dzięki czemu w sytuacji, gdy jedna z nich stanie się niedostępna, jest w stanie uruchomić je na innej w tym klastrze (zakładając, że spełnia ona wymagania serwisu).
 
-Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
+Dodatkowo wspiera on dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
+
+Był to również jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
 **Alternatywy:**
 
@@ -185,7 +187,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 Kopia zapasowa, niezależnie od tego, jak duża, powinna być tania w przechowywaniu, szybko tworzona, szyfrowana, wersjonowana oraz tania i szybka w odzyskaniu.
 
-Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych. Wybór potwierdza niska cena oraz bezpłatny odczyt i zapis danych Hetznera [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfigurację rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych Borga [@borg-docs].
+Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą podstawę do utrzymywania długotrwałych i z czasem coraz większych kopii bez martwienia się o wysokie koszty albo kilkudniowe sekwencje odzyskiwania danych. Wybór potwierdza niska cena, bezpłatny odczyt i zapis danych na Hetznerze [@hetzner-storage-box-ceny] oraz wersjonowanie przez trzymanie wielostopniowej kopii zapasowej oraz konfiguracja rodzaju kompresji zapewniającej prędkość i szyfrowania zapewniającego bezpieczeństwo danych zarządzanych przez Borg [@borg-docs].
 
 **Alternatywy:**
 

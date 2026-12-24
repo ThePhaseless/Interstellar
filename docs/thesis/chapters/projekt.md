@@ -51,7 +51,7 @@ Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podziel
 
 ### Aplikacje
 
-Aby infrastruktura logiczna założeń działała z serwisami w klastrze trzeba było również stworzyć łączniki pomiędzy klastrem a warstwami wyżej:
+System nie może zawierać w sobie tylko aplikacji, z których użytkownicy korzystają bezpośrednio na co dzień. Potrzebuje on połączeń pomiędzy warstwami a wyżej wspomnianymi serwisami, a połączenia te same w sobie są również serwisami. Z tego powodu aplikacje można podzielić na:
 
 - Platforma:
   - `kube-system`
