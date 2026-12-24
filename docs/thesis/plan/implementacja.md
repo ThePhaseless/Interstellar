@@ -2,7 +2,7 @@
 
 Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026) i na granicę: twój kod, konfiguracja cudzych narzędzi, udział agentów AI. Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
 Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
-Stan 2026-12-22: części 1–5 i 9 są zrobione w rozdziale (tekst skrócony i poprawiony, bez listingu 1 i 2); numery wierszy w tych częściach dotyczą starego tekstu. Zostają części 6 (Ansible i kroki C–E), 7 i 8.
+Stan 2026-12-24: części 1–5 i 9 są zrobione w rozdziale (bez listingu 1 i 2); nie korzystaj z nich, bo numery wierszy i część faktów dotyczą starego tekstu. Zostają części 6 (Ansible i kroki C–E), 7 i 8; ich fakty sprawdzone 2026-12-24 z kodem na dzień stanu pracy (2026-12-20). Kroki na rysunku 4.1 mają numery zamiast liter: A = 1, B = 2, C = 3, D = 4, E = 5; w tekście używaj numerów.
 Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0). Najpierw muszą być: `projekt.md` (tydzień 3), bo tu tylko odsyłasz do warstw, przepływu zmiany i modelu sekretów; `technologie.md` (tydzień 2), bo tam są powody wyboru narzędzi; pierwszy przebieg dryfu (tydzień 1), bo jego commit jest „stanem opisu” całej pracy i trafia do podpisów listingów (`plan/README.md`, §5). Po pierwszym buildzie LaTeX-a zmierz na tym rozdziale, ile słów mieści się na stronie (`plan/README.md`, §0).
 
 ## Część 1: wejście do rozdziału (~50 słów)
@@ -570,7 +570,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Treść do przekazania:**
 
 - Polecenia z katalogu głównego repo: `./scripts/port-forward-apps.sh &` (połączenia do API aplikacji w tle), `cd Terraform/apps`, `terraform init -backend-config=../backend.auto.hcl && terraform apply`.
-- Dlaczego ręcznie i po kroku D: `Terraform/apps` konfiguruje działające aplikacje przez ich API (Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard, CrowdSec), przez port-forwardy; to jedyny ręczny krok w klastrze.
+- Dlaczego ręcznie i po kroku D: `Terraform/apps` konfiguruje działające aplikacje przez ich API (Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard; od 2026-12-22, czyli już po dacie stanu pracy, także Bazarr), przez port-forwardy; dla CrowdSec tylko losuje hasło panelu i zapisuje je w Bitwardenie; to jedyny ręczny krok w klastrze.
 - Krok E zakłada m.in. klienta OIDC Argo CD i zapisuje `authentik-argocd-client-secret` w Bitwardenie; ExternalSecret `argocd-oidc-secret` (katalog `Kubernetes/bootstrap/argocd-ui`) daje go Argo CD; logowanie do Argo CD działa tylko przez OIDC Authentika (`admin.enabled: "false"`), więc panel Argo CD jest dostępny dopiero po kroku E [wniosek].
 - Po budowie: Cilium i Argo CD należą do Terraformu (podbicie ich chartów uruchamia workflow Terraformu, model push), resztę `Kubernetes/` Argo CD pobiera z gita sam; dalej zmiany tylko przez git.
 - Odstępstwo od GitOps: Cilium i Argo CD instaluje i aktualizuje Terraform (push), bo Argo CD nie wstanie w klastrze bez sieci podów [wniosek].
@@ -688,7 +688,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
   - wtyczka Traefika `authentik-challenge` w Go (107 linii + test 99 linii): klientom spoza przeglądarki zamienia przekierowanie do Authentika na odpowiedź `401`;
   - `scripts/`: 11 skryptów, 1177 linii;
   - playbook `setup-proxmox.yaml` (658 linii).
-- Własne repozytoria [pomiar 2026-12-12, GitHub API]: `ThePhaseless/terraform-provider-jellyfin` (provider Terraform dla Jellyfina, nie fork, od 2026-03-27; commity: ty 218, Copilot 50, boty Renovate i GitHub Actions 147) i `ThePhaseless/renovate-config` (wspólny preset Renovate, od 2026-11-04, 3 commity, wszystkie twoje). Copilot to agent AI, więc provider należy też do części o udziale AI.
+- Własne repozytoria [GitHub API]: `ThePhaseless/terraform-provider-jellyfin` (provider Terraform dla Jellyfina, nie fork, od 2026-03-27; commity: ty 246, Copilot 50, boty Renovate, Dependabot i GitHub Actions 165; pomiar 2026-12-24) i `ThePhaseless/renovate-config` (wspólny preset Renovate, od 2026-11-04, 3 commity, wszystkie twoje). Provider `ThePhaseless/terraform-provider-bazarr` powstał 2026-12-22, po dacie stanu pracy, więc go pomiń albo przesuń datę stanu. Copilot to agent AI, więc provider należy też do części o udziale AI.
 
 **Rozkład na zdania:**
 
@@ -710,7 +710,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 
 - Cudze: Talos, Kubernetes, Cilium, Argo CD, Longhorn, Traefik, Authentik, CrowdSec, ESO, Borg; 13 chartów Helm; providery Terraform (12 w głównym roocie, w `Terraform/apps` m.in. `devopsarr/*`, `gmichels/adguard`, `goauthentik/authentik`).
 - Twój wkład: wybór, połączenie i konfiguracja tych narzędzi oraz automatyzacja budowy.
-- Agenci AI w historii `main` (2279 commitów, stan `c07cbe3`, 2026-12-11): 27 commitów z `Co-Authored-By: Claude` (bez względu na wielkość liter; 24 dokładnie w tej pisowni; 2026-08-13 → 2026-10-27), 67 z trailerem `Claude-Session` (2026-08-21 → 2026-09-24), 3 z `Co-authored-by: Copilot`.
+- Agenci AI w historii `main` (2580 commitów, stan `03ae9d40`, 2026-12-20): 27 commitów z `Co-Authored-By: Claude` (bez względu na wielkość liter; 24 dokładnie w tej pisowni; 2026-08-13 → 2026-10-27), 67 z trailerem `Claude-Session` (2026-08-21 → 2026-09-24), 3 z `Co-authored-by: Copilot`.
 - Pliki obu listingów (`bitwarden.tf`, `modules/talos-node/main.tf`) nie mają w historii commitów z takimi trailerami; brak trailera nie dowodzi braku udziału [wniosek]. Bramka Longhorna była wcześniej w `talos.tf` (`feb2ee9`, 2026-10-02), a tam commit `8f6c950` (2026-10-27, ponawianie bramki przy restartach apiservera) ma trailer `Co-Authored-By: Claude`.
 - [autor uzupełnia: jaki był udział agentów AI w kodzie i diagnozach, np. Claude, Copilot, OpenCode]
 
