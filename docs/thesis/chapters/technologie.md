@@ -69,7 +69,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu 
 
 ## Wybór technologii
 
-Dzięki postawionym wymaganiom jak deklaratywność oraz granicom jak koszt licencji można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
+Dzięki postawionym wymaganiom, jak deklaratywność czy koszt, oraz granicom można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
 
 Należy jednak zwrócić uwagę na to, że część z tych technologii została wybrana jako pozostałość po poprzednich implementacjach z racji wcześniejszej ich znajomości, takich jak Cloudflare albo Traefik.
 

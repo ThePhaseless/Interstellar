@@ -4,7 +4,7 @@ Z powodu ciągłej ręcznej odbudowy projekt był z czasem tworzony i poprawiany
 
 ## Układ projektu
 
-Projekt podzielony został logicznie i funkcjonalnie na następujące katalogi:
+Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania zmian.
 
 ### Zmiany wdrażane bezpośrednio przez dewelopera albo GitHub Actions
 

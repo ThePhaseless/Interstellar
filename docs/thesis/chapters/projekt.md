@@ -4,7 +4,7 @@
 
 ### Warstwy abstrakcji
 
-Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każda następna korzysta z poprzednich:
+Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każda następna korzysta z poprzednich.
 
 #### Host fizyczny
 
@@ -78,7 +78,7 @@ Aby infrastruktura logiczna założeń działała z serwisami w klastrze trzeba 
 
 Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub <https://github.com/ThePhaseless/Interstellar>.
 
-W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i wypchnąć przy pomocy gita. W zależności od ich rodzaju (rysunek \ref{fig:przeplyw}) nastąpi jedna z 3 rzeczy:
+W momencie gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i wypchnąć przy pomocy gita. W zależności od ich rodzaju (rysunek \ref{fig:przeplyw}) nastąpi jedna z 3 rzeczy.
 
 ### Terraform
 
@@ -119,7 +119,7 @@ Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. 
 
 ## Utrzymanie i aktualizacje
 
-Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie Renovate tworzy propozycje aktualizacji kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions:
+Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie Renovate tworzy propozycje aktualizacji kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions na następujących zasadach:
 
 - min. 3 dni po wyjściu wersji
 - bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
