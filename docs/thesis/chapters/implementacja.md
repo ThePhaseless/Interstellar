@@ -73,6 +73,7 @@ Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasob
 ```
 # stan lokalnie: bucket na plik stanu tworzy dopiero ten apply
 echo 'terraform { backend "local" {} }' > backend_override.tf
+# pobranie dostawców (providerów)
 terraform init
 # przejęcie zasad Tailscale zmienionych ręcznie (tag:ci)
 terraform import tailscale_acl.main acl
@@ -105,6 +106,6 @@ Po wykonaniu `terraform apply` powstają:
   - token i certyfikat do Bitwarden Secrets Manager dla External Secrets Operator
   - Cilium oraz Argo CD, które wdraża resztę folderu `Kubernetes/`
 
-Maszyny zostały od siebie uzależnione w Terraformie, więc w momencie aktualizacji Talosa są aktualizowane po kolei zamiast naraz, a pozostałe są w stanie przejąć pracę aktualizowanej maszyny.
+Maszyny wirtualne z Talosem zostały od siebie uzależnione w Terraformie, więc w momencie aktualizacji Talosa są aktualizowane po kolei zamiast naraz, a pozostałe są w stanie przejąć pracę aktualizowanej maszyny.
 
 #### Ansible

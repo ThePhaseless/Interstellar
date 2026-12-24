@@ -36,7 +36,7 @@ Praca została podzielona na następujące rozdziały:
 
 ## Użycie generatywnej sztucznej inteligencji
 
-Podczas tworzenia tej pracy użyto narzędzia Claude Code \citegsi{claude-code} jako wsparcia do jej pisania. Narzucono jednak pewne zasady, aby upewnić się, że projekt jest ciągle stworzony z prawdziwego problemu oraz autor pracy miał odpowiedzialność twórczą, podejmował decyzje świadomie i osobiście oraz rozumiał, co dzieje się w pracy.
+Podczas tworzenia tej pracy użyto narzędzia Claude Code \citegsi{claude-code} jako wsparcia do jej pisania. Narzucono jednak pewne zasady, aby upewnić się, że projekt jest ciągle stworzony z prawdziwego problemu oraz autor pracy ma odpowiedzialność twórczą, podejmuje decyzje świadomie i osobiście oraz rozumie, co dzieje się w pracy.
 
 Narzędzie brało udział w:
 
@@ -70,7 +70,7 @@ W tym przypadku priorytetem była prywatność danych osobistych.
 **Pozostałe motywacje**
 
 Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
-Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a w przypadku włamania na przykład do kopii zapasowej taka kopia jest zaszyfrowana.
+Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a kopia zapasowa jest zaszyfrowana na wypadek włamania.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- rocznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
 
@@ -162,9 +162,9 @@ Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone nastę
 
 ## Cechy unikatowe
 
-Ten projekt ma jednak cechy, których żaden z porównanych projektów nie spełnia:
+Ten projekt ma jednak cechy, których żaden z porównanych projektów nie posiada:
 
 - dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel do wystawiania serwisów, a `bhamm-lab` Authelii do logowania
-- żaden z wymienionych projektów nie deklaruje repatriacji lub kosztu jako jednego ze swoich celów
+- deklaruje repatriację i koszt jako część swoich celów
 
 Jedną z cech natomiast, którą można uznać za brakującą w tym projekcie, są regularne testy odtworzenia całego systemu, przeprowadzane w projekcie `bhamm-lab`.

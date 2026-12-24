@@ -31,7 +31,11 @@ Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, 
 
 #### Klaster Kubernetes
 
-Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono dla nich wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono również, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji). Serwisy wewnątrz klastra podzielono na tzw. Namespace'y.
+Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono dla serwisów wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono również, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji).
+
+#### Aplikacje
+
+Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podzielono je na tzw. Namespace'y, czyli rozdzielone logiczne przestrzenie.
 
 ### Zależności
 
@@ -45,7 +49,7 @@ Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono 
 
 ### Aplikacje
 
-Aby infrastruktura logiczna założeń działała dobrze z serwisami w klastrze trzeba było również stworzyć łączniki pomiędzy klastrem a warstwami wyżej:
+Aby infrastruktura logiczna założeń działała z serwisami w klastrze trzeba było również stworzyć łączniki pomiędzy klastrem a warstwami wyżej:
 
 - Platforma:
   - `kube-system`
@@ -164,13 +168,13 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraforma p
 
 Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych powinny zostać trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
 
-Należy pamiętać, że obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
+Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa (F5)
 
 Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie są tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
-Aktualnie do tej przestrzeni zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
+Aktualnie na Hetzner Storage Box zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
 - 03:00: zdjęcia użytkowników Immich, pliki osobiste, skany dokumentów, zrzuty baz danych narzędziami Postgresa
 - 03:30–03:50: Mimir, Grafana, Loki, certyfikaty TLS Traefika, CrowdSec;
