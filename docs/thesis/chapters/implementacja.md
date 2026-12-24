@@ -36,7 +36,7 @@ Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania
 
 ## Stawianie środowiska
 
-Pełna instrukcja postawienia środowiska znajduje się po angielsku w pliku `SETUP.md` w repozytorium projektu, a poniżej opisane są jej najważniejsze kroki.
+Instrukcje do poprawnego postawienia środowiska zostały już opisane w ramach przejścia na IaC w pliku `SETUP.md`, po angielsku, w repozytorium projektu, ale na potrzeby tej pracy opisano je również poniżej.
 
 ### Konta zewnętrzne
 
@@ -58,13 +58,13 @@ Wiele akcji i wymagań jest na tak niskim poziomie i na tyle niezmienne, że zad
 
 ### Środowisko deweloperskie
 
-Założone jest, że deweloper używa systemu macOS albo Linux, a samo repozytorium jest już na dysku.
+W tej części założono, że deweloper używa środowiska bazującego na UNIX (_Unix-like_), czyli macOS lub dowolnej popularnej dystrybucji Linuxa, a samo repozytorium jest już na dysku użytkownika.
 
-Z racji tego, że projekt był tworzony na wielu maszynach, potrzebna była przenośna i deklaratywna metoda utrzymania również środowiska deweloperskiego. Najwygodniejszym wyborem okazał się `mise` [@mise], który wraz z `git`, `gh` i `tailscale` należy do jedynych wymagań na systemie dewelopera.
+Z racji tego, że projekt był tworzony na dużej liczbie maszyn, od laptopów z macOS, przez tablety z Windowsem, po komputery z Linuxem, ważna była również przenośna i deklaratywna metoda utrzymania środowiska deweloperskiego. Po wielu próbach ostatecznie najwygodniejszym wyborem okazał się `mise` [@mise], który wraz ze standardowym `git` oraz `gh` i `tailscale` należy do jedynych wymagań na systemie dewelopera, aby móc kontynuować.
 
-Komendy `mise trust`, `mise install` i `mise run install` instalują wszelkie zależności narzędziowe projektu. Następnie w pliku `.env` skopiowanym z `.env.example` należy uzupełnić pole `BWS_ACCESS_TOKEN` tokenem **z uprawnieniem do zapisu**.
+Trzema komendami - `mise trust`, `mise install` i `mise run install` - instalowane są wszelkie zależności narzędziowe projektu (zadeklarowane wcześniej m.in. w `.mise.toml` i `mise.lock`). Następnie w pliku `.env` skopiowanym z `.env.example` uzupełnia się pole `BWS_ACCESS_TOKEN` jednym z wcześniej wygenerowanych tokenów do Bitwarden Secrets Manager **z uprawnieniem do zapisu**.
 
-Komenda `source scripts/setup-env.sh` wczytuje pozostałe sekrety do aktualnej powłoki. Nie zostają one zapisane na stałe, więc po ponownym uruchomieniu terminala ten krok trzeba powtórzyć.
+Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy uruchomić skrypt komendą `source scripts/setup-env.sh`. Dzięki niemu zostaną one wpisane do aktualnej powłoki jako zmienne środowiskowe, z których niedługo skorzysta Terraform. Ważne jest, że nie zostaną one zapisane na stałe, tylko do końca aktywnej sesji powłoki, więc po ponownym uruchomieniu okna terminala ten krok trzeba ponowić.
 
 ### Wdrażanie
 
@@ -80,7 +80,7 @@ terraform import tailscale_acl.main acl
 terraform apply
 ```
 
-Komenda `terraform apply` najpierw planuje zmiany, a potem faktycznie wykonuje je na zasobach. Samą komendą `terraform plan` można sprawdzić, jakie konsekwencje będą miały ewentualne zmiany w przyszłości.
+Komendą `terraform plan` można zweryfikować, co zostanie stworzone. Ta komenda służy również do sprawdzenia, jakie konsekwencje będą miały ewentualne zmiany w przyszłości. Komenda `terraform apply` najpierw również wykonuje planowanie zmian, a potem faktycznie wykonuje dane polecenia na zasobach.
 
 ![Kolejność i zależności kroków budowy środowiska](figures/budowa.tex){#fig:budowa}
 
@@ -108,6 +108,6 @@ Po wykonaniu `terraform apply` powstają:
   - token i certyfikat do Bitwarden Secrets Manager dla External Secrets Operator
   - Cilium oraz Argo CD, które wdraża resztę folderu `Kubernetes/`
 
-Maszyny wirtualne z Talosem zostały od siebie uzależnione w Terraformie, więc w momencie aktualizacji Talosa są aktualizowane po kolei zamiast naraz, a pozostałe są w stanie przejąć pracę aktualizowanej maszyny.
+Maszyny wirtualne zostały od siebie uzależnione w Terraformie, aby w momencie aktualizacji Talosa były aktualizowane po kolei zamiast naraz, co ogranicza przerwy techniczne. Gdy jedna maszyna przechodzi aktualizację, pozostałe są w stanie przejąć jej pracę.
 
 #### Ansible
