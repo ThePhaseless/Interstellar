@@ -62,7 +62,7 @@ Założone jest, że deweloper używa systemu macOS albo Linux, a samo repozytor
 
 Z racji tego, że projekt był tworzony na wielu maszynach, potrzebna była przenośna i deklaratywna metoda utrzymania również środowiska deweloperskiego. Najwygodniejszym wyborem okazał się `mise` [@mise], który wraz z `git`, `gh` i `tailscale` należy do jedynych wymagań na systemie dewelopera.
 
-Komendy `mise trust`, `mise install` i `mise run install` instalują wszelkie zależności narzędziowe projektu. W pliku `.env` skopiowanym z `.env.example` należy uzupełnić pole `BWS_ACCESS_TOKEN` tokenem **z uprawnieniem do zapisu**.
+Komendy `mise trust`, `mise install` i `mise run install` instalują wszelkie zależności narzędziowe projektu. Następnie w pliku `.env` skopiowanym z `.env.example` należy uzupełnić pole `BWS_ACCESS_TOKEN` tokenem **z uprawnieniem do zapisu**.
 
 Komenda `source scripts/setup-env.sh` wczytuje pozostałe sekrety do aktualnej powłoki. Nie zostają one zapisane na stałe, więc po ponownym uruchomieniu terminala ten krok trzeba powtórzyć.
 

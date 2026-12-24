@@ -8,7 +8,7 @@ Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie k
 
 #### Host fizyczny
 
-To komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym Proxmoxem. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2, a maszyny wirtualne są tworzone głównie przez Terraform. Specyfikacja komputera to:
+To komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym Proxmoxem. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2. Specyfikacja komputera to:
 
 - Procesor: AMD Ryzen 9 3950X
 - Karta graficzna: Intel Arc B580
@@ -76,7 +76,7 @@ Aby infrastruktura logiczna założeń działała z serwisami w klastrze trzeba 
 
 ## Przepływ zmian z kodu do systemu (F4, N3)
 
-Wcześniej wspomniane IaC wymaga jednego źródła kodu. Aktualny system używa autorskiego repozytorium GitHub <https://github.com/ThePhaseless/Interstellar>.
+Wcześniej wspomniane IaC wymaga jednego źródła kodu. Dlatego aktualny system używa autorskiego repozytorium GitHub <https://github.com/ThePhaseless/Interstellar>.
 
 Gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i wypchnąć przy pomocy gita. W zależności od ich rodzaju (rysunek \ref{fig:przeplyw}) nastąpi jedna z 3 rzeczy.
 
@@ -107,7 +107,7 @@ Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w mo
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą zapytania sieciowe.
+Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony w Cloudflare rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą zapytania sieciowe.
 
 Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tylko tworzy rekordy z wartością wstępną.
 
@@ -166,7 +166,7 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraforma p
 
 ## Dane (N1)
 
-Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
+Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Z kolei sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
 
 Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
