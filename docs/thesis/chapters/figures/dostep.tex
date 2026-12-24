@@ -16,7 +16,10 @@
   \node[lbl, anchor=west] at ([xshift=2pt]rt.east) {klient z LAN:\\hairpin NAT};
   \node[box] (tr)  at (1.6,-3.7) {Traefik, adres\\192.168.1.11, TLS};
   \draw[->] (rt) -- (tr);
-  \node[box] (fl)  at (1.6,-5.5) {CrowdSec: bany,\\WAF, limit żądań};
+  \node[box] (gry) at (5.9,-3.7) {Serwery gier\\192.168.1.13\\porty 25565--25600};
+  \draw[->] (rt.south) -- ++(0,-0.3) -| (gry);
+  \fill (rt.south) ++(0,-0.3) circle (1.5pt);
+  \node[box] (fl)  at (1.6,-5.5) {CrowdSec: blokady, WAF;\\Traefik: limit żądań};
   \draw[->] (tr) -- (fl);
   \node[lbl, anchor=west] at ([xshift=2pt]fl.east) {pody omijają\\filtr};
   \node[box] (fa)  at (0.6,-7.4) {Forward-auth\\Authentika};
@@ -40,10 +43,11 @@
   \draw[->] (ow) -- (ts);
   \node[box, text width=4.0cm] (cb) at (11.4,-3.7) {carbon: SSH (22),\\Proxmox (8006)};
   \node[box, text width=4.0cm] (nd) at (11.4,-5.5) {API Kubernetesa (6443)\\i Talosa (50000)};
-  \node[box, text width=4.0cm] (op) at (11.4,-7.4) {\texttt{kubectl} przez\\operator Tailscale};
+  \node[box, text width=4.0cm] (op) at (11.4,-7.4) {\texttt{kubectl} przez operator\\Tailscale, tylko właściciel};
+  \node[lbl, anchor=north, align=center] (lan) at (op.south) {z sieci lokalnej: porty 22, 8006,\\6443 i 50000 z poświadczeniami};
   \draw[->] (ts) -- (cb);
   \draw[->] (ts.west) -- ++(-0.3,0) |- (nd);
   \draw[->] (ts.west) -- ++(-0.3,0) |- (op);
   \fill (ts.west) ++(-0.3,0) circle (1.5pt);
-  \node[grp, fit=(at)(ow)(op)] {};
+  \node[grp, fit=(at)(ow)(op)(lan)] {};
 \end{tikzpicture}%

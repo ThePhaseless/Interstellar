@@ -20,7 +20,7 @@ To komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym Proxmoxem.
 
 Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie macierze:
 
-- Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox
+- Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox, dysków maszyn wirtualnych i plików osobistych
 - 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
 
 Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` jako `/srv/downloads`, z priorytetem zapisu na SSD. To miejsce stworzone do pobierania plików, zwłaszcza dużych albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
@@ -176,7 +176,9 @@ Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdzia
 
 Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
-Aktualnie na Hetzner Storage Box zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
+![Położenie danych i droga kopii zapasowej](figures/kopia.tex){#fig:kopia}
+
+Aktualnie na Hetzner Storage Box (rysunek \ref{fig:kopia}) zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
 - 03:00: zdjęcia użytkowników Immich, pliki osobiste, skany dokumentów, zrzuty baz danych narzędziami Postgresa
 - 03:30–03:50: Mimir, Grafana, Loki, certyfikaty TLS Traefika, CrowdSec;

@@ -44,7 +44,7 @@ Serwisy, z których korzysta ten homelab, to: Cloudflare (z domeną kupioną w O
 
 ### Wymagania wstępne
 
-Pełna automatyzacja mija się z motywacjami tego projektu, gdyż wiele akcji jest na tak niskim poziomie i niezmiennych, że zadeklarowanie ich w kodzie nie ma sensu lub bywa niemożliwe, dlatego przed rozpoczęciem należy:
+Wiele akcji i wymagań jest na tak niskim poziomie i na tyle niezmienne, że zadeklarowanie ich w kodzie nie daje dużych korzyści lub bywa niemożliwe, dlatego przed rozpoczęciem należy:
 
 1. Zainstalować Proxmox VE na wybranej maszynie i wygenerować token do jego API.
 2. Stworzyć pule ZFS `Storage` oraz `SSDStage`.
@@ -68,7 +68,7 @@ Komenda `source scripts/setup-env.sh` wczytuje pozostałe sekrety do aktualnej p
 
 ### Wdrażanie
 
-Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasobów z folderu `Terraform/`:
+Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasobów z folderu `Terraform/` (krok 1 na rysunku \ref{fig:budowa}):
 
 ```
 # stan lokalnie: bucket na plik stanu tworzy dopiero ten apply
@@ -81,6 +81,8 @@ terraform apply
 ```
 
 Komenda `terraform apply` najpierw planuje zmiany, a potem faktycznie wykonuje je na zasobach. Samą komendą `terraform plan` można sprawdzić, jakie konsekwencje będą miały ewentualne zmiany w przyszłości.
+
+![Kolejność i zależności kroków budowy środowiska](figures/budowa.tex){#fig:budowa}
 
 #### Terraform
 

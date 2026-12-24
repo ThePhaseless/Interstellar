@@ -37,7 +37,7 @@
   % cele
   \node[box, text width=4.1cm] (carbon) at (12.4,-5.3) {carbon\\(SSH przez tailnet)};
   \node[box, text width=4.1cm] (infra) at (12.4,-7.0) {Proxmox, Talos, Cilium, Argo CD, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
-  \node[box, text width=4.1cm] (apps) at (12.4,-8.9) {Authentik, *arr, Jellyfin, AdGuard, CrowdSec};
+  \node[box, text width=4.1cm] (apps) at (12.4,-8.9) {Authentik, *arr, Jellyfin, AdGuard};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
@@ -48,6 +48,6 @@
   \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
   \node[db] (bw)  at (5.2,-11.8) {Bitwarden};
   \node[box] (eso) at (1.0,-10.6) {External Secrets\\w klastrze};
-  \draw[->] (bw) -- node[lbl, left, pos=0.2] {odczyt\\i zapis} (gha);
+  \draw[<->] (bw) -- node[lbl, left, pos=0.2] {odczyt\\i zapis} (gha);
   \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {odczyt} (eso);
 \end{tikzpicture}%
