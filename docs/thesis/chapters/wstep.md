@@ -10,17 +10,17 @@ Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82
 
 ### Self-hosting, homelab i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i innych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak, według późniejszej pracy Gröber i innych, bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+Self-hosting został wytłumaczony przez Gröber i innych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich [@grober-2023, s. 2492]. Głównymi motywami tej praktyki są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2496]. Osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak, według późniejszej pracy Gröber i innych, bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+
+Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych [@roslan-2026, s. 410] to coraz większy bodziec, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym (_home_) do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów (_lab_ - _laboratory_).
-
-Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych [@roslan-2026, s. 410] to coraz większy bodziec dla firm, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
 ## Motywacja
 
 W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem szybko się domyśliłem i w sieci upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem a wymaganiami w repozytorium ówczesnego Ubuntu zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
-Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
+Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania uruchomionych serwisów i szukania ich na serwerze teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian, bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach skłoniła mnie do poprawnego podejścia do kopii zapasowych.
 
 ## Układ pracy
 
@@ -65,14 +65,14 @@ Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli
 Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_ (IaC), co zapewnia odtwarzalność systemu oraz jedno źródło prawdy.
 
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, tabela wymagań).
-W tym przypadku priorytetem była prywatność danych osobistych.
+Priorytetem była prywatność danych osobistych.
 
 **Pozostałe motywacje**
 
-Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed użyciem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
-Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a kopia zapasowa jest zaszyfrowana na wypadek włamania.
+Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne kroki przed użyciem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
+Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się do nich dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać przeznaczone dla nich dane, a kopia zapasowa jest zaszyfrowana na wypadek włamania.
 Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- rocznego kosztu całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
-Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
+Cały system powinien również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
 
 ## Zakres
 
@@ -80,10 +80,10 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
 
 - Stan kodu oraz implementacji jest aktualny na dzień 2026-12-20
 - Użycie zewnętrznych serwisów jest dozwolone, gdy:
-  - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
-  - pozostałe systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
+  - aplikacje lub ich dane tego wymagają, aby przetrwać lokalną awarię logiczną lub fizyczną
+  - systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
   - serwis używa danych, które już posiada
-- Brak pełnego testu odbudowy spowodowany brakiem możliwości odtworzenia identycznych warunków bez tracenia aktualnych danych
+- Brak pełnego testu odbudowy spowodowany niemożnością odtworzenia identycznych warunków bez tracenia aktualnych danych
 
 ## Pojęcia
 
@@ -114,11 +114,11 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 
 Najważniejszymi pojęciami w tym temacie są:
 
-- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD (_Continuous Integration/Continuous Delivery_) implementowanym przez oprogramowanie
+- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD (_Continuous Integration/Continuous Delivery_)
 - stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-glossary]
 - dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-glossary]
 
-Wersja grupy GitOps Working Group nazwana OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
+Definicja OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
 
 - deklaratywności
 - wersjonowania i niezmienności
@@ -138,16 +138,16 @@ To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najni
 - na 2 różnych typach nośników danych
 - gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze [@ruggiero-2012, s. 5]
 
-Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając drugą kopię lokalną.
+Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając dodatkową kopię lokalną.
 
 ## Podobne rozwiązania
 
 Udało się znaleźć dwa projekty najbliższe opisywanemu^[Aktualne na dzień 2026-12-12]:
 
-- `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm`, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
+- `bhamm-lab` [@bhamm-lab] użytkownika `blake-hamm` --- projekt, którego zadaniem jest gwarancja odbudowy każdego komponentu z kodu. Używa podobnego stosu technologicznego.
 - `home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` --- 3 minikomputery, na których jest zainstalowany bezpośrednio Talos Linux, Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
 
-Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone następujące wymagania oraz zostało sprawdzone, jak projekty je implementują:
+Aby odpowiednio porównać ten projekt z innymi, zostały wprowadzone następujące wymagania oraz zostało sprawdzone, jak projekty je implementują:
 
 | Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
 | --- | --- | --- | --- |
@@ -165,6 +165,6 @@ Aby odpowiednio porównać to rozwiązanie z innymi, zostały wprowadzone nastę
 Ten projekt ma jednak cechy, których żaden z porównanych projektów nie posiada:
 
 - dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel do wystawiania serwisów, a `bhamm-lab` Authelii do logowania
-- deklaruje repatriację i koszt jako część swoich celów
+- repatriacja i koszt jako część celów projektu
 
 Jedną z cech natomiast, którą można uznać za brakującą w tym projekcie, są regularne testy odtworzenia całego systemu, przeprowadzane w projekcie `bhamm-lab`.

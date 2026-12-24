@@ -23,15 +23,17 @@ Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie
 - Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox
 - 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
 
-Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage`, z priorytetem zapisu na SSD, jako `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
+Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` jako `/srv/downloads`, z priorytetem zapisu na SSD. To miejsce stworzone do pobierania plików, zwłaszcza dużych albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
 
 #### Maszyny wirtualne
 
-Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, `talos-2` oraz `talos-3`. Do `talos-1` przypisano kartę graficzną wymienioną w specyfikacji, natomiast do `talos-2` przypisana została drukarka USB - przeznaczenie poza zakresem pracy. Każda z maszyn otrzymała 120GB z `rpool` na wolumeny PVC Kubernetes oraz 64GB z `rpool` na system. Do każdej z maszyn można również połączyć się m.in. przez lokalny adres IP zależny od ID maszyny - 192.168.1.\<VMID\> (np. 192.168.1.110)
+Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, `talos-2` oraz `talos-3`. Do `talos-1` przypisano kartę graficzną wymienioną w specyfikacji, natomiast do `talos-2` przypisana została drukarka USB - przeznaczenie poza zakresem pracy. Każda z maszyn otrzymała 120GB z `rpool` na wolumeny PVC Kubernetes oraz 64GB z `rpool` na system. Do każdej z maszyn można połączyć się m.in. przez lokalny adres IP zależny od ID maszyny - 192.168.1.\<VMID\> (np. 192.168.1.110)
 
 #### Klaster Kubernetes
 
-Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono też, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji).
+Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`.
+
+Każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość głosów w klastrze (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji).
 
 #### Aplikacje
 
@@ -76,7 +78,7 @@ Aby infrastruktura logiczna założeń działała z serwisami w klastrze trzeba 
 
 ## Przepływ zmian z kodu do systemu (F4, N3)
 
-Wcześniej wspomniane IaC wymaga jednego źródła kodu. Dlatego aktualny system używa autorskiego repozytorium GitHub <https://github.com/ThePhaseless/Interstellar>.
+Wcześniej wspomniane IaC wymaga jednego źródła kodu. Dlatego system używa autorskiego repozytorium GitHub: <https://github.com/ThePhaseless/Interstellar>.
 
 Gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i wypchnąć przy pomocy gita. W zależności od ich rodzaju (rysunek \ref{fig:przeplyw}) nastąpi jedna z 3 rzeczy.
 
@@ -107,11 +109,11 @@ Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w mo
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony w Cloudflare rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą zapytania sieciowe.
+Aby można było z internetu dostać się do serwisów (rysunek \ref{fig:dostep}), został utworzony w Cloudflare rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Bez proxy ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą zapytania sieciowe.
 
-Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tylko tworzy rekordy z wartością wstępną.
+Do sieci domowej przypisany jest publiczny, ale zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tylko tworzy rekordy z wartością wstępną.
 
-W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika. Zarządza on również szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
+W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika. Zarządza on również szyfrowaniem TLS przez Let's Encrypt i na nim się ono kończy, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
 
 Osoby z sieci lokalnej nie mają żadnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od internetu.
 
@@ -150,9 +152,9 @@ Dostęp może również zostać przypisany na podstawie grup, dowolnie je miesza
 
 ## Administracja i dostęp do klastra (F3)
 
-Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się do tych zasobów. Zasady dotyczące dostępu administracyjnego do API i SSH:
+Porty administracyjne są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się do tych zasobów. Są to:
 
-- Proxmox: panel na porcie `8006` oraz SSH na porcie `22`, autoryzowany przez usługę Tailscale SSH
+- Proxmox: panel na porcie `8006` oraz SSH na porcie `22` (autoryzowane przez usługę Tailscale SSH)
 - Talos: API na porcie `50000`
 - Kubernetes: API na porcie `6443` przez IP Tailscale lub lokalny adres wirtualny `192.168.1.100`
 
@@ -166,13 +168,13 @@ Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraforma p
 
 ## Dane (N1)
 
-Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Z kolei sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
+Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane na własnych dyskach w domu lub, tylko w postaci zaszyfrowanej, jako kopia zapasowa w chmurze. Z kolei sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma (zawiera sekrety), który jest szyfrowany po ich stronie.
 
 Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach i 1 poza domem: lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 Aktualnie na Hetzner Storage Box zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 

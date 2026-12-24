@@ -30,7 +30,7 @@ Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania
 - `pyproject.toml` oraz `uv.lock` - wymagania Pythonowe
 - `.env` - jedyny sekret lokalny: token do Bitwarden Secrets Manager (wzór w `.env.example`)
 - `scripts/setup-env.sh` - skrypt wczytujący pozostałe sekrety do powłoki dewelopera
-- `.pre-commit-config.yaml` oraz `.kube-linter.yaml` - reguły sprawdzające kod przed wypuszczeniem go poza kopię lokalną oraz w GitHub Actions
+- `.pre-commit-config.yaml` oraz `.kube-linter.yaml` - reguły sprawdzające kod w GitHub Actions oraz przed wypuszczeniem go poza kopię lokalną
 - `renovate.json5` - zasady automatycznych aktualizacji
 - `AGENTS.md` - zbiór zasad dla agentów AI
 

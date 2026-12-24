@@ -11,12 +11,12 @@ Aby dało się ustalić zasady osiągnięcia celów, należało ustanowić wymag
 | F1 | Samodzielnie zarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
-| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
+| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów, oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane tylko te wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
-| N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jego brak |
+| N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jej braku |
 | N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
 : Wymagania z progami i sposobem sprawdzenia
@@ -35,8 +35,8 @@ Wyjątki od F2:
 
 Serwisy zewnętrzne i dane, które mogą odczytywać (N1):
 
-- Google --- obsługuje logowanie. Przechowuje i jest traktowane jako źródło imienia, nazwiska, e-maila oraz ikony
-- Cloudflare, Google --- mogą odczytywać zapytania DNS jako serwer nadrzędny oraz publiczne rekordy DNS domeny
+- Google --- obsługuje logowanie. Przechowuje imię, nazwisko, e-mail oraz ikonę i jest traktowane jako ich źródło
+- Cloudflare, Google --- mogą odczytywać zapytania DNS (jako serwer nadrzędny) oraz publiczne rekordy DNS domeny
 - Hetzner --- przechowuje zaszyfrowane kopie zapasowe
 - Oracle --- wysyłanie e-maili, dodatkowy serwer VPS oraz trzymanie pliku ze stanem, przez co również sekrety
 - Pozostałe serwisy, których użycie wymaga udostępnienia części danych do poprawnego działania:
@@ -55,15 +55,15 @@ Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje s
 
 - Dostępność łącza --- niezależnie od tego, czy wina leży po stronie operatora czy routera
 - Nadrzędny serwer DNS Cloudflare
-- Stan włączenia maszyny --- nie można niczego zapisać, jeżeli sam serwis jest wyłączony
+- Stan włączenia maszyny --- nie można niczego zapisać, jeżeli ona sama jest wyłączona
 
 ## Założenia i ograniczenia
 
 Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu zostały świadomie postawione następujące granice:
 
 - Jeden host fizyczny --- jedna z niewielu rzeczy do zmiany, jeżeli warunki pozwolą. Aktualnie jednak nakład finansowy zakupu dodatkowego hosta jest za duży ze względu na sytuację braków na rynku [@computerbase-2026].
-- Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
-- Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium.
+- Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miała sens w kontekście jednej maszyny fizycznej.
+- Celowe unikanie trzymania konfiguracji routera jako kodu, aby nie narażać pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium.
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
 - Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że są bezpieczne i można trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 
@@ -104,7 +104,7 @@ Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa --- od 
 
 ### Cilium
 
-Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
+Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy, wymagające dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
 
 - sieć między podami (najmniejszymi jednostkami uruchomieniowymi Kubernetesa)
 - sieć pomiędzy usługami
@@ -120,7 +120,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Terraform pozwala, przez pliki HCL przypominające formatem JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci` (miejsca na plik stanu w Oracle Cloud Infrastructure, OCI).
+Terraform pozwala, przez pliki HCL przypominające formatem JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak innej opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci` (miejsca na plik stanu w Oracle Cloud Infrastructure, OCI).
 
 **Alternatywy:**
 
@@ -140,7 +140,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby móc wystawić wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
+To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby móc wystawić wiele serwisów na jednym adresie IP, np. zależnie od poddomeny. Żadna z alternatyw jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
 
 **Alternatywy:**
 
@@ -155,13 +155,13 @@ To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każ
 
 **Alternatywy:**
 
-- Rook-Ceph --- dokumentacja dla tej konfiguracji wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
+- Rook-Ceph --- dokumentacja dla klastra tej wielkości wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
 - OpenEBS Mayastor --- wysokie wymagania CPU
 - democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Jest często łączona z Mimirem, tworzonym przez tę samą firmę (Grafana Labs), jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania danych przez Alloy (oprogramowanie do ich zbierania), co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
+Grafana to miejsce do wyświetlania statystyk z wielu źródeł naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Jest często łączona z Mimirem, tworzonym przez tę samą firmę (Grafana Labs), jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania danych przez Alloy (oprogramowanie do ich zbierania), co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
 
 **Alternatywy:**
 
@@ -170,14 +170,14 @@ Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządz
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
-Pomimo że ten projekt trzyma się założeń IaC, to i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co działa we wszystkich miejscach, gdzie używane są sekrety.
+Podejście IaC często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co działa we wszystkich miejscach, gdzie używane są sekrety.
 
-Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza na maszynę do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
+Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo do odczytania sekretów wymaga tylko jednego klucza na maszynę. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
 **Alternatywy:**
 
 - Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
-- Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo potem nie dałoby się odzyskać kopii zapasowych
+- Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo po awarii nie dałoby się odzyskać kopii zapasowych
 - SOPS --- wymaga trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
 - 1Password --- dodatkowe i płatne konto do utrzymania [@1password-cennik]
 
@@ -204,7 +204,7 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 
 ### Tailscale
 
-Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh]. Jest też łącznikiem z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
+Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh]. Jest też łącznikiem z klastrem, do którego buduje niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 

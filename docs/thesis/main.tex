@@ -33,6 +33,7 @@
 \newcounter{none} % for unnumbered tables
 \renewcommand{\citemid}{,~} % [9, s.~410] bez łamania po przecinku
 \providecommand{\citep}{\cite} % [@klucz, s. 1] w Markdownie -> \citep (pandoc --natbib); klasa ładuje cite, nie natbib
+\setlength{\emergencystretch}{3em} % luźniejsze odstępy zamiast wiersza wystającego na margines (długie \texttt i adresy)
 \providecommand{\tightlist}{} % pusty: listy zachowują odstępy klasy SGGW (enumitem)
 % ~~x~~, [x]{.underline}, [x]{.mark} -> \st, \ul, \hl; przez ulem i xcolor z klasy zamiast soul z szablonu
 \providecommand{\st}[1]{\sout{#1}}
