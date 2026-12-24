@@ -17,35 +17,29 @@
   \draw[->] ([yshift=-0.2cm]main.west) -| (argo);
   % push
   \node[tytul, font=\footnotesize\itshape] (ut) at (5.5,-4.4) {Push};
-  \node[element]  (gha) at (5.2,-7.0) {GitHub\\Actions};
+  \node[element]  (gha) at (5.2,-7.4) {GitHub\\Actions};
   \node[czynnosc] (ans) at (8.8,-5.5) {Ansible};
-  \node[czynnosc] (tfi) at (8.8,-7.0) {Terraform};
-  \node[czynnosc] (tfa) at (8.8,-8.5) {Terraform\\(\texttt{apps/})};
-  \draw[->] (gha.east) -- ++(0.3,0) |- (ans);
-  \draw[->] (gha) -- (tfi);
-  \draw[->] (gha.east) -- ++(0.3,0) |- (tfa);
-  \fill (gha.east) ++(0.3,0) circle (1.5pt);
-  \node[granica, fit=(ut)(gha)(ans)(tfa)] {};
+  \node[czynnosc] (tf)  at (8.8,-7.4) {Terraform};
+  \draw[->] (gha.east) -- ++(0.4,0) |- (ans);
+  \draw[->] (gha) -- (tf);
+  \fill (gha.east) ++(0.4,0) circle (1.5pt);
+  \node[granica, fit=(ut)(gha)(ans)(tf)] {};
   \draw[->] (main) -- (gha);
   % cele
   \node[element, minimum width=3.4cm] (carbon) at (12.7,-5.5) {Host carbon};
-  \node[element, minimum width=3.4cm] (infra) at (12.7,-7.0) {Maszyny, klaster,\\usługi chmurowe};
-  \node[element, minimum width=3.4cm] (apps) at (12.7,-8.5) {Aplikacje w klastrze};
+  \node[element, minimum width=3.4cm] (infra) at (12.7,-6.8) {Maszyny, klaster,\\usługi chmurowe};
+  \node[element, minimum width=3.4cm] (apps) at (12.7,-8.1) {Aplikacje w klastrze};
   \draw[->] (ans) -- (carbon);
-  \draw[->] (tfi) -- (infra);
-  \draw[->] (tfa) -- (apps);
+  \draw[->] (tf.east) -- ++(0.55,0) |- (infra);
+  \draw[->] (tf.east) -- ++(0.55,0) |- (apps);
+  \fill (tf.east) ++(0.55,0) circle (1.5pt);
   % stan i sekrety
-  \node[magazyn] (state) at (8.8,-10.8) {Stan\\Terraforma};
-  \draw[<->] (tfa) -- (state);
-  % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
-  \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
-  \node[magazyn] (bw)  at (5.2,-10.8) {Bitwarden};
-  \node[element] (eso) at (1.0,-9.4) {External\\Secrets};
+  \node[magazyn] (state) at (8.8,-10.0) {Stan\\Terraforma};
+  \draw[<->] (tf) -- (state);
+  \node[magazyn] (bw)  at (5.2,-10.0) {Bitwarden};
+  \node[element] (eso) at (1.0,-9.2) {External\\Secrets};
   \draw[->] (bw) -- (gha); % odczyt przed uruchomieniem narzędzi
-  % zapis: oba Terraformy, jedna linia do Bitwardena
-  \draw ([yshift=-0.25cm]tfa.west) -- ([yshift=-0.25cm]tfa.west -| 7.2,0);
-  \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.west) -| (7.2,-9.5) |- (bw.east);
-  \fill ([yshift=-0.25cm]tfa.west -| 7.2,0) circle (1.5pt);
+  \draw[->] ([yshift=-0.25cm]tf.west) -| (7.1,-9.0) |- (bw.east); % zapis wygenerowanych sekretów
   \draw[->] (bw.west) -| (eso);
   \draw[->] (eso) -- (k8s);
 \end{tikzpicture}%
