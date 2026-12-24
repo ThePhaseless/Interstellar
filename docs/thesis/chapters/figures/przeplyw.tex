@@ -32,19 +32,19 @@
   \node[element, minimum width=3.4cm] (infra) at (12.7,-7.0) {Maszyny, klaster,\\usługi chmurowe};
   \node[element, minimum width=3.4cm] (apps) at (12.7,-8.5) {Aplikacje w klastrze};
   \draw[->] (ans) -- (carbon);
-  \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
   \node[magazyn] (state) at (8.8,-10.8) {Stan\\Terraforma};
   \draw[<->] (tfa) -- (state);
-  % linie krzyżują się bez połączenia; połączenie oznacza kropka
-  \draw[<->] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
+  % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
+  \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
+  \draw[->] (tfi) -- (infra); % po linii z obwódką, żeby jej grot nie przerwał tej strzałki
   \node[magazyn] (bw)  at (5.2,-10.8) {Bitwarden};
   \node[element] (eso) at (1.0,-9.4) {External\\Secrets};
   \draw[->] (bw) -- (gha); % odczyt przed uruchomieniem narzędzi
   % zapis: oba Terraformy, jedna linia do Bitwardena
   \draw ([yshift=-0.25cm]tfa.west) -- ([yshift=-0.25cm]tfa.west -| 7.2,0);
-  \draw[->] ([yshift=-0.25cm]tfi.west) -| (7.2,-9.5) |- (bw.east);
+  \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.west) -| (7.2,-9.5) |- (bw.east);
   \fill ([yshift=-0.25cm]tfa.west -| 7.2,0) circle (1.5pt);
   \draw[->] (bw.west) -| (eso);
   \draw[->] (eso) -- (k8s);
