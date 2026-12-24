@@ -85,7 +85,7 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 
 ### Kubernetes
 
-W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes pozwala na uruchamianie serwisów na różnych maszynach, dzięki czemu w sytuacji, gdy jedna z nich stanie się niedostępna, jest w stanie uruchomić je na innej w tym klastrze (zakładając, że spełnia ona wymagania serwisu).
+W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes pozwala na uruchamianie serwisów na różnych maszynach, dzięki czemu w sytuacji, gdy jedna z nich stanie się niedostępna, jest w stanie uruchomić je na innej w tym klastrze (zakładając, że spełnia ona wymagania serwisu) [@kubernetes-self-healing].
 
 Dodatkowo wspiera on dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
 
