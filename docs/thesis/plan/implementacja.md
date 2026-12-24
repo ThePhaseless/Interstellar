@@ -640,13 +640,13 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 **Treść do przekazania:**
 
 - E4 (2026-02-01 → 2026-07-31): budowa na gałęzi od `bc91666` (2025-12-17), migracja `6757719` (2026-02-01), na `main` przez `327eff3` (2026-02-26). Talos w 3 VM zamiast k3s w LXC; Argo CD (pull, `prune`, `selfHeal`) zamiast pushu z CI; Longhorn z replikami; Bitwarden + ESO zamiast pustych sekretów; stan Terraformu w OCI (`e78ea0b`, 2026-02-25); automatyczny apply na `main` (`ffea00e`, 2026-05-23).
-- E5 (2026-08-01 → 2026-12-07): egzekwowane NetworkPolicy (`930e1e8`, 2026-08-19); koniec VPS z HAProxy jako wejścia (`7158f21`, 2026-08-20, PR #567) i publiczne rekordy A na domowe IP (`5d7f26e`, 2026-08-21); Cilium zamiast Flannela, kube-proxy i MetalLB w trzech krokach, wszystkie 2026-12-01: sieć podów (`1b214f1`, PR #791), adresy LoadBalancer obok MetalLB (`55ecd33`, PR #796), usunięcie MetalLB (`6781fa7`, PR #797).
+- E5 (2026-08-01 → 2026-12-20, data stanu pracy): egzekwowane NetworkPolicy (`930e1e8`, 2026-08-19); koniec VPS z HAProxy jako wejścia (`7158f21`, 2026-08-20, PR #567) i publiczne rekordy A na domowe IP (`5d7f26e`, 2026-08-21); Cilium zamiast Flannela, kube-proxy i MetalLB w trzech krokach, wszystkie 2026-12-01: sieć podów (`1b214f1`, PR #791), adresy LoadBalancer obok MetalLB (`55ecd33`, PR #796), usunięcie MetalLB (`6781fa7`, PR #797); koniec ręcznego stawiania klastra: Terraform instaluje Cilium i Argo CD (`17aa020`, 2026-12-15) i wystawia certyfikat dla łącznika z Bitwardenem (`2c8a971`, 2026-12-17).
 
 **Rozkład na zdania:**
 
 1. E4: przebudowa, wyliczenie zmian (Talos, Argo CD, Longhorn, Bitwarden + ESO).
 2. E4 dalej: stan w chmurze i automatyczny apply.
-3. E5: koniec VPS jako wejścia, NetworkPolicy, Cilium w trzech krokach.
+3. E5: koniec VPS jako wejścia, NetworkPolicy, Cilium w trzech krokach, klaster stawiany w całości przez Terraform.
 
 **Nie pisz:** motywów przejść jako faktów (pytanie 3 w `technologie.md`); wersji Talosa i Kubernetesa z tytułów commitów (decyzja 8); historii commit po commicie.
 
@@ -752,5 +752,5 @@ Listingi i tabela poza liczbą słów. Podpis każdego listingu: ścieżka pliku
   - E2 | 2024-07-14 → 2025-07-25 | wdrażanie ręczne [wniosek] | CI → Tailscale SSH → `docker compose up`; Renovate | `9de8f42`, `5b2f015`
   - E3 | 2025-07-26 → 2026-01-31 | dryf (serwer commituje zmiany), brak IaC hosta i VPS, brak kopii [wniosek] | Terraform, Ansible; k3s w LXC z `kubectl apply` z CI | `6930efc`, `162b32c`, `06ecf16`
   - E4 | 2026-02-01 → 2026-07-31 | uprzywilejowany LXC, brak prune i wykrywania dryfu, dane bez replikacji, puste sekrety w repo [wniosek] | Talos w 3 VM, Argo CD, Longhorn, Bitwarden + ESO, stan w OCI, auto-apply | `bc91666` → `6757719` → `327eff3`, `e78ea0b`, `ffea00e`
-  - E5 | 2026-08-01 → 2026-12-07 | wejście przez VPS z HAProxy, NetworkPolicy bez egzekwowania [wniosek] | wejście na domowym IP, egzekwowane NetworkPolicy, Cilium zamiast Flannela, kube-proxy i MetalLB | `7158f21`, `5d7f26e`, `930e1e8`, `1b214f1`, `55ecd33`, `6781fa7`
+  - E5 | 2026-08-01 → 2026-12-20 | wejście przez VPS z HAProxy, NetworkPolicy bez egzekwowania [wniosek] | wejście na domowym IP, egzekwowane NetworkPolicy, Cilium zamiast Flannela, kube-proxy i MetalLB; Cilium i Argo CD instaluje Terraform | `7158f21`, `5d7f26e`, `930e1e8`, `1b214f1`, `55ecd33`, `6781fa7`, `17aa020`
 - Zapasowy listing (część 5, akapit 7): `Terraform/kubernetes.tf`, blok `resource "kustomization_resource" "bootstrap_protected"` (17 linii; numery linii sprawdź na commicie opisu). Pokazuje: `for_each` po obiektach z renderu Ciliuma i Argo CD, które należą do zbioru chronionego (DaemonSet Ciliuma, przestrzeń i CRD Argo CD, `app-of-apps`), `wait = true`, limity 15 minut, `depends_on` na API i oba Secrety ESO, `prevent_destroy`. Co nieoczywiste: Terraform wgrywa CNI i Argo CD, zanim Argo CD w ogóle istnieje, a `prevent_destroy` chroni tylko obiekty, których usunięcie kładzie klaster. Autor: konfiguracja.
