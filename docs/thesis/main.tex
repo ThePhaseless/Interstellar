@@ -27,13 +27,28 @@
 \usepackage{siunitx}
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
 \graphicspath{{images/}}
-\usepackage{tikz}\usetikzlibrary{fit,arrows.meta,shapes.geometric} % rysunki TikZ w images/*.tex, wstawiane przez \input
+\usepackage{tikz}\usetikzlibrary{fit,arrows.meta,shapes.geometric,shapes.misc,shadows} % rysunki TikZ w chapters/figures/*.tex, wstawiane przez \input
+\usepackage{fontawesome5} % ikony na rysunkach
+% Wspólne kształty rysunków: podział jak w ISO 5807 i DFD (dane, czynność, magazyn), legenda na każdym rysunku jak w C4
+\tikzset{
+  rysunek/.style={font=\footnotesize, >=Stealth, every node/.append style={execute at begin node=\hyphenpenalty10000\relax}},
+  klocek/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
+  element/.style={klocek},                                                          % maszyna, usługa, aplikacja
+  czynnosc/.style={klocek, rounded corners=8pt},                                    % krok albo sprawdzenie
+  magazyn/.style={klocek, cylinder, shape border rotate=90, aspect=0.12},           % miejsce, w którym leżą dane
+  dane/.style={klocek, trapezium, trapezium left angle=80, trapezium right angle=100, trapezium stretches body}, % same dane
+  osoba/.style={klocek, rounded rectangle},                                         % człowiek albo automat, który zaczyna
+  granica/.style={draw, dashed, inner sep=6pt},
+  tytul/.style={font=\scriptsize\itshape, align=left, anchor=north west, inner sep=0pt},
+  opis/.style={font=\scriptsize, inner sep=2pt, align=center},
+  legenda/.style={font=\scriptsize, minimum height=0.55cm, minimum width=0cm, inner sep=3pt, anchor=west}}
 % Makra dla LaTeX-a generowanego przez Pandoc z chapters/*.md (z szablonu pandoc 3.14, templates/common.latex)
 \usepackage{longtable,array,calc} % tabele Markdown bez .float -> longtable; booktabs i caption są wyżej
 \newcounter{none} % for unnumbered tables
 \renewcommand{\citemid}{,~} % [9, s.~410] bez łamania po przecinku
 \providecommand{\citep}{\cite} % [@klucz, s. 1] w Markdownie -> \citep (pandoc --natbib); klasa ładuje cite, nie natbib
 \setlength{\emergencystretch}{3em} % luźniejsze odstępy zamiast wiersza wystającego na margines (długie \texttt i adresy)
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8} % wysoki rysunek stoi na stronie z tekstem, nie sam
 \providecommand{\tightlist}{} % pusty: listy zachowują odstępy klasy SGGW (enumitem)
 % ~~x~~, [x]{.underline}, [x]{.mark} -> \st, \ul, \hl; przez ulem i xcolor z klasy zamiast soul z szablonu
 \providecommand{\st}[1]{\sout{#1}}

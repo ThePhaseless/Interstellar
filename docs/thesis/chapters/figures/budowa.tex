@@ -1,32 +1,34 @@
-\begin{tikzpicture}[
-  font=\footnotesize, >=Stealth,
-  box/.style={draw, align=center, inner sep=3pt, minimum height=1.1cm, text width=2.7cm},
-  grp/.style={draw, dashed, inner sep=6pt, rounded corners},
-  ttl/.style={font=\scriptsize\itshape, align=left, anchor=north west, inner sep=0pt},
-  lbl/.style={font=\scriptsize, inner sep=2pt, align=center},
-  every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
+\begin{tikzpicture}[rysunek]
+  \tikzset{nr/.style={circle, fill=black, text=white, font=\scriptsize\bfseries, inner sep=1.5pt, minimum size=0.45cm}}
   % krok 1: jeden apply
-  \node[ttl] (t1) at (0,1.15) {1. Terraform, stan na dysku};
-  \node[box] (bucket) at (1.45,0) {Bucket na stan\\w Oracle Cloud};
-  \node[box] (vm)     at (5.15,0) {Maszyny\\wirtualne (Talos)};
-  \node[box] (k8s)    at (8.85,0) {Klaster\\Kubernetes};
-  \node[box] (argo)   at (12.55,0) {Cilium\\i Argo CD};
+  \node[magazyn, minimum width=2.8cm] (bucket) at (1.45,0) {\faCloud\ Bucket\\na stan};
+  \node[element, minimum width=2.8cm] (vm)     at (5.15,0) {\faServer\ Maszyny\\wirtualne};
+  \node[element, minimum width=2.8cm] (k8s)    at (8.85,0) {Klaster\\Kubernetes};
+  \node[element, minimum width=2.8cm] (argo)   at (12.55,0) {Cilium,\\Argo CD};
   \draw[->] (vm) -- (k8s);
   \draw[->] (k8s) -- (argo);
-  \node[grp, fit=(t1)(bucket)(argo)] {};
+  \node[granica, inner sep=12pt, fit=(bucket)(argo)] (g) {};
+  \node[nr] at (g.north west) {1};
+  \node[opis, anchor=west, fill=white, font=\footnotesize] at ([xshift=0.4cm]g.north west) {Terraform};
   % kroki 2-4
-  \node[box] (stan) at (1.45,-2.7) {3. Przeniesienie\\stanu do bucketu};
-  \node[box] (ans)  at (5.15,-2.7) {2. Ansible:\\ustawienia hosta};
-  \node[box] (sync) at (12.55,-2.7) {4. Argo CD:\\reszta klastra};
+  \node[czynnosc, minimum width=2.8cm] (stan) at (1.45,-2.4) {Terraform:\\przeniesienie stanu};
+  \node[czynnosc, minimum width=2.8cm] (ans)  at (5.15,-2.4) {Ansible:\\host};
+  \node[czynnosc, minimum width=2.8cm] (sync) at (12.55,-2.4) {Argo CD:\\reszta klastra};
   \draw[->] (bucket) -- (stan);
-  \draw[->] (vm) -- node[lbl, right] {maszyna\\z drukarką} (ans);
+  \draw[->] (vm) -- (ans);
   \draw[->] (argo) -- (sync);
-  \draw[->] (ans) -- node[lbl, above] {udziały NFS} (sync);
-  % krok 5 i koniec
-  \node[box, text width=3.4cm] (apps) at (7.0,-5.3) {5. Terraform:\\konfiguracja aplikacji};
-  \node[box] (ok) at (12.55,-5.3) {Wszystkie\\aplikacje działają};
-  \draw[->] (stan.south) |- node[lbl, above, pos=0.75] {stan w Oracle Cloud} (apps.west);
-  \draw[->] ([xshift=-0.7cm]sync.south) -- ++(0,-0.6) -| node[lbl, above, pos=0.25] {działające API aplikacji} (apps.north);
+  \draw[->] (ans) -- (sync);
+  % krok 5 i wynik
+  \node[czynnosc, minimum width=2.8cm] (apps) at (7.0,-4.6) {Terraform:\\aplikacje};
+  \node[element, minimum width=2.8cm] (ok) at (12.55,-4.6) {\faCheck\ Działający\\system};
+  \draw[->] (stan.south) |- (apps.west);
+  \draw[->] ([xshift=-0.7cm]sync.south) -- ++(0,-0.55) -| (apps.north);
   \draw[->] (sync) -- (ok);
-  \draw[->] (apps) -- node[lbl, above] {klucze\\logowania} (ok);
+  \draw[->] (apps) -- (ok);
+  \foreach \n/\k in {ans/2, stan/3, sync/4, apps/5} \node[nr] at (\n.north west) {\k};
+  % legenda
+  \node[czynnosc, legenda] (l0) at (0,-6.1) {krok};
+  \node[element, legenda] (l1) at ([xshift=0.25cm]l0.east) {element systemu};
+  \node[magazyn, legenda] (l2) at ([xshift=0.25cm]l1.east) {miejsce na dane};
+  \draw[->] ([xshift=0.4cm]l2.east) -- ++(0.8,0) node[opis, anchor=west] {wymagane wcześniej};
 \end{tikzpicture}%

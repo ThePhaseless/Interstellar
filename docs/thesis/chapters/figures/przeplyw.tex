@@ -1,53 +1,54 @@
-\begin{tikzpicture}[
-  font=\footnotesize, >=Stealth,
-  box/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},
-  db/.style={box, cylinder, shape border rotate=90, aspect=0.15},
-  grp/.style={draw, dashed, inner sep=6pt, rounded corners},
-  ttl/.style={font=\scriptsize\itshape, align=left, anchor=north west, inner sep=0pt},
-  lbl/.style={font=\scriptsize, inner sep=2pt, align=left},
-  every node/.append style={execute at begin node=\hyphenpenalty10000\relax}]
+\begin{tikzpicture}[rysunek]
   % źródło zmiany
-  \node[box] (autor) at (3.4,0) {Autor\\commit};
-  \node[box] (renov) at (7.0,0) {Renovate};
-  \node[box] (pr)    at (5.2,-1.6) {Pull request};
-  \node[box] (main)  at (5.2,-3.1) {Gałąź main\\na GitHubie};
+  \node[osoba]   (autor) at (3.4,0) {\faUser\ Autor};
+  \node[element] (renov) at (7.0,0) {\faRobot\ Renovate};
+  \node[dane]    (pr)    at (5.2,-1.6) {Pull request};
+  \node[magazyn] (main)  at (5.2,-3.2) {\faGithub\ main};
   \draw[->] (autor) -- (pr);
-  \draw[->] (autor.south) |- node[lbl, pos=0.25, left] {push} ([yshift=0.2cm]main.west);
+  \draw[->] (autor.south) |- ([yshift=0.1cm]main.west);
   \draw[->] (renov) -- (pr);
   \draw[->] (pr) -- (main);
   % pull
-  \node[ttl] (pt)    at (1.15,-4.25) {Pull,\\w sposób ciągły};
-  \node[box] (argo)  at (1.0,-5.3) {Argo CD\\w klastrze};
-  \node[box] (k8s)   at (1.0,-7.3) {Klaster\\Kubernetes};
-  \draw[->] (argo) -- node[lbl, right] (ps) {prune,\\selfHeal} (k8s);
-  \node[grp, fit=(pt)(argo)(k8s)(ps)] {};
-  \draw[->] (main.west) -| node[lbl, pos=0.3, above] {odpytywanie} (argo);
+  \node[tytul, font=\footnotesize\itshape] (pt) at (-0.2,-4.4) {\faSync\ Pull};
+  \node[element] (argo)  at (1.0,-5.5) {Argo CD};
+  \node[element] (k8s)   at (1.0,-7.4) {Klaster\\Kubernetes};
+  \draw[<->] (argo) -- (k8s);
+  \node[granica, fit=(pt)(argo)(k8s)] {};
+  \draw[->] ([yshift=-0.2cm]main.west) -| (argo);
   % push
-  \node[ttl] (ut)    at (5.35,-4.25) {Push,\\po zdarzeniu};
-  \node[box] (gha)   at (5.2,-7.0) {GitHub\\Actions};
-  \node[box] (ans)   at (8.2,-5.3) {Ansible\\host};
-  \node[box] (tfi)   at (8.2,-7.0) {Terraform\\infrastruktura};
-  \node[box] (tfa)   at (8.2,-8.9) {Terraform\\konfiguracja\\aplikacji};
-  \draw[->] (gha.east) -- ++(0.3,0) |- (ans);
+  \node[tytul, font=\footnotesize\itshape] (ut) at (5.5,-4.4) {\faBolt\ Push};
+  \node[element]  (gha) at (5.2,-7.0) {GitHub\\Actions};
+  \node[czynnosc] (ans) at (8.4,-5.5) {Ansible};
+  \node[czynnosc] (tfi) at (8.4,-7.0) {Terraform};
+  \node[czynnosc] (tfa) at (8.4,-8.5) {Terraform\\(\texttt{apps/})};
+  \draw[->] (gha.east) -- ++(0.35,0) |- (ans);
   \draw[->] (gha) -- (tfi);
-  \draw[->] (gha.east) -- ++(0.3,0) |- (tfa);
-  \fill (gha.east) ++(0.3,0) circle (1.5pt); % kropka: rozgałęzienie jednej strzałki
-  \node[grp, fit=(ut)(gha)(ans)(tfa)] {};
+  \draw[->] (gha.east) -- ++(0.35,0) |- (tfa);
+  \fill (gha.east) ++(0.35,0) circle (1.5pt);
+  \node[granica, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[box, text width=4.1cm] (carbon) at (12.4,-5.3) {carbon\\(SSH przez tailnet)};
-  \node[box, text width=4.1cm] (infra) at (12.4,-7.0) {Proxmox, Talos, Cilium, Argo CD, Cloudflare, Tailscale, Bitwarden, Oracle Cloud, Hetzner, GitHub};
-  \node[box, text width=4.1cm] (apps) at (12.4,-8.9) {Authentik, *arr, Jellyfin, AdGuard};
+  \node[element, minimum width=3.4cm] (carbon) at (12.7,-5.5) {\faServer\ Host carbon};
+  \node[element, minimum width=3.4cm] (infra) at (12.7,-7.0) {\faCloud\ Maszyny, klaster,\\usługi chmurowe};
+  \node[element, minimum width=3.4cm] (apps) at (12.7,-8.5) {Aplikacje w klastrze};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
-  \node[db] (state) at (8.2,-11.3) {Stan Terraformu\\Oracle Cloud\\Object Storage};
-  \draw[->] (tfa) -- (state);
+  \node[magazyn] (state) at (8.4,-10.8) {Stan\\Terraforma};
+  \draw[<->] (tfa) -- (state);
   % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
-  \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
-  \node[db] (bw)  at (5.2,-11.8) {Bitwarden};
-  \node[box] (eso) at (1.0,-10.6) {External Secrets\\w klastrze};
-  \draw[<->] (bw) -- node[lbl, left, pos=0.2] {odczyt\\i zapis} (gha);
-  \draw[->] (bw.west) -| node[lbl, pos=0.3, below] {odczyt} (eso);
+  \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
+  \node[magazyn] (bw)  at (5.2,-10.8) {\faKey\ Bitwarden};
+  \node[element] (eso) at (1.0,-9.4) {External\\Secrets};
+  \draw[<->] (bw) -- (gha);
+  \draw[->] (bw.west) -| (eso);
+  \draw[->] (eso) -- (k8s);
+  % legenda
+  \node[osoba, legenda] (l0) at (-0.2,-12.3) {osoba};
+  \node[element, legenda] (l1) at ([xshift=0.25cm]l0.east) {element systemu};
+  \node[czynnosc, legenda] (l2) at ([xshift=0.25cm]l1.east) {czynność};
+  \node[dane, legenda] (l3) at ([xshift=0.25cm]l2.east) {dane};
+  \node[magazyn, legenda] (l4) at ([xshift=0.25cm]l3.east) {miejsce na dane};
+  \draw[<->] ([xshift=0.35cm]l4.east) -- ++(0.8,0) node[opis, anchor=west] {odczyt i zapis};
 \end{tikzpicture}%
