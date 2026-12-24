@@ -18,13 +18,13 @@
   % push
   \node[tytul, font=\footnotesize\itshape] (ut) at (5.5,-4.4) {Push};
   \node[element]  (gha) at (5.2,-7.0) {GitHub\\Actions};
-  \node[czynnosc] (ans) at (8.4,-5.5) {Ansible};
-  \node[czynnosc] (tfi) at (8.4,-7.0) {Terraform};
-  \node[czynnosc] (tfa) at (8.4,-8.5) {Terraform\\(\texttt{apps/})};
-  \draw[->] (gha.east) -- ++(0.35,0) |- (ans);
+  \node[czynnosc] (ans) at (8.8,-5.5) {Ansible};
+  \node[czynnosc] (tfi) at (8.8,-7.0) {Terraform};
+  \node[czynnosc] (tfa) at (8.8,-8.5) {Terraform\\(\texttt{apps/})};
+  \draw[->] (gha.east) -- ++(0.3,0) |- (ans);
   \draw[->] (gha) -- (tfi);
-  \draw[->] (gha.east) -- ++(0.35,0) |- (tfa);
-  \fill (gha.east) ++(0.35,0) circle (1.5pt);
+  \draw[->] (gha.east) -- ++(0.3,0) |- (tfa);
+  \fill (gha.east) ++(0.3,0) circle (1.5pt);
   \node[granica, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
@@ -35,13 +35,17 @@
   \draw[->] (tfi) -- (infra);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
-  \node[magazyn] (state) at (8.4,-10.8) {Stan\\Terraforma};
+  \node[magazyn] (state) at (8.8,-10.8) {Stan\\Terraforma};
   \draw[<->] (tfa) -- (state);
   % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
   \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
   \node[magazyn] (bw)  at (5.2,-10.8) {Bitwarden};
   \node[element] (eso) at (1.0,-9.4) {External\\Secrets};
-  \draw[<->] (bw) -- (gha);
+  \draw[->] (bw) -- (gha); % odczyt przed uruchomieniem narzędzi
+  % zapis: oba Terraformy, jedna linia do Bitwardena
+  \draw ([yshift=-0.25cm]tfa.west) -- ([yshift=-0.25cm]tfa.west -| 7.2,0);
+  \draw[->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.west) -| (7.2,-9.5) |- (bw.east);
+  \fill ([yshift=-0.25cm]tfa.west -| 7.2,0) circle (1.5pt);
   \draw[->] (bw.west) -| (eso);
   \draw[->] (eso) -- (k8s);
 \end{tikzpicture}%
