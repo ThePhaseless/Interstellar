@@ -14,13 +14,13 @@
   \blk{3}{3}{1}{Wejście\\Traefik, CrowdSec, Authentik}\blk{4}{3}{1}{Utrzymanie\\Argo CD, Reloader}
   \blk{5}{3}{1}{Metryki i logi\\Grafana, Loki, Mimir}
   \node[lab] at (-0.2,2.47) {VM (Talos)};
-  \blk{0}{2}{2}{\faServer\ talos-1\\+ GPU}
-  \blk{2}{2}{2}{\faServer\ talos-2\\+ drukarka USB}
-  \blk{4}{2}{2}{\faServer\ talos-3}
+  \blk{0}{2}{2}{talos-1\\+ GPU}
+  \blk{2}{2}{2}{talos-2\\+ drukarka USB}
+  \blk{4}{2}{2}{talos-3}
   \node[lab] at (-0.2,1.47) {Dyski};
-  \blk{0}{1}{2}{\texttt{Storage} (HDD)\\\faHdd\ \faHdd\ \faHdd\ \faHdd\ \faHdd}
-  \blk{2}{1}{2}{\texttt{rpool} (SSD)\\\faHdd\ \faHdd}
-  \blk{4}{1}{1}{\texttt{SSDStage} (SSD)\\\faHdd}
+  \blk{0}{1}{2}{\texttt{Storage}\\5 $\times$ HDD}
+  \blk{2}{1}{2}{\texttt{rpool}\\2 $\times$ SSD}
+  \blk{4}{1}{1}{\texttt{SSDStage}\\1 $\times$ SSD}
   \blk{5}{1}{1}{NFS,\\mergerfs}
   \node[lab] at (-0.2,0.47) {Host};
   \blk{0}{0}{6}{carbon: Proxmox VE}

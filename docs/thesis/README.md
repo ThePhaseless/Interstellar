@@ -62,7 +62,7 @@ Filtr `figures.lua` daje każdemu rysunkowi umieszczenie `[htbp]` (inne ustawia 
 ![Warstwy systemu](figures/warstwy.tex){#fig:warstwy}
 ```
 
-Plik `.tex` kończy się linią `\end{tikzpicture}%`: koniec linii bez `%` dokleja spację, a rysunek na pełną szerokość wychodzi wtedy poza kolumnę. Rysunek nie może być szerszy niż kolumna tekstu (15 cm), inaczej budowanie zgłasza `Overfull \hbox`. Pakiet `tikz`, ikony `fontawesome5` i wspólne kształty wczytuje `main.tex`: `element` (maszyna, usługa), `czynnosc`, `magazyn` (miejsce na dane), `dane`, `osoba`, `granica`. Każdy rysunek z tymi kształtami ma legendę. `\citegsi` w podpisie piszesz jako `\protect\citegsi{…}`, bo bez tego LaTeX przerywa budowanie błędem `Use of \@citex doesn't match its definition`.
+Plik `.tex` kończy się linią `\end{tikzpicture}%`: koniec linii bez `%` dokleja spację, a rysunek na pełną szerokość wychodzi wtedy poza kolumnę. Rysunek nie może być szerszy niż kolumna tekstu (15 cm), inaczej budowanie zgłasza `Overfull \hbox`. Pakiet `tikz` i wspólne kształty wczytuje `main.tex`: `element` (maszyna, usługa), `czynnosc`, `magazyn` (miejsce na dane), `dane`, `osoba`, `granica`. Legenda tylko tam, gdzie oznaczenia nie widać z rysunku; bez ikon. `\citegsi` w podpisie piszesz jako `\protect\citegsi{…}`, bo bez tego LaTeX przerywa budowanie błędem `Use of \@citex doesn't match its definition`.
 
 ### Tabele
 

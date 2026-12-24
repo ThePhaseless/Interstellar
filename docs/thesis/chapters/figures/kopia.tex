@@ -1,34 +1,30 @@
 \begin{tikzpicture}[rysunek]
-  \node[tytul] (t) at (0,1.2) {\faHome\ carbon};
-  % pule: jedna ikona to jeden dysk
-  \node[magazyn, minimum width=4.3cm] (rpool)   at (2.95,0)  {\texttt{rpool} (SSD)\\\faHdd\ \faHdd};
-  \node[magazyn, minimum width=3cm] (storage) at (8.9,0)  {\texttt{Storage} (HDD)\\\faHdd\ \faHdd\ \faHdd\ \faHdd\ \faHdd};
-  \node[magazyn, minimum width=3cm] (stage)   at (12.9,0) {\texttt{SSDStage} (SSD)\\\faHdd};
+  \node[tytul] (t) at (0,1.2) {Host carbon};
+  % pule
+  \node[magazyn, minimum width=4.3cm] (rpool)   at (2.95,0)  {\texttt{rpool}\\2 $\times$ SSD};
+  \node[magazyn, minimum width=3cm] (storage) at (8.9,0)  {\texttt{Storage}\\5 $\times$ HDD};
+  \node[magazyn, minimum width=3cm] (stage)   at (12.9,0) {\texttt{SSDStage}\\1 $\times$ SSD};
   % udostępnianie: trzy warstwy Longhorna to trzy repliki
   \node[element, fill=white, double copy shadow={shadow xshift=3pt, shadow yshift=-3pt, fill=white, draw}] (lh) at (1.4,-2.2) {Longhorn};
   \node[element, minimum width=10.9cm] (nfs) at (8.85,-2.2) {NFS};
   \draw[->] (rpool.south -| lh) -- (lh);
   % dane; szare tło: bez kopii
-  \node[dane, minimum width=2.5cm] (d1) at (1.4,-4.4)  {\faDatabase\ \faGamepad\\aplikacje, gry};
-  \node[dane, minimum width=2.5cm] (d2) at (4.5,-4.4)  {\faFolderOpen\\pliki osobiste};
-  \node[dane, minimum width=2.5cm] (d3) at (7.5,-4.4)  {\faImages\\zdjęcia, skany};
-  \node[dane, minimum width=2.4cm, fill=black!15] (d4) at (10.2,-4.4) {\faFilm\\media};
-  \node[dane, minimum width=2.4cm, fill=black!15] (d5) at (12.9,-4.4) {\faDownload\\pobrane};
+  \node[dane, minimum width=2.5cm] (d1) at (1.4,-4.4)  {aplikacje, gry};
+  \node[dane, minimum width=2.5cm] (d2) at (4.5,-4.4)  {pliki osobiste};
+  \node[dane, minimum width=2.5cm] (d3) at (7.5,-4.4)  {zdjęcia, skany};
+  \node[dane, minimum width=2.4cm, fill=black!15] (d4) at (10.2,-4.4) {media};
+  \node[dane, minimum width=2.4cm, fill=black!15] (d5) at (12.9,-4.4) {pobrane};
   \draw[->] ([yshift=-6pt]lh.south) -- (d1);
   % strzałki do NFS i z NFS stoją w jednej linii: pula -> dane
   \foreach \p/\n in {rpool/d2,storage/d3,storage/d4,stage/d5} {\draw[->] (\p.south -| \n) -- (nfs.north -| \n); \draw[->] (nfs.south -| \n) -- (\n);}
   \node[granica, fit=(t)(rpool)(stage)(d1)(d5)(nfs)] {};
   % kopia: czynność, więc strzałka
-  \node[magazyn, minimum width=3cm] (het) at (4.5,-8.0) {\faCloud\ Hetzner\\Storage Box};
+  \node[magazyn, minimum width=3cm] (het) at (4.5,-8.0) {Hetzner\\Storage Box};
   \draw (d1.south) -- ++(0,-0.35) -| (d2.south);
   \draw (d3.south) -- ++(0,-0.35) -| (d2.south);
-  \draw[->] (d2.south) -- node[opis, right, pos=0.6, font=\footnotesize] {\faLock\ Borg} (het);
+  \draw[->] (d2.south) -- node[opis, right, pos=0.6, font=\footnotesize] {Borg} (het);
   \fill (d2.south) ++(0,-0.35) circle (1.5pt);
-  % legenda
-  \node[magazyn, legenda] (l0) at (7.2,-7.6) {miejsce na dane};
-  \node[element, legenda] (l1) at ([xshift=0.25cm]l0.east) {usługa};
-  \node[dane, legenda] (l2) at ([xshift=0.25cm]l1.east) {dane};
-  \node[dane, fill=black!15, legenda] (l3) at ([xshift=0.25cm]l2.east) {bez kopii};
-  \node[opis, anchor=west] (l5) at ([yshift=-0.75cm]l0.west) {\faHdd\ dysk\quad \faLock\ szyfrowanie};
-  \node[element, legenda, fill=white, double copy shadow={shadow xshift=2pt, shadow yshift=-2pt, fill=white, draw}] at ([xshift=0.3cm]l5.east) {3 repliki};
+  % legenda: tylko to, czego nie widać z rysunku
+  \node[dane, legenda, fill=black!15] (l0) at (8.6,-8.0) {bez kopii};
+  \node[element, legenda, fill=white, double copy shadow={shadow xshift=2pt, shadow yshift=-2pt, fill=white, draw}] at ([xshift=0.4cm]l0.east) {3 repliki};
 \end{tikzpicture}%

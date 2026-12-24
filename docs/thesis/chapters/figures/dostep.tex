@@ -1,31 +1,31 @@
 \begin{tikzpicture}[rysunek]
   % droga publiczna (F2)
   \node[tytul, font=\footnotesize\itshape] (pt) at (-0.7,1.1) {Droga publiczna (F2)};
-  \node[osoba]   (net) at (0.6,0) {\faGlobe\ Internet};
+  \node[osoba]   (net) at (0.6,0) {Internet};
   \node[element] (dns) at (3.5,0) {DNS\\Cloudflare};
-  \node[osoba]   (lan) at (6.4,0) {\faHome\ LAN};
+  \node[osoba]   (lan) at (6.4,0) {LAN};
   \draw[->, dashed] (net) -- (dns);
   \draw[->, dashed] (lan) -- (dns);
   \node[element] (rt) at (3.5,-1.7) {Router};
   \draw[->] (net.south) |- (rt.west);
   \draw[->] (lan.south) |- (rt.east);
-  \node[element] (tr)  at (3.5,-3.3) {Traefik \faLock\\80, 443};
-  \node[element] (gry) at (6.4,-3.3) {\faGamepad\ Serwery gier\\25565--25600};
+  \node[element] (tr)  at (3.5,-3.3) {Traefik\\80, 443};
+  \node[element] (gry) at (6.4,-3.3) {Serwery gier\\25565--25600};
   \draw[->] (rt) -- (tr);
   \draw[->] (rt.south) -- ++(0,-0.3) -| (gry);
   \fill (rt.south) ++(0,-0.3) circle (1.5pt);
-  \node[czynnosc] (fl) at (3.5,-4.9) {\faShield*\ CrowdSec, WAF,\\limit żądań};
+  \node[czynnosc] (fl) at (3.5,-4.9) {CrowdSec, WAF,\\limit żądań};
   \draw[->] (tr) -- (fl);
-  \node[czynnosc] (fa)  at (0.6,-6.7) {\faUserCheck\\forward-auth};
+  \node[czynnosc] (fa)  at (0.6,-6.7) {Sprawdzenie\\logowania};
   \node[element]  (oi)  at (3.5,-6.7) {Jellyfin,\\Immich};
-  \node[element]  (pub) at (6.4,-6.7) {\faLockOpen\ copyparty\\\texttt{/public}};
+  \node[element]  (pub) at (6.4,-6.7) {copyparty\\\texttt{/public}};
   \draw[->] (fl) -- (oi);
   \draw[->] (fl.south) -- ++(0,-0.4) -| (fa);
   \draw[->] (fl.south) -- ++(0,-0.4) -| (pub);
   \fill (fl.south) ++(0,-0.4) circle (1.5pt);
   \node[element] (ap) at (0.6,-8.5) {Pozostałe\\aplikacje};
-  \node[element] (au) at (3.5,-8.5) {\faKey\ Authentik};
-  \node[element] (go) at (6.4,-8.5) {\faGoogle\ Google};
+  \node[element] (au) at (3.5,-8.5) {Authentik};
+  \node[element] (go) at (6.4,-8.5) {Google};
   \draw[->] (fa) -- (ap);
   \draw[->, dashed] (fa.south east) -- (au.north west);
   \draw[->, dashed] (oi) -- (au);
@@ -33,25 +33,18 @@
   \node[granica, fit=(pt)(net)(gry)(pub)(ap)(go)] {};
   % administracja (F3)
   \node[tytul, font=\footnotesize\itshape] (at) at (8.7,1.1) {Administracja (F3)};
-  \node[osoba] (ow) at (9.9,0) {\faUser\ Właściciel};
-  \node[osoba] (ci) at (12.7,0) {\faRobot\ CI};
-  \node[element] (al) at (9.9,-1.7) {\faHome\ LAN};
-  \node[element] (ts) at (12.7,-1.7) {\faLock\ Tailnet};
+  \node[osoba] (ow) at (9.9,0) {Właściciel};
+  \node[osoba] (ci) at (12.7,0) {CI};
+  \node[element] (al) at (9.9,-1.7) {LAN};
+  \node[element] (ts) at (12.7,-1.7) {Tailnet};
   \draw[->] (ow) -- (al);
   \draw[->] (ow.south east) -- (ts.north west);
   \draw[->] (ci) -- (ts);
-  \node[element, minimum width=3.4cm] (cb) at (11.3,-4.0) {\faServer\ Host carbon\\22, 8006};
+  \node[element, minimum width=3.4cm] (cb) at (11.3,-4.0) {Host carbon\\22, 8006};
   \node[element, minimum width=3.4cm] (ta) at (11.3,-5.3) {Talos\\50000};
   \node[element, minimum width=3.4cm] (ku) at (11.3,-6.6) {Kubernetes\\6443};
   \node[granica, fit=(cb)(ta)(ku)] (cel) {};
   \draw[->] (al.south) -- (al.south |- cel.north);
   \draw[->] (ts.south) -- (ts.south |- cel.north);
   \node[granica, fit=(at)(ow)(ci)(cel)] {};
-  % legenda
-  \node[osoba, legenda] (l1) at (8.6,-8.0) {skąd};
-  \node[element, legenda] (l2) at ([xshift=0.2cm]l1.east) {element systemu};
-  \node[czynnosc, legenda] (l3) at ([xshift=0.2cm]l2.east) {sprawdzenie};
-  \draw[->] ([yshift=-0.7cm]l1.west) -- ++(0.7,0) node[opis, anchor=west] (l4) {ruch};
-  \draw[->, dashed] ([xshift=0.25cm]l4.east) -- ++(0.7,0) node[opis, anchor=west] {DNS, logowanie};
-  \node[opis, anchor=west] at ([yshift=-1.2cm]l1.west) {\faLock\ szyfrowanie\quad \faLockOpen\ bez logowania};
 \end{tikzpicture}%

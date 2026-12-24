@@ -28,8 +28,7 @@
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
 \graphicspath{{images/}}
 \usepackage{tikz}\usetikzlibrary{fit,arrows.meta,shapes.geometric,shapes.misc,shadows} % rysunki TikZ w chapters/figures/*.tex, wstawiane przez \input
-\usepackage{fontawesome5} % ikony na rysunkach
-% Wspólne kształty rysunków: podział jak w ISO 5807 i DFD (dane, czynność, magazyn), legenda na każdym rysunku jak w C4
+% Wspólne kształty rysunków: podział jak w ISO 5807 i DFD (dane, czynność, magazyn)
 \tikzset{
   rysunek/.style={font=\footnotesize, >=Stealth, every node/.append style={execute at begin node=\hyphenpenalty10000\relax}},
   klocek/.style={draw, align=center, inner sep=3pt, minimum height=0.9cm, minimum width=2.4cm},

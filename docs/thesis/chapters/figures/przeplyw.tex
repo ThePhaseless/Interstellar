@@ -1,22 +1,22 @@
 \begin{tikzpicture}[rysunek]
   % źródło zmiany
-  \node[osoba]   (autor) at (3.4,0) {\faUser\ Autor};
-  \node[element] (renov) at (7.0,0) {\faRobot\ Renovate};
+  \node[osoba]   (autor) at (3.4,0) {Autor};
+  \node[element] (renov) at (7.0,0) {Renovate};
   \node[dane]    (pr)    at (5.2,-1.6) {Pull request};
-  \node[magazyn] (main)  at (5.2,-3.2) {\faGithub\ main};
+  \node[magazyn] (main)  at (5.2,-3.2) {main};
   \draw[->] (autor) -- (pr);
   \draw[->] (autor.south) |- ([yshift=0.1cm]main.west);
   \draw[->] (renov) -- (pr);
   \draw[->] (pr) -- (main);
   % pull
-  \node[tytul, font=\footnotesize\itshape] (pt) at (-0.2,-4.4) {\faSync\ Pull};
+  \node[tytul, font=\footnotesize\itshape] (pt) at (-0.2,-4.4) {Pull};
   \node[element] (argo)  at (1.0,-5.5) {Argo CD};
   \node[element] (k8s)   at (1.0,-7.4) {Klaster\\Kubernetes};
   \draw[<->] (argo) -- (k8s);
   \node[granica, fit=(pt)(argo)(k8s)] {};
   \draw[->] ([yshift=-0.2cm]main.west) -| (argo);
   % push
-  \node[tytul, font=\footnotesize\itshape] (ut) at (5.5,-4.4) {\faBolt\ Push};
+  \node[tytul, font=\footnotesize\itshape] (ut) at (5.5,-4.4) {Push};
   \node[element]  (gha) at (5.2,-7.0) {GitHub\\Actions};
   \node[czynnosc] (ans) at (8.4,-5.5) {Ansible};
   \node[czynnosc] (tfi) at (8.4,-7.0) {Terraform};
@@ -28,8 +28,8 @@
   \node[granica, fit=(ut)(gha)(ans)(tfa)] {};
   \draw[->] (main) -- (gha);
   % cele
-  \node[element, minimum width=3.4cm] (carbon) at (12.7,-5.5) {\faServer\ Host carbon};
-  \node[element, minimum width=3.4cm] (infra) at (12.7,-7.0) {\faCloud\ Maszyny, klaster,\\usługi chmurowe};
+  \node[element, minimum width=3.4cm] (carbon) at (12.7,-5.5) {Host carbon};
+  \node[element, minimum width=3.4cm] (infra) at (12.7,-7.0) {Maszyny, klaster,\\usługi chmurowe};
   \node[element, minimum width=3.4cm] (apps) at (12.7,-8.5) {Aplikacje w klastrze};
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfi) -- (infra);
@@ -39,16 +39,9 @@
   \draw[<->] (tfa) -- (state);
   % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
   \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
-  \node[magazyn] (bw)  at (5.2,-10.8) {\faKey\ Bitwarden};
+  \node[magazyn] (bw)  at (5.2,-10.8) {Bitwarden};
   \node[element] (eso) at (1.0,-9.4) {External\\Secrets};
   \draw[<->] (bw) -- (gha);
   \draw[->] (bw.west) -| (eso);
   \draw[->] (eso) -- (k8s);
-  % legenda
-  \node[osoba, legenda] (l0) at (-0.2,-12.3) {osoba};
-  \node[element, legenda] (l1) at ([xshift=0.25cm]l0.east) {element systemu};
-  \node[czynnosc, legenda] (l2) at ([xshift=0.25cm]l1.east) {czynność};
-  \node[dane, legenda] (l3) at ([xshift=0.25cm]l2.east) {dane};
-  \node[magazyn, legenda] (l4) at ([xshift=0.25cm]l3.east) {miejsce na dane};
-  \draw[<->] ([xshift=0.35cm]l4.east) -- ++(0.8,0) node[opis, anchor=west] {odczyt i zapis};
 \end{tikzpicture}%

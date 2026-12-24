@@ -1,8 +1,8 @@
 \begin{tikzpicture}[rysunek]
   \tikzset{nr/.style={circle, fill=black, text=white, font=\scriptsize\bfseries, inner sep=1.5pt, minimum size=0.45cm}}
   % krok 1: jeden apply
-  \node[magazyn, minimum width=2.8cm] (bucket) at (1.45,0) {\faCloud\ Bucket\\na stan};
-  \node[element, minimum width=2.8cm] (vm)     at (5.15,0) {\faServer\ Maszyny\\wirtualne};
+  \node[magazyn, minimum width=2.8cm] (bucket) at (1.45,0) {Bucket\\na stan};
+  \node[element, minimum width=2.8cm] (vm)     at (5.15,0) {Maszyny\\wirtualne};
   \node[element, minimum width=2.8cm] (k8s)    at (8.85,0) {Klaster\\Kubernetes};
   \node[element, minimum width=2.8cm] (argo)   at (12.55,0) {Cilium,\\Argo CD};
   \draw[->] (vm) -- (k8s);
@@ -20,15 +20,10 @@
   \draw[->] (ans) -- (sync);
   % krok 5 i wynik
   \node[czynnosc, minimum width=2.8cm] (apps) at (7.0,-4.6) {Terraform:\\aplikacje};
-  \node[element, minimum width=2.8cm] (ok) at (12.55,-4.6) {\faCheck\ Działający\\system};
+  \node[element, minimum width=2.8cm] (ok) at (12.55,-4.6) {Działający\\system};
   \draw[->] (stan.south) |- (apps.west);
   \draw[->] ([xshift=-0.7cm]sync.south) -- ++(0,-0.55) -| (apps.north);
   \draw[->] (sync) -- (ok);
   \draw[->] (apps) -- (ok);
   \foreach \n/\k in {ans/2, stan/3, sync/4, apps/5} \node[nr] at (\n.north west) {\k};
-  % legenda
-  \node[czynnosc, legenda] (l0) at (0,-6.1) {krok};
-  \node[element, legenda] (l1) at ([xshift=0.25cm]l0.east) {element systemu};
-  \node[magazyn, legenda] (l2) at ([xshift=0.25cm]l1.east) {miejsce na dane};
-  \draw[->] ([xshift=0.4cm]l2.east) -- ++(0.8,0) node[opis, anchor=west] {wymagane wcześniej};
 \end{tikzpicture}%
