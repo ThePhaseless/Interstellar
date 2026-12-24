@@ -17,23 +17,31 @@ macos-x64 = { url = "https://github.com/rstudio/tinytex-releases/releases/downlo
 macos-arm64 = { url = "https://github.com/rstudio/tinytex-releases/releases/download/v{{ version }}/TinyTeX-v{{ version }}.tgz", bin_path = "bin/universal-darwin" }
 
 [tasks.thesis]
-description = "Build docs/thesis/main.pdf"
+description = "Build docs/thesis/build/main.pdf"
 dir = "{{config_root}}/thesis"
-# chapters/*.md -> chapters/*.tex (generowane, w .gitignore), które main.tex dołącza przez \include
+# Wszystko, co powstaje przy budowaniu, trafia do build/ (w .gitignore): chapters/*.md -> build/chapters/*.tex,
+# które main.tex dołącza przez \include (TEXINPUTS wskazuje mu build/)
 run = """
 set -e
+mkdir -p build/chapters
 for f in chapters/*.md; do
-  pandoc "$f" -o "${f%.md}.tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
+  tex="build/${f%.md}.tex"
+  pandoc "$f" -o "$tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
     --natbib --wrap=preserve --syntax-highlighting=none --lua-filter=arrows.lua --lua-filter=figures.lua
   # twarda spacja po "s." w [@klucz, s. 12], żeby numer strony nie przechodził do nowej linii
-  sed -i 's/\\\\citep\\[s\\. /\\\\citep[s.~/g' "${f%.md}.tex"
+  sed -i 's/\\\\citep\\[s\\. /\\\\citep[s.~/g' "$tex"
 done
-pdflatex main
+export TEXINPUTS=build:.:
+pdflatex -output-directory=build main
 # bez żadnego cytowania BibTeX kończy się błędem, więc do pierwszego cytowania go pomijamy
-# (\\include zapisuje cytowania rozdziałów w chapters/*.aux, nie w main.aux)
-if grep -qF '\\citation' main.aux chapters/*.aux; then bibtex main; fi
-if grep -qF '\\citation' gsi.aux; then bibtex gsi; fi
-pdflatex main && pdflatex main
+# (\\include zapisuje cytowania rozdziałów w build/chapters/*.aux, nie w main.aux)
+(
+  cd build
+  export BIBINPUTS=..: BSTINPUTS=..:
+  if grep -qF '\\citation' main.aux chapters/*.aux; then bibtex main; fi
+  if grep -qF '\\citation' gsi.aux; then bibtex gsi; fi
+)
+pdflatex -output-directory=build main && pdflatex -output-directory=build main
 """
 
 [tasks.thesis-words]

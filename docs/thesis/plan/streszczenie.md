@@ -126,7 +126,7 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 - Wpisy z sekcji „Luki” w `literatura.md` dodajesz tylko po decyzji: `grober-2024` (luka 4), `ncsc-2019` (luka 1), `bsrs-2020` (luka 2), `grabski-schmidt-2025` (luka 3).
 - Cel liczby: około 22–24 cytowanych pozycji (luka 9); poradnik szablonu [DOD] zaleca około 20, nie mniej niż 15, w tym książki.
 - Cytujesz `\cite{klucz}` w Markdownie rozdziału. Zapis Pandoca `[@klucz]` drukuje się dosłownie. Dziś w rozdziałach jest jedno cytowanie: `\cite{mise}` w `chapters/implementacja.md`, wiersz 89.
-- `mise run thesis` uruchamia `bibtex main` tylko wtedy, gdy w `main.aux` albo `chapters/*.aux` jest `\citation`; bez żadnego cytowania PDF nie ma bibliografii.
+- `mise run thesis` uruchamia `bibtex main` tylko wtedy, gdy w `build/main.aux` albo `build/chapters/*.aux` jest `\citation`; bez żadnego cytowania PDF nie ma bibliografii.
 - Na końcu: zbuduj PDF i sprawdź, że żadne `\cite` nie drukuje się jako „?”.
 
 **Nie rób:**

@@ -9,14 +9,14 @@ TinyTeX razem z potrzebnymi pakietami LaTeX-a oraz Pandoc instaluje mise z `docs
 ```bash
 cd docs
 mise trust && mise install
-mise run thesis        # buduje thesis/main.pdf
+mise run thesis        # buduje thesis/build/main.pdf
 ```
 
 Rozdziały są w `chapters/`, obrazy w `images/`, bibliografia w `bibliography.bib`. Przewodniki do każdej części są w `plan/`, stare ściągi w `plan/zrodla/`, materiał źródłowy w `knowledge-base/`.
 
 ## Pisanie w Markdownie
 
-Rozdziały pisze się w `chapters/*.md`. `mise run thesis` najpierw zamienia każdy z nich Pandokiem na `.tex` o tej samej nazwie, a potem buduje PDF. Wygenerowane `.tex` git ignoruje, a każde budowanie je nadpisuje, więc nie pisz rozdziału ręcznie jako `chapters/*.tex`. Ręczny LaTeX wstaw do Markdownu (sekcja „Surowy LaTeX”) albo trzymaj w pliku poza `chapters/`. Nowy rozdział potrzebuje własnej linii `\include{chapters/<nazwa>}` w `main.tex`. Strona tytułowa, streszczenia i oświadczenia zostają w `main.tex`.
+Rozdziały pisze się w `chapters/*.md`. `mise run thesis` najpierw zamienia każdy z nich Pandokiem na `build/chapters/<nazwa>.tex`, a potem buduje `build/main.pdf`. Cały katalog `build/` git ignoruje i można go w każdej chwili usunąć. Każde budowanie nadpisuje pliki `.tex` w `build/`, więc nie pisz w nich ręcznie. Ręczny LaTeX wstaw do Markdownu (sekcja „Surowy LaTeX”) albo trzymaj w pliku poza `chapters/`. Nowy rozdział potrzebuje własnej linii `\include{chapters/<nazwa>}` w `main.tex`. Strona tytułowa, streszczenia i oświadczenia zostają w `main.tex`.
 
 Cytowania i odwołania pisze się zwykłym LaTeX-em, a etykiety nadaje atrybutami Pandoca.
 
