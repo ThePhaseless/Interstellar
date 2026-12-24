@@ -1,6 +1,6 @@
 # Implementacja
 
-Z powodu ciągłej ręcznej odbudowy projekt był z czasem tworzony i poprawiany zgodnie z konceptem IaC, dzięki czemu odtworzenie infrastruktury (włącznie z częścią chmurową) wymaga mniejszego nakładu wiedzy niż stawianie wszystkiego ręcznie.
+Z powodu potrzeby ciągłej ręcznej odbudowy infrastruktury oraz systemu projekt był z czasem tworzony i poprawiany zgodnie z konceptem IaC, dzięki czemu odtworzenie całości (włącznie z częścią chmurową) wymaga mniejszego nakładu wiedzy niż stawianie wszystkiego ręcznie.
 
 ## Układ projektu
 
@@ -51,7 +51,7 @@ Pełna automatyzacja mija się z motywacjami tego projektu, gdyż wiele akcji je
 3. Zmapować w Proxmoxie kartę graficzną jako `gpu` oraz koordynator USB Zigbee (łączność z urządzeniami inteligentnego domu) jako `Zigbee`.
 4. Zdefiniować w Tailscale tag `tag:ci`, a maszynę z Proxmoxem dodać do sieci z tagiem `tag:proxmox`.
 5. Przypisać w routerze maszynie statyczny adres IP `192.168.1.10`, ograniczyć pulę DHCP do `192.168.1.180-253` oraz przekierować porty 80 i 443 na adres Traefika `192.168.1.11`.
-6. Stworzyć aplikację GitHub z dostępem do sekretów i zmiennych repozytorium oraz dodać do repozytorium aplikację Renovate.
+6. Stworzyć aplikację GitHub z dostępem do sekretów i zmiennych repozytorium oraz zainstalować aplikację Renovate.
 7. Stworzyć w Bitwarden Secrets Manager 2 projekty: `interstellar` na sekrety ręczne i `interstellar-generated` na sekrety tworzone przez Terraform.
 8. Wygenerować osobne tokeny do Bitwarden Secrets Manager dla dewelopera, GitHub Actions (sekret `BW_ACCESS_TOKEN`) i klastra.
 9. W projekcie `interstellar` uzupełnić sekrety wymienione wraz z uprawnieniami w `SETUP.md`.

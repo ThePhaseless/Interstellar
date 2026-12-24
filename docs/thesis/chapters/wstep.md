@@ -4,13 +4,13 @@
 
 ### Subskrypcje i indywidualne usługi chmurowe
 
-Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt jednorazowych płatności, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
+Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt jednorazowego zakupu, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
 Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82] bądź, w szczególnych przypadkach, uniemożliwienie [@syrmoudis-2021, s. 360, 364] migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
 ### Self-hosting, homelab i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i in. w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszej pracy osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+Self-hosting został wytłumaczony przez Gröber i innnych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszej pracy osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
@@ -18,7 +18,7 @@ Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekret�
 
 ## Motywacja
 
-W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem szybko się domyśliłem i przez internet upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem a wymaganiami w repozytorium ówczesnego Ubuntu zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
+W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem szybko się domyśliłem i w sieci upewniłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem a wymaganiami w repozytorium ówczesnego Ubuntu zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
 Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania i przeszukiwania serwera w poszukiwaniu uruchomionych serwisów, teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian bez potrzeby pamiętania każdej komendy. Frustracja związana z odtwarzaniem danych w aplikacjach za każdym razem skłoniła mnie do poprawnego podejścia do kopii zapasowych.
 
@@ -69,9 +69,9 @@ W tym przypadku priorytetem była prywatność danych osobistych.
 
 **Pozostałe motywacje**
 
-Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed dostępem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
+Przy zarządzaniu takim systemem własnoręcznie, aby przejście było jak najbardziej bezbolesne, trzeba było również spełnić wymagania dotyczące dostępności serwisów używanych na co dzień. Przerwy w dostępie lub niewygodne wymagania do spełnienia przed użyciem mogą poważnie zniechęcić nawet najbardziej zdeterminowane osoby.
 Niezależnie jednak od tego, jak dostępne będą takie serwisy, trwałość danych i samych usług jest nie mniej ważna. Tematem bliskim trwałości danych jest również sposób, w jaki uzyskuje się dostęp oraz trzyma się te dane. Trzeba się upewnić, że tylko osoby, które powinny mieć dostęp, są w stanie odczytać tylko przeznaczone dla nich dane, a kopia zapasowa jest zaszyfrowana na wypadek włamania.
-Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- rocznej ceny utrzymania całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
+Ostatnim punktem, który pojawiał się podczas tworzenia tego projektu, była ekonomia. Celem było utrzymanie --- nie wliczając wstępnego kosztu zakupu komponentów --- rocznego kosztu całego systemu poniżej lub jak najbliżej sumy cen subskrypcji, które dałyby porównywalne rezultaty.
 Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak największej części w kodzie, aby zminimalizować ryzyko błędu ludzkiego podczas utrzymania systemu.
 
 ## Zakres

@@ -65,7 +65,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu 
 - Trzy węzły Kubernetes --- liczba nieparzysta większa od jednego zgodnie z zaleceniami [@etcd-faq], ale na tyle mała, by ciągle miało sens w kontekście jednej maszyny fizycznej.
 - Celowe unikanie trzymania konfiguracji routera jako kodu, motywowane chęcią uniknięcia narażania pozostałych użytkowników sieci lokalnej przez nieautoryzowany dostęp do zapisu w repozytorium.
 - Każdy użytkownik musi być zweryfikowany po pierwszym logowaniu przed pierwszym użyciem jakiegokolwiek serwisu wymagającego potwierdzenia tożsamości.
-- Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że serwisy używane w tym projekcie są bezpieczne i można bezpiecznie trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
+- Zaufanie do używanych serwisów zewnętrznych --- zakłada się, że są bezpieczne i można trzymać w nich hasła, tokeny, pliki, klucze oraz inne sekrety.
 
 ## Wybór technologii
 
@@ -75,7 +75,7 @@ Należy jednak zwrócić uwagę na to, że część z tych technologii została 
 
 ### Proxmox VE
 
-Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w integracjach napisanych w Ansible.
+Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mniejszych kontenerów systemowych LXC [@proxmox-intro]. Dzięki narzędziom społeczności pozwala również na integrację z Terraformem, a wbudowane narzędzie CLI pomaga w zadaniach napisanych w Ansible.
 
 **Alternatywy:**
 
@@ -104,7 +104,7 @@ Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa --- od 
 
 ### Cilium
 
-Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić również każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
+Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
 
 - sieć między podami (najmniejszymi jednostkami uruchomieniowymi Kubernetesa)
 - sieć pomiędzy usługami
@@ -120,7 +120,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci` (miejsca na plik stanu w Oracle Cloud Infrastructure, OCI).
+Terraform pozwala, przez pliki HCL przypominające formatem JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci` (miejsca na plik stanu w Oracle Cloud Infrastructure, OCI).
 
 **Alternatywy:**
 
@@ -130,7 +130,7 @@ Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklar
 
 ### Argo CD
 
-Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny, został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu implementowania zmian, zdrowia i stanu synchronizacji klastra [@argocd-docs].
+Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny, został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu wdrażania zmian, zdrowia i stanu synchronizacji klastra [@argocd-docs].
 
 **Alternatywy:**
 
@@ -140,7 +140,7 @@ Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous 
 
 ### Traefik
 
-To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby na przykład móc definiować wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
+To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozostałością z poprzednich implementacji. Traefik, podobnie jak jego alternatywy, pozwala definiować zasady, na podstawie których przekierowywane są zapytania sieciowe do serwisów, aby móc wystawić wiele serwisów na jednym adresie IP, zależnie od, na przykład, poddomeny. Żadna z nich jednak nie posiada stabilnego wbudowanego narzędzia do certyfikatu TLS na każdą poddomenę naraz przez wyzwanie DNS w Cloudflare [@traefik-acme].
 
 **Alternatywy:**
 
@@ -170,7 +170,7 @@ Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządz
 
 ### Bitwarden Secrets Manager + External Secrets Operator
 
-Pomimo że ten projekt trzyma się założeń IaC, to i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co jest w stanie być używane we wszystkich miejscach, gdzie używane są sekrety.
+Pomimo że ten projekt trzyma się założeń IaC, to i tak takie podejście często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co działa we wszystkich miejscach, gdzie używane są sekrety.
 
 Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo wymaga tylko jednego klucza na maszynę do odczytania sekretów. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
 
@@ -200,7 +200,7 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 
 - Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu
 - Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny, sekrety lub zmienne środowiskowe [@authelia-config-methods] z ograniczonymi opcjami do grupowania użytkowników
-- oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w serwisach, które implementują własne logowanie
+- oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w tych, które implementują własne logowanie
 
 ### Tailscale
 

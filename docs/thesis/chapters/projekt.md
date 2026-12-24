@@ -23,7 +23,7 @@ Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie
 - Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox
 - 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
 
-Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` z priorytetem zapisu na SSD, jako `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo pobierania przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
+Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` z priorytetem zapisu na SSD, jako `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
 
 #### Maszyny wirtualne
 
@@ -31,7 +31,7 @@ Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, 
 
 #### Klaster Kubernetes
 
-Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono dla serwisów wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono również, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji).
+Aby nie uzależniać adresu IP od maszyny, na której działa serwis, stworzono wirtualne adresy IP przez Cilium w zakresie `192.168.1.11–20`. Z tego samego powodu wybrano również wspólny wirtualny IP klastra do API `192.168.1.100`. Ustawiono też, że każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta liczba 3 węzłów pozwala utrzymać większość (2 z 3) przy niedostępności jednego węzła (np. podczas restartu albo aktualizacji).
 
 #### Aplikacje
 
@@ -99,7 +99,7 @@ Jeżeli zmiana dotyczy zasobów Kubernetes, GitHub Actions tylko sprawdza popraw
 - opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
 - wyjątki:
   - Cilium (bez Load Balancera) oraz samo Argo CD - ze względu na specyfikę zależności, są one utrzymywane przez terraforma
-  - serwery gier w namespace `pelican-servers` - tworzone przez Pelicana (panel do serwerów gier), co pozwala pominąć definicje tymczasowych serwerów w gicie
+  - serwery gier w namespace `pelican-servers` - tworzone przez Pelicana (panel do zarządzania nimi), co pozwala pominąć definicje tymczasowych serwerów w gicie
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
 
@@ -111,9 +111,9 @@ Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}
 
 Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS podczas gdy terraform tylko tworzy rekordy z wartością wstępną.
 
-W routerze domowym stworzono również ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany a serwisy dostają zwykły ruch HTTP bez TLS.
+W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika, który również zarządza szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
 
-Osoby z sieci lokalnej nie mają żadnego lokalnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od prędkości internetu.
+Osoby z sieci lokalnej nie mają żadnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od internetu.
 
 ![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
 
@@ -159,20 +159,20 @@ Wszelkie następujące porty są dostępne tylko w sieci lokalnej oraz sieci pry
 Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraforma poprzez utrzymywanie ich w zgodności z plikiem `Tailscale/policy.hujson` w repozytorium:
 
 - nieotagowane urządzenia właściciela mają dostęp do każdej maszyny na każdym porcie
-- nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika - operatora Tailscale w klastrze ze wszelkimi uprawnieniami
+- nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika - operatora Tailscale - ze wszelkimi uprawnieniami
 - tag `ci` dla maszyn GitHub Actions z dostępem tylko do hosta Proxmox, maszyn wirtualnych z Talosem i usługi DNS
 - Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 - DNS dla AdGuard Home
 - usługa Funnel (publiczne wystawianie serwisów przez Tailscale) jest wyłączona dla infrastruktury (węzły, usługi, Proxmox)
 
 ## Dane (N1)
 
-Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych powinny zostać trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
+Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne, więc pliki, zdjęcia oraz bazy danych są trzymane tylko w domu, na swoich dyskach lub w postaci zaszyfrowanej jako kopia zapasowa w chmurze. Sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma, który i tak jest szyfrowany po ich stronie.
 
 Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik poprawnej wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie są tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1, gdzie są tylko 2 kopie danych ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 Aktualnie na Hetzner Storage Box zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
@@ -189,7 +189,7 @@ Trzymane są kopie z ostatnich:
 - 4 tygodni
 - 6 miesięcy
 
-Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępne przez SSH tylko do odczytu, więc nawet w przypadku wycieknięcia klucza SSH, w najgorszym przypadku utracone zostaną dane tylko z ostatniego tygodnia.
+Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępne przez SSH tylko do odczytu, więc nawet po wycieku klucza SSH w najgorszym przypadku utracone zostaną dane tylko z ostatniego tygodnia.
 
 ## Sekrety (N2)
 
@@ -199,4 +199,4 @@ Jak wspomniano wyżej, wszelkie sekrety klastra ustawiane przez człowieka lub T
 - GitHub Actions CI runner
 - Komputer dewelopera
 
-Zapewniony został również brak sekretów w aktualnym kodzie dzięki narzędziom stworzonym do wykrywania sekretów z historii git oraz blokadzie wypchnięcia, gdy zmiana może zawierać w sobie sekret.
+Zapewniony został również brak sekretów w aktualnym kodzie dzięki narzędziom stworzonym do wykrywania ich w historii git oraz blokadzie wypchnięcia, gdy zmiana może zawierać w sobie sekret.
