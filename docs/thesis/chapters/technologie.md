@@ -130,7 +130,7 @@ Terraform pozwala, przez pliki HCL przypominające formatem JSON, deklarować st
 
 ### Argo CD
 
-Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny, został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu wdrażania zmian, zdrowia i stanu synchronizacji klastra [@argocd-docs].
+Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery. Jest wysoce konfigurowalny, ale został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu wdrażania zmian, zdrowia i stanu synchronizacji klastra [@argocd-docs].
 
 **Alternatywy:**
 
@@ -204,7 +204,7 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 
 ### Tailscale
 
-Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
+Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh]. Jest też łącznikiem z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 
