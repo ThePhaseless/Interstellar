@@ -435,7 +435,7 @@ Rysunek 1, warstwy (`chapters/figures/warstwy.tex`):
   \blk{0}{2}{2}{talos-1\\control plane + worker\\GPU z hosta}
   \blk{2}{2}{2}{talos-2\\control plane + worker\\drukarka USB z hosta}
   \blk{4}{2}{2}{talos-3\\control plane + worker}
-  \node[lab] at (-0.2,1.47) {Pamięć};
+  \node[lab] at (-0.2,1.47) {Dyski};
   \blk{0}{1}{2}{Storage\\RAIDZ1, 5 $\times$ HDD\\media, zdjęcia, pobrane}
   \blk{2}{1}{2}{rpool\\lustro NVMe\\system, dyski VM}
   \blk{4}{1}{1}{SSDStage\\NVMe\\pobierane}

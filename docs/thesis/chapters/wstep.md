@@ -79,7 +79,7 @@ Wszystko to powinno również zawierać się, zgodnie z tytułem pracy, w jak na
 Projekt miał kilka założeń, które musiały być spełnione, żeby zakres nie rósł bez końca. Te ograniczenia, jednocześnie tworzące wyłączenia i zakres tej pracy, to:
 
 - Stan kodu oraz implementacji jest aktualny na dzień 2026-12-20
-- Użycie zewnętrznych serwisów jest dozwolony, gdy:
+- Użycie zewnętrznych serwisów jest dozwolone, gdy:
   - aplikacje lub ich dane je wymuszają, aby przetrwać lokalną awarię logiczną lub fizyczną
   - pozostałe systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
   - serwis używa danych, które już posiada
@@ -93,9 +93,9 @@ Roslan i in. definiują repatriację chmurową jako przeniesienie obciążeń z 
 
 - pełna --- niezależność całkowita: cała infrastruktura bądź system działa bez polegania na serwisach zewnętrznych, niezależnie od tego, jak obciążające jest takie podejście.
 - częściowa --- podejście przyjęte w tym projekcie: użytkownik sam wybiera, w których częściach systemu może polegać na usługach innych firm, a w których zależy mu na samodzielności.
-  - Roslan określa ją jako „selektywna” [@roslan-2026, s. 418] --- tam przenoszenie wynika z opóźnień, a w tej pracy przenoszenie ze względów kosztowych i prywatnościowych
+  - Roslan określa ją jako „selektywną” [@roslan-2026, s. 418] --- tam przenoszenie wynika z opóźnień, a w tej pracy ze względów kosztowych i prywatnościowych
 
-Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy [@roslan-2026, s. 410] --- są również pożądane w kontekście użytkowników indywidualnych [@grober-2023, s. 2496].
+Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekście firm, te same motywy --- m.in. bezpieczeństwo i suwerenność danych oraz uzależnienie od dostawcy [@roslan-2026, s. 410] --- są również obecne w kontekście użytkowników indywidualnych [@grober-2023, s. 2496].
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 

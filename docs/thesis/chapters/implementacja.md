@@ -15,14 +15,14 @@ Projekt podzielony został logicznie i funkcjonalnie na następujące katalogi:
 
 ### Zmiany wdrażane przez Argo CD
 
-- `Kubernetes/` - zasoby w postaci plików YAML działające na klastrze oraz pliki konfiguracyjne serwisów, które nie mają swojego providera Terraform
+- `Kubernetes/` - zasoby w postaci plików YAML działające na klastrze oraz pliki konfiguracyjne serwisów, które nie mają swojego dostawcy (_providera_) Terraform
   - `bootstrap/` - usługi, z których korzystają serwisy, np. Traefik, Authentik i Longhorn (wyjątek: `cilium/` i `argocd/`, wdrażane przez Terraform)
   - `apps/` - serwisy, z którymi użytkownik bezpośrednio wchodzi w interakcje
 
 ### Pozostałe
 
 - `scripts/` - skrypty pomocnicze do zarządzania projektem
-- `.github/workflows/` - automatyzacje (_workflowy_) GitHub Actions do wdrażania zmian na infrastrukturze bez potrzeby ręcznego pobierania sekretów na urządzenie trzecie
+- `.github/workflows/` - automatyzacje (_workflowy_) GitHub Actions do wdrażania zmian na infrastrukturze bez potrzeby ręcznego pobierania sekretów na inne urządzenie
 
 ### Pliki ważne
 
@@ -48,19 +48,19 @@ Pełna automatyzacja mija się z motywacjami tego projektu, gdyż wiele akcji je
 
 1. Zainstalować Proxmox VE na wybranej maszynie i wygenerować token do jego API.
 2. Stworzyć pule ZFS `Storage` oraz `SSDStage`.
-3. Zmapować w Proxmoxie kartę graficzną jako `gpu` oraz koordynator USB Zigbee jako `Zigbee`.
+3. Zmapować w Proxmoxie kartę graficzną jako `gpu` oraz koordynator USB Zigbee (łączność z urządzeniami inteligentnego domu) jako `Zigbee`.
 4. Zdefiniować w Tailscale tag `tag:ci`, a maszynę z Proxmoxem dodać do sieci z tagiem `tag:proxmox`.
 5. Przypisać w routerze maszynie statyczny adres IP `192.168.1.10`, ograniczyć pulę DHCP do `192.168.1.180-253` oraz przekierować porty 80 i 443 na adres Traefika `192.168.1.11`.
-6. Stworzyć aplikację GitHub z dostępem do sekretów i zmiennych repozytorium oraz dodać do niego aplikację Renovate.
+6. Stworzyć aplikację GitHub z dostępem do sekretów i zmiennych repozytorium oraz dodać do repozytorium aplikację Renovate.
 7. Stworzyć w Bitwarden Secrets Manager 2 projekty: `interstellar` na sekrety ręczne i `interstellar-generated` na sekrety tworzone przez Terraform.
-8. W projekcie `interstellar` uzupełnić 17 sekretów z kont zewnętrznych, wymienionych wraz z uprawnieniami w `SETUP.md`.
-9. Wygenerować osobne tokeny do Bitwarden Secrets Manager dla dewelopera, GitHub Actions (sekret `BW_ACCESS_TOKEN`) i klastra.
+8. Wygenerować osobne tokeny do Bitwarden Secrets Manager dla dewelopera, GitHub Actions (sekret `BW_ACCESS_TOKEN`) i klastra.
+9. W projekcie `interstellar` uzupełnić sekrety wymienione wraz z uprawnieniami w `SETUP.md`.
 
 ### Środowisko deweloperskie
 
 Założone jest, że deweloper używa systemu macOS albo Linux, a samo repozytorium jest już na dysku.
 
-Z racji, że projekt był tworzony na wielu maszynach, potrzebna była przenośna i deklaratywna metoda utrzymania również środowiska deweloperskiego. Najwygodniejszym wyborem okazał się `mise` [@mise], który wraz z `git`, `gh` i `tailscale` jest jedynym wymaganiem na systemie dewelopera.
+Z racji tego, że projekt był tworzony na wielu maszynach, potrzebna była przenośna i deklaratywna metoda utrzymania również środowiska deweloperskiego. Najwygodniejszym wyborem okazał się `mise` [@mise], który wraz z `git`, `gh` i `tailscale` należy do jedynych wymagań na systemie dewelopera.
 
 Komendy `mise trust`, `mise install` i `mise run install` instalują wszelkie zależności narzędziowe projektu. W pliku `.env` skopiowanym z `.env.example` należy uzupełnić pole `BWS_ACCESS_TOKEN` tokenem **z uprawnieniem do zapisu**.
 
@@ -68,7 +68,7 @@ Komenda `source scripts/setup-env.sh` wczytuje pozostałe sekrety do aktualnej p
 
 ### Wdrażanie
 
-Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasobów w folderze `Terraform/`:
+Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasobów z folderu `Terraform/`:
 
 ```
 # stan lokalnie: bucket na plik stanu tworzy dopiero ten apply
@@ -83,7 +83,7 @@ Komenda `terraform apply` najpierw planuje zmiany, a potem faktycznie wykonuje j
 
 #### Terraform
 
-Dzięki temu powstają:
+Po wykonaniu `terraform apply` powstają:
 
 - Sekrety, których użytkownik nie powinien modyfikować, np. wylosowane hasła i klucze API (projekt `interstellar-generated`)
 - Tailscale:
@@ -91,14 +91,14 @@ Dzięki temu powstają:
   - klucz `cluster`, którym maszyny z Talosem dołączają do sieci
   - klienci OAuth dla GitHub Actions oraz operatora Tailscale w klastrze
 - Oracle Cloud:
-  - maszyna wirtualna na użytek własny wraz z siecią i zasadami zapory sieciowej
+  - maszyna wirtualna na użytek własny (poza zakresem pracy) wraz z siecią i zasadami zapory sieciowej
   - kontener (_bucket_) na plik stanu Terraforma
   - serwis SMTP do wysyłania wiadomości e-mail z własnej domeny
   - budżet z powiadomieniem e-mail po przekroczeniu darmowego limitu
-- Hetzner Storage Box o pojemności 1 TB - tania, ale niezbyt szybka przestrzeń na zewnętrzną kopię zapasową
+- Hetzner Storage Box o pojemności 1 TB - tania przestrzeń na zewnętrzną kopię zapasową
 - Zmienne i sekrety GitHub Actions, aby CI/CD mogło samo wdrażać zmiany
 - Proxmox:
-  - obrazy instalacyjne Talosa (z kartą graficzną i bez) z rozszerzeniami `iscsi-tools`, `qemu-guest-agent`, `util-linux-tools` i `tailscale`, a dla GPU również `mei`, `xe` i `i915`
+  - obrazy instalacyjne Talosa (osobny dla maszyny z kartą graficzną) z rozszerzeniami `iscsi-tools`, `qemu-guest-agent`, `util-linux-tools` i `tailscale`, a dla GPU również `mei`, `xe` i `i915`
   - 3 maszyny wirtualne z adresami IP `192.168.1.<id maszyny>` i wspólnym wirtualnym adresem klastra `192.168.1.100`
 - Klaster Talos:
   - konfiguracja łącząca maszyny w klaster oraz pliki dostępu `kubeconfig` i `talosconfig`

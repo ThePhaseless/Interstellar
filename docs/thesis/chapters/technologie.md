@@ -4,11 +4,11 @@ Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym w
 
 ## Wymagania {#sec:wymagania}
 
-Aby jednak dało się ustalić zasady osiągnięcia celów, należało również ustanowić wymagania w postaci:
+Aby dało się ustalić zasady osiągnięcia celów, należało ustanowić wymagania w postaci:
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
-| F1 | Samozarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
+| F1 | Samodzielnie zarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
 | F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
@@ -85,7 +85,7 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 
 ### Kubernetes
 
-W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
+W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes wspiera dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
 
 Dodatkowo był to jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
@@ -106,11 +106,11 @@ Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa --- od 
 
 Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić również każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy i które wymagają dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
 
-- sieć między podami
+- sieć między podami (najmniejszymi jednostkami uruchomieniowymi Kubernetesa)
 - sieć pomiędzy usługami
 - wymuszanie reguł dostępu sieciowego pomiędzy podami
 - przydział i ogłaszanie adresów typu LoadBalancer w sieci lokalnej [@cilium-l2]
-- udostępnianie logów przepływów sieciowych w klastrze [@cilium-intro]
+- udostępnianie logów przepływów sieciowych w klastrze (Hubble) [@cilium-intro]
 
 **Alternatywy:**
 
@@ -120,7 +120,7 @@ Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, poniewa�
 
 ### Terraform
 
-Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci`.
+Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklarować stan przez używanie dostawców do usług zewnętrznych, deklaracje zasobów, dynamizowanie ich dzięki warunkom i pętlom oraz odczyt informacji z tych serwisów bez definiowania ich wcześniej [@terraform-intro]. W tym przypadku wybór został wymuszony przez brak opcji ze wszystkimi wymaganymi funkcjami. Alternatywą, do której były podejmowane dwie próby migrowania, miał być pochodny projekt OpenTofu, ale niestety na moment pisania pracy nie ma natywnego backendu `oci` (miejsca na plik stanu w Oracle Cloud Infrastructure, OCI).
 
 **Alternatywy:**
 
@@ -130,7 +130,7 @@ Terraform pozwala, przez pliki HCL przypominające w formacie pliki JSON, deklar
 
 ### Argo CD
 
-Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu implementowania zmian i zdrowia stanu synchronizacji klastra [@argocd-docs].
+Argo CD jest jednym z najpopularniejszych narzędzi do implementacji Continuous Delivery --- wysoce konfigurowalny, został wybrany głównie ze względu na swój interfejs WWW, który daje szybki i prosty sposób na monitorowanie statusu implementowania zmian, zdrowia i stanu synchronizacji klastra [@argocd-docs].
 
 **Alternatywy:**
 
@@ -151,7 +151,7 @@ To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozos
 
 ### Longhorn
 
-W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym węźle, co pomaga utrzymać zasadę nadmiarowości, zachowując wydajność [@longhorn-concepts].
+To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym węźle, co pomaga utrzymać zasadę nadmiarowości, zachowując wydajność [@longhorn-concepts].
 
 **Alternatywy:**
 
@@ -161,7 +161,7 @@ W pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączona z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania Alloy (oprogramowania do zbierania danych) pchający dane, co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączona z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania danych przez Alloy (oprogramowanie do ich zbierania), co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
 
 **Alternatywy:**
 
@@ -194,7 +194,7 @@ Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą pod
 
 ### Authentik
 
-Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, że serwisy muszą być weryfikowane na podstawie sprawdzenia logowania użytkownika niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu oraz zintegrowane proxy `forward-auth`.
+Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, że użytkownicy muszą być weryfikowani na podstawie logowania niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu oraz zintegrowane proxy `forward-auth` (sprawdzenie logowania przed przekazaniem zapytania do serwisu).
 
 **Alternatywy:**
 
@@ -204,7 +204,7 @@ Dostęp do serwisów miał być zawsze dostępny z internetu, z zastrzeżeniem, 
 
 ### Tailscale
 
-W tym samym czasie dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
+Dostęp do API przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh] oraz łącznika z klastrem, który buduje do niego niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 
