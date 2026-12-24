@@ -8,7 +8,7 @@ Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie k
 
 #### Host fizyczny
 
-To komputer stacjonarny z zainstalowanym Proxmoxem z nazwą sieciową `carbon`. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2 a maszyny wirtualne są tworzone głównie przez Terraform. Specyfikacja komputera to:
+To komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym Proxmoxem. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2, a maszyny wirtualne są tworzone głównie przez Terraform. Specyfikacja komputera to:
 
 - Procesor: AMD Ryzen 9 3950X
 - Karta graficzna: Intel Arc B580
@@ -23,7 +23,7 @@ Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie
 - Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox
 - 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
 
-Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` z priorytetem zapisu na SSD, jako `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
+Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage`, z priorytetem zapisu na SSD, jako `/srv/downloads`. To miejsce stworzone do pobierania większych plików albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
 
 #### Maszyny wirtualne
 
@@ -41,7 +41,7 @@ Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podziel
 
 - Host fizyczny -> Maszyny wirtualne: Zasoby CPU, RAM, urządzenia GPU i USB oraz połączenie sieciowe
 - Dyski -> Maszyny wirtualne: Dyski przypisane dla węzłów, na których trzymane są repliki wolumenów serwisów
-- Dyski -> Klaster Kubernetes: Wspólny dysk sieciowy NFS na duże pliki dla klastra gdzie pody mają bezpośredni dostęp
+- Dyski -> Klaster Kubernetes: Wspólny dysk sieciowy NFS na duże pliki dla klastra, gdzie pody mają bezpośredni dostęp
 - Maszyny wirtualne -> Klaster Kubernetes: Klaster stworzony z węzłów z maszyn wirtualnych
 - Klaster Kubernetes -> Serwisy: Dane do metryk z logami, sieć Cilium, sekrety, internet oraz wolumeny
 
@@ -82,13 +82,13 @@ Gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i 
 
 ### Terraform
 
-Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan` a następnie jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
+Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan`, a następnie, jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
 
 Analogicznie implementowane są zmiany w podfolderze Terraforma `Terraform/apps/` dedykowanym aplikacjom już działającym na klastrze, takim jak Sonarr, Jellyfin, AdGuard Home.
 
 ### Ansible
 
-Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions oraz zestawy instrukcji wykonują się na wyznaczonych maszynach przez SSH używając Tailscale, tam gdzie to możliwe.
+Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Actions, a zestawy instrukcji wykonują się na wyznaczonych maszynach przez SSH, używając Tailscale tam, gdzie to możliwe.
 
 ### Kubernetes
 
@@ -103,13 +103,13 @@ Jeżeli zmiana dotyczy zasobów Kubernetes, GitHub Actions tylko sprawdza popraw
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
 
-Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w momencie integracji zmian w przeciwieństwie do Argo CD który stale monitoruje stan i go koryguje.
+Warto tutaj zauważyć, że dryf Terraforma i Ansible jest poprawiany tylko w momencie integracji zmian, w przeciwieństwie do Argo CD, który stale monitoruje stan i go koryguje.
 
 ## Sieć i dostęp
 
-Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP z których przychodzą zapytania sieciowe.
+Aby można było dostać się do serwisów z internetu (rysunek \ref{fig:dostep}), został utworzony rekord DNS na zakupioną domenę `nerine.dev`. Warto zaznaczyć, że ruch taki może być przenoszony przez proxy Cloudflare'a dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Dzięki temu, ruch zewnętrzny idzie bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą zapytania sieciowe.
 
-Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS podczas gdy terraform tylko tworzy rekordy z wartością wstępną.
+Do sieci domowej przypisany jest publiczny, ale jednak zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tylko tworzy rekordy z wartością wstępną.
 
 W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika. Zarządza on również szyfrowaniem TLS przez Let's Encrypt, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
 
@@ -139,7 +139,7 @@ Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyzn
   - Copyparty na ścieżce `/public` - zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
   - serwery gier na portach 25565–25600, przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika
 
-Dostęp może również zostać przypisany na podstawie grup dowolnie je mieszając. Aktualnie dostępne są grupy:
+Dostęp może również zostać przypisany na podstawie grup, dowolnie je mieszając. Aktualnie dostępne są grupy:
 
 - admins - administratorzy projektu
 - vips - zaufane osoby bez dostępu do najbardziej kluczowych serwisów
@@ -172,7 +172,7 @@ Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdzia
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach i 1 poza domem w postaci lokalnych dysków HDD i SSD oraz przestrzeni sieciowej na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach i 1 poza domem: lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 Aktualnie na Hetzner Storage Box zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
 
@@ -193,7 +193,7 @@ Hetzner również posiada darmowe migawki, skonfigurowane cotygodniowo, dostępn
 
 ## Sekrety (N2)
 
-Jak wspomniano wyżej, wszelkie sekrety klastra ustawiane przez człowieka lub Terraforma powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia które odczytuje sekrety. Takimi urządzeniami są głównie:
+Jak wspomniano wyżej, wszelkie sekrety klastra ustawiane przez człowieka lub Terraforma powinny być zapisywane i pobierane tylko z Bitwarden Secrets Manager. Wyjątkiem jest tutaj sam token dostępu do BWS, który jest unikatowy dla każdego urządzenia, które odczytuje sekrety. Takimi urządzeniami są głównie:
 
 - External Secrets Operator w klastrze
 - GitHub Actions CI runner

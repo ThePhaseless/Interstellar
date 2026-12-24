@@ -10,7 +10,7 @@ Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82
 
 ### Self-hosting, homelab i repatriacja
 
-Self-hosting został wytłumaczony przez Gröber i innnych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Według późniejszej pracy osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
+Self-hosting został wytłumaczony przez Gröber i innnych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich, której głównymi motywami są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2492, 2496]. Osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak, według późniejszej pracy, bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
 
 Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów.
 
@@ -138,7 +138,7 @@ To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najni
 - na 2 różnych typach nośników danych
 - gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze [@ruggiero-2012, s. 5]
 
-Podczas tworzenia projektu w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026] podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając drugą kopię lokalną.
+Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając drugą kopię lokalną.
 
 ## Podobne rozwiązania
 

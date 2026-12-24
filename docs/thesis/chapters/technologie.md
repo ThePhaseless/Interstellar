@@ -71,7 +71,7 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu 
 
 Dzięki postawionym wymaganiom, jak deklaratywność czy koszt, oraz granicom można teraz przejść przez dostępne technologie i upewnić się, że wybrane zostanie odpowiednie narzędzie do zadania.
 
-Należy jednak zwrócić uwagę na to, że część z tych technologii została wybrana jako pozostałość po poprzednich implementacjach z racji wcześniejszej ich znajomości, takich jak Cloudflare albo Traefik.
+Należy jednak zwrócić uwagę na to, że część z tych technologii, takich jak Cloudflare albo Traefik, została wybrana jako pozostałość po poprzednich implementacjach, z racji wcześniejszej ich znajomości.
 
 ### Proxmox VE
 
@@ -161,7 +161,7 @@ To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każ
 
 ### Grafana + Mimir
 
-Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Często łączona z tworzonym przez tę samą firmę Grafana Labs Mimirem jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania danych przez Alloy (oprogramowanie do ich zbierania), co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
+Grafana to miejsce do wyświetlania statystyk z wielu miejsc naraz oraz zarządzania powiadomieniami o awariach oraz statusach systemu [@grafana-intro]. Jest często łączona z Mimirem, tworzonym przez tę samą firmę (Grafana Labs), jako bazą metryk [@grafana-stack]. Wybór potwierdził model wysyłania danych przez Alloy (oprogramowanie do ich zbierania), co łączy się dobrze z Mimirem, który głównie dane dostaje zamiast samemu o nie pytać.
 
 **Alternatywy:**
 
@@ -199,7 +199,7 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 **Alternatywy:**
 
 - Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu
-- Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny, sekrety lub zmienne środowiskowe [@authelia-config-methods] z ograniczonymi opcjami do grupowania użytkowników
+- Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny, sekrety lub zmienne środowiskowe [@authelia-config-methods]; ma ograniczone opcje grupowania użytkowników
 - oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w tych, które implementują własne logowanie
 
 ### Tailscale
@@ -209,6 +209,6 @@ Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę
 **Alternatywy:**
 
 - Headscale --- pozwala na uniknięcie wysyłania danych do Tailscale, ale wymaga przygotowania sieci pod pełną funkcjonalność [@headscale-features]
-- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc serwis widzi jawny ruch sieciowy [@cloudflare-proxy] oraz limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
+- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc Cloudflare widzi jawny ruch sieciowy [@cloudflare-proxy]; do tego limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH, oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]
