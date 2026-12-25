@@ -113,7 +113,7 @@ variable "talos_version" {
   type        = string
   # extractVersion keeps the "v": factory.talos.dev installer tags are v-prefixed.
   # renovate: datasource=github-releases depName=siderolabs/talos extractVersion=^(?<version>v.+)$
-  default = "v1.14.8"
+  default = "v1.14.9"
 }
 
 # The gates run only before an in-place talos_machine update, never on create. Set false only when
@@ -136,7 +136,7 @@ variable "kubernetes_version" {
   description = "Kubernetes version"
   type        = string
   # renovate: datasource=github-releases depName=kubernetes/kubernetes versioning=semver extractVersion=^v(?<version>.+)$
-  default = "1.37.4"
+  default = "1.38.0"
 }
 
 variable "tf_state_bucket" {
