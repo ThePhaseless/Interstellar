@@ -36,6 +36,16 @@
       automerge: true,
     },
     {
+      description: 'subtitle-sync runs main@sha256 like Pagewire; its dependency updates are reviewed in the image repo, so a new digest merges without waiting',
+      matchPackageNames: [
+        'ghcr.io/thephaseless/subtitle-sync',
+      ],
+      groupName: 'subtitle-sync',
+      groupSlug: 'subtitle-sync',
+      minimumReleaseAge: null,
+      automerge: true,
+    },
+    {
       description: 'LinuxServer once published the Ubuntu base version (20.04.1) as a tag',
       matchPackageNames: [
         'linuxserver/qbittorrent',

@@ -24,13 +24,13 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: traefik
       ports:
-        - {port: 8989}
-        - {port: 7878}
-        - {port: 9696}
-        - {port: 6767}
-        - {port: 5055}
-        - {port: 8096}
-        - {port: 8080}
+        - { port: 8989 }
+        - { port: 7878 }
+        - { port: 9696 }
+        - { port: 6767 }
+        - { port: 5055 }
+        - { port: 8096 }
+        - { port: 8080 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -49,10 +49,19 @@ spec:
             matchExpressions:
               - key: app
                 operator: In
-                values: [seerr, bazarr, decluttarr, recyclarr, prowlarr, arr-coverage-search]
+                values:
+                  [
+                    seerr,
+                    bazarr,
+                    decluttarr,
+                    recyclarr,
+                    prowlarr,
+                    arr-coverage-search,
+                    subtitle-sync,
+                  ]
       ports:
-        - {port: 8989}
-        - {port: 7878}
+        - { port: 8989 }
+        - { port: 7878 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -71,7 +80,7 @@ spec:
                 operator: In
                 values: [sonarr, radarr, arr-coverage-search]
       ports:
-        - {port: 9696}
+        - { port: 9696 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -90,7 +99,7 @@ spec:
                 operator: In
                 values: [sonarr, radarr, decluttarr]
       ports:
-        - {port: 8080}
+        - { port: 8080 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -111,7 +120,7 @@ spec:
                 operator: In
                 values: [prowlarr, sonarr, radarr]
       ports:
-        - {port: 8191}
+        - { port: 8191 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -125,10 +134,29 @@ spec:
   ingress:
     - from:
         - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values: [bazarr, subtitle-sync]
+      ports:
+        - { port: 8080 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-subtitle-sync-from-bazarr
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app: subtitle-sync
+  ingress:
+    - from:
+        - podSelector:
             matchLabels:
               app: bazarr
       ports:
-        - {port: 8080}
+        - { port: 8080 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -147,7 +175,7 @@ spec:
                 operator: In
                 values: [seerr, sonarr, radarr]
       ports:
-        - {port: 8096}
+        - { port: 8096 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -164,7 +192,7 @@ spec:
             matchLabels:
               app: jellyfin
       ports:
-        - {port: 5055}
+        - { port: 5055 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -186,4 +214,4 @@ spec:
             matchLabels:
               app: alloy
       ports:
-        - {port: metrics}
+        - { port: metrics }

@@ -100,6 +100,7 @@ flowchart TB
 | Prowlarr    | Authentik | Indexer management                |
 | Bazarr      | Authentik | Subtitle management               |
 | LAPSE       | Internal  | Subtitle sync for Bazarr          |
+| Subtitle-sync | Internal | Retimes subtitles LAPSE is unsure about |
 | qBittorrent | Authentik | Download client                   |
 | Recyclarr   | Internal  | TRaSH guide sync                  |
 | Decluttarr  | Internal  | Auto-cleanup                      |
