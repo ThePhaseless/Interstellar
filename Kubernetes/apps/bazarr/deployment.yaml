@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: bazarr
-          image: linuxserver/bazarr:1.6.3@sha256:eadd15749fabef3d6a8e4c65488bf71ee4df82e16c8bc7a030abedb0078d3fdb
+          image: linuxserver/bazarr:1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
           envFrom:
             - configMapRef:
                 name: media-runtime-config

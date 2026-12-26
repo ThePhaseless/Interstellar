@@ -9,7 +9,7 @@ kustomize = "latest"
 helm = "3.22.2" # kbst/kustomization needs Helm 3; back to 4 once kbst ships kustomize api >= v0.21.1 (kbst#269)
 kube-linter = "0.8.3"
 tflint = "0.66.0"
-talosctl = "1.14.8"
+talosctl = "1.15.0"
 bitwarden-secrets-manager = "2.1.0"
 jq = "1.8.2"
 ripgrep = "16.0.0"
