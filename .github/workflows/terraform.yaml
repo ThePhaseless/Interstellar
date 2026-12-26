@@ -46,6 +46,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      # Apply needs this job, so an unsupported pair cannot reach the cluster even if merged.
+      - name: Check Talos supports the Kubernetes version
+        run: bash ./scripts/check-talos-kubernetes.sh
+
       - name: Get Secrets from Bitwarden
         uses: bitwarden/sm-action@1238aae8fc64b212641190a9227c8a734ab1a793 # v3.0.1
         with:
