@@ -104,3 +104,16 @@ data "bitwarden-secrets_secret" "bazarr" {
     }
   }
 }
+
+# Jellyfin Enhanced's keys, created by hand like Bazarr's.
+data "bitwarden-secrets_secret" "jellyfin_enhanced" {
+  for_each = toset(["seerr-api-key", "tmdb-api-key"])
+  id       = local.secret_key_to_id[each.key]
+
+  lifecycle {
+    postcondition {
+      condition     = self.value != ""
+      error_message = "Secret '${each.key}' is empty. Fill it in Bitwarden project 'interstellar' (see SETUP.md)."
+    }
+  }
+}
