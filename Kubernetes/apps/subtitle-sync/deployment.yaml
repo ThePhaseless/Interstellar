@@ -1,0 +1,121 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: subtitle-sync
+  namespace: media
+  labels:
+    app: subtitle-sync
+spec:
+  # RollingUpdate (the default) on purpose: during a gap Bazarr falls back to ffsubsync.
+  # The first start downloads 4.2 GB of models.
+  progressDeadlineSeconds: 1800
+  selector:
+    matchLabels:
+      app: subtitle-sync
+  template:
+    metadata:
+      labels:
+        app: subtitle-sync
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      nodeSelector:
+        intel.feature.node.kubernetes.io/gpu: "true"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # Skips files that exist; the SHA-256 is checked only on a new download.
+        - name: models
+          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:363530b756cf65c3b6105537a584dbafd04511daaa9f5d4f97aca1251e689c7f
+          command: [sh, /app/fetch-models.sh]
+          env:
+            - name: MODELS
+              value: /media/.subtitle-sync
+          volumeMounts:
+            - name: media
+              mountPath: /media
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+      containers:
+        - name: subtitle-sync
+          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:363530b756cf65c3b6105537a584dbafd04511daaa9f5d4f97aca1251e689c7f
+          env:
+            - name: LAPSE_URL
+              value: http://lapse:8080
+            # Mesa writes its shader cache under HOME.
+            - name: HOME
+              value: /tmp
+            - name: MODELS
+              value: /media/.subtitle-sync
+            - name: SONARR_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: arr-api-keys
+                  key: sonarr-api-key
+            - name: RADARR_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: arr-api-keys
+                  key: radarr-api-key
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            # Bazarr sends the video's path, so this must match Bazarr's mount.
+            - name: media
+              mountPath: /media
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+              gpu.intel.com/xe: "1"
+            limits:
+              cpu: "2"
+              # A transcription worker peaks at 3.3 GB. The request covers only the idle
+              # server: the models load in a short-lived worker, not all the time.
+              memory: 5Gi
+              gpu.intel.com/xe: "1"
+          # tcpSocket: a probe that goes through LAPSE would restart this pod
+          # when LAPSE is slow.
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media-pvc
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi

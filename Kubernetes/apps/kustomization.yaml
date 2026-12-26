@@ -15,6 +15,7 @@ resources:
   - prowlarr/
   - bazarr/
   - lapse/
+  - subtitle-sync/
   - qbittorrent/
   - decluttarr/
   - recyclarr/
