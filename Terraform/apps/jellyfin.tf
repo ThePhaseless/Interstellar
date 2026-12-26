@@ -62,11 +62,6 @@ resource "jellyfin_plugin" "jellyfin_security" {
 }
 
 # Unpinned like Jellyfin Security: Jellyfin's plugin auto-update owns the version.
-resource "jellyfin_plugin" "anidb" {
-  name       = "AniDB"
-  repository = jellyfin_plugin_repository.jellyfin_stable
-}
-
 resource "jellyfin_plugin" "anilist" {
   name       = "AniList"
   repository = jellyfin_plugin_repository.jellyfin_stable
@@ -107,7 +102,6 @@ resource "jellyfin_restart" "jellyfin_security" {
 
   # On a fresh server every plugin loads only after this restart.
   depends_on = [
-    jellyfin_plugin.anidb,
     jellyfin_plugin.anilist,
     jellyfin_plugin.thetvdb,
     jellyfin_plugin.tmdb_box_sets,
