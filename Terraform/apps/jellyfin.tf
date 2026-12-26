@@ -163,7 +163,7 @@ resource "jellyfin_security_plugin_configuration" "jellyfin_security" {
   oidc_client_secrets_wo_version = 1
 }
 
-# Settings left out keep the value the plugin has, its API keys included.
+# Settings left out keep the value the plugin has.
 resource "jellyfin_enhanced_plugin_configuration" "this" {
   plugin_id  = jellyfin_plugin.jellyfin_enhanced.id
   depends_on = [jellyfin_restart.jellyfin_security]
@@ -191,9 +191,44 @@ resource "jellyfin_enhanced_plugin_configuration" "this" {
   auto_movie_request_fallback_on_4k             = true
   trigger_seerr_scan_on_item_added              = true
 
-  sonarr_url            = "http://sonarr:8989"
-  radarr_url            = "http://radarr:7878"
   arr_tags_sync_enabled = true
+
+  # Terraform cannot read these back: bump a version to resend a changed value.
+  tmdb_api_key_wo               = data.bitwarden-secrets_secret.jellyfin_enhanced["tmdb-api-key"].value
+  tmdb_api_key_wo_version       = 1
+  jellyseerr_api_key_wo         = data.bitwarden-secrets_secret.jellyfin_enhanced["seerr-api-key"].value
+  jellyseerr_api_key_wo_version = 1
+
+  # UrlMappings is "<Jellyfin address the browser uses>|<address its links open>".
+  sonarr_instances_wo = jsonencode([{
+    Name        = "Sonarr"
+    Url         = "http://sonarr:8989"
+    ApiKey      = data.bitwarden-secrets_secret.sonarr_api_key.value
+    UrlMappings = "https://watch.${var.authentik_domain}|https://sonarr.${var.authentik_domain}"
+    Enabled     = true
+  }])
+  sonarr_instances_wo_version = 1
+  radarr_instances_wo = jsonencode([{
+    Name        = "Radarr"
+    Url         = "http://radarr:7878"
+    ApiKey      = data.bitwarden-secrets_secret.radarr_api_key.value
+    UrlMappings = "https://watch.${var.authentik_domain}|https://radarr.${var.authentik_domain}"
+    Enabled     = true
+  }])
+  radarr_instances_wo_version = 1
+}
+
+resource "jellyfin_plugin_configuration" "intro_skipper" {
+  plugin_id  = jellyfin_plugin.intro_skipper.id
+  depends_on = [jellyfin_restart.jellyfin_security]
+
+  # Keys left out keep the value the plugin has.
+  merge = true
+
+  configuration_json = jsonencode({
+    # Lets Intro Skipper change the web player's skip button.
+    UseFileTransformationPlugin = true
+  })
 }
 
 resource "jellyfin_networking_configuration" "this" {
