@@ -67,7 +67,7 @@ spec:
           # bundles need no tag here: the device image pulls them by the digests locked
           # into it. After the release, move both images to <version>@sha256:<digest>
           # and drop minimumReleaseAge: null from that rule.
-          image: ghcr.io/thephaseless/pagewire:main@sha256:d299221972217eae7109f6f99a2be1b733dc84095c07ccc1e1e6885ccfd44cce
+          image: ghcr.io/thephaseless/pagewire:main@sha256:739407179426ddc26d3abe0c47af6e9776a76f5c58c23788eec828194c3f89ab
           imagePullPolicy: Always
           ports:
             - name: http
