@@ -58,6 +58,7 @@ spec:
                     prowlarr,
                     arr-coverage-search,
                     subtitle-sync,
+                    jellyfin,
                   ]
       ports:
         - { port: 8989 }
