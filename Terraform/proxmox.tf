@@ -86,7 +86,9 @@ resource "proxmox_virtual_environment_vm" "talos" {
     size         = each.value.os_disk_size
     file_format  = "raw"
     discard      = "on"
-    cache        = "writethrough"
+    # writethrough syncs every guest write, so unpacking images starves etcd on this disk;
+    # with none only the flushes etcd asks for wait.
+    cache = "none"
   }
 
   dynamic "disk" {
