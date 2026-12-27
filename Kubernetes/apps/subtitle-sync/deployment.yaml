@@ -31,7 +31,7 @@ spec:
       initContainers:
         # Skips files that exist; the SHA-256 is checked only on a new download.
         - name: models
-          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:d77c41064a689552f6ce7de50d17295929595878ac1481546483ba08a50f5dcf
+          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:c4503ef7aad06cf48b3b1faaa67654ec5a60fcd1218a74e4217a5727106a18d1
           command: [sh, /app/fetch-models.sh]
           env:
             - name: MODELS
@@ -55,8 +55,10 @@ spec:
               memory: 256Mi
       containers:
         - name: subtitle-sync
-          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:d77c41064a689552f6ce7de50d17295929595878ac1481546483ba08a50f5dcf
+          image: ghcr.io/thephaseless/subtitle-sync:main@sha256:c4503ef7aad06cf48b3b1faaa67654ec5a60fcd1218a74e4217a5727106a18d1
           env:
+            - name: LOG_FORMAT
+              value: json
             # Mesa writes its shader cache under HOME.
             - name: HOME
               value: /tmp
