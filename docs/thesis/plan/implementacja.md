@@ -349,9 +349,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Cytuj:** nic.
 
-**Decyzja przed pisaniem:** PR #824 (plik `backend_override.tf.example` zamiast heredoca) jest otwarty (stan 2026-12-11). Jeśli wejdzie przed oddaniem: zdanie 1 mówi „skopiuj `backend_override.tf.example`”. Jeśli nie: zostaje plik pisany heredociem (pytanie 2).
-
-**Dowody:** [SETUP.md](../../../SETUP.md) (krok A), [Terraform/.gitignore](../../../Terraform/.gitignore), [oracle.tf](../../../Terraform/oracle.tf), [commit 459b17a](https://github.com/ThePhaseless/Interstellar/commit/459b17a), [PR #824](https://github.com/ThePhaseless/Interstellar/pull/824)
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok A), [Terraform/.gitignore](../../../Terraform/.gitignore), [oracle.tf](../../../Terraform/oracle.tf), [commit 459b17a](https://github.com/ThePhaseless/Interstellar/commit/459b17a)
 
 ### Akapit 2: wiersze 99–101, plan i apply, wytnij do minimum (2 zdania, ~25 słów)
 
@@ -737,7 +735,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 ## Pytania do autora
 
 1. Jak `carbon` dostaje `tag:proxmox` przed pierwszym `apply`, skoro `tagOwners` w `Tailscale/policy.hujson` pozwala nadawać ten tag tylko `tag:ci`, a `SETUP.md` każe ręcznie zdefiniować tylko `tag:ci`? Otwarte (blokuje część 3, akapit 3).
-2. Czy PR #824 (`backend_override.tf.example` zamiast heredoca w kroku A) wejdzie przed oddaniem? Otwarte; 2026-12-11 PR jest otwarty, niezmergowany (blokuje część 5, akapit 1).
+2. Rozstrzygnięte 2026-12-27: `backend_override.tf` w kroku A powstaje poleceniem, bez pliku przykładowego w repo.
 3. Do promotora: czy kod, przy którym pomagali agenci AI, oznaczasz w pracy, a jeśli tak, to jak ([PO9] §2–3; `plan/README.md`, §1 pkt 4)? Otwarte (blokuje część 8, akapit 2).
 4. Rozstrzygnięte 2026-12-12 z GitHub API: oba repozytoria są twoje (nie forki); w providerze Jellyfina 50 commitów Copilota.
 
