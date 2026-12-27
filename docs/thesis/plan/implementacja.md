@@ -1,7 +1,7 @@
 # Przewodnik: chapters/implementacja.md
 
 Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026). Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
-Budżet: około 1350 słów (50 + 250 + 240 + 130 + 300 + 185 + 180), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6 i 7 (365 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
+Budżet: około 1350 słów (50 + 250 + 240 + 130 + 300 + 185 + 180), listingi poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6 i 7 (365 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
 Stan 2026-12-27: części 1–5 i 8 są zrobione w rozdziale (bez listingu 1 i 2); nie korzystaj z nich, bo numery wierszy i część faktów dotyczą starego tekstu. Wyjątek: część 2, akapit 6 (wtyczka Traefika), do dopisania. Zostają też części 6 (Ansible i kroki C–E) i 7; ich fakty sprawdzone 2026-12-24 z kodem na dzień stanu pracy (2026-12-20). Kroki na rysunku 4.1 mają numery zamiast liter: A = 1, B = 2, C = 3, D = 4, E = 5; w tekście używaj numerów.
 Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0). Najpierw muszą być: `projekt.md` (tydzień 3), bo tu tylko odsyłasz do warstw, przepływu zmiany i modelu sekretów; `technologie.md` (tydzień 2), bo tam są powody wyboru narzędzi; pierwszy przebieg dryfu (tydzień 1), bo jego commit jest „stanem opisu” całej pracy i trafia do podpisów listingów (`plan/README.md`, §5). Po pierwszym buildzie LaTeX-a zmierz na tym rozdziale, ile słów mieści się na stronie (`plan/README.md`, §0).
 
@@ -605,7 +605,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [Terraform/apps/versions.tf](../../../Terraform/apps/versions.tf) i [jellyfin.tf](../../../Terraform/apps/jellyfin.tf) (provider), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
 
-## Część 7: ewolucja E1–E5 (~180 słów + tabela; dziś brak)
+## Część 7: ewolucja E1–E5 (~180 słów; dziś brak)
 
 Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Każdy okres opisujesz tak samo: słabość poprzedniego stanu → zmiana → commit.
 
@@ -705,16 +705,10 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 3. Do promotora: czy kod, przy którym pomagali agenci AI, oznaczasz w pracy, a jeśli tak, to jak ([PO9] §2–3; `plan/README.md`, §1 pkt 4)? Otwarte (blokuje dopisek o kodzie w `wstep.md`, część 1, akapit 4).
 4. Rozstrzygnięte 2026-12-12 z GitHub API: oba repozytoria są twoje (nie forki); w providerze Jellyfina 50 commitów Copilota.
 
-## Rysunki i tabele
+## Listingi
 
-Listingi i tabela poza liczbą słów. Podpis każdego listingu: ścieżka pliku, hash commita ze stanu opisu, zakres linii. Każdy listing poniżej 20 linii. Numery linii niżej sprawdzone na `50b712c`; jeśli stan opisu będzie nowszy, sprawdź je ponownie.
+Listingi poza liczbą słów. Podpis każdego listingu: ścieżka pliku, hash commita ze stanu opisu, zakres linii. Każdy listing poniżej 20 linii. Numery linii niżej sprawdzone na `50b712c`; jeśli stan opisu będzie nowszy, sprawdź je ponownie.
 
 - Listing 1 (część 3, akapit 4): `Terraform/bitwarden.tf`, l. 36–51 (16 linii). Pokazuje: jeden blok `data "bitwarden-secrets_secret" "manual"` z `for_each` po 17 kluczach; `precondition` (klucza nie ma w Bitwardenie) i `postcondition` (wartość pusta), oba z komunikatem z nazwą klucza i odesłaniem do `SETUP.md`. Co nieoczywiste: plan zatrzymuje się, zanim cokolwiek powstanie, a Terraform tych sekretów nigdy nie zapisuje. Autor: wzorzec własny w konfiguracji.
 - Listing 2 (część 5, akapit 6): `Terraform/modules/talos-node/main.tf`, l. 35–53 (19 linii). Pokazuje: zasób `talos_machine.this` z `drain_on_upgrade = true` i blokiem `action_trigger` (`events = [before_update]`, `condition = var.upgrade_gate`, akcja `longhorn_healthy`). Co nieoczywiste: bramka działa tylko przed aktualizacją istniejącego węzła, nigdy przy tworzeniu; definicja samej akcji (zapytanie o wolumeny Longhorna) to l. 16–33, poza listingiem. Autor: kod własny, z zastrzeżeniem o agentach AI z `wstep.md`, część 1, akapit 4 (commit `8f6c950` z trailerem Claude w historii bramki).
-- Tabela E1–E5 (część 7), kolumny: okres (daty) | słabość poprzedniego stanu | zmiana | commit.
-  - E1 | 2024-01-01 → 2024-07-13 | stawianie ręczne, bez zapisu [autor, 2026-12-08] | skrypty i compose w gicie; VPS jako wejście zza CGNAT | `386f12a`, `511a120`
-  - E2 | 2024-07-14 → 2025-07-25 | wdrażanie ręczne [wniosek] | CI → Tailscale SSH → `docker compose up`; Renovate | `9de8f42`, `5b2f015`
-  - E3 | 2025-07-26 → 2026-01-31 | dryf (serwer commituje zmiany), brak IaC hosta i VPS, brak kopii [wniosek] | Terraform, Ansible; k3s w LXC z `kubectl apply` z CI | `6930efc`, `162b32c`, `06ecf16`
-  - E4 | 2026-02-01 → 2026-07-31 | uprzywilejowany LXC, brak prune i wykrywania dryfu, dane bez replikacji, puste sekrety w repo [wniosek] | Talos w 3 VM, Argo CD, Longhorn, Bitwarden + ESO, stan w OCI, auto-apply | `bc91666` → `6757719` → `327eff3`, `e78ea0b`, `ffea00e`
-  - E5 | 2026-08-01 → 2026-12-20 | wejście przez VPS z HAProxy, NetworkPolicy bez egzekwowania [wniosek] | wejście na domowym IP, egzekwowane NetworkPolicy, Cilium zamiast Flannela, kube-proxy i MetalLB; Cilium i Argo CD instaluje Terraform | `7158f21`, `5d7f26e`, `930e1e8`, `1b214f1`, `55ecd33`, `6781fa7`, `17aa020`
 - Zapasowy listing (część 5, akapit 7): `Terraform/kubernetes.tf`, blok `resource "kustomization_resource" "bootstrap_protected"` (17 linii; numery linii sprawdź na commicie opisu). Pokazuje: `for_each` po obiektach z renderu Ciliuma i Argo CD, które należą do zbioru chronionego (DaemonSet Ciliuma, przestrzeń i CRD Argo CD, `app-of-apps`), `wait = true`, limity 15 minut, `depends_on` na API i oba Secrety ESO, `prevent_destroy`. Co nieoczywiste: Terraform wgrywa CNI i Argo CD, zanim Argo CD w ogóle istnieje, a `prevent_destroy` chroni tylko obiekty, których usunięcie kładzie klaster. Autor: konfiguracja.

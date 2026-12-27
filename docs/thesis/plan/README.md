@@ -15,7 +15,7 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [wstep.md](wstep.md) | `chapters/wstep.md` | 1550 | 6 | opcjonalnie tabela repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1900 | 7–8 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1750 | 7 | 3 rysunki |
-| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1350 | 6 | 2 listingi, tabela E1–E5 |
+| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1350 | 6 | 2 listingi |
 | [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1170 | 5–6 | 4 tabele (jedna mała) albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
@@ -60,7 +60,7 @@ Autora, wiążące:
 Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
 - Cel i zakres oraz przegląd literatury są częściami `wstep.md`; [Z100] §7 dopuszcza przegląd we wstępie.
-- Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (tabela i około 180 słów).
+- Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (około 180 słów, bez tabeli).
 - Użycie GSI przy pisaniu pracy i udział agentów AI w kodzie opisujesz we wstępie ([wstep.md](wstep.md), część 1, akapit 4); osobnej części o wkładzie własnym nie ma (decyzja autora 2026-12-27).
 - Awarie z historii: dwie; trzecia tylko kosztem innej części.
 - Przewodniki wiążą; pliki `01`–`10` w `zrodla/` to materiał źródłowy (§3).
