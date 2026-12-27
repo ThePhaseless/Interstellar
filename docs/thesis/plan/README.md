@@ -15,12 +15,12 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [wstep.md](wstep.md) | `chapters/wstep.md` | 1550 | 6 | opcjonalnie tabela repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1900 | 7–8 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1750 | 7 | 3 rysunki |
-| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1350 | 6 | 2 listingi |
+| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1320 | 6 | 2 listingi |
 | [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1170 | 5–6 | 4 tabele (jedna mała) albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 8715 | 36–39 | |
+| Razem | | 8685 | 36–39 | |
 
 Strony to szacunek z około 280 słów na stronę. Pierwszy build (2026-12-12) dał mniej: wstęp z 1920 słowami zajmuje strony 9–16, czyli około 250 słów na stronę przy 12 pt, interlinii 1,5 i nagłówkach klasy SGGW [pomiar]. Przy 250 słowach 7075 słów to około 28 stron samego tekstu, plus rysunki i tabele, więc kolumna „Strony” jest zaniżona o około 10%. Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -112,7 +112,7 @@ Twardy termin ma tylko eksport z Mimira.
 
 - Każdy wybór technologii ma uzasadnienie i jedną alternatywę. Powszechnych narzędzi nie opisuje się jak w dokumentacji.
 - Każde wymaganie ma test albo jawne „bez testu”, a każdy wynik ma interpretację.
-- Własny kod (wtyczka Traefika, provider Jellyfina) nazywasz własnym tam, gdzie go opisujesz.
+- Własny kod (wtyczka Traefika) nazywasz własnym tam, gdzie go opisujesz.
 - Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
 - Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
 - Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).

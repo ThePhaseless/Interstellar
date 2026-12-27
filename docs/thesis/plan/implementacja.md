@@ -1,7 +1,7 @@
 # Przewodnik: chapters/implementacja.md
 
 Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026). Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
-Budżet: około 1350 słów (50 + 250 + 240 + 130 + 300 + 185 + 180), listingi poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6 i 7 (365 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
+Budżet: około 1320 słów (50 + 250 + 240 + 130 + 300 + 170 + 180), listingi poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6 i 7 (350 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
 Stan 2026-12-27: części 1–5 i 8 są zrobione w rozdziale (bez listingu 1 i 2); nie korzystaj z nich, bo numery wierszy i część faktów dotyczą starego tekstu. Wyjątek: część 2, akapit 6 (wtyczka Traefika), do dopisania. Zostają też części 6 (Ansible i kroki C–E) i 7; ich fakty sprawdzone 2026-12-24 z kodem na dzień stanu pracy (2026-12-20). Kroki na rysunku 4.1 mają numery zamiast liter: A = 1, B = 2, C = 3, D = 4, E = 5; w tekście używaj numerów.
 Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0). Najpierw muszą być: `projekt.md` (tydzień 3), bo tu tylko odsyłasz do warstw, przepływu zmiany i modelu sekretów; `technologie.md` (tydzień 2), bo tam są powody wyboru narzędzi; pierwszy przebieg dryfu (tydzień 1), bo jego commit jest „stanem opisu” całej pracy i trafia do podpisów listingów (`plan/README.md`, §5). Po pierwszym buildzie LaTeX-a zmierz na tym rozdziale, ile słów mieści się na stronie (`plan/README.md`, §0).
 
@@ -510,7 +510,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [kubernetes.tf](../../../Terraform/kubernetes.tf), [talos.tf](../../../Terraform/talos.tf) (`cni.name`, `proxy.disabled`), [SETUP.md](../../../SETUP.md) (krok A), [.mise.toml](../../../.mise.toml) (Helm 3), [external-secrets/bitwarden-store.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml) (`caProvider`)
 
-## Część 6: kroki B–E (~185 słów; dziś pusty nagłówek w wierszu 134)
+## Część 6: kroki B–E (~170 słów; dziś pusty nagłówek w wierszu 134)
 
 ### Akapit 1: krok B, Ansible (3 zdania, ~50 słów)
 
@@ -579,7 +579,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [SETUP.md](../../../SETUP.md) (krok D, 3. Validation), [setup-kubeconfig.sh](../../../scripts/setup-kubeconfig.sh), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh) (aplikacje kroku E), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml) (`retry`), [external-secrets/kustomization.yaml](../../../Kubernetes/bootstrap/external-secrets/kustomization.yaml) (`installCRDs: true`, łata CRD), [Kubernetes/AGENTS.md](../../../Kubernetes/AGENTS.md) (wpisy o CRD ESO i o `retry.limit: -1`), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`bitwarden-secrets_secret`), [auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
-### Akapit 4: krok E, konfiguracja aplikacji (3–4 zdania, ~55 słów)
+### Akapit 4: krok E, konfiguracja aplikacji (2–3 zdania, ~40 słów)
 
 **Po co:** czytelnik wie, jak kończy się budowa, dlaczego ostatni krok zostaje ręczny i od którego momentu zmiany idą już tylko przez git.
 
@@ -587,7 +587,6 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 - Polecenia z katalogu głównego repo: `./scripts/port-forward-apps.sh &` (połączenia do API aplikacji w tle), `cd Terraform/apps`, `terraform init -backend-config=../backend.auto.hcl && terraform apply`.
 - Dlaczego ręcznie i po kroku D: `Terraform/apps` konfiguruje działające aplikacje przez ich API (Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard; od 2026-12-22, czyli już po dacie stanu pracy, także Bazarr), przez port-forwardy; dla CrowdSec tylko losuje hasło panelu i zapisuje je w Bitwardenie; to jedyny ręczny krok w klastrze.
-- Jellyfina konfiguruje własny provider `ThePhaseless/terraform-provider-jellyfin` (osobne repo, nie fork, od 2026-03-27): biblioteki, wtyczki, ustawienia sieci i kodowania. Commity: ty 246, Copilot 50 (pomiar 2026-12-24, GitHub API).
 - Krok E zakłada m.in. klienta OIDC Argo CD i zapisuje `authentik-argocd-client-secret` w Bitwardenie; ExternalSecret `argocd-oidc-secret` (katalog `Kubernetes/bootstrap/argocd-ui`) daje go Argo CD; logowanie do Argo CD działa tylko przez OIDC Authentika (`admin.enabled: "false"`), więc panel Argo CD jest dostępny dopiero po kroku E [wniosek].
 - Po budowie: Cilium i Argo CD należą do Terraformu (podbicie ich chartów uruchamia workflow Terraformu, model push), resztę `Kubernetes/` Argo CD pobiera z gita sam; dalej zmiany tylko przez git.
 - Odstępstwo od GitOps: Cilium i Argo CD instaluje i aktualizuje Terraform (push), bo Argo CD nie wstanie w klastrze bez sieci podów [wniosek].
@@ -595,15 +594,14 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Rozkład na zdania:**
 
 1. Krok E: konfiguracja działających aplikacji przez API, dlatego ręcznie i po kroku D.
-2. Do Jellyfina własny provider Terraform, w osobnym repozytorium.
-3. Panel Argo CD dopiero po kroku E, bo logowanie idzie przez OIDC z sekretem z tego kroku.
-4. (opcjonalne) Od teraz tylko git; Cilium i Argo CD przez Terraform jako odstępstwo od GitOps.
+2. Panel Argo CD dopiero po kroku E, bo logowanie idzie przez OIDC z sekretem z tego kroku.
+3. (opcjonalne) Od teraz tylko git; Cilium i Argo CD przez Terraform jako odstępstwo od GitOps.
 
-**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); providera jako napisanego bez AI (50 commitów Copilota); że Argo CD zarządza sobą albo Ciliumem, bo robi to Terraform.
+**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); że Argo CD zarządza sobą albo Ciliumem, bo robi to Terraform.
 
 **Cytuj:** nic.
 
-**Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [Terraform/apps/versions.tf](../../../Terraform/apps/versions.tf) i [jellyfin.tf](../../../Terraform/apps/jellyfin.tf) (provider), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
 
 ## Część 7: ewolucja E1–E5 (~180 słów; dziś brak)
 
