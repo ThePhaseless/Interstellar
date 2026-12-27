@@ -15,12 +15,12 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 | [wstep.md](wstep.md) | `chapters/wstep.md` | 1550 | 6 | opcjonalnie tabela repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1900 | 7–8 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1750 | 7 | 3 rysunki |
-| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1400 | 6 | 2 listingi, tabela E1–E5 |
+| [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1350 | 6 | 2 listingi, tabela E1–E5 |
 | [weryfikacja.md](weryfikacja.md) | `chapters/weryfikacja.md` | 1170 | 5–6 | 4 tabele (jedna mała) albo wykres |
 | [koszty.md](koszty.md) | `chapters/koszty.md` | 550 | 2–3 | 2 tabele |
 | [podsumowanie.md](podsumowanie.md) | `chapters/podsumowanie.md` | 445 | 2 | tabela celów |
 | [streszczenie.md](streszczenie.md) | `main.tex`, `bibliography.bib` | 2 × ≤ 1000 znaków | strona 5 | — |
-| Razem | | 8765 | 36–39 | |
+| Razem | | 8715 | 36–39 | |
 
 Strony to szacunek z około 280 słów na stronę. Pierwszy build (2026-12-12) dał mniej: wstęp z 1920 słowami zajmuje strony 9–16, czyli około 250 słów na stronę przy 12 pt, interlinii 1,5 i nagłówkach klasy SGGW [pomiar]. Przy 250 słowach 7075 słów to około 28 stron samego tekstu, plus rysunki i tabele, więc kolumna „Strony” jest zaniżona o około 10%. Jeśli wyjdzie za dużo, tnij najpierw część 3 wstępu i część 3 technologii.
 
@@ -31,7 +31,7 @@ Strony to szacunek z około 280 słów na stronę. Pierwszy build (2026-12-12) d
 | 1 | 11–14.12 | Cel i zakres w wersji roboczej. Pytania do promotora (§1). Pierwszy przebieg dryfu | [wstep.md](wstep.md) część 2; [weryfikacja.md](weryfikacja.md) część 6 | `wstep.md` | 1–2 |
 | 2 | 15–21.12 | Wymagania, założenia, technologie, metoda. Inwentarz prywatności. Inwentarz kopii i próbne odtworzenie z Borga (poza oknem kopii 03:00–04:46 UTC), żeby nieudane odtworzenie zostawiło czas na naprawę. Subskrypcje z cenami, faktura za prąd | [technologie.md](technologie.md); [weryfikacja.md](weryfikacja.md) części 2 i 5; [koszty.md](koszty.md) | `technologie.md` | 5 |
 | 3 | 22–28.12 | Architektura z dwoma rysunkami | [projekt.md](projekt.md) | `projekt.md` | 5 |
-| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5, wkład | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
+| 4 | 29.12–04.01 | Implementacja: poprawki, kroki ręczne, listingi, ewolucja E1–E5 | [implementacja.md](implementacja.md) | `implementacja.md` | 6 |
 | 5 | 05–11.01 | Drugi przebieg dryfu, eksport z Mimira. Weryfikacja, koszty, przegląd pojęć i podobnych rozwiązań | [weryfikacja.md](weryfikacja.md); [koszty.md](koszty.md); [wstep.md](wstep.md) część 3 | `weryfikacja.md`, `koszty.md`, `wstep.md` | 9–11 |
 | 6 | 12–18.01 | Wnioski, reszta wstępu, streszczenia, bibliografia. Cała wersja do promotora | [podsumowanie.md](podsumowanie.md); [wstep.md](wstep.md) część 1; [streszczenie.md](streszczenie.md) | `podsumowanie.md`, `wstep.md`, `main.tex`, `bibliography.bib` | 3 |
 | 7 | 19–25.01 | Poprawki, JSA, druk, płyta | [streszczenie.md](streszczenie.md) część 6 | — | — |
@@ -61,7 +61,7 @@ Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmien
 
 - Cel i zakres oraz przegląd literatury są częściami `wstep.md`; [Z100] §7 dopuszcza przegląd we wstępie.
 - Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (tabela i około 180 słów).
-- Użycie GSI przy pisaniu pracy opisujesz we wstępie, udział agentów AI w kodzie w [implementacja.md](implementacja.md), część 8.
+- Użycie GSI przy pisaniu pracy i udział agentów AI w kodzie opisujesz we wstępie ([wstep.md](wstep.md), część 1, akapit 4); osobnej części o wkładzie własnym nie ma (decyzja autora 2026-12-27).
 - Awarie z historii: dwie; trzecia tylko kosztem innej części.
 - Przewodniki wiążą; pliki `01`–`10` w `zrodla/` to materiał źródłowy (§3).
 
@@ -82,10 +82,10 @@ Każdy fakt ma jedno miejsce. W innych plikach wystarczy odesłanie. Poza [imple
 
 | Przewodnik | Jedyne miejsce dla | Czego tu nie ma |
 | --- | --- | --- |
-| [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
+| [wstep.md](wstep.md) | tło i motyw prywatności, problem i okres sprzed repo, układ pracy, GSI przy pisaniu i w kodzie; problem badawczy, cel, cele szczegółowe, zakres i wyłączenia; definicje: self-hosting, repatriacja, IaC, GitOps, 3-2-1; podobne rozwiązania | E1–E5, CGNAT, opis systemu |
 | [technologie.md](technologie.md) | wymagania F1–F5 i N1–N5 z progami, założenia, wybór technologii z alternatywą, definicja zero trust, tabela wymaganie → sprawdzenie | jak wdrożono, wyniki |
 | [projekt.md](projekt.md) | architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp (F2, F3), dane i mechanizm kopii (F5), sekrety (N2), podział dom / chmura | historia, kroki budowy, motywy wyborów, ocena 3-2-1 i wynik odtworzenia |
-| [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–E), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT, wkład własny, agenci AI w kodzie | definicje, motywy wyborów, wyniki |
+| [implementacja.md](implementacja.md) | układ repo, budowa od zera (kroki A–E), kroki ręczne z powodem, listingi, ewolucja E1–E5 z CGNAT | definicje, motywy wyborów, wyniki |
 | [weryfikacja.md](weryfikacja.md) | inwentarz prywatności, dostępność, awarie z historii, trwałość (inwentarz kopii według 3-2-1 z oceną, próbne odtworzenie z Borga), dryf jako sprawdzenie IaC | koszty, historia zmian, odbudowa od zera |
 | [koszty.md](koszty.md) | model kosztu, moc i energia, usługi zewnętrzne, koszyk subskrypcji z parami usługa ↔ odpowiednik, kryterium N5 | uzasadnienie mnożnika 2 |
 | [podsumowanie.md](podsumowanie.md) | ocena celów, ograniczenia, dalsze prace | nowe fakty |
@@ -112,7 +112,7 @@ Twardy termin ma tylko eksport z Mimira.
 
 - Każdy wybór technologii ma uzasadnienie i jedną alternatywę. Powszechnych narzędzi nie opisuje się jak w dokumentacji.
 - Każde wymaganie ma test albo jawne „bez testu”, a każdy wynik ma interpretację.
-- W pracy widać, co zrobiłeś sam, a co jest cudzym narzędziem albo kodem.
+- Własny kod (wtyczka Traefika, provider Jellyfina) nazywasz własnym tam, gdzie go opisujesz.
 - Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
 - Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
 - Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).

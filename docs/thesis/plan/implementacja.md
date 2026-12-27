@@ -1,8 +1,8 @@
 # Przewodnik: chapters/implementacja.md
 
-Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026) i na granicę: twój kod, konfiguracja cudzych narzędzi, udział agentów AI. Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
-Budżet: około 1400 słów (50 + 230 + 240 + 130 + 300 + 170 + 180 + 100), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6–8 (450 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
-Stan 2026-12-24: części 1–5 i 9 są zrobione w rozdziale (bez listingu 1 i 2); nie korzystaj z nich, bo numery wierszy i część faktów dotyczą starego tekstu. Zostają części 6 (Ansible i kroki C–E), 7 i 8; ich fakty sprawdzone 2026-12-24 z kodem na dzień stanu pracy (2026-12-20). Kroki na rysunku 4.1 mają numery zamiast liter: A = 1, B = 2, C = 3, D = 4, E = 5; w tekście używaj numerów.
+Rola: w tym rozdziale pokazujesz, jak projekt z `projekt.md` jest zrobiony w repozytorium: jakie katalogi i narzędzia go tworzą, w jakiej kolejności stawia się całość od pustych kont do działającego klastra (kroki A–E z `SETUP.md`) i które kroki zostają ręczne, zawsze z powodem. Tu jest też jedyne w pracy miejsce na historię repo (okresy E1–E5, od skryptów instalacyjnych w 2024 do Cilium w grudniu 2026). Twój obecny tekst w `chapters/implementacja.md` (wiersze 1–134) zostaje w rozdziale i poprawiasz go akapit po akapicie według tego przewodnika (decyzja 6 z 2026-12-11).
+Budżet: około 1350 słów (50 + 250 + 240 + 130 + 300 + 185 + 180), listingi i tabela poza liczbą słów. Części 1–5 to twój obecny tekst (1676 słów), skrócony do 950, czyli o ok. 725; części 6 i 7 (365 słów) dopisujesz. Stan kodu: dziś (`c07cbe3`, 2026-12-11) kod poza `docs/` i `.markdownlint.jsonc` jest taki sam jak w `50b712c` z 2026-12-11; wszystkie liczby i numery linii niżej policzono na tym stanie.
+Stan 2026-12-27: części 1–5 i 8 są zrobione w rozdziale (bez listingu 1 i 2); nie korzystaj z nich, bo numery wierszy i część faktów dotyczą starego tekstu. Wyjątek: część 2, akapit 6 (wtyczka Traefika), do dopisania. Zostają też części 6 (Ansible i kroki C–E) i 7; ich fakty sprawdzone 2026-12-24 z kodem na dzień stanu pracy (2026-12-20). Kroki na rysunku 4.1 mają numery zamiast liter: A = 1, B = 2, C = 3, D = 4, E = 5; w tekście używaj numerów.
 Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0). Najpierw muszą być: `projekt.md` (tydzień 3), bo tu tylko odsyłasz do warstw, przepływu zmiany i modelu sekretów; `technologie.md` (tydzień 2), bo tam są powody wyboru narzędzi; pierwszy przebieg dryfu (tydzień 1), bo jego commit jest „stanem opisu” całej pracy i trafia do podpisów listingów (`plan/README.md`, §5). Po pierwszym buildzie LaTeX-a zmierz na tym rozdziale, ile słów mieści się na stronie (`plan/README.md`, §0).
 
 ## Część 1: wejście do rozdziału (~50 słów)
@@ -31,7 +31,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [os-czasu.md](../knowledge-base/os-czasu.md) (wiersz „Przed repo”, relacja autora), [historia/01](../knowledge-base/historia/01-start-docker-compose.md), [Terraform/backend.tf](../../../Terraform/backend.tf) (13 providerów), [decyzje w README.md](README.md)
 
-## Część 2: układ repozytorium (~230 słów; dziś 473 w wierszach 5–43)
+## Część 2: układ repozytorium (~250 słów; dziś 473 w wierszach 5–43)
 
 ### Akapit 1: wiersz 7, popraw i skróć (2 zdania, ~25 słów)
 
@@ -49,7 +49,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 1. Zasada podziału: według narzędzia i sposobu wdrożenia.
 2. Zapowiedź: dwie grupy katalogów (push, pull) plus pliki pomocnicze.
 
-**Nie pisz:** „Best Practices” ani „niezależnego bezpieczeństwa systemów”, bo nic z tego nie wynika; „w.w.”, „przezemnie” (część 9).
+**Nie pisz:** „Best Practices” ani „niezależnego bezpieczeństwa systemów”, bo nic z tego nie wynika; „w.w.”, „przezemnie” (część 8).
 
 **Cytuj:** nic.
 
@@ -76,7 +76,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 3. Ansible: tylko host Proxmoxa (plus aktualizacje urządzeń osobistych), hosty z tagów Tailscale.
 4. Kto uruchamia: ty lokalnie albo GitHub Actions.
 
-**Nie pisz:** definicji playbooka (wiersz 14), bo to wiedza o narzędziu, nie o projekcie; że Ansible konfiguruje klaster albo „zależności do uruchomienia serwisów”, bo nie robi tego; „infrastrucktury”, „Aplikacji”, „oracle” (część 9).
+**Nie pisz:** definicji playbooka (wiersz 14), bo to wiedza o narzędziu, nie o projekcie; że Ansible konfiguruje klaster albo „zależności do uruchomienia serwisów”, bo nie robi tego; „infrastrucktury”, „Aplikacji”, „oracle” (część 8).
 
 **Cytuj:** nic (Terraform cytujesz w `technologie.md`).
 
@@ -103,7 +103,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 3. Argo CD pobiera stan z gita (pull) i usuwa oraz cofa różnice, z odesłaniem do definicji GitOps we wstępie.
 4. Reloader: tylko restart po zmianie konfiguracji.
 
-**Nie pisz:** „system CI/CD ArgoCD oraz Reloader” (nagłówek w wierszu 16), bo Argo CD to nie CI/CD z pushem, a Reloader nie wdraża; warstw platformy, bo są w `projekt.md`, część 1; „AgroCD”, „klustrze”, „boostrap” (część 9).
+**Nie pisz:** „system CI/CD ArgoCD oraz Reloader” (nagłówek w wierszu 16), bo Argo CD to nie CI/CD z pushem, a Reloader nie wdraża; warstw platformy, bo są w `projekt.md`, część 1; „AgroCD”, „klustrze”, „boostrap” (część 8).
 
 **Cytuj:** `opengitops-v1` (zasada 3: agenci sami pobierają stan ze źródła), tylko jako odesłanie do definicji we wstępie.
 
@@ -124,7 +124,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 1. Skrypty pomocnicze: liczba i dwa, trzy przykłady zastosowań.
 2. Workflow: liczba i co robią (plan i apply Terraformu, Ansible, lintery), sekrety z Bitwardena.
 
-**Nie pisz:** listy skryptów po kolei, bo to katalog w repo, nie treść; „Github” (część 9).
+**Nie pisz:** listy skryptów po kolei, bo to katalog w repo, nie treść; „Github” (część 8).
 
 **Cytuj:** nic.
 
@@ -141,7 +141,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 - `scripts/setup-env.sh`: sekrety z Bitwardena → bieżąca powłoka (konfiguracja OCI, Tailscale, Hetzner, Discord, token Proxmoxa, adresy Talosa). Połączenie z klastrem: `scripts/setup-kubeconfig.sh` (wiersz 34 do poprawy; `k9s` nie ma tu nic do rzeczy).
 - Jakość: `.pre-commit-config.yaml` (ruff, `terraform fmt`/`validate`/`tflint`, sprawdzenie YAML i JSON, wykrywanie kluczy prywatnych, prettier), `.kube-linter.yaml` (reguły kube-lintera, nie „kube-lister”).
 - `renovate.json5`: reguły automatycznych aktualizacji, dziedziczy po twoim osobnym repo `ThePhaseless/renovate-config`.
-- `AGENTS.md` / `CLAUDE.md`: instrukcje dla agentów AI, tylko z nazwy (udział agentów w części 8).
+- `AGENTS.md` / `CLAUDE.md`: instrukcje dla agentów AI, tylko z nazwy (udział agentów w kodzie: `wstep.md`, część 1, akapit 4).
 
 **Rozkład na zdania:**
 
@@ -154,6 +154,24 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Cytuj:** nic.
 
 **Dowody:** [.env.example](../../../.env.example), [.mise.toml](../../../.mise.toml), [pyproject.toml](../../../pyproject.toml), [setup-env.sh](../../../scripts/setup-env.sh), [setup-kubeconfig.sh](../../../scripts/setup-kubeconfig.sh), [.pre-commit-config.yaml](../../../.pre-commit-config.yaml), [.kube-linter.yaml](../../../.kube-linter.yaml), [renovate.json5](../../../renovate.json5)
+
+### Akapit 6: wtyczka Traefika, dopisz (1 zdanie, ~20 słów)
+
+**Po co:** czytelnik wie, że w repo jest też program napisany na potrzeby projektu, a nie tylko konfiguracja gotowych narzędzi.
+
+**Gdzie:** lista w „Zmiany wdrażane przez Argo CD”, przy katalogu `bootstrap/`.
+
+**Treść do przekazania:**
+
+- Wtyczka `authentik-challenge` w Go, katalog `Kubernetes/bootstrap/traefik/plugins/` (107 linii, test 99 linii).
+- Problem: Authentik odsyła każdego niezalogowanego na stronę logowania; klient spoza przeglądarki (np. WebDAV) jej nie obsłuży, a dane logowania wysyła dopiero po odpowiedzi `401`.
+- Działanie: zamienia to jedno przekierowanie na `401`; przeglądarki i pozostałe odpowiedzi bez zmian.
+
+**Nie pisz:** nagłówków HTTP, po których wtyczka poznaje przeglądarkę, bo to szczegół kodu; że powstała bez pomocy AI.
+
+**Cytuj:** nic.
+
+**Dowody:** [main.go](../../../Kubernetes/bootstrap/traefik/plugins/authentik-challenge/main.go), [main_test.go](../../../Kubernetes/bootstrap/traefik/plugins/authentik-challenge/main_test.go)
 
 ## Część 3: konta zewnętrzne i wymagania wstępne (~240 słów; dziś 427 w wierszach 44–84)
 
@@ -171,7 +189,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 1. Runbook `SETUP.md` jako źródło kolejności tego rozdziału.
 2. Wyliczenie zewnętrznych kont w jednym zdaniu (zamiast listy z wierszy 52–59).
 
-**Nie pisz:** argumentu o prywatności i „zabezpieczeniach opartych na doświadczeniu firm” (wiersz 50), bo motyw i podział dom/chmura są we wstępie i w `technologie.md` (lista N1); „Hetzer” (część 9).
+**Nie pisz:** argumentu o prywatności i „zabezpieczeniach opartych na doświadczeniu firm” (wiersz 50), bo motyw i podział dom/chmura są we wstępie i w `technologie.md` (lista N1); „Hetzer” (część 8).
 
 **Cytuj:** nic.
 
@@ -195,7 +213,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 2. Dlaczego ręcznie: przed tymi krokami nie ma do czego się połączyć; pule tylko ustawia playbook.
 3. Wyjątek z osobnym powodem: mapowanie PCI zależne od sprzętu (grupy IOMMU).
 
-**Nie pisz:** listy uprawnień tokenu Proxmoxa, bo jest w `SETUP.md` (wystarczy odesłanie); wersji Proxmoxa (decyzja 8); „Proxmox'a” (część 9).
+**Nie pisz:** listy uprawnień tokenu Proxmoxa, bo jest w `SETUP.md` (wystarczy odesłanie); wersji Proxmoxa (decyzja 8); „Proxmox'a” (część 8).
 
 **Cytuj:** nic.
 
@@ -220,7 +238,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 2. Dlaczego przed Terraformem: brak klucza dla hosta, Ansible szuka po tagu.
 3. Router: stały IP, pula DHCP z dala od adresów statycznych, przekierowanie 80/443.
 
-**Nie pisz:** historii awarii z DHCP, bo jest w `weryfikacja.md`, część 4; „maszyne” (część 9).
+**Nie pisz:** historii awarii z DHCP, bo jest w `weryfikacja.md`, część 4; „maszyne” (część 8).
 
 **Cytuj:** nic.
 
@@ -251,7 +269,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 3. 17 sekretów ręcznych: skąd wartości (zewnętrzne konta) i że Terraform je tylko czyta i zatrzymuje plan z nazwą brakującego klucza (odesłanie do listingu 1).
 4. Pozostałe kroki ręczne: `tag:ci` w konsoli Tailscale i GitHub App.
 
-**Nie pisz:** uprawnień każdego tokenu (wiersze 75–81), bo są w `SETUP.md` i wystarczy odesłanie; uzasadnienia modelu sekretów, bo jest w `projekt.md`, część 4, akapit 3; „projektcie”, „permisja” (część 9).
+**Nie pisz:** uprawnień każdego tokenu (wiersze 75–81), bo są w `SETUP.md` i wystarczy odesłanie; uzasadnienia modelu sekretów, bo jest w `projekt.md`, część 4, akapit 3; „projektcie”, „permisja” (część 8).
 
 **Cytuj:** nic (Bitwarden i ESO cytujesz w `technologie.md`).
 
@@ -294,7 +312,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 2. Mise deklaruje i instaluje narzędzia z plików w repo.
 3. Czego mise nie daje: dwa narzędzia systemowe.
 
-**Nie pisz:** historii „wielu prób” (devcontainer → Nix flake → mise), bo historia jest tylko w części 7 i tam też jest zbędna; „jedynym wymaganiem”; wersji narzędzi (decyzja 8); „Linux'a”, „git'em” (część 9).
+**Nie pisz:** historii „wielu prób” (devcontainer → Nix flake → mise), bo historia jest tylko w części 7 i tam też jest zbędna; „jedynym wymaganiem”; wersji narzędzi (decyzja 8); „Linux'a”, „git'em” (część 8).
 
 **Cytuj:** `mise` (strona projektu mise.jdx.dev); `\cite{mise}` jest już w tekście, a wpis `mise` jest w `bibliography.bib` (dostęp 2026.12.11). `literatura.md` nie ma wiersza z treścią tej strony, a luka 6 nadal podaje klucz jako brakujący: przeczytaj stronę, zanim zostawisz cytowanie.
 
@@ -319,7 +337,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 3. Skrypt `setup-env.sh`: sekrety tylko w tej powłoce, do powtórzenia w nowej.
 4. `GITHUB_TOKEN` z `gh` i wymóg administratora repo.
 
-**Nie pisz:** `mise trust & mise install`; „zdeklarowane”, „permisja”, „Manager'a” (część 9).
+**Nie pisz:** `mise trust & mise install`; „zdeklarowane”, „permisja”, „Manager'a” (część 8).
 
 **Cytuj:** nic.
 
@@ -435,7 +453,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 2. Hetzner: magazyn kopii z ochroną przed usunięciem.
 3. GitHub: zmienne i sekret dla CI.
 
-**Nie pisz:** rozmiarów maszyny ani kosztów, bo są w `koszty.md`, część 3; historii maszyny pośredniczącej (część 7); „powstrzyma usługi” (wiersz 115), bo nieprawda; „wpasowywująca” (część 9).
+**Nie pisz:** rozmiarów maszyny ani kosztów, bo są w `koszty.md`, część 3; historii maszyny pośredniczącej (część 7); „powstrzyma usługi” (wiersz 115), bo nieprawda; „wpasowywująca” (część 8).
 
 **Cytuj:** nic.
 
@@ -460,7 +478,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 3. Klaster i pliki dostępu (kubeconfig, talosconfig w Bitwardenie).
 4. Aktualizacja po jednym węźle z bramką Longhorna, z zastrzeżeniem o zmianie konfiguracji (odesłanie do listingu 2).
 
-**Nie pisz:** „zapobiega przerwom technicznym” bez zastrzeżenia (wiersz 128), bo zmiana konfiguracji idzie na wszystkie węzły naraz; nazwy pliku obrazu ani wersji Talosa (decyzja 8); vCPU i RAM maszyn, bo to `projekt.md`, część 1; podwójnej spacji w wierszu 126 (część 9).
+**Nie pisz:** „zapobiega przerwom technicznym” bez zastrzeżenia (wiersz 128), bo zmiana konfiguracji idzie na wszystkie węzły naraz; nazwy pliku obrazu ani wersji Talosa (decyzja 8); vCPU i RAM maszyn, bo to `projekt.md`, część 1; podwójnej spacji w wierszu 126 (część 8).
 
 **Cytuj:** nic (Talos cytujesz w `technologie.md`).
 
@@ -492,7 +510,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [kubernetes.tf](../../../Terraform/kubernetes.tf), [talos.tf](../../../Terraform/talos.tf) (`cni.name`, `proxy.disabled`), [SETUP.md](../../../SETUP.md) (krok A), [.mise.toml](../../../.mise.toml) (Helm 3), [external-secrets/bitwarden-store.yaml](../../../Kubernetes/bootstrap/external-secrets/bitwarden-store.yaml) (`caProvider`)
 
-## Część 6: kroki B–E (~170 słów; dziś pusty nagłówek w wierszu 134)
+## Część 6: kroki B–E (~185 słów; dziś pusty nagłówek w wierszu 134)
 
 ### Akapit 1: krok B, Ansible (3 zdania, ~50 słów)
 
@@ -561,7 +579,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 **Dowody:** [SETUP.md](../../../SETUP.md) (krok D, 3. Validation), [setup-kubeconfig.sh](../../../scripts/setup-kubeconfig.sh), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh) (aplikacje kroku E), [app-of-apps.yaml](../../../Kubernetes/bootstrap/argocd/app-of-apps.yaml) (`retry`), [external-secrets/kustomization.yaml](../../../Kubernetes/bootstrap/external-secrets/kustomization.yaml) (`installCRDs: true`, łata CRD), [Kubernetes/AGENTS.md](../../../Kubernetes/AGENTS.md) (wpisy o CRD ESO i o `retry.limit: -1`), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`bitwarden-secrets_secret`), [auto-sync retry](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
-### Akapit 4: krok E, konfiguracja aplikacji (2–3 zdania, ~40 słów)
+### Akapit 4: krok E, konfiguracja aplikacji (3–4 zdania, ~55 słów)
 
 **Po co:** czytelnik wie, jak kończy się budowa, dlaczego ostatni krok zostaje ręczny i od którego momentu zmiany idą już tylko przez git.
 
@@ -569,6 +587,7 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 
 - Polecenia z katalogu głównego repo: `./scripts/port-forward-apps.sh &` (połączenia do API aplikacji w tle), `cd Terraform/apps`, `terraform init -backend-config=../backend.auto.hcl && terraform apply`.
 - Dlaczego ręcznie i po kroku D: `Terraform/apps` konfiguruje działające aplikacje przez ich API (Authentik, Sonarr, Radarr, Prowlarr, Jellyfin, AdGuard; od 2026-12-22, czyli już po dacie stanu pracy, także Bazarr), przez port-forwardy; dla CrowdSec tylko losuje hasło panelu i zapisuje je w Bitwardenie; to jedyny ręczny krok w klastrze.
+- Jellyfina konfiguruje własny provider `ThePhaseless/terraform-provider-jellyfin` (osobne repo, nie fork, od 2026-03-27): biblioteki, wtyczki, ustawienia sieci i kodowania. Commity: ty 246, Copilot 50 (pomiar 2026-12-24, GitHub API).
 - Krok E zakłada m.in. klienta OIDC Argo CD i zapisuje `authentik-argocd-client-secret` w Bitwardenie; ExternalSecret `argocd-oidc-secret` (katalog `Kubernetes/bootstrap/argocd-ui`) daje go Argo CD; logowanie do Argo CD działa tylko przez OIDC Authentika (`admin.enabled: "false"`), więc panel Argo CD jest dostępny dopiero po kroku E [wniosek].
 - Po budowie: Cilium i Argo CD należą do Terraformu (podbicie ich chartów uruchamia workflow Terraformu, model push), resztę `Kubernetes/` Argo CD pobiera z gita sam; dalej zmiany tylko przez git.
 - Odstępstwo od GitOps: Cilium i Argo CD instaluje i aktualizuje Terraform (push), bo Argo CD nie wstanie w klastrze bez sieci podów [wniosek].
@@ -576,14 +595,15 @@ Kiedy: tydzień 4, 29.12.2026–04.01.2027 (harmonogram w `plan/README.md`, §0)
 **Rozkład na zdania:**
 
 1. Krok E: konfiguracja działających aplikacji przez API, dlatego ręcznie i po kroku D.
-2. Panel Argo CD dopiero po kroku E, bo logowanie idzie przez OIDC z sekretem z tego kroku.
-3. (opcjonalne) Od teraz tylko git; Cilium i Argo CD przez Terraform jako odstępstwo od GitOps.
+2. Do Jellyfina własny provider Terraform, w osobnym repozytorium.
+3. Panel Argo CD dopiero po kroku E, bo logowanie idzie przez OIDC z sekretem z tego kroku.
+4. (opcjonalne) Od teraz tylko git; Cilium i Argo CD przez Terraform jako odstępstwo od GitOps.
 
-**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); że Argo CD zarządza sobą albo Ciliumem, bo robi to Terraform.
+**Nie pisz:** walidacji, czasu odbudowy ani liczby kroków ręcznych jako wyniku, bo test odbudowy wypadł z pracy (decyzja 3); providera jako napisanego bez AI (50 commitów Copilota); że Argo CD zarządza sobą albo Ciliumem, bo robi to Terraform.
 
 **Cytuj:** nic.
 
-**Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
+**Dowody:** [SETUP.md](../../../SETUP.md) (krok E), [Terraform/apps/versions.tf](../../../Terraform/apps/versions.tf) i [jellyfin.tf](../../../Terraform/apps/jellyfin.tf) (provider), [port-forward-apps.sh](../../../scripts/port-forward-apps.sh), [argocd-cm.yaml](../../../Kubernetes/bootstrap/argocd/patches/argocd-cm.yaml), [argocd-ui/externalsecret.yaml](../../../Kubernetes/bootstrap/argocd-ui/externalsecret.yaml), [Terraform/apps/authentik.tf](../../../Terraform/apps/authentik.tf) (`authentik-argocd-client-secret`), [.github/workflows/terraform.yaml](../../../.github/workflows/terraform.yaml) (ścieżki `Kubernetes/bootstrap/cilium/**`, `Kubernetes/bootstrap/argocd/**`), [technologie/02](../knowledge-base/technologie/02-iac-gitops-ci.md)
 
 ## Część 7: ewolucja E1–E5 (~180 słów + tabela; dziś brak)
 
@@ -672,61 +692,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 
 **Dowody:** [os-czasu.md](../knowledge-base/os-czasu.md), [SETUP.md](../../../SETUP.md)
 
-## Część 8: wkład własny, cudze narzędzia, agenci AI (~100 słów; dziś brak)
-
-### Akapit 1: co napisane samodzielnie (3 zdania, ~55 słów)
-
-**Po co:** czytelnik (i promotor) widzi, co jest twoim kodem, a co tylko konfiguracją cudzych narzędzi. Wymaga tego zasada z `plan/README.md` §5 („w pracy widać, co zrobiłeś sam”).
-
-**Treść do przekazania:**
-
-- Trzy kategorie: kod własny, konfiguracja (twoje pliki dla cudzych narzędzi: Terraform, Kustomize, playbooki), cudze narzędzia.
-- Kod własny z liczbą linii:
-  - moduł Terraform `talos-node` (53 linie: aktualizacja węzła z bramką Longhorna);
-  - wtyczka Traefika `authentik-challenge` w Go (107 linii + test 99 linii): klientom spoza przeglądarki zamienia przekierowanie do Authentika na odpowiedź `401`;
-  - `scripts/`: 11 skryptów, 1177 linii;
-  - playbook `setup-proxmox.yaml` (658 linii).
-- Własne repozytoria [GitHub API]: `ThePhaseless/terraform-provider-jellyfin` (provider Terraform dla Jellyfina, nie fork, od 2026-03-27; commity: ty 246, Copilot 50, boty Renovate, Dependabot i GitHub Actions 165; pomiar 2026-12-24) i `ThePhaseless/renovate-config` (wspólny preset Renovate, od 2026-11-04, 3 commity, wszystkie twoje). Provider `ThePhaseless/terraform-provider-bazarr` powstał 2026-12-22, po dacie stanu pracy, więc go pomiń albo przesuń datę stanu. Copilot to agent AI, więc provider należy też do części o udziale AI.
-
-**Rozkład na zdania:**
-
-1. Granica: kod własny, konfiguracja, cudze narzędzia.
-2. Przykłady kodu własnego z liczbą linii.
-3. Konfiguracja: Terraform, Kustomize, Ansible jako twoje pliki dla cudzych narzędzi.
-
-**Nie pisz:** „wszystko zrobiłem sam”; providera Jellyfina jako napisanego bez AI (50 commitów Copilota).
-
-**Cytuj:** nic.
-
-**Dowody:** [modules/talos-node/main.tf](../../../Terraform/modules/talos-node/main.tf), [authentik-challenge/main.go](../../../Kubernetes/bootstrap/traefik/plugins/authentik-challenge/main.go), [main_test.go](../../../Kubernetes/bootstrap/traefik/plugins/authentik-challenge/main_test.go), [scripts/](../../../scripts), [setup-proxmox.yaml](../../../Ansible/setup-proxmox.yaml), [Terraform/apps/versions.tf](../../../Terraform/apps/versions.tf)
-
-### Akapit 2: co cudze i udział agentów AI (2–3 zdania, ~45 słów)
-
-**Po co:** czytelnik wie, które narzędzia są gotowe i jaki udział w kodzie mieli agenci AI. Trailer = dopisek na końcu opisu commita, np. `Co-Authored-By:`; po nim widać w historii git, że commit powstał z pomocą narzędzia.
-
-**Treść do przekazania:**
-
-- Cudze: Talos, Kubernetes, Cilium, Argo CD, Longhorn, Traefik, Authentik, CrowdSec, ESO, Borg; 13 chartów Helm; providery Terraform (12 w głównym roocie, w `Terraform/apps` m.in. `devopsarr/*`, `gmichels/adguard`, `goauthentik/authentik`).
-- Twój wkład: wybór, połączenie i konfiguracja tych narzędzi oraz automatyzacja budowy.
-- Agenci AI w historii `main` (2580 commitów, stan `03ae9d40`, 2026-12-20): 27 commitów z `Co-Authored-By: Claude` (bez względu na wielkość liter; 24 dokładnie w tej pisowni; 2026-08-13 → 2026-10-27), 67 z trailerem `Claude-Session` (2026-08-21 → 2026-09-24), 3 z `Co-authored-by: Copilot`.
-- Pliki obu listingów (`bitwarden.tf`, `modules/talos-node/main.tf`) nie mają w historii commitów z takimi trailerami; brak trailera nie dowodzi braku udziału [wniosek]. Bramka Longhorna była wcześniej w `talos.tf` (`feb2ee9`, 2026-10-02), a tam commit `8f6c950` (2026-10-27, ponawianie bramki przy restartach apiservera) ma trailer `Co-Authored-By: Claude`.
-- [autor uzupełnia: jaki był udział agentów AI w kodzie i diagnozach, np. Claude, Copilot, OpenCode]
-
-**Rozkład na zdania:**
-
-1. Cudze narzędzia: wyliczenie albo kategorie.
-2. Twój wkład: wybór, połączenie, konfiguracja, automatyzacja.
-3. (opcjonalne) Agenci AI w części commitów, jawnie, z liczbami i zastrzeżeniem o braku trailera.
-
-**Nie pisz:** użycia GSI przy pisaniu pracy, bo to `wstep.md`, część 1, akapit 4; „agenci napisali X” bez twojej odpowiedzi.
-
-**Cytuj:** nic.
-
-**Decyzja przed pisaniem:** czy i jak oznaczasz kod powstały z pomocą agentów AI ([PO9] §2–3: treść przejęta bez zmian w cudzysłowie z przypisem, przetworzona z odnośnikiem „Fragment powstał przy wykorzystaniu…”). Opcje: (a) jedno zdanie ogólne w tym akapicie i pozycja w wykazie GSI; (b) dodatkowo oznaczenie przy listingach. Rozstrzyga promotor (pytanie 3).
-
-**Dowody:** [Terraform/backend.tf](../../../Terraform/backend.tf), [Terraform/apps/versions.tf](../../../Terraform/apps/versions.tf), [struktura-pracy.md](../knowledge-base/struktura-pracy.md) (§7, [PO9]), [ai-w-pisaniu-pracy.md](../knowledge-base/ai-w-pisaniu-pracy.md)
-
-## Część 9: poprawki formalne (0 słów)
+## Część 8: poprawki formalne (0 słów)
 
 - Literówki: l.3 „projekt był […] tworzone”, „jesteśmy odtworzyć”, „- Dzięki”, „Infrastructure as a Code”; l.7 „przezemnie”, „w.w.”; l.11 „infrastrucktury”; l.12 „Aplikacji”; l.13 „oracle”; l.16 „AgroCD”; l.18, 20 „klustrze”; l.19 „boostrap”; l.25 „Github”; l.31, 74 „projektcie”; l.33 „zawierajacy”; l.34 „Głowny”, „clustrem”; l.35 „kube-lister”; l.38 „precommit”, „wymagać”; l.42 „idk”; l.59 „Hetzer”; l.70 „maszyne”; l.81, 91 „permisja”; l.87, 89 „Linux'a”, „git'em”; l.91 „zdeklarowane”; l.111 „maszyna […] który”; l.116 „wpasowywująca”; l.126 podwójna spacja.
 - Nagłówki czwartego poziomu w wierszach 103 i 134 (`####`) → trzeci poziom albo zwykły akapit (`plan/README.md`, §5: czwartego poziomu unikasz).
@@ -736,7 +702,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 
 1. Jak `carbon` dostaje `tag:proxmox` przed pierwszym `apply`, skoro `tagOwners` w `Tailscale/policy.hujson` pozwala nadawać ten tag tylko `tag:ci`, a `SETUP.md` każe ręcznie zdefiniować tylko `tag:ci`? Otwarte (blokuje część 3, akapit 3).
 2. Rozstrzygnięte 2026-12-27: `backend_override.tf` w kroku A powstaje poleceniem, bez pliku przykładowego w repo.
-3. Do promotora: czy kod, przy którym pomagali agenci AI, oznaczasz w pracy, a jeśli tak, to jak ([PO9] §2–3; `plan/README.md`, §1 pkt 4)? Otwarte (blokuje część 8, akapit 2).
+3. Do promotora: czy kod, przy którym pomagali agenci AI, oznaczasz w pracy, a jeśli tak, to jak ([PO9] §2–3; `plan/README.md`, §1 pkt 4)? Otwarte (blokuje dopisek o kodzie w `wstep.md`, część 1, akapit 4).
 4. Rozstrzygnięte 2026-12-12 z GitHub API: oba repozytoria są twoje (nie forki); w providerze Jellyfina 50 commitów Copilota.
 
 ## Rysunki i tabele
@@ -744,7 +710,7 @@ Jedyne miejsce na historię repo; wstęp kończy się na okresie sprzed repo. Ka
 Listingi i tabela poza liczbą słów. Podpis każdego listingu: ścieżka pliku, hash commita ze stanu opisu, zakres linii. Każdy listing poniżej 20 linii. Numery linii niżej sprawdzone na `50b712c`; jeśli stan opisu będzie nowszy, sprawdź je ponownie.
 
 - Listing 1 (część 3, akapit 4): `Terraform/bitwarden.tf`, l. 36–51 (16 linii). Pokazuje: jeden blok `data "bitwarden-secrets_secret" "manual"` z `for_each` po 17 kluczach; `precondition` (klucza nie ma w Bitwardenie) i `postcondition` (wartość pusta), oba z komunikatem z nazwą klucza i odesłaniem do `SETUP.md`. Co nieoczywiste: plan zatrzymuje się, zanim cokolwiek powstanie, a Terraform tych sekretów nigdy nie zapisuje. Autor: wzorzec własny w konfiguracji.
-- Listing 2 (część 5, akapit 6): `Terraform/modules/talos-node/main.tf`, l. 35–53 (19 linii). Pokazuje: zasób `talos_machine.this` z `drain_on_upgrade = true` i blokiem `action_trigger` (`events = [before_update]`, `condition = var.upgrade_gate`, akcja `longhorn_healthy`). Co nieoczywiste: bramka działa tylko przed aktualizacją istniejącego węzła, nigdy przy tworzeniu; definicja samej akcji (zapytanie o wolumeny Longhorna) to l. 16–33, poza listingiem. Autor: kod własny, z zastrzeżeniem z części 8, akapit 2 (commit `8f6c950` z trailerem Claude w historii bramki).
+- Listing 2 (część 5, akapit 6): `Terraform/modules/talos-node/main.tf`, l. 35–53 (19 linii). Pokazuje: zasób `talos_machine.this` z `drain_on_upgrade = true` i blokiem `action_trigger` (`events = [before_update]`, `condition = var.upgrade_gate`, akcja `longhorn_healthy`). Co nieoczywiste: bramka działa tylko przed aktualizacją istniejącego węzła, nigdy przy tworzeniu; definicja samej akcji (zapytanie o wolumeny Longhorna) to l. 16–33, poza listingiem. Autor: kod własny, z zastrzeżeniem o agentach AI z `wstep.md`, część 1, akapit 4 (commit `8f6c950` z trailerem Claude w historii bramki).
 - Tabela E1–E5 (część 7), kolumny: okres (daty) | słabość poprzedniego stanu | zmiana | commit.
   - E1 | 2024-01-01 → 2024-07-13 | stawianie ręczne, bez zapisu [autor, 2026-12-08] | skrypty i compose w gicie; VPS jako wejście zza CGNAT | `386f12a`, `511a120`
   - E2 | 2024-07-14 → 2025-07-25 | wdrażanie ręczne [wniosek] | CI → Tailscale SSH → `docker compose up`; Renovate | `9de8f42`, `5b2f015`

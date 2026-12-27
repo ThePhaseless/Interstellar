@@ -90,7 +90,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 - Rola każdego rozdziału po wstępie:
   - technologie: wymagania funkcjonalne i niefunkcjonalne z progami, założenia, wybór technologii z jedną alternatywą, mapa wymaganie → sprawdzenie;
   - projekt: architektura dziś: warstwy i sprzęt, przepływ zmiany, sieć i dostęp, dane i kopie, sekrety, podział dom / chmura;
-  - implementacja: układ repozytorium, budowa krok po kroku, kroki ręczne z powodem, fragmenty kodu, ewolucja w pięciu okresach, wkład własny, udział agentów AI w kodzie;
+  - implementacja: układ repozytorium, budowa krok po kroku, kroki ręczne z powodem, fragmenty kodu, ewolucja w pięciu okresach;
   - weryfikacja: inwentarz prywatności, dostępność z metryk, dwie awarie z historii, trwałość danych (inwentarz kopii według 3-2-1, próbne odtworzenie z kopii), dryf;
   - koszty: model kosztu, energia, usługi zewnętrzne, koszyk subskrypcji, kryterium kosztu;
   - podsumowanie: ocena celów, ograniczenia, dalsze prace.
@@ -98,7 +98,7 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 **Rozkład na zdania:**
 1. Technologie: wymagania i wybór narzędzi.
 2. Projekt: architektura w stanie dzisiejszym.
-3. Implementacja: budowa, kroki ręczne, ewolucja, wkład własny.
+3. Implementacja: budowa, kroki ręczne, ewolucja.
 4. Weryfikacja i koszty razem: co mierzysz (prywatność, dostępność, awarie, trwałość, dryf) i koszt wobec subskrypcji.
 5. Podsumowanie: ocena celów i ograniczenia.
 
@@ -119,6 +119,11 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 - Weryfikacja: wyniki GSI trzeba „gruntownie” weryfikować ([Z93] §3 ust. 1); źródła wskazane przez GSI sprawdzasz sam ([PO9] §4); każdy fakt w przewodnikach ma dowód w repo (plik, commit) albo oznaczenie [wniosek] lub [autor].
 - Do publicznych narzędzi GSI nie wolno przekazywać danych osobowych, tajemnic ani cudzych utworów ([Z93] §3 ust. 2).
 - Dane do wykazu, nie do tego akapitu: producent, narzędzie, wersja ([PO9] §6). Transkrypcje Claude Code zapisują modele `claude-opus-5-5`, `claude-fable-5-2`, `claude-sonnet-5-5` i znacznik czasu każdej wiadomości [wniosek: odczyt plików 2026-12-11]; znikają po 30 dniach [wniosek], więc zapisz je teraz.
+- Agenci AI w kodzie projektu, do dopisania po decyzji promotora (`implementacja.md`, pytanie 3). Trailer = dopisek na końcu opisu commita, np. `Co-Authored-By:`.
+  - Historia `main` (2580 commitów, stan `03ae9d40`, 2026-12-20): 27 commitów z `Co-Authored-By: Claude` (2026-08-13 → 2026-10-27), 67 z `Claude-Session` (2026-08-21 → 2026-09-24), 3 z `Co-authored-by: Copilot`; brak trailera nie dowodzi braku udziału [wniosek].
+  - Provider Jellyfina (osobne repo): 50 commitów Copilota wobec 246 twoich.
+  - Bramka Longhorna (listing 2 w `implementacja.md`): plik modułu bez trailerów, ale wcześniejsza wersja w `talos.tf` ma commit `8f6c950` (2026-10-27) z `Co-Authored-By: Claude`.
+  - [autor uzupełnia: jaki był udział agentów AI w kodzie i diagnozach, np. Claude, Copilot, OpenCode].
 - [autor uzupełnia: co promotor dopuścił i jaką formę oznaczeń wybrał].
 
 **Rozkład na zdania:**
@@ -129,7 +134,6 @@ Literatura: klucze z `plan/literatura.md`; cytujesz dopiero po przeczytaniu.
 
 **Nie pisz:**
 - modeli i wersji: idą do wykazu ([PO9] §6), a w tekście pracy nie ma wersji narzędzi (decyzja 8);
-- agentów AI w kodzie projektu (trailery w commitach, pliki `AGENTS.md`), bo to `implementacja.md`, część 8;
 - niczego o wykrywaniu tekstu z AI (JSA), bo nie należy do opisu użycia.
 
 **Cytuj:** nic; wykaz GSI to osobna bibliografia (`\citegsi`).
