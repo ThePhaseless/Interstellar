@@ -90,7 +90,7 @@ resource "bazarr_general_configuration" "this" {
 resource "bazarr_subsync_configuration" "this" {
   use_subsync = true
   engine      = "lapse"
-  lapse_url   = "http://lapse:8080"
+  lapse_url   = "http://subtitle-sync:8080"
   force_audio = false
   debug       = false
 }
