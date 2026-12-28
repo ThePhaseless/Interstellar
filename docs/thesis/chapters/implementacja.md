@@ -16,7 +16,7 @@ Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania
 ### Zmiany wdrażane przez Argo CD
 
 - `Kubernetes/` - zasoby w postaci plików YAML działające na klastrze oraz pliki konfiguracyjne serwisów, które nie mają swojego dostawcy (_providera_) Terraform
-  - `bootstrap/` - usługi, z których korzystają serwisy, np. Traefik, Authentik i Longhorn (wyjątek: `cilium/` i `argocd/`, wdrażane przez Terraform)
+  - `bootstrap/` - usługi, z których korzystają serwisy, np. Traefik, Authentik i Longhorn (wyjątek: `cilium/` i `argocd/`, wdrażane przez Terraform) oraz własna wtyczka do Traefika, zwracająca kod `401` zamiast przekierowania na stronę logowania programom innym niż przeglądarka
   - `apps/` - serwisy, z którymi użytkownik bezpośrednio wchodzi w interakcje
 
 ### Pozostałe
@@ -111,3 +111,85 @@ Po wykonaniu `terraform apply` powstają:
 Maszyny wirtualne zostały od siebie uzależnione w Terraformie, aby w momencie aktualizacji Talosa były aktualizowane po kolei zamiast naraz, co ogranicza przerwy techniczne. Gdy jedna maszyna przechodzi aktualizację, pozostałe są w stanie przejąć jej pracę.
 
 #### Ansible
+
+Jego zadaniem jest uruchomienie komend, które ustawią środowisko tam, gdzie Terraform jest niemożliwy lub przynajmniej niewygodny do użytku. Uruchamiając komendę
+
+```bash
+ansible-playbook setup-proxmox.yaml
+```
+
+w folderze `Ansible` otrzymuje się:
+
+- serwer NFS - testowany przy każdym uruchomieniu komendy
+- tryb oszczędzania energii przez oprogramowanie `TLP`, `powertop` oraz `hd-idle` do usypiania dysków twardych, ustawienie krzywej wentylatorów oraz wyłączenie nieużywanych urządzeń USB
+- alerty na Discord dla smartd oraz ZFS do monitorowania zdrowia dysków
+- skonfigurowane parametry sieciowe potrzebne, aby host działał jako węzeł wyjściowy (_exit node_) Tailscale
+- zapisywanie logów z konsol szeregowych maszyn wirtualnych
+- przekazanie drukarki do maszyny `talos-2`
+- skonfigurowany folder `/srv/downloads` na podstawie `mergerfs` stworzony z puli SSD `SSDStage` oraz macierzy HDD `Storage`
+- parametry konfiguracji modułu ZFS
+
+Krok ten wykonuje się po Terraform, ponieważ konfiguruje on również maszyny wirtualne, a nie tylko samego hosta.
+
+#### Przeniesienie stanu
+
+Stan, który trzyma informacje o zasobach, został utworzony w kroku Terraform tylko jako plik lokalny. Jeżeli ma on być dostępny dla CI GitHub Actions oraz innych maszyn, należy przenieść go do utworzonego wcześniej bucketa w OCI, używając komend:
+
+```bash
+rm backend_override.tf
+# najpierw plik backend.auto.hcl według SETUP.md
+terraform init -migrate-state -backend-config=backend.auto.hcl
+```
+
+Program zapyta o pozwolenie, a wpisanie `yes` uruchamia migrację stanu na backend OCI Object Storage.
+
+#### Samobudowa w Argo CD
+
+Od momentu wykonania kroku Ansible zasoby powinny już mieć wszystko, czego potrzebują do uruchomienia się. Można monitorować stan w terminalu, przy pomocy skryptu `./scripts/setup-kubeconfig.sh`, który stworzy pliki konfiguracyjne potrzebne dla `talosctl` oraz `kubectl`, których to właśnie można użyć do podglądu aktualnego stanu systemu.
+
+Argo CD powinno po jakimś czasie przejść w stan Synced, po drodze tworząc przestrzenie nazw, wolumeny, definicje, deploymenty i na końcu zasoby spoza standardu Kubernetes.
+
+W statusie `app-of-apps` może być również status wskazujący na błędy podczas wdrażania - jest to spowodowane wymaganymi zależnościami, które jeszcze nie zostały spełnione - np. brak zsynchronizowanego sekretu.
+
+#### Terraform aplikacji
+
+W tym momencie można już zaaplikować konfigurację aplikacji na serwerze. Aby to zrobić, trzeba uruchomić komendę:
+
+```bash
+./scripts/port-forward-apps.sh &
+```
+
+która uruchomi w tle most pomiędzy aplikacjami przez `kubectl port-forward` a maszyną, na której uruchamiany jest skrypt, żeby Terraform miał dostęp do ich API bezpośrednio.
+
+Nie trzeba już tworzyć tymczasowego pliku stanu, ponieważ jego docelowe miejsce już istnieje. Teraz zostało tylko uruchomić na wzór kroku Terraform:
+
+```bash
+cd Terraform/apps
+terraform init -backend-config=../backend.auto.hcl && terraform apply
+```
+
+Stworzy on wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin oraz AdGuard. Od tej chwili cały rozwój aplikacji może iść wyłącznie przez repozytorium GitHub, a logowanie w każdej aplikacji przechodzi przez centralny system OIDC Authentika.
+
+## Historia i rozwój
+
+Poniżej opisane będą główne etapy rozwoju projektu:
+
+### Skrypty ręczne
+
+1 stycznia 2024 roku zostało założone repozytorium z tym projektem. Zawierało wtedy tylko pliki docker-compose oraz parę skryptów. Na tamtą chwilę wszystko było wdrażane ręcznie, ale był to już moment, gdy powstawały skrypty dla ułatwienia pracy w przyszłych odtworzeniach systemu. Dodatkowo cały ruch był przekierowywany przez VPS na Oracle, czego przyczyną był CG-NAT, czyli brak publicznego adresu IP od dostawcy internetu.
+
+Następnie w lipcu tego samego roku doszły GitHub Actions, Tailscale SSH oraz Renovate. Nie było jednak żadnego systemu do wykrywania dryfu, żadnego monitoringu oraz kopii zapasowych, a zmiany w większości były wdrażane najpierw ręcznie, potem dopiero wrzucane na repozytorium przez CI.
+
+### k3s i IaC
+
+Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Na tamtą chwilę był to tylko jeden węzeł k3s, który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani dodatkowej warstwy wirtualizacji.
+
+### Talos Linux, Argo CD i VMy
+
+To implementacja aktualna - weszła w lutym 2026 - zawierała w sobie kompletne odnowienie infrastruktury, czyli zamiast jednego kontenera weszły 3 maszyny wirtualne z Talos Linux, stan aktualny trzymany przez Argo CD, automatyczne wdrażanie i dużo szersze definicje w Terraformie.
+
+W drugiej połowie 2026 roku projekt przeszedł też przegląd bezpieczeństwa, po którym dodano filtrowanie sieci pomiędzy serwisami przez NetworkPolicy w Kubernetesie, a z powodu zmiany operatora wycofano VPS na Oracle jako proxy do serwera domowego, który ma teraz publiczny adres IP.
+
+Zrobiono również przejście z Flannela na Cilium przez potrzebę implementacji serwerów gier z zachowaniem oryginalnych adresów graczy.
+
+Pod koniec roku 2026 projekt dostał również przegląd zgodności z IaC, z powodu którego usunięto część skryptów i czynności ręcznych na rzecz Terraforma oraz IaC.
