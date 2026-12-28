@@ -136,7 +136,7 @@ variable "kubernetes_version" {
   description = "Kubernetes version"
   type        = string
   # renovate: datasource=github-releases depName=kubernetes/kubernetes versioning=semver extractVersion=^v(?<version>.+)$
-  default = "1.37.4"
+  default = "1.38.0"
 }
 
 variable "tf_state_bucket" {
