@@ -12,22 +12,22 @@ To komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym Proxmoxem.
 
 - Procesor: AMD Ryzen 9 3950X
 - Karta graficzna: Intel Arc B580
-- RAM: 64GB DDR4
-- Dyski twarde: 5x3TB
-- Dyski SSD: 2x1TB + 256GB
+- RAM: 64 GB DDR4
+- Dyski twarde: 5 × 3 TB
+- Dyski SSD: 2 × 1 TB + 256 GB
 
 #### Dyski
 
 Część dysków została przypisana do macierzy ZFS. Zostały stworzone 2 takie macierze:
 
-- Dwa dyski SSD 1TB - mirror `rpool` - dla systemu Proxmox, dysków maszyn wirtualnych i plików osobistych
-- 5 dysków HDD 3TB - RAIDZ1 `Storage` - jeden dysk można stracić bez utraty danych
+- Dwa dyski SSD 1 TB --- mirror `rpool` --- dla systemu Proxmox, dysków maszyn wirtualnych i plików osobistych
+- 5 dysków HDD 3 TB --- RAIDZ1 `Storage` --- jeden dysk można stracić bez utraty danych
 
 Powstała również pula ZFS `SSDStage`, zunifikowana przez `mergerfs` z pulą `Storage` jako `/srv/downloads`, z priorytetem zapisu na SSD. To miejsce stworzone do pobierania plików, zwłaszcza dużych albo przy wolnym połączeniu, aby zminimalizować czas włączenia dysków HDD i tym samym zmniejszyć użycie prądu.
 
 #### Maszyny wirtualne
 
-Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, `talos-2` oraz `talos-3`. Do `talos-1` przypisano kartę graficzną wymienioną w specyfikacji, natomiast do `talos-2` przypisana została drukarka USB - przeznaczenie poza zakresem pracy. Każda z maszyn otrzymała 120GB z `rpool` na wolumeny PVC Kubernetes oraz 64GB z `rpool` na system. Do każdej z maszyn można połączyć się m.in. przez lokalny adres IP zależny od ID maszyny - 192.168.1.\<VMID\> (np. 192.168.1.110)
+Na Proxmoxie postawiono przy pomocy Terraforma 3 maszyny Talos Linux `talos-1`, `talos-2` oraz `talos-3`. Do `talos-1` przypisano kartę graficzną wymienioną w specyfikacji, natomiast do `talos-2` przypisana została drukarka USB --- przeznaczenie poza zakresem pracy. Każda z maszyn otrzymała 120 GB z `rpool` na wolumeny PVC Kubernetes oraz 64 GB z `rpool` na system. Z każdą z maszyn można połączyć się m.in. przez lokalny adres IP zależny od ID maszyny --- 192.168.1.\<VMID\> (np. 192.168.1.110).
 
 #### Klaster Kubernetes
 
@@ -37,7 +37,7 @@ Każda maszyna jest jednocześnie kontrolerem i workerem w klastrze. Nieparzysta
 
 #### Aplikacje
 
-Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podzielono je na tzw. Namespace'y, czyli rozdzielone logiczne przestrzenie.
+Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podzielono je na tzw. namespace'y, czyli rozdzielone logiczne przestrzenie.
 
 ### Zależności
 
@@ -49,20 +49,20 @@ Serwisy, czyli inaczej aplikacje, uruchamiane są wewnątrz klastra oraz podziel
 
 ![Warstwy systemu od sprzętu do aplikacji](figures/warstwy.tex){#fig:warstwy}
 
-### Aplikacje
+### Podział aplikacji
 
 System nie może zawierać w sobie tylko aplikacji, z których użytkownicy korzystają bezpośrednio na co dzień. Potrzebuje on połączeń pomiędzy warstwami a wyżej wspomnianymi serwisami, a połączenia te same w sobie są również serwisami. Z tego powodu aplikacje można podzielić na:
 
 - Platforma:
   - `kube-system`
-    - Sieć: Cilium pomiędzy podami, Cilium LB - wirtualne adresy IP w sieci lokalnej
+    - Sieć: Cilium pomiędzy podami, Cilium LB --- wirtualne adresy IP w sieci lokalnej
     - Urządzenia: `generic-device-plugin` (USB)
     - Utrzymanie: descheduler
-  - `observability` - obserwacja:
+  - `observability` --- obserwacja:
     - Grafana, Loki, Mimir, Alloy, Promtail
     - `talos-kmsg-shipper`, `node-exporter`
   - Po jednym komponencie, w namespace o jego nazwie:
-    - Sieć: operator Tailscale - dostęp spoza sieci lokalnej
+    - Sieć: operator Tailscale --- dostęp spoza sieci lokalnej
     - Wejście: Traefik, CrowdSec, Authentik
     - Miejsce na dane: wolumeny Longhorn (`longhorn-system`)
     - Sekrety: External Secrets Operator ze źródłem Bitwarden Secrets Manager
@@ -70,11 +70,11 @@ System nie może zawierać w sobie tylko aplikacji, z których użytkownicy korz
     - Utrzymanie: Argo CD, Reloader
 - Serwisy:
   - `media`: Jellyfin, Sonarr, Seerr
-  - `utilities`: copyparty, Immich, borgbackup
+  - `utilities`: Copyparty, Immich, borgbackup
   - Po jednej aplikacji:
     - `home` (AdGuard Home), `printing` (Pagewire)
     - `pelican` (Pelican), `pelican-servers` (serwery gier, np. Valheim)
-  - Pod Security: `baseline`, wyjątek `printing` - `privileged` (USB)
+  - Pod Security: `baseline`, wyjątek `printing` --- `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu (F4, N3)
 
@@ -84,9 +84,9 @@ Gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i 
 
 ### Terraform
 
-Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan`, a następnie, jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`
+Jeżeli zmiana dotyczyła Terraforma, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan`, a następnie, jeżeli istnieją zmiany do zaaplikowania, wdraża je przy pomocy `terraform apply tfplan`.
 
-Analogicznie implementowane są zmiany w podfolderze Terraforma `Terraform/apps/` dedykowanym aplikacjom już działającym na klastrze, takim jak Sonarr, Jellyfin, AdGuard Home.
+Analogicznie implementowane są zmiany w podfolderze `Terraform/apps/` dedykowanym aplikacjom już działającym na klastrze, takim jak Sonarr, Jellyfin, AdGuard Home.
 
 ### Ansible
 
@@ -94,14 +94,14 @@ Jeżeli zmiana dotyczy Ansible, automatycznie uruchamia się workflow GitHub Act
 
 ### Kubernetes
 
-Jeżeli zmiana dotyczy zasobów Kubernetes, GitHub Actions tylko sprawdza poprawność manifestów, bez wdrażania. Zamiast tego Argo CD okresowo zaciąga zmiany z w.w. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
+Jeżeli zmiana dotyczy zasobów Kubernetes, GitHub Actions tylko sprawdza poprawność manifestów, bez wdrażania. Zamiast tego Argo CD okresowo zaciąga zmiany z ww. repozytorium i po wykryciu zmian aplikuje je z następującymi ustawieniami:
 
 - `app-of-apps` (nadrzędny zasób Argo CD) obejmuje cały folder `Kubernetes/` wraz ze wszelkimi serwisami w nim zawartymi
 - opcja `prune: true`: usuwa obiekty, których nie ma w gicie
 - opcja `selfHeal: true`: cofa zmiany ręczne wprowadzone w klastrze
 - wyjątki:
-  - Cilium (bez Load Balancera) oraz samo Argo CD - ze względu na specyfikę zależności, są one utrzymywane przez terraforma
-  - serwery gier w namespace `pelican-servers` - tworzone przez Pelicana (panel do zarządzania nimi), co pozwala pominąć definicje tymczasowych serwerów w gicie
+  - Cilium (bez Load Balancera) oraz samo Argo CD --- ze względu na specyfikę zależności są one utrzymywane przez Terraforma
+  - serwery gier w namespace `pelican-servers` --- tworzone przez Pelicana (panel do zarządzania nimi), co pozwala pominąć definicje tymczasowych serwerów w gicie
 
 ![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
 
@@ -113,7 +113,7 @@ Aby można było z internetu dostać się do serwisów (rysunek \ref{fig:dostep}
 
 Do sieci domowej przypisany jest publiczny, ale zmienny adres IP. Z tego powodu potrzebny jest również serwis `cloudflare-ddns`, który okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tylko tworzy rekordy z wartością wstępną.
 
-W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy - Traefika. Zarządza on również szyfrowaniem TLS przez Let's Encrypt i na nim się ono kończy, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
+W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy --- Traefika. Zarządza on również szyfrowaniem TLS przez Let's Encrypt i na nim się ono kończy, więc ruch wewnątrz klastra nie jest szyfrowany, a serwisy dostają zwykłe HTTP.
 
 Osoby z sieci lokalnej nie mają żadnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od internetu.
 
@@ -124,8 +124,8 @@ Osoby z sieci lokalnej nie mają żadnego specjalnego przekierowania. Router zaw
 Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie Renovate tworzy propozycje aktualizacji kontenerów, wersji Talos Linux, chartów Helma, dostawców Terraform oraz GitHub Actions na następujących zasadach:
 
 - min. 3 dni po wyjściu wersji
-- bez automatycznych aktualizacji, jeżeli zmienia się wersja "ważna" (major)
-- bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa), Ciliuma (CNI wymienia się na każdym węźle), authentika, Longhorna i Grafany (migracje bez możliwości powrotu) oraz każdej wersji wtyczki CrowdSec w Traefiku (błąd wtyczki wyłącza wszystkie trasy do serwisów)
+- bez automatycznych aktualizacji, jeżeli zmienia się wersja „ważna” (major)
+- bez automatycznych aktualizacji minorów Kubernetesa (wersja zależna od Talosa), Ciliuma (CNI wymienia się na każdym węźle), Authentika, Longhorna i Grafany (migracje bez możliwości powrotu) oraz każdej wersji wtyczki CrowdSec w Traefiku (błąd wtyczki wyłącza wszystkie trasy do serwisów)
 
 ## Bezpieczeństwo dostępu (F2)
 
@@ -138,52 +138,52 @@ Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyzn
 - Każde nowe konto na Authentiku musi zostać potwierdzone przez dowolnego członka z grupy `admins`
 - Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` z następującymi wyjątkami:
   - Jellyfin i Immich mają własne logowanie, również używające Authentika w postaci OIDC
-  - Copyparty na ścieżce `/public` - zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
+  - Copyparty na ścieżce `/public` --- zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
   - serwery gier na portach 25565–25600, przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika
 
 Dostęp może również zostać przypisany na podstawie grup, dowolnie je mieszając. Aktualnie dostępne są grupy:
 
-- admins - administratorzy projektu
-- vips - zaufane osoby bez dostępu do najbardziej kluczowych serwisów
-- watchers - osoby z dostępem do Jellyfin
-- writers - osoby z możliwością wgrywania plików do Copyparty
-- photos - osoby z dostępem do tworzenia własnego konta w Immich
-- gamers - osoby zarządzające serwerami gier
+- admins --- administratorzy projektu
+- vips --- zaufane osoby bez dostępu do najbardziej kluczowych serwisów
+- watchers --- osoby z dostępem do Jellyfin
+- writers --- osoby z możliwością wgrywania plików do Copyparty
+- photos --- osoby z dostępem do tworzenia własnego konta w Immich
+- gamers --- osoby zarządzające serwerami gier
 
 ## Administracja i dostęp do klastra (F3)
 
-Porty administracyjne są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się do tych zasobów. Są to:
+Porty administracyjne są dostępne tylko w sieci lokalnej oraz sieci prywatnej Tailscale. Tylko autoryzowane urządzenia Tailscale oraz, w sieci lokalnej, osoby z poświadczeniami mogą łączyć się z tymi zasobami. Są to:
 
 - Proxmox: panel na porcie `8006` oraz SSH na porcie `22` (autoryzowane przez usługę Tailscale SSH)
 - Talos: API na porcie `50000`
 - Kubernetes: API na porcie `6443` przez IP Tailscale lub lokalny adres wirtualny `192.168.1.100`
 
-Zasady dostępów i tagi urządzeń Tailscale zarządzane są przez Terraforma poprzez utrzymywanie ich w zgodności z plikiem `Tailscale/policy.hujson` w repozytorium:
+Zasady dostępu i tagi urządzeń Tailscale zarządzane są przez Terraforma poprzez utrzymywanie ich w zgodności z plikiem `Tailscale/policy.hujson` w repozytorium:
 
 - nieotagowane urządzenia właściciela mają dostęp do każdej maszyny na każdym porcie
-- nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika - operatora Tailscale - ze wszelkimi uprawnieniami
+- nieotagowane urządzenia właściciela mają dostęp do klastra przez pośrednika --- operatora Tailscale --- ze wszelkimi uprawnieniami
 - tag `ci` dla maszyn GitHub Actions z dostępem tylko do hosta Proxmox, maszyn wirtualnych z Talosem i usługi DNS
-- Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 - DNS dla AdGuard Home
+- Maszyny udostępnione innym użytkownikom Tailscale domyślnie mogą być użyte na porcie 53 --- DNS dla AdGuard Home
 - usługa Funnel (publiczne wystawianie serwisów przez Tailscale) jest wyłączona dla infrastruktury (węzły, usługi, Proxmox)
 
 ## Dane (N1)
 
-Zgodnie z zasadą w tym projekcie, dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane na własnych dyskach w domu lub, tylko w postaci zaszyfrowanej, jako kopia zapasowa w chmurze. Z kolei sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma (zawiera sekrety), który jest szyfrowany po ich stronie.
+Zgodnie z zasadą w tym projekcie dane generowane przez użytkowników powinny pozostać kompletnie prywatne. Pliki, zdjęcia oraz bazy danych są więc trzymane na własnych dyskach w domu lub, tylko w postaci zaszyfrowanej, jako kopia zapasowa w chmurze. Z kolei sekrety są trzymane w BWS, skąd pobiera je klaster. Dostęp do nich mają tylko te serwisy zewnętrzne, które ich potrzebują, jak GitHub Actions lub OCI Object Storage ze stanem Terraforma (zawiera sekrety), który jest szyfrowany po ich stronie.
 
 Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik wytrzymałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1, wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik trwałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1 wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
 
 ![Położenie danych i droga kopii zapasowej](figures/kopia.tex){#fig:kopia}
 
-Aktualnie na Hetzner Storage Box (rysunek \ref{fig:kopia}) zapisywane są dane codziennie, w godzinach 3:00 - 5:00:
+Aktualnie na Hetzner Storage Box (rysunek \ref{fig:kopia}) zapisywane są dane codziennie, w godzinach 3:00--5:00 UTC:
 
 - 03:00: zdjęcia użytkowników Immich, pliki osobiste, skany dokumentów, zrzuty baz danych narzędziami Postgresa
 - 03:30–03:50: Mimir, Grafana, Loki, certyfikaty TLS Traefika, CrowdSec;
-- 04:00: konfiguracje aplikacji mediów - tylko wolumeny z włączoną flagą kopii zapasowej;
-- 04:30: AdGuard - przez sposób działania, musi zostać wyłączony na czas kopii
+- 04:00: konfiguracje aplikacji mediów --- tylko wolumeny z włączoną flagą kopii zapasowej;
+- 04:30: AdGuard --- przez sposób działania musi zostać wyłączony na czas kopii
 - 04:45: panel Pelican
 - 05:00: serwery gier Pelicana
 

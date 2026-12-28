@@ -9,10 +9,10 @@ Aby dało się ustalić zasady osiągnięcia celów, należało ustanowić wymag
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
 | F1 | Samodzielnie zarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
-| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
+| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów, pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
-| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraformu pokazuje brak zmian, wykluczając błędy providerów, oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
-| F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki ze swoim oryginałem |
+| F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian, wykluczając błędy providerów, oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
+| F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki z jej oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane tylko te wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
 | N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
@@ -87,7 +87,7 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 
 W celu uzyskania jak największej dostępności, na przykład podczas aktualizacji serwisów lub maszyn wirtualnych, wybór był praktycznie oczywisty. Kubernetes pozwala na uruchamianie serwisów na różnych maszynach, dzięki czemu w sytuacji, gdy jedna z nich stanie się niedostępna, jest w stanie uruchomić je na innej w tym klastrze (zakładając, że spełnia ona wymagania serwisu) [@kubernetes-self-healing].
 
-Dodatkowo wspiera on dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraformu [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
+Dodatkowo wspiera on dobrą praktykę izolacji i ekosystem Dockera, deklaratywność w postaci plików YAML bezpośrednio w technologii zamiast Terraforma [@kubernetes-overview] oraz ma szeroką popularność, dużo wyższą niż alternatywy [@cncf-survey-2025].
 
 Był to również jasny następny krok po narzędziu Docker Compose z poprzednich implementacji.
 
@@ -178,7 +178,7 @@ Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limit
 
 **Alternatywy:**
 
-- Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraformu i CI [@sealed-secrets]
+- Sealed Secrets --- dostępne tylko dla Kubernetesa, więc sekrety trzeba utrzymywać w dwóch miejscach dla Terraforma i CI [@sealed-secrets]
 - Vault i OpenBao --- wymaganie utrzymania własnego serwera, który właśnie powinien być odporny na utratę danych, bo po awarii nie dałoby się odzyskać kopii zapasowych
 - SOPS --- wymaga trzymania sekretów w repozytorium, nawet jeżeli zaszyfrowanych [@sops-docs]
 - 1Password --- dodatkowe i płatne konto do utrzymania [@1password-cennik]
@@ -196,7 +196,7 @@ Połączenie serwisu Hetzner Storage Box z programem Borg daje bardzo dobrą pod
 
 ### Authentik
 
-Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, że użytkownicy muszą być weryfikowani na podstawie logowania niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraformu oraz zintegrowane proxy `forward-auth` (sprawdzenie logowania przed przekazaniem zapytania do serwisu).
+Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, że użytkownicy muszą być weryfikowani na podstawie logowania niezależnie od urządzenia. Decyzja zapadła na Authentika, ponieważ jako jeden z niewielu ma pełne i oficjalne wsparcie Terraforma oraz zintegrowane proxy `forward-auth` (sprawdzenie logowania przed przekazaniem zapytania do serwisu).
 
 **Alternatywy:**
 
@@ -210,7 +210,7 @@ Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę
 
 **Alternatywy:**
 
-- Headscale --- pozwala na uniknięcie wysyłania danych do Tailscale, ale wymaga przygotowania sieci pod pełną funkcjonalność [@headscale-features]
-- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc Cloudflare widzi jawny ruch sieciowy [@cloudflare-proxy]; do tego limity dotyczące wielkości przesyłanych plików [@cloudflare-warunki; @cloudflare-413]
+- Headscale --- pozwala na uniknięcie wysyłania danych do Tailscale, ale wymaga przygotowania sieci pod pełną funkcjonalność [@headscale-wymagania]
+- Cloudflare Tunnel z Cloudflare Access --- TLS zarządzany na ich poziomie, więc Cloudflare widzi jawny ruch sieciowy [@cloudflare-proxy]; do tego limity dotyczące wielkości przesyłanych plików [@cloudflare-413]
 - ZeroTier --- mniej wbudowanych funkcji, takich jak obsługa SSH, oraz małe limity urządzeń [@zerotier-cennik]
 - NetBird --- młodszy ekosystem, narzędzia często w wersjach alpha i beta [@netbird-operator; @netbird-kubernetes]

@@ -8,31 +8,31 @@ Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania
 
 ### Zmiany wdrażane bezpośrednio przez dewelopera albo GitHub Actions
 
-- `Terraform/` - główny folder trzymający pliki deklaracyjne infrastruktury
-  - `apps/` - deklaracje stanu aplikacji takich jak Jellyfin, Sonarr, Authentik oraz AdGuard Home
-  - `./` - deklaracje stanu systemów oraz zasobów, zarówno w domu, jak i w chmurze: m.in. Proxmox, Talos, Oracle Cloud, Tailscale oraz Bitwarden Secrets Manager
-- `Ansible/` - zestawy instrukcji (_playbooki_) dla tego, czego nie dało się zadeklarować w Terraformie, np. ustawień hosta Proxmox
+- `Terraform/` --- główny folder trzymający pliki deklaracyjne infrastruktury
+  - `apps/` --- deklaracje stanu aplikacji takich jak Jellyfin, Sonarr, Authentik oraz AdGuard Home
+  - `./` --- deklaracje stanu systemów oraz zasobów, zarówno w domu, jak i w chmurze: m.in. Proxmox, Talos, Oracle Cloud, Tailscale oraz Bitwarden Secrets Manager
+- `Ansible/` --- zestawy instrukcji (_playbooki_) dla tego, czego nie dało się zadeklarować w Terraformie, np. ustawień hosta Proxmox
 
 ### Zmiany wdrażane przez Argo CD
 
-- `Kubernetes/` - zasoby w postaci plików YAML działające na klastrze oraz pliki konfiguracyjne serwisów, które nie mają swojego dostawcy (_providera_) Terraform
-  - `bootstrap/` - usługi, z których korzystają serwisy, np. Traefik, Authentik i Longhorn (wyjątek: `cilium/` i `argocd/`, wdrażane przez Terraform) oraz własna wtyczka do Traefika, zwracająca kod `401` zamiast przekierowania na stronę logowania programom innym niż przeglądarka
-  - `apps/` - serwisy, z którymi użytkownik bezpośrednio wchodzi w interakcje
+- `Kubernetes/` --- zasoby w postaci plików YAML działające na klastrze oraz pliki konfiguracyjne serwisów, które nie mają swojego dostawcy (_providera_) Terraform
+  - `bootstrap/` --- usługi, z których korzystają serwisy, np. Traefik, Authentik i Longhorn (wyjątek: `cilium/` i `argocd/`, wdrażane przez Terraform) oraz własna wtyczka do Traefika, zwracająca kod `401` zamiast przekierowania na stronę logowania programom innym niż przeglądarka
+  - `apps/` --- serwisy, z którymi użytkownik bezpośrednio wchodzi w interakcje
 
 ### Pozostałe
 
-- `scripts/` - skrypty pomocnicze do zarządzania projektem
-- `.github/workflows/` - automatyzacje (_workflowy_) GitHub Actions do wdrażania zmian na infrastrukturze bez potrzeby ręcznego pobierania sekretów na inne urządzenie
+- `scripts/` --- skrypty pomocnicze do zarządzania projektem
+- `.github/workflows/` --- automatyzacje (_workflowy_) GitHub Actions do wdrażania zmian na infrastrukturze bez potrzeby ręcznego pobierania sekretów na inne urządzenie
 
 ### Pliki ważne
 
-- `.mise.toml` oraz `mise.lock` - deklaracja narzędzi wymaganych w projekcie, instalowanych przez `mise`
-- `pyproject.toml` oraz `uv.lock` - wymagania Pythonowe
-- `.env` - jedyny sekret lokalny: token do Bitwarden Secrets Manager (wzór w `.env.example`)
-- `scripts/setup-env.sh` - skrypt wczytujący pozostałe sekrety do powłoki dewelopera
-- `.pre-commit-config.yaml` oraz `.kube-linter.yaml` - reguły sprawdzające kod w GitHub Actions oraz przed wypuszczeniem go poza kopię lokalną
-- `renovate.json5` - zasady automatycznych aktualizacji
-- `AGENTS.md` - zbiór zasad dla agentów AI
+- `.mise.toml` oraz `mise.lock` --- deklaracja narzędzi wymaganych w projekcie, instalowanych przez `mise`
+- `pyproject.toml` oraz `uv.lock` --- wymagania pythonowe
+- `.env` --- jedyny sekret lokalny: token do Bitwarden Secrets Manager (wzór w `.env.example`)
+- `scripts/setup-env.sh` --- skrypt wczytujący pozostałe sekrety do powłoki dewelopera
+- `.pre-commit-config.yaml` oraz `.kube-linter.yaml` --- reguły sprawdzające kod w GitHub Actions oraz przed wypuszczeniem go poza kopię lokalną
+- `renovate.json5` --- zasady automatycznych aktualizacji
+- `AGENTS.md` --- zbiór zasad dla agentów AI
 
 ## Stawianie środowiska
 
@@ -40,11 +40,11 @@ Instrukcje do poprawnego postawienia środowiska zostały już opisane w ramach 
 
 ### Konta zewnętrzne
 
-Serwisy, z których korzysta ten homelab, to: Cloudflare (z domeną kupioną w OVH), Google Cloud, Oracle Cloud, Bitwarden Secrets Manager, Tailscale, Hetzner Cloud oraz GitHub.
+Serwisy, z których korzysta ten homelab, to: Cloudflare (z domeną kupioną w OVH), Google Cloud, Oracle Cloud, Bitwarden Secrets Manager, Tailscale, Hetzner Cloud, Discord oraz GitHub.
 
 ### Wymagania wstępne
 
-Wiele akcji i wymagań jest na tak niskim poziomie i na tyle niezmienne, że zadeklarowanie ich w kodzie nie daje dużych korzyści lub bywa niemożliwe, dlatego przed rozpoczęciem należy:
+Wiele akcji i wymagań jest na tak niskim poziomie i na tyle niezmiennych, że zadeklarowanie ich w kodzie nie daje dużych korzyści lub bywa niemożliwe, dlatego przed rozpoczęciem należy:
 
 1. Zainstalować Proxmox VE na wybranej maszynie i wygenerować token do jego API.
 2. Stworzyć pule ZFS `Storage` oraz `SSDStage`.
@@ -62,7 +62,7 @@ W tej części założono, że deweloper używa środowiska bazującego na UNIX 
 
 Z racji tego, że projekt był tworzony na dużej liczbie maszyn, od laptopów z macOS, przez tablety z Windowsem, po komputery z Linuxem, ważna była również przenośna i deklaratywna metoda utrzymania środowiska deweloperskiego. Po wielu próbach ostatecznie najwygodniejszym wyborem okazał się `mise` [@mise], który wraz ze standardowym `git` oraz `gh` i `tailscale` należy do jedynych wymagań na systemie dewelopera, aby móc kontynuować.
 
-Trzema komendami - `mise trust`, `mise install` i `mise run install` - instalowane są wszelkie zależności narzędziowe projektu (zadeklarowane wcześniej m.in. w `.mise.toml` i `mise.lock`). Następnie w pliku `.env` skopiowanym z `.env.example` uzupełnia się pole `BWS_ACCESS_TOKEN` jednym z wcześniej wygenerowanych tokenów do Bitwarden Secrets Manager **z uprawnieniem do zapisu**.
+Trzema komendami --- `mise trust`, `mise install` i `mise run install` --- instalowane są wszelkie zależności narzędziowe projektu (zadeklarowane wcześniej m.in. w `.mise.toml` i `mise.lock`). Następnie w pliku `.env` skopiowanym z `.env.example` uzupełnia się pole `BWS_ACCESS_TOKEN` jednym z wcześniej wygenerowanych tokenów do Bitwarden Secrets Manager **z uprawnieniem do zapisu**.
 
 Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy uruchomić skrypt komendą `source scripts/setup-env.sh`. Dzięki niemu zostaną one wpisane do aktualnej powłoki jako zmienne środowiskowe, z których niedługo skorzysta Terraform. Ważne jest, że nie zostaną one zapisane na stałe, tylko do końca aktywnej sesji powłoki, więc po ponownym uruchomieniu okna terminala ten krok trzeba ponowić.
 
@@ -90,7 +90,7 @@ Po wykonaniu `terraform apply` powstają:
 
 - Sekrety, których użytkownik nie powinien modyfikować, np. wylosowane hasła i klucze API (projekt `interstellar-generated`)
 - Tailscale:
-  - ACL (_Access Control List_/lista kontroli dostępów) z pliku w repozytorium
+  - ACL (_Access Control List_/lista kontroli dostępu) z pliku w repozytorium
   - klucz `cluster`, którym maszyny z Talosem dołączają do sieci
   - klienci OAuth dla GitHub Actions oraz operatora Tailscale w klastrze
 - Oracle Cloud:
@@ -98,7 +98,7 @@ Po wykonaniu `terraform apply` powstają:
   - kontener (_bucket_) na plik stanu Terraforma
   - serwis SMTP do wysyłania wiadomości e-mail z własnej domeny
   - budżet z powiadomieniem e-mail po przekroczeniu darmowego limitu
-- Hetzner Storage Box o pojemności 1 TB - tania przestrzeń na zewnętrzną kopię zapasową
+- Hetzner Storage Box o pojemności 1 TB --- tania przestrzeń na zewnętrzną kopię zapasową
 - Zmienne i sekrety GitHub Actions, aby CI/CD mogło samo wdrażać zmiany
 - Proxmox:
   - obrazy instalacyjne Talosa (osobny dla maszyny z kartą graficzną) z rozszerzeniami `iscsi-tools`, `qemu-guest-agent`, `util-linux-tools` i `tailscale`, a dla GPU również `mei`, `xe` i `i915`
@@ -112,15 +112,15 @@ Maszyny wirtualne zostały od siebie uzależnione w Terraformie, aby w momencie 
 
 #### Ansible
 
-Jego zadaniem jest uruchomienie komend, które ustawią środowisko tam, gdzie Terraform jest niemożliwy lub przynajmniej niewygodny do użytku. Uruchamiając komendę
+Zadaniem Ansible jest uruchomienie komend, które ustawią środowisko tam, gdzie Terraform jest niemożliwy lub przynajmniej niewygodny w użyciu. Uruchamiając komendę
 
 ```bash
 ansible-playbook setup-proxmox.yaml
 ```
 
-w folderze `Ansible` otrzymuje się:
+w folderze `Ansible`, otrzymuje się:
 
-- serwer NFS - testowany przy każdym uruchomieniu komendy
+- serwer NFS --- testowany przy każdym uruchomieniu komendy
 - tryb oszczędzania energii przez oprogramowanie `TLP`, `powertop` oraz `hd-idle` do usypiania dysków twardych, ustawienie krzywej wentylatorów oraz wyłączenie nieużywanych urządzeń USB
 - alerty na Discord dla smartd oraz ZFS do monitorowania zdrowia dysków
 - skonfigurowane parametry sieciowe potrzebne, aby host działał jako węzeł wyjściowy (_exit node_) Tailscale
@@ -145,11 +145,11 @@ Program zapyta o pozwolenie, a wpisanie `yes` uruchamia migrację stanu na backe
 
 #### Samobudowa w Argo CD
 
-Od momentu wykonania kroku Ansible zasoby powinny już mieć wszystko, czego potrzebują do uruchomienia się. Można monitorować stan w terminalu, przy pomocy skryptu `./scripts/setup-kubeconfig.sh`, który stworzy pliki konfiguracyjne potrzebne dla `talosctl` oraz `kubectl`, których to właśnie można użyć do podglądu aktualnego stanu systemu.
+Od momentu wykonania kroku Ansible zasoby powinny już mieć wszystko, czego potrzebują do uruchomienia się. Można monitorować stan w terminalu przy pomocy skryptu `./scripts/setup-kubeconfig.sh`, który stworzy pliki konfiguracyjne potrzebne dla `talosctl` oraz `kubectl`, których to właśnie można użyć do podglądu aktualnego stanu systemu.
 
 Argo CD powinno po jakimś czasie przejść w stan Synced, po drodze tworząc przestrzenie nazw, wolumeny, definicje, deploymenty i na końcu zasoby spoza standardu Kubernetes.
 
-W statusie `app-of-apps` może być również status wskazujący na błędy podczas wdrażania - jest to spowodowane wymaganymi zależnościami, które jeszcze nie zostały spełnione - np. brak zsynchronizowanego sekretu.
+W statusie `app-of-apps` może być również status wskazujący na błędy podczas wdrażania --- jest to spowodowane wymaganymi zależnościami, które jeszcze nie zostały spełnione --- np. brak zsynchronizowanego sekretu.
 
 #### Terraform aplikacji
 
@@ -168,7 +168,7 @@ cd Terraform/apps
 terraform init -backend-config=../backend.auto.hcl && terraform apply
 ```
 
-Stworzy on wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin oraz AdGuard. Od tej chwili cały rozwój aplikacji może iść wyłącznie przez repozytorium GitHub, a logowanie w każdej aplikacji przechodzi przez centralny system OIDC Authentika.
+Terraform stworzy wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin oraz AdGuard. Od tej chwili cały rozwój aplikacji może iść wyłącznie przez repozytorium GitHub, a logowanie w każdej aplikacji przechodzi przez centralny system OIDC Authentika.
 
 ## Historia i rozwój
 
@@ -184,11 +184,11 @@ Następnie w lipcu tego samego roku doszły GitHub Actions, Tailscale SSH oraz R
 
 Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Na tamtą chwilę był to tylko jeden węzeł k3s, który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani dodatkowej warstwy wirtualizacji.
 
-### Talos Linux, Argo CD i VMy
+### Talos Linux, Argo CD i maszyny wirtualne
 
-To implementacja aktualna - weszła w lutym 2026 - zawierała w sobie kompletne odnowienie infrastruktury, czyli zamiast jednego kontenera weszły 3 maszyny wirtualne z Talos Linux, stan aktualny trzymany przez Argo CD, automatyczne wdrażanie i dużo szersze definicje w Terraformie.
+To implementacja aktualna --- weszła w lutym 2026 --- zawierała w sobie kompletne odnowienie infrastruktury, czyli zamiast jednego kontenera weszły 3 maszyny wirtualne z Talos Linux, stan aktualny trzymany przez Argo CD, automatyczne wdrażanie i dużo szersze definicje w Terraformie.
 
-W drugiej połowie 2026 roku projekt przeszedł też przegląd bezpieczeństwa, po którym dodano filtrowanie sieci pomiędzy serwisami przez NetworkPolicy w Kubernetesie, a z powodu zmiany operatora wycofano VPS na Oracle jako proxy do serwera domowego, który ma teraz publiczny adres IP.
+W drugiej połowie 2026 roku projekt przeszedł też przegląd bezpieczeństwa, po którym dodano filtrowanie sieci pomiędzy serwisami przez NetworkPolicy w Kubernetesie, a z powodu zmiany dostawcy internetu wycofano VPS na Oracle jako proxy do serwera domowego, który ma teraz publiczny adres IP.
 
 Zrobiono również przejście z Flannela na Cilium przez potrzebę implementacji serwerów gier z zachowaniem oryginalnych adresów graczy.
 

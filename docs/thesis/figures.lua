@@ -17,3 +17,23 @@ function Figure(fig)
     return fig
   end
 end
+
+-- "**Alternatywy:**" nie zostaje samo na dole strony, a zdanie przecięte listingiem
+-- (akapit od małej litery) idzie dalej bez wcięcia
+function Blocks(blocks)
+  local out = pandoc.Blocks({})
+  for i, b in ipairs(blocks) do
+    local prev = blocks[i - 1]
+    if b.t == 'BulletList' and prev and prev.t == 'Para' and #prev.content == 1 and prev.content[1].t == 'Strong' then
+      out:insert(pandoc.RawBlock('latex', '\\begingroup\\csname @beginparpenalty\\endcsname=10000\\relax'))
+      out:insert(b)
+      out:insert(pandoc.RawBlock('latex', '\\endgroup'))
+    else
+      if b.t == 'Para' and prev and prev.t == 'CodeBlock' and pandoc.utils.stringify(b):match('^%l') then
+        b.content:insert(1, pandoc.RawInline('latex', '\\noindent '))
+      end
+      out:insert(b)
+    end
+  end
+  return out
+end
