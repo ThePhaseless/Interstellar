@@ -62,7 +62,7 @@ Pozostałe informacje dostępne są w wykazie narzędzi generatywnej sztucznej i
 Jak przenieść jak największą część usług na zasoby własne, minimalizując koszty, zwiększając prywatność, jednocześnie zachowując dostępność, trwałość danych oraz bezpieczeństwo dostępu, kontrolując całość kodem?
 
 Cel obejmuje dwa zadania. Pierwszym z nich jest _częściowa repatriacja_, czyli uniezależnienie się od usług zewnętrznych na rzecz własnych --- w tym projekcie jest to przechowywanie zdjęć i plików, serwery gier oraz lokalny DNS.
-Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_ (IaC), co zapewnia odtwarzalność systemu oraz jedno źródło prawdy.
+Drugim zadaniem jest utrzymanie jak największej części systemu jako _Infrastructure as Code_ (IaC), co ma zapewniać odtwarzalność systemu oraz jedno źródło prawdy.
 
 Odpowiedź na postawione pytanie uzyskano przez weryfikację wymagań dotyczących prywatności, dostępności, trwałości danych, bezpieczeństwa dostępu, kosztu oraz zgodności z kodem (rozdział _Technologie_, tabela wymagań).
 Priorytetem była prywatność danych osobistych.
@@ -114,8 +114,8 @@ GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenG
 
 Najważniejszymi pojęciami w tym temacie są:
 
-- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps i CI/CD (_Continuous Integration/Continuous Delivery_)
-- stan pożądany --- konfiguracja, która zawiera tylko rzeczy stałe podczas użytkowania zasobu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-glossary]
+- wypychanie/zaciąganie zmian --- wprowadzenie zmian w kodzie odpowiednio na serwer zdalny oraz na wersję trzymaną lokalnie. W przypadku tego projektu zaciąganie zmian odbywa się dzięki GitOps, a wypychanie na infrastrukturę przez CI/CD (_Continuous Integration/Continuous Delivery_)
+- stan pożądany --- cała konfiguracja wystarczająca do odtworzenia systemu, poza danymi aplikacji (np. przestrzeń dyskowa bazy danych bez jej zawartości) [@opengitops-glossary]
 - dryf --- różnica między aktualnym stanem systemu a tym zdefiniowanym [@opengitops-glossary]
 
 Definicja OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
@@ -138,7 +138,7 @@ To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najni
 - na 2 różnych typach nośników danych
 - gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze [@ruggiero-2012, s. 5]
 
-Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na dyskach twardych, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając dodatkową kopię lokalną.
+Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na domowych dyskach HDD i SSD, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając dodatkową kopię lokalną.
 
 ## Podobne rozwiązania
 
@@ -167,4 +167,4 @@ Ten projekt ma jednak cechy, których żaden z porównanych projektów nie posia
 - dostęp bezpośredni z internetu przy pomocy publicznego domowego IP, gdzie dostęp do serwisów jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel do wystawiania serwisów, a `bhamm-lab` Authelii do logowania
 - repatriacja i koszt jako część celów projektu
 
-Jedną z cech natomiast, którą można uznać za brakującą w tym projekcie, są regularne testy odtworzenia całego systemu, przeprowadzane w projekcie `bhamm-lab`.
+Jedną z cech natomiast, którą można uznać za brakującą w tym projekcie, są regularne testy odtwarzania, deklarowane w projekcie `bhamm-lab`.

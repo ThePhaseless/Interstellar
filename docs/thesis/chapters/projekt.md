@@ -69,11 +69,11 @@ System nie może zawierać w sobie tylko aplikacji, z których użytkownicy korz
     - Urządzenia: `intel-gpu-operator` (GPU, `intel-device-plugins`)
     - Utrzymanie: Argo CD, Reloader
 - Serwisy:
-  - `media`: Jellyfin, Sonarr, Seerr
-  - `utilities`: Copyparty, Immich, borgbackup
+  - `media`: Jellyfin (odtwarzanie filmów i seriali), Sonarr (pobieranie seriali), Seerr (prośby o nowe pozycje)
+  - `utilities`: Copyparty (pliki), Immich (zdjęcia), borgbackup (kopia zapasowa)
   - Po jednej aplikacji:
-    - `home` (AdGuard Home), `printing` (Pagewire)
-    - `pelican` (Pelican), `pelican-servers` (serwery gier, np. Valheim)
+    - `home` (AdGuard Home --- DNS), `printing` (Pagewire --- drukarka)
+    - `pelican` (Pelican --- panel serwerów gier), `pelican-servers` (serwery gier, np. Valheim)
   - Pod Security: `baseline`, wyjątek `printing` --- `privileged` (USB)
 
 ## Przepływ zmian z kodu do systemu (F4, N3)
@@ -136,7 +136,7 @@ Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyzn
 - WAF (_Web Application Firewall_), który weryfikuje lokalnie zawartość zapytań na podstawie schematów w CrowdSec
 - limit 500 jednoczesnych zapytań do każdej usługi
 - Każde nowe konto na Authentiku musi zostać potwierdzone przez dowolnego członka z grupy `admins`
-- Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` z następującymi wyjątkami:
+- Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` (tożsamość potwierdzana tylko kontem Google) z następującymi wyjątkami:
   - Jellyfin i Immich mają własne logowanie, również używające Authentika w postaci OIDC
   - Copyparty na ścieżce `/public` --- zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
   - serwery gier na portach 25565–25600, przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika

@@ -28,7 +28,7 @@ Projekt podzielony został logicznie i funkcjonalnie, według sposobu wdrażania
 
 - `.mise.toml` oraz `mise.lock` --- deklaracja narzędzi wymaganych w projekcie, instalowanych przez `mise`
 - `pyproject.toml` oraz `uv.lock` --- wymagania pythonowe
-- `.env` --- jedyny sekret lokalny: token do Bitwarden Secrets Manager (wzór w `.env.example`)
+- `.env` --- jedyny sekret wpisywany ręcznie: token do Bitwarden Secrets Manager (wzór w `.env.example`)
 - `scripts/setup-env.sh` --- skrypt wczytujący pozostałe sekrety do powłoki dewelopera
 - `.pre-commit-config.yaml` oraz `.kube-linter.yaml` --- reguły sprawdzające kod w GitHub Actions oraz przed wypuszczeniem go poza kopię lokalną
 - `renovate.json5` --- zasady automatycznych aktualizacji
@@ -49,10 +49,10 @@ Wiele akcji i wymagań jest na tak niskim poziomie i na tyle niezmiennych, że z
 1. Zainstalować Proxmox VE na wybranej maszynie i wygenerować token do jego API.
 2. Stworzyć pule ZFS `Storage` oraz `SSDStage`.
 3. Zmapować w Proxmoxie kartę graficzną jako `gpu` oraz koordynator USB Zigbee (łączność z urządzeniami inteligentnego domu) jako `Zigbee`.
-4. Zdefiniować w Tailscale tag `tag:ci`, a maszynę z Proxmoxem dodać do sieci z tagiem `tag:proxmox`.
+4. Zdefiniować w Tailscale tagi `tag:ci` i `tag:proxmox`, a maszynę z Proxmoxem dodać do sieci z tagiem `tag:proxmox`.
 5. Przypisać w routerze maszynie statyczny adres IP `192.168.1.10`, ograniczyć pulę DHCP do `192.168.1.180-253` oraz przekierować porty 80 i 443 na adres Traefika `192.168.1.11`.
 6. Stworzyć aplikację GitHub z dostępem do sekretów i zmiennych repozytorium oraz zainstalować aplikację Renovate.
-7. Stworzyć w Bitwarden Secrets Manager 2 projekty: `interstellar` na sekrety ręczne i `interstellar-generated` na sekrety tworzone przez Terraform.
+7. Stworzyć w Bitwarden Secrets Manager 2 projekty: `interstellar` na sekrety ręczne i `interstellar-generated` na sekrety tworzone przez Terraform, a identyfikatory organizacji i projektów wpisać do `bitwarden-store.yaml` i `bitwarden-store-generated.yaml` w repozytorium.
 8. Wygenerować osobne tokeny do Bitwarden Secrets Manager dla dewelopera, GitHub Actions (sekret `BW_ACCESS_TOKEN`) i klastra.
 9. W projekcie `interstellar` uzupełnić sekrety wymienione wraz z uprawnieniami w `SETUP.md`.
 
@@ -64,7 +64,7 @@ Z racji tego, że projekt był tworzony na dużej liczbie maszyn, od laptopów z
 
 Trzema komendami --- `mise trust`, `mise install` i `mise run install` --- instalowane są wszelkie zależności narzędziowe projektu (zadeklarowane wcześniej m.in. w `.mise.toml` i `mise.lock`). Następnie w pliku `.env` skopiowanym z `.env.example` uzupełnia się pole `BWS_ACCESS_TOKEN` jednym z wcześniej wygenerowanych tokenów do Bitwarden Secrets Manager **z uprawnieniem do zapisu**.
 
-Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy uruchomić skrypt komendą `source scripts/setup-env.sh`. Dzięki niemu zostaną one wpisane do aktualnej powłoki jako zmienne środowiskowe, z których niedługo skorzysta Terraform. Ważne jest, że nie zostaną one zapisane na stałe, tylko do końca aktywnej sesji powłoki, więc po ponownym uruchomieniu okna terminala ten krok trzeba ponowić.
+Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy uruchomić skrypt komendą `source scripts/setup-env.sh`. Dzięki niemu zostaną one wpisane do aktualnej powłoki jako zmienne środowiskowe, z których niedługo skorzysta Terraform. Ważne jest, że nie zostaną one zapisane na stałe (poza konfiguracją i kluczem OCI w `~/.oci/`), tylko do końca aktywnej sesji powłoki, więc po ponownym uruchomieniu okna terminala ten krok trzeba ponowić.
 
 ### Wdrażanie
 
@@ -108,7 +108,7 @@ Po wykonaniu `terraform apply` powstają:
   - token i certyfikat do Bitwarden Secrets Manager dla External Secrets Operator
   - Cilium oraz Argo CD, które wdraża resztę folderu `Kubernetes/`
 
-Maszyny wirtualne zostały od siebie uzależnione w Terraformie, aby w momencie aktualizacji Talosa były aktualizowane po kolei zamiast naraz, co ogranicza przerwy techniczne. Gdy jedna maszyna przechodzi aktualizację, pozostałe są w stanie przejąć jej pracę.
+Maszyny wirtualne zostały od siebie uzależnione w Terraformie, aby w momencie aktualizacji Talosa były aktualizowane po kolei zamiast naraz, co ogranicza przerwy techniczne. Gdy jedna maszyna przechodzi aktualizację, pozostałe są w stanie przejąć jej pracę (poza usługami przypiętymi do sprzętu: Jellyfin i uczenie maszynowe Immicha na `talos-1`, drukarka na `talos-2`).
 
 #### Ansible
 
@@ -145,7 +145,7 @@ Program zapyta o pozwolenie, a wpisanie `yes` uruchamia migrację stanu na backe
 
 #### Samobudowa w Argo CD
 
-Od momentu wykonania kroku Ansible zasoby powinny już mieć wszystko, czego potrzebują do uruchomienia się. Można monitorować stan w terminalu przy pomocy skryptu `./scripts/setup-kubeconfig.sh`, który stworzy pliki konfiguracyjne potrzebne dla `talosctl` oraz `kubectl`, których to właśnie można użyć do podglądu aktualnego stanu systemu.
+Od momentu wykonania kroku Ansible zasoby powinny już mieć wszystko, czego potrzebują do uruchomienia się (z wyjątkiem Grafany, Immicha, Pelicana i panelu CrowdSec, czekających na sekrety z `Terraform/apps`). Można monitorować stan w terminalu przy pomocy skryptu `./scripts/setup-kubeconfig.sh`, który stworzy pliki konfiguracyjne potrzebne dla `talosctl` oraz `kubectl`, których to właśnie można użyć do podglądu aktualnego stanu systemu.
 
 Argo CD powinno po jakimś czasie przejść w stan Synced, po drodze tworząc przestrzenie nazw, wolumeny, definicje, deploymenty i na końcu zasoby spoza standardu Kubernetes.
 
@@ -168,7 +168,7 @@ cd Terraform/apps
 terraform init -backend-config=../backend.auto.hcl && terraform apply
 ```
 
-Terraform stworzy wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin oraz AdGuard. Od tej chwili cały rozwój aplikacji może iść wyłącznie przez repozytorium GitHub, a logowanie w każdej aplikacji przechodzi przez centralny system OIDC Authentika.
+Terraform stworzy wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin oraz AdGuard. Od tej chwili cały rozwój aplikacji może iść wyłącznie przez repozytorium GitHub, a logowanie przechodzi przez centralny system Authentika (OIDC albo pośrednik `forward-auth`).
 
 ## Historia i rozwój
 
@@ -182,7 +182,7 @@ Następnie w lipcu tego samego roku doszły GitHub Actions, Tailscale SSH oraz R
 
 ### k3s i IaC
 
-Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Na tamtą chwilę był to tylko jeden węzeł k3s, który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani dodatkowej warstwy wirtualizacji.
+Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Na tamtą chwilę był to tylko jeden węzeł k3s (lekkiej dystrybucji Kubernetesa), który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani dodatkowej warstwy wirtualizacji.
 
 ### Talos Linux, Argo CD i maszyny wirtualne
 

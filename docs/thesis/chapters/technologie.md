@@ -80,7 +80,7 @@ Proxmox został wybrany dzięki dobrej warstwie wirtualizacji maszyn KVM oraz mn
 **Alternatywy:**
 
 - Ubuntu z Docker Compose --- wymagałby dodatkowej pracy, żeby dodać wszystkie potrzebne funkcje
-- VMware ESXi --- odpadł z powodu braku darmowej wersji [@vmware-vsphere9-faq]
+- VMware ESXi --- odpadł z powodu braku darmowej wersji w najnowszym wydaniu [@vmware-vsphere9-faq]
 - Unraid --- limity w wersji najtańszej, między innymi maksymalnie 6 obsługiwanych dysków z 8 używanych w aktualnej konfiguracji, znacząco ograniczają możliwości rozbudowy systemu [@unraid-cennik]
 
 ### Kubernetes
@@ -94,7 +94,7 @@ Był to również jasny następny krok po narzędziu Docker Compose z poprzednic
 **Alternatywy:**
 
 - Docker Compose --- działa w założeniu na jednej maszynie, bez możliwości rozłożenia pracy na większą liczbę maszyn
-- Nomad, Docker Swarm --- własne, oddzielne orkiestratory, ograniczają do konkretnej technologii zamiast popularniejszego w świecie IT Kubernetesa [@nomad-intro; @docker-swarm]
+- Nomad, Docker Swarm --- oddzielne orkiestratory, mniej popularne od Kubernetesa i bez wsparcia w Argo CD, Longhornie i ESO [@nomad-intro; @docker-swarm]
 
 ### Talos Linux
 
@@ -106,7 +106,7 @@ Talos wpasowuje się w wymaganie deklaratywności z użyciem Kubernetesa --- od 
 
 ### Cilium
 
-Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne inne rozwiązanie nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy, wymagające dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
+Pierwotnie Cilium miał być tylko łącznikiem z siecią zewnętrzną, ponieważ żadne z porównanych rozwiązań nie pozwalało na odczyt oryginalnego adresu IP zapytania do serwerów gier, jednocześnie wystawiając wiele serwisów na jednym adresie IP [@cilium-kpr; @cilium-lbipam]. Okazało się jednak, że jest w stanie zastąpić każdą inną pojedynczą funkcję, którą domyślnie obsługują oddzielne serwisy, wymagające dodatkowej konfiguracji, dlatego Cilium odpowiada również za:
 
 - sieć między podami (najmniejszymi jednostkami uruchomieniowymi Kubernetesa)
 - sieć pomiędzy usługami
@@ -153,11 +153,11 @@ To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozos
 
 ### Longhorn
 
-To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym węźle, co pomaga utrzymać zasadę nadmiarowości, zachowując wydajność [@longhorn-concepts].
+To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każdym węźle, co pomaga utrzymać zasadę nadmiarowości [@longhorn-concepts].
 
 **Alternatywy:**
 
-- Rook-Ceph --- dokumentacja dla klastra tej wielkości wymaga min. 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
+- Rook-Ceph --- suma minimów z dokumentacji dla klastra tej wielkości to 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
 - OpenEBS Mayastor --- wysokie wymagania CPU
 - democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
 
@@ -174,7 +174,7 @@ Grafana to miejsce do wyświetlania statystyk z wielu źródeł naraz oraz zarz�
 
 Podejście IaC często wymaga wielu niezależnych od siebie narzędzi, dlatego trzeba było znaleźć coś, co działa we wszystkich miejscach, gdzie używane są sekrety.
 
-Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo do odczytania sekretów wymaga tylko jednego klucza na maszynę. Jedyną rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów [@eso-bitwarden].
+Po sprawdzeniu opcji okazało się, że Bitwarden Secrets Manager ma hojne limity dla darmowego planu, a sama w sobie implementacja jest prosta, bo do odczytania sekretów wymaga tylko jednego klucza na maszynę. Rzeczą dodatkową był wymóg użycia External Secrets Operator (ESO) w Kubernetesie, czyli uniwersalnego łącznika pomiędzy systemem sekretów Kubernetesa i menedżerami sekretów, wraz z serwerem pośredniczącym Bitwarden SDK Server [@eso-bitwarden].
 
 **Alternatywy:**
 
@@ -206,7 +206,7 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 
 ### Tailscale
 
-Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh]. Jest też łącznikiem z klastrem, do którego buduje niezależną i zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
+Dostęp do API administracyjnych (np. Kubernetesa i Talosa) przez swoją naturę nie może być kontrolowany przez przeglądarkę. Docelowym klientem takiego serwisu jest narzędzie, a nie graficzna strona, dlatego przyjęty został wymóg weryfikowania urządzenia poprzez dodanie go do sieci prywatnej przed pierwszym dostępem [@tailscale-how]. Tailscale wyróżnia się na tle swoich alternatyw dzięki wielu pomocnym w tym projekcie funkcjom, jak używanie go jako narzędzia do logowania SSH bez potrzeby wymiany kluczy [@tailscale-ssh]. Jest też łącznikiem z klastrem, do którego buduje zaszyfrowaną drogę dostępu [@tailscale-k8s-api-proxy].
 
 **Alternatywy:**
 
