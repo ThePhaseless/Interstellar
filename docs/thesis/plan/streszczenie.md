@@ -1,6 +1,6 @@
 # Przewodnik: main.tex (streszczenia, bibliografia i elementy formalne)
 
-Rola: ten przewodnik obejmuje wszystko, co w pracy nie jest rozdziałem: stronę 5 ze streszczeniem po polsku i angielsku oraz słowami kluczowymi, bibliografię, stronę tytułową, oświadczenia, zgodę na udostępnienie, wykaz narzędzi GSI i oddanie pracy w dziekanacie. Streszczenie to skrót całej pracy w pięciu zdaniach: pytanie, cel, co powstało, wynik pomiarów, wniosek; dlatego piszesz je na samym końcu, po `podsumowanie.md`. Reszta to dane do wpisania w `main.tex` i czynności do odhaczenia.
+Rola: ten przewodnik obejmuje wszystko, co w pracy nie jest rozdziałem: stronę 5 ze streszczeniem po polsku i angielsku oraz słowami kluczowymi, bibliografię, stronę tytułową, oświadczenia, zgodę na udostępnienie, wykaz narzędzi GSI i oddanie pracy w dziekanacie. Streszczenie to skrót całej pracy w kilku zdaniach: cel, co powstało, wynik pomiarów, wniosek; dlatego piszesz je na samym końcu, po `podsumowanie.md`. Reszta to dane do wpisania w `main.tex` i czynności do odhaczenia.
 Budżet: dwa streszczenia po ≤ 1000 znaków (~5 zdań, ~130 słów), razem ~260 słów, poza słowami rozdziałów; reszta to dane i czynności.
 Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i liczenie znaków (część 4, pytanie 3); od razu, bez czekania: zapis danych GSI z transkrypcji (część 5). Tydzień 6 (12–18.01): streszczenia i słowa kluczowe, bibliografia; najpierw muszą być gotowe `weryfikacja.md`, `koszty.md` (tydzień 5) i `podsumowanie.md` (tydzień 6), bo streszczenie bierze z nich liczby i wniosek. Tydzień 7 (19–25.01): poprawki, JSA, druk, płyta. Złożenie w dziekanacie do 31.01.2027.
 
@@ -38,8 +38,8 @@ Kiedy: tydzień 1 (11–14.12): pytania do promotora o wydział, krój pisma i l
 - Limit: ~130 słów to mniej więcej 1000 znaków ze spacjami [wniosek: polskie słowo ma średnio 6–7 liter plus spacja], więc mieścisz się na styk. Licz znaki na czystym tekście, nie na źródle LaTeX-a (`z~wykorzystaniem` ma tyldę zamiast spacji, polecenia też dokładają znaki); `wc -m` liczy spacje i znaki końca wiersza.
 
 **Rozkład na zdania:**
-1. Problem: pytanie z wstępu (część 2, akapit 1) w krótszej postaci; oba człony tytułu, przykłady usług najwyżej hasłami („zdjęcia, pliki, DNS, gra”).
-2. Cel główny: zadanie + trzy cechy w kolejności autora + kryterium kosztu jako „≤ 2 × subskrypcje”.
+1. Bez pytania (decyzja autora 2026-12-29: pytanie zostaje tylko we wstępie, sekcja „Cel”).
+2. Od razu cel główny: oba człony tytułu, przykłady usług hasłami („zdjęcia, pliki, DNS, gra”); zadanie + trzy cechy w kolejności autora + kryterium kosztu jako „≤ 2 × subskrypcje”.
 3. Co powstało: jeden serwer, klaster, repozytorium jako jedyny opis konfiguracji, model GitOps; 2–3 nazwy narzędzi.
 4. Weryfikacja: wyliczenie miar (prywatność, dostępność, trwałość, koszt, dryf) i 1–2 liczby z wynikiem wobec progu.
 5. Wniosek: czy cel osiągnięty i z jakim zastrzeżeniem, tymi samymi słowami kluczowymi co w `podsumowanie.md`.
