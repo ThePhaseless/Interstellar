@@ -262,12 +262,13 @@ Sprawdza N3 (naprawy przez repo czy ręcznie) i N4. F5 sprawdza część 5; z hi
 **Po co:** czytelnik widzi awarię, której przyczyna leżała poza kodem, więc IaC jej nie wykrył ani nie naprawił. Znaczenie: granica podejścia; router poza repo jako realne ryzyko.
 
 **Treść do przekazania:**
-- Objawy na węźle talos-3: znikanie stanu Ready mniej więcej co godzinę, timeouty etcd, nieudane odnowienia dzierżaw kubeleta, burze odbudów replik Longhorna, zawieszony klient NFSv4; wyglądało na awarię węzła albo hypervisora.
+- Objawy na węźle talos-3: znikanie stanu Ready mniej więcej co godzinę, timeouty etcd, nieudane odnowienia dzierżaw kubeleta, burze odbudów replik Longhorna; wyglądało na awarię węzła albo hypervisora.
 - Przyczyna: pula DHCP routera obejmowała prawie całą podsieć (`192.168.1.2-253`); po zaplanowanym restarcie routera w poniedziałek 2026-09-21 o 03:00 dekoder TV dostał ten sam adres co talos-3. Ruch powrotny z internetu → dekoder: 100% utraty odpowiedzi DNS na talos-3, brak wychodzącego TCP, sieć lokalna sprawna.
-- Doraźne gaszenie skutków w trakcie incydentu (2026-09-21 i noc na 22): wygaszenie klienta NFSv4 talos-3 po stronie serwera (bez restartu węzła), pauza odbudów Longhorna.
+- Doraźne gaszenie skutków (noc z 21 na 22 września): pauza odbudów Longhorna.
+- Osobny problem z tego samego dnia, nie skutek DHCP: zbyt duży bufor zapisu ZFS na hoście blokował etcd i zawiesił klienta NFSv4 na talos-3 (poprawka w Ansible, commit `34899c2e`). Nie mieszać z tą awarią.
 - Naprawa ręczna na routerze, poza kodem: zawężenie puli DHCP do `192.168.1.180-253` i drugi restart routera, bo zmiana puli nie odbiera wydanej dzierżawy. Potwierdzenie 2026-09-22 11:21: jedna odpowiedź ARP, utrata DNS 100% → 0%, TCP 0/5 → 5/5.
 - Czas: od restartu routera (poniedziałek 03:00) do potwierdzenia (wtorek 11:21), ok. 32 h górnej granicy [wniosek]; przed okresem Mimira.
-- Wniosek dla N3: router jest jedną z 6 warstw poza kodem; ta awaria to krok poza repo, który trzeba spisać [wniosek].
+- Wniosek dla N3: router jest jedną z 6 warstw poza kodem; krok ręczny jest spisany: pula DHCP w wymaganiach wstępnych (`implementacja.md` w. 53) i we wpisie w `CLAUDE.md`.
 
 **Rozkład na zdania:**
 1. Objawy na węźle i dlaczego myliły.
@@ -279,7 +280,7 @@ Sprawdza N3 (naprawy przez repo czy ręcznie) i N4. F5 sprawdza część 5; z hi
 
 **Cytuj:** nic.
 
-**Dowody:** [9903e08](https://github.com/ThePhaseless/Interstellar/commit/9903e08) (przyczyna, start o 03:00 w poniedziałek), [67466a5](https://github.com/ThePhaseless/Interstellar/commit/67466a5) (potwierdzenie po drugim restarcie), [1b7ad54](https://github.com/ThePhaseless/Interstellar/commit/1b7ad54) (wygaszenie klienta NFSv4 na talos-3), [f75a932](https://github.com/ThePhaseless/Interstellar/commit/f75a932) (pauza odbudów Longhorna), [CLAUDE.md](../../../CLAUDE.md) (wpis o puli DHCP), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.2: router „nie”; B.6)
+**Dowody:** [9903e08](https://github.com/ThePhaseless/Interstellar/commit/9903e08) (przyczyna, start o 03:00 w poniedziałek), [67466a5](https://github.com/ThePhaseless/Interstellar/commit/67466a5) (potwierdzenie po drugim restarcie), [34899c2](https://github.com/ThePhaseless/Interstellar/commit/34899c2) i [034599f](https://github.com/ThePhaseless/Interstellar/commit/034599f) (osobny problem: ZFS i klient NFSv4), [f75a932](https://github.com/ThePhaseless/Interstellar/commit/f75a932) (pauza odbudów Longhorna), [CLAUDE.md](../../../CLAUDE.md) (wpis o puli DHCP), [odtwarzanie-i-koszty.md](../knowledge-base/odtwarzanie-i-koszty.md) (B.2: router „nie”; B.6)
 
 ## Część 5: trwałość (~150 słów + tabela)
 
