@@ -4,6 +4,8 @@ Rola: ostatni rozdział odpowiada na problem badawczy ze wstępu. Każdy cel szc
 Budżet: około 445 słów (245 + 100 + 100), 25 zdań (13 + 6 + 6), plus tabela.
 Kiedy: tydzień 6, 12–18.01.2027, razem z częścią 1 wstępu i streszczeniami; pod koniec tygodnia cała wersja idzie do promotora. Wcześniej muszą być gotowe: cele szczegółowe we wstępie (część 2, tydzień 1, 11–14.12.2026), inwentarz prywatności, inwentarz kopii i próbne odtworzenie z Borga (tydzień 2), drugi przebieg dryfu, eksport z Mimira oraz rozdziały `weryfikacja.md` i `koszty.md` (tydzień 5, 05–11.01.2027).
 
+Nagłówek w pliku: `# Podsumowanie {-}` (bez numeru, bez podrozdziałów; uwaga promotora z 2026-12-29).
+
 ## Część 1: cele szczegółowe a wyniki (~245 słów + tabela)
 
 Każdy akapit tej części ma trzy warstwy: co jest ustalone już dziś (progi, daty, awarie), reguła oceny i wynik, który wpisujesz po pomiarach. Wyników jeszcze nie ma: dryf, eksport z Mimira, oba inwentarze, próbne odtworzenie i faktura za prąd są przed tobą.

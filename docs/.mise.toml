@@ -27,7 +27,7 @@ mkdir -p build/chapters
 for f in chapters/*.md; do
   tex="build/${f%.md}.tex"
   pandoc "$f" -o "$tex" --from=markdown-auto_identifiers --top-level-division=chapter \\
-    --natbib --wrap=preserve --syntax-highlighting=none --lua-filter=arrows.lua --lua-filter=figures.lua
+    --natbib --wrap=preserve --syntax-highlighting=none --lua-filter=spacje.lua --lua-filter=arrows.lua --lua-filter=figures.lua
   # twarda spacja po "s." w [@klucz, s. 12], żeby numer strony nie przechodził do nowej linii
   sed -i 's/\\\\citep\\[s\\. /\\\\citep[s.~/g' "$tex"
 done

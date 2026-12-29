@@ -34,7 +34,7 @@
   \draw[->] (ans) -- (carbon);
   \draw[->] (tfa) -- (apps);
   % stan i sekrety
-  \node[magazyn] (state) at (8.8,-10.8) {Stan\\Terraforma};
+  \node[magazyn] (state) at (8.8,-10.8) {Plik stanu\\Terraform};
   \draw[<->] (tfa) -- (state);
   % biała obwódka przerywa linie pod spodem: skrzyżowanie bez połączenia
   \draw[<->, preaction={draw, white, line width=4pt}] ([yshift=-0.25cm]tfi.east) -- ++(0.5,0) |- (state.east);
@@ -49,3 +49,4 @@
   \draw[->] (bw.west) -| (eso);
   \draw[->] (eso) -- (k8s);
 \end{tikzpicture}%
+\objasnienia{\ciagla{kierunek przesyłania zmian i danych}\dwustronna{odczyt i zapis}\ramka{model wdrażania}}%

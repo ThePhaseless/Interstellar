@@ -319,7 +319,7 @@
 		\vspace{1cm}
 	\end{flushright}
 	\begin{flushleft}
-	    {\normalsize{Warszawa, rok \@date}}\\
+	    {\normalsize{Warszawa, \@date}}\\
 	    \vfill
 	    \conditionaldepartmentfooter
 	\end{flushleft}

@@ -1,7 +1,7 @@
 \begin{tikzpicture}[rysunek]
   \tikzset{nr/.style={circle, fill=black, text=white, font=\scriptsize\bfseries, inner sep=1.5pt, minimum size=0.45cm}}
   % krok 1: jeden apply
-  \node[magazyn, minimum width=2.8cm] (bucket) at (1.45,0) {Bucket\\na stan};
+  \node[magazyn, minimum width=2.8cm] (bucket) at (1.45,0) {Kontener\\na stan};
   \node[element, minimum width=2.8cm] (vm)     at (5.15,0) {Maszyny\\wirtualne};
   \node[element, minimum width=2.8cm] (k8s)    at (8.85,0) {Klaster\\Kubernetes};
   \node[element, minimum width=2.8cm] (argo)   at (12.55,0) {Cilium,\\Argo CD};
@@ -27,3 +27,4 @@
   \draw[->] (apps) -- (ok);
   \foreach \n/\k in {ans/2, stan/3, sync/4, apps/5} \node[nr] at (\n.north west) {\k};
 \end{tikzpicture}%
+\objasnienia{\ciagla{kolejność: wynik potrzebny w następnym kroku}\ramka{jedno \texttt{terraform apply}}\numer{numer kroku}}%

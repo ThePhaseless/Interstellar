@@ -12,7 +12,7 @@ Ta tabela jest jedynym miejscem z budżetami; nagłówki przewodników podają t
 
 | Przewodnik | Plik w pracy | Słowa | Strony | Rysunki, tabele, listingi |
 | --- | --- | --- | --- | --- |
-| [wstep.md](wstep.md) | `chapters/wstep.md` | 1550 | 6 | opcjonalnie tabela repozytoriów |
+| [wstep.md](wstep.md) | `chapters/wstep.md` (część 1), `chapters/koncepcja.md` (część 2), `chapters/pojecia.md` i `chapters/podobne-rozwiazania.md` (część 3) | 1550 + rozbudowa opisu podobnych rozwiązań | 6–8 | tabela porównania, obrazy z opisywanych repozytoriów |
 | [technologie.md](technologie.md) | `chapters/technologie.md` | 1900 | 7–8 | tabela wymaganie → sprawdzenie |
 | [projekt.md](projekt.md) | `chapters/projekt.md` | 1750 | 7 | 3 rysunki |
 | [implementacja.md](implementacja.md) | `chapters/implementacja.md` | 1320 | 6 | 2 listingi |
@@ -59,7 +59,7 @@ Autora, wiążące:
 
 Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmienić):
 
-- Cel i zakres oraz przegląd literatury są częściami `wstep.md`; [Z100] §7 dopuszcza przegląd we wstępie.
+- Układ po uwagach promotora z 2026-12-29: Wstęp i Podsumowanie bez numeru i bez podrozdziałów, potem 1 Koncepcja pracy, 2 Podstawowe pojęcia, 3 Podobne rozwiązania, 4 Technologie, 5 Projekt, 6 Implementacja, 7 Weryfikacja, 8 Koszty. Trzeci stopień nagłówków (`###`) tylko w Technologiach. Lista tego, co zostało autorowi: [uwagi-promotora-2026-12-29.md](uwagi-promotora-2026-12-29.md).
 - Historia: okres sprzed repozytorium we wstępie, okresy E1–E5 i CGNAT tylko w [implementacja.md](implementacja.md), część 7 (około 180 słów, bez tabeli).
 - Użycie GSI przy pisaniu pracy i udział agentów AI w kodzie opisujesz we wstępie ([wstep.md](wstep.md), część 1, akapit 4); osobnej części o wkładzie własnym nie ma (decyzja autora 2026-12-27).
 - Awarie z historii: dwie; trzecia tylko kosztem innej części.
@@ -74,7 +74,7 @@ Ustalenia planu z 2026-12-11, wynikające z decyzji wyżej (autor może je zmien
 5. Stos mediów w zakresie pracy ([wstep.md](wstep.md), pytanie 5).
 6. Czy odnośnik do publicznego repozytorium z hashem commita wystarczy zamiast dodatku z pełnym kodem.
 7. Termin: 31.01 albo 30.06 zależnie od semestru ([RS] §34 ust. 1); przedłużenie do 6 miesięcy na wniosek zaopiniowany przez promotora ([RS] §34 ust. 2).
-8. Czy sekcja „Motywacja” we wstępie może zostać w pierwszej osobie, skoro reszta pracy jest bezosobowa.
+8. Rozstrzygnięte 2026-12-29: motywacja we wstępie jest bezosobowa.
 
 ## 2. Granice: gdzie trafia który fakt
 
@@ -114,9 +114,11 @@ Twardy termin ma tylko eksport z Mimira.
 - Każde wymaganie ma test albo jawne „bez testu”, a każdy wynik ma interpretację.
 - Własny kod (wtyczka Traefika) nazywasz własnym tam, gdzie go opisujesz.
 - Rysunki i listingi zajmują najwyżej około 25% pracy. Pełny kod jest w repozytorium.
-- Rozdział nie ma tylko jednego podrozdziału. Czwartego poziomu nagłówków (`####`) unikasz.
+- Rozdział nie ma tylko jednego podrozdziału. Pod tytułem rozdziału stoi wprowadzenie, zanim zacznie się pierwszy podrozdział. Nagłówków `###` używasz tylko w Technologiach.
+- Nazw własnych nie odmieniasz („w narzędziu Terraform”). Jedne terminy w całej pracy: usługa, katalog, polecenie, kopia zapasowa, przechowywać, przesyłać i pobierać zmiany.
+- Rysunek, tabela i listing mają odwołanie w tekście na tej samej stronie.
 - Treści, które powstały z pomocą GSI, oznaczasz według [PO9] ([struktura-pracy.md](../knowledge-base/struktura-pracy.md), §7).
-- Jedna forma osoby w całej pracy: bezosobowa („założono”, „zakłada się”), decyzja autora 2026-12-13. Wyjątek: sekcja „Motywacja” we wstępie (osobista geneza projektu) zostaje w pierwszej osobie (pytanie 8 w §1).
+- Jedna forma osoby w całej pracy: bezosobowa („założono”, „zakłada się”), decyzja autora 2026-12-13. Dotyczy też motywacji we wstępie (uwaga promotora z 2026-12-29).
 - Bez wersji narzędzi w tekście (ustalenie z 2026-12-08). Wersja w materiałach to tło, gdy tłumaczy ograniczenie.
 - Każde twierdzenie o narzędziu ma cytowanie; klucze są w [literatura.md](literatura.md), wpisy przenosisz do `bibliography.bib`.
 - Niczego nie powtarzasz między plikami, tylko odsyłasz (§2).
