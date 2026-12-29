@@ -92,6 +92,11 @@ resource "jellyfin_plugin" "file_transformation" {
   repository = jellyfin_plugin_repository.iamparadox
 }
 
+resource "jellyfin_plugin" "javascript_injector" {
+  name       = "JavaScript Injector"
+  repository = jellyfin_plugin_repository.n00bcodr
+}
+
 # Jellyfin loads plugins only at startup, so a version change, including one
 # Jellyfin's auto-update installed, restarts it to load that build.
 resource "jellyfin_restart" "jellyfin_security" {
@@ -108,10 +113,14 @@ resource "jellyfin_restart" "jellyfin_security" {
     jellyfin_plugin.intro_skipper,
     jellyfin_plugin.jellyfin_enhanced,
     jellyfin_plugin.file_transformation,
+    jellyfin_plugin.javascript_injector,
   ]
 
   triggers = {
     plugin_version = jellyfin_plugin.jellyfin_security.version
+    # Set at install and unchanged by updates: the plugin's configuration below
+    # needs it loaded, but its auto-updates can wait for the next restart.
+    javascript_injector_id = jellyfin_plugin.javascript_injector.id
   }
 }
 
@@ -228,6 +237,24 @@ resource "jellyfin_plugin_configuration" "intro_skipper" {
   configuration_json = jsonencode({
     # Lets Intro Skipper change the web player's skip button.
     UseFileTransformationPlugin = true
+  })
+}
+
+resource "jellyfin_plugin_configuration" "javascript_injector" {
+  plugin_id  = jellyfin_plugin.javascript_injector.id
+  depends_on = [jellyfin_restart.jellyfin_security]
+
+  # Keys left out keep the value the plugin has.
+  merge = true
+
+  configuration_json = jsonencode({
+    CustomJavaScripts = [{
+      Name    = "Default audio language"
+      Script  = file("${path.module}/files/jellyfin/default-audio.js")
+      Enabled = true
+      # Runs after login, when there is a user to configure.
+      RequiresAuthentication = true
+    }]
   })
 }
 
