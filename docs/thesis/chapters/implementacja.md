@@ -70,7 +70,7 @@ Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy
 
 Gdy wszystkie sekrety zostały już załadowane, można zacząć stawianie zasobów z folderu `Terraform/` (krok 1 na rysunku \ref{fig:budowa}):
 
-```
+```bash
 # stan lokalnie: bucket na plik stanu tworzy dopiero ten apply
 echo 'terraform { backend "local" {} }' > backend_override.tf
 # pobranie dostawców (providerów)
@@ -178,15 +178,15 @@ Poniżej opisane będą główne etapy rozwoju projektu:
 
 1 stycznia 2024 roku zostało założone repozytorium z tym projektem. Zawierało wtedy tylko pliki docker-compose oraz parę skryptów. Na tamtą chwilę wszystko było wdrażane ręcznie, ale był to już moment, gdy powstawały skrypty dla ułatwienia pracy w przyszłych odtworzeniach systemu. Dodatkowo cały ruch był przekierowywany przez VPS na Oracle, czego przyczyną był CG-NAT, czyli brak publicznego adresu IP od dostawcy internetu.
 
-Następnie w lipcu tego samego roku doszły GitHub Actions, Tailscale SSH oraz Renovate. Nie było jednak żadnego systemu do wykrywania dryfu, żadnego monitoringu oraz kopii zapasowych, a zmiany w większości były wdrażane najpierw ręcznie, potem dopiero wrzucane na repozytorium przez CI.
+Następnie w lipcu tego samego roku doszły GitHub Actions, Tailscale SSH oraz Renovate. Nie było jednak żadnego systemu do wykrywania dryfu, żadnego monitoringu oraz kopii zapasowych, a zmiany w większości były wdrażane najpierw ręcznie, potem dopiero wrzucane na repozytorium (od kwietnia 2025 przez CI).
 
 ### k3s i IaC
 
-Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Na tamtą chwilę był to tylko jeden węzeł k3s (lekkiej dystrybucji Kubernetesa), który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani dodatkowej warstwy wirtualizacji.
+Rok później, bo w lipcu 2025, zostały wypchnięte zmiany, które po raz pierwszy zawierały w sobie pliki Terraform oraz Ansible. Było to również pierwsze podejście do Kubernetesa. Na tamtą chwilę był to tylko jeden węzeł k3s (lekkiej dystrybucji Kubernetesa), który w dodatku był kontenerem LXC, a nie pełną maszyną wirtualną, więc nie było ani zalet wielu maszyn naraz, ani zalet dodatkowej warstwy wirtualizacji.
 
 ### Talos Linux, Argo CD i maszyny wirtualne
 
-To implementacja aktualna --- weszła w lutym 2026 --- zawierała w sobie kompletne odnowienie infrastruktury, czyli zamiast jednego kontenera weszły 3 maszyny wirtualne z Talos Linux, stan aktualny trzymany przez Argo CD, automatyczne wdrażanie i dużo szersze definicje w Terraformie.
+Jest to implementacja aktualna --- wdrożona w lutym 2026. Zawierała w sobie kompletne odnowienie infrastruktury, czyli zamiast jednego kontenera weszły 3 maszyny wirtualne z Talos Linux, stan aktualny trzymany przez Argo CD, automatyczne pobieranie zmian z repozytorium i dużo szersze definicje w Terraformie.
 
 W drugiej połowie 2026 roku projekt przeszedł też przegląd bezpieczeństwa, po którym dodano filtrowanie sieci pomiędzy serwisami przez NetworkPolicy w Kubernetesie, a z powodu zmiany dostawcy internetu wycofano VPS na Oracle jako proxy do serwera domowego, który ma teraz publiczny adres IP.
 

@@ -139,7 +139,7 @@ Dostęp do serwisów przez przeglądarkę jest zabezpieczony na paru płaszczyzn
 - Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` (tożsamość potwierdzana tylko kontem Google) z następującymi wyjątkami:
   - Jellyfin i Immich mają własne logowanie, również używające Authentika w postaci OIDC
   - Copyparty na ścieżce `/public` --- zawiera pliki kompletnie publiczne, żeby dowolna osoba w internecie mogła je pobrać
-  - serwery gier na portach 25565–25600, przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika
+  - serwery gier na portach 25565–25600 oraz 2456 (Valheim), przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefika, CrowdSec i Authentika
 
 Dostęp może również zostać przypisany na podstawie grup, dowolnie je mieszając. Aktualnie dostępne są grupy:
 
@@ -174,7 +174,7 @@ Należy pamiętać, że od zasady prywatności obowiązują wyjątki (podrozdzia
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik trwałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1 wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury i przekodowane filmy w Immich.
+Pomimo częściowego zastosowania technik trwałości danych, takich jak repliki Longhorna oraz RAIDZ, nie można traktować ich jako poprawną kopię zapasową, ponieważ ciągle uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1 wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej tylko 2 kopie danych, ale ciągle na 2 różnych mediach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa na Hetznerze), w tym 1 poza domem. Nad kopiami czuwają również powiadomienia na Grafanie informujące o braku udanego backupu od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury, przekodowane filmy w Immich oraz główny folder publiczny na serwerze plików.
 
 ![Położenie danych i droga kopii zapasowej](figures/kopia.tex){#fig:kopia}
 

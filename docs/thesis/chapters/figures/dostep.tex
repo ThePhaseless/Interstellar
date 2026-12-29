@@ -10,7 +10,7 @@
   \draw[->] (net.south) |- (rt.west);
   \draw[->] (lan.south) |- (rt.east);
   \node[element] (tr)  at (3.5,-3.3) {Traefik\\80, 443};
-  \node[element] (gry) at (6.4,-3.3) {Serwery gier\\25565--25600};
+  \node[element] (gry) at (6.4,-3.3) {Serwery gier\\2456, 25565--25600};
   \draw[->] (rt) -- (tr);
   \draw[->] (rt.south) -- ++(0,-0.3) -| (gry);
   \fill (rt.south) ++(0,-0.3) circle (1.5pt);

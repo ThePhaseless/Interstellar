@@ -8,14 +8,14 @@ Aby dało się ustalić zasady osiągnięcia celów, należało ustanowić wymag
 
 | ID | Wymaganie | Próg | Sprawdzenie |
 | ------ | ------------------------ | ------------------------------ | ------------------------------ |
-| F1 | Samodzielnie zarządzane serwisy dla zdjęć, plików, serwerów gier oraz DNS na domenie `nerine.dev` | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
-| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych na stronę logowania dla wszystkich serwisów, pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
+| F1 | Samodzielnie zarządzane serwisy dla zdjęć, plików i serwerów gier na domenie `nerine.dev` oraz DNS dostępny lokalnie i przez Tailscale | Dostęp do każdego serwisu | Potwierdzony dostęp do każdej usługi ręcznie oraz w metrykach Mimira |
+| F2 | Dostęp z internetu, ale tylko po logowaniu | Powrót niezalogowanych przeglądarek na stronę logowania dla wszystkich serwisów, pomijając wyjątki | Zapytania sieciowe przez internet bez uwierzytelnienia |
 | F3 | Dostęp serwisowy SSH, API Kubernetesa oraz Talosa i panel sterowania Proxmoxa tylko z sieci prywatnej | Odrzucenie zapytań płynących spoza sieci prywatnej | Wysyłanie zapytań sieciowych na te zasoby z sieci Tailscale i internetu |
 | F4 | Stan definiowany kodem z poprawianym dryfem | Plan Terraforma pokazuje brak zmian, wykluczając błędy providerów, oraz Argo CD utrzymuje klaster jako zdrowy i zsynchronizowany | `terraform plan` i weryfikacja Argo CD w panelu w dwóch różnych momentach w czasie |
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki z jej oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane tylko te wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
-| N3 | Repozytorium źródłem prawdy | Każda zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
+| N3 | Repozytorium źródłem prawdy | Każda dotychczasowa zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jej braku |
 | N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
@@ -146,10 +146,10 @@ To jeden z tych serwisów, które zostałyby wybrane, nawet gdyby nie był pozos
 
 **Alternatywy:**
 
-- Envoy Gateway --- wymaga cert-managera do zarządzania certyfikatami TLS
+- Envoy Gateway --- wymaga cert-managera do automatycznego odnawiania certyfikatów TLS [@envoy-gateway-cert-manager]
 - `ingress-nginx` --- wycofany [@k8s-ingress-nginx-retirement]
-- Caddy --- wymaga własnego obrazu dla wsparcia Cloudflare
-- HAProxy --- TLS wildcard przez DNS oznaczony jako eksperymentalny
+- Caddy --- wymaga własnego obrazu dla wsparcia Cloudflare [@caddy-cloudflare; @caddy-build]
+- HAProxy --- TLS wildcard przez DNS oznaczony jako eksperymentalny [@haproxy-acme]
 
 ### Longhorn
 
@@ -158,8 +158,8 @@ To w pełni otwartoźródłowy system do tworzenia wolumenów z repliką na każ
 **Alternatywy:**
 
 - Rook-Ceph --- suma minimów z dokumentacji dla klastra tej wielkości to 26 GiB RAM + 300 GB [@ceph-minimum-hardware]
-- OpenEBS Mayastor --- wysokie wymagania CPU
-- democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację
+- OpenEBS Mayastor --- wysokie wymagania CPU [@openebs-prerequisites]
+- democratic-csi --- wymaga skonfigurowania SSH do hosta ZFS, co niepotrzebnie zmniejsza bezpieczeństwo i izolację [@democratic-csi]
 
 ### Grafana + Mimir
 
@@ -200,9 +200,9 @@ Dostęp do serwisów miał być zawsze możliwy z internetu, z zastrzeżeniem, �
 
 **Alternatywy:**
 
-- Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu
+- Keycloak --- brak wbudowanego proxy `forward-auth`, więc zwiększa złożoność projektu [@keycloak-louketo]
 - Authelia --- dużo prostsze oprogramowanie, nie wspiera konfiguracji przez Terraform, tylko przez plik konfiguracyjny, sekrety lub zmienne środowiskowe [@authelia-config-methods]; ma ograniczone opcje grupowania użytkowników
-- oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w tych, które implementują własne logowanie
+- oauth2-proxy --- nie jest dostawcą tożsamości, tylko służy jako bramka do serwisów, więc nie da się go użyć w tych, które implementują własne logowanie [@oauth2-proxy-docs]
 
 ### Tailscale
 
