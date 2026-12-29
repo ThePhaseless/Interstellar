@@ -82,7 +82,7 @@ Projekt miał kilka założeń, które musiały być spełnione, żeby zakres ni
 - Użycie zewnętrznych serwisów jest dozwolone, gdy:
   - aplikacje lub ich dane tego wymagają, aby przetrwać lokalną awarię logiczną lub fizyczną
   - systemy zewnętrzne wymagają reputacji lub jakości, której odtworzenie jest trudne lub niemożliwe, bądź mają listę zaufanych systemów, które mogą z nimi wchodzić w interakcje --- na przykład wysyłanie wiadomości e-mail
-  - serwis używa danych, które już posiada
+  - serwis używa danych, które już posiada --- na przykład logowanie Google (imię, nazwisko, e-mail i ikona użytkownika)
 - Brak pełnego testu odbudowy spowodowany niemożnością odtworzenia identycznych warunków bez tracenia aktualnych danych
 
 ## Pojęcia
