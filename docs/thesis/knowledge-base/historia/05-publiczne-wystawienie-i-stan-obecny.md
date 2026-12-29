@@ -497,6 +497,28 @@ Grafana, Loki, Mimir, Promtail, Alloy, kube-state-metrics, node-exporter, shippe
 
 Hosty to subdomeny `nerine.dev` [plik [`Kubernetes/apps/kustomization.yaml`](../../../../Kubernetes/apps/kustomization.yaml)], [plik [`Kubernetes/bootstrap/kustomization.yaml`](../../../../Kubernetes/bootstrap/kustomization.yaml)], [wniosek: przypisanie namespace z plików `kustomization.yaml` poszczególnych katalogów]. NetworkPolicies leżą w osobnym katalogu i obejmują kilka namespace'ów [plik [`Kubernetes/apps/networkpolicies/`](../../../../Kubernetes/apps/networkpolicies)]. `metallb-system` zniknął 2026-12-01 [commit [`6781fa7`](https://github.com/ThePhaseless/Interstellar/commit/6781fa7), 2026-12-01].
 
+## 10. Zmiany po stanie z sekcji 9 (2026-12-12 → 2026-12-29)
+
+Stan na 2026-12-29, `main` w commicie `7d9586a2`. Tu jest tylko to, co zmienia opis systemu w pracy.
+
+- **2026-12-13:** aplikacja c-oop usunięta (`e9ce0812`).
+- **2026-12-14:** wyłączona telemetria i sprawdzanie aktualizacji w Grafanie, Longhornie i Authentiku (`2c718ca5`); awatary bez Gravatara, więc serwer nie wysyła skrótów e-maili (`82a2a560`).
+- **2026-12-15:** Terraform instaluje Cilium i Argo CD, a Argo CD nie renderuje już siebie ani Cilium (`17aa0204`, `d79a22c7`); ESO instaluje Argo CD razem z CRD (`0596c2c9`).
+- **2026-12-17:** certyfikat `bitwarden-sdk-server` wystawia Terraform i zapisuje wprost w klastrze, bez BWS (`2c8a9711`); przebiegi Terraforma w CI czekają w jednej kolejce na stan (`8919782a`).
+- **2026-12-18:** osobny token BWS na każdego odbiorcę: CI, każda stacja robocza, klaster (`1c6c8e96`).
+- **2026-12-19:** minory Authentika, Longhorna i Grafany czekają na człowieka (`3a0a2522`).
+- **2026-12-20:** VM-y Talosa mają 600 s na wyłączenie przy zamykaniu hosta (`8e71b7db`); Immich v4 i Postgres 19 (`dfb04596`, `d709025c`).
+- **2026-12-22:**
+  - każdy host bez własnej trasy dostaje 404, opcje TLS obejmują wszystkie hosty, doszły DMARC i DNSSEC (`53efc06a`, PR #843);
+  - ustawienia Bazarra w kodzie przez własnego dostawcę `ThePhaseless/bazarr` (`8461238c`, PR #845); każda wersja Bazarra i dostawcy czeka na człowieka; w kodzie widać też tłumaczenie napisów przez Google Gemini;
+  - dostawca Jellyfin zarządza wtyczkami, które były zainstalowane ręcznie (`eff0c445`, PR #840).
+- **2026-12-26:**
+  - minory Talosa czekają na człowieka tak jak minory Kubernetesa, a plan pada, gdy Talos nie obsługuje wersji Kubernetesa (`a55302c6`, PR #850);
+  - dyski systemowe VM bez `writethrough`, bo rozpakowywanie obrazów głodziło etcd przy drenowaniu (`a1b158ae`, PR #854).
+- **2026-12-26 → 2026-12-27:** własna usługa `subtitle-sync` synchronizuje napisy z mową (`ac824d40`, `7f7a9c26`, `cb840166`, PR #853, #859, #860).
+
+Skutek dla pracy: data stanu przesunięta na 2026-12-29 (`chapters/koncepcja.md`), zasady Renovate, wyjątki od logowania i wyjątki od BWS poprawione w rozdziałach.
+
 ## Pytania do autora
 
 1. Co dokładnie było źle w przekierowaniu portów 80/443 na routerze, poprawionym 2026-08-21?

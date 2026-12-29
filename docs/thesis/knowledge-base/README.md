@@ -2,6 +2,8 @@
 
 Materiał źródłowy do pracy „Projekt i implementacja zautomatyzowanego środowiska Homelab z wykorzystaniem Infrastructure as Code w procesie częściowej repatriacji usług chmurowych”. Opisuje, jak homelab wyglądał na początku, jak się zmieniał i dlaczego. Przy technologiach podaje alternatywy, ograniczenia i sytuacje, w których lepiej wybrać coś innego.
 
+Zmiany z 2026-12-12 → 2026-12-29 są w [historia/05](historia/05-publiczne-wystawienie-i-stan-obecny.md), sekcja 10; pozostałe pliki opisują stan z 2026-12-07 z dopiskami.
+
 Stan na 2026-12-07: gałąź `main` w commicie [`e51499c`](https://github.com/ThePhaseless/Interstellar/commit/e51499c). Bazę napisano najpierw na [`9b1d576`](https://github.com/ThePhaseless/Interstellar/commit/9b1d576) z 2026-11-25 (część plików już na [`e7ae5da`](https://github.com/ThePhaseless/Interstellar/commit/e7ae5da) z 2026-11-27), a potem uzupełniono o 56 commitów z zakresu `e7ae5da..e51499c` [wniosek: `git log e7ae5da..e51499c`]. Repo zaczyna się 2024-01-01, ale serwer działał już wcześniej. To, co było przed pierwszym commitem, da się tylko wywnioskować, a resztę zebrano jako pytania do autora. Pliki [odtwarzanie-i-koszty.md](odtwarzanie-i-koszty.md), [komponenty-platforma.md](komponenty-platforma.md) i [komponenty-aplikacje.md](komponenty-aplikacje.md) opisują dodatkowo stan po PR porządków z 2026-12-11 (#820, [`459b17a`](https://github.com/ThePhaseless/Interstellar/commit/459b17a)): sekrety ręczne tylko do odczytu, klucze API *arr z Terraformu, bramka Longhorna jako akcja `before_update`, nowy krok A bootstrapu, usunięte niedziałające polecenia odtwarzania. Stan sprzed PR zostaje tam opisany z datą.
 
 ## Pliki

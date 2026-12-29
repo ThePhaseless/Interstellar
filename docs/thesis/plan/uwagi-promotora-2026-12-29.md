@@ -13,7 +13,7 @@ Układ, kod, rysunki, sierotki, terminy i nazwy własne są już poprawione w `c
   - czym kierował się wybór: Kubernetes w domu, konfiguracja w kodzie, GitOps;
   - co dalej: dwa opisy, potem porównanie.
 - [projekt.md](../chapters/projekt.md), rozdział 5:
-  - co opisuje: stan systemu na 2026-12-20, bez kolejności budowania (ta jest w rozdziale 6);
+  - co opisuje: stan systemu na 2026-12-29, bez kolejności budowania (ta jest w rozdziale 6);
   - jak powstał podział: od sprzętu do aplikacji, a potem przekroje: zmiany, sieć, dostęp, dane, kopie, sekrety;
   - metodyka: wymagania z rozdziału 4, wdrożenie przez repozytorium, sprawdzenie w rozdziale 7; oznaczenia F i N w tytułach wskazują wymaganie.
 - [weryfikacja.md](../chapters/weryfikacja.md), rozdział 7: treść jest w [weryfikacja.md](weryfikacja.md), część 1.
@@ -52,10 +52,10 @@ Zostały zrzuty, które wymagają zalogowania; robisz je sam, bez adresów e-mai
 
 ## 4. Twierdzenia bez dowodu
 
-- [technologie.md](../chapters/technologie.md), 4.3.5 Terraform: „brak innej opcji ze wszystkimi wymaganymi funkcjami” wymaga wskazania, których funkcji brakuje; źródła są już przy alternatywach pod akapitem.
-- [technologie.md](../chapters/technologie.md), 4.3.6 Argo CD: „jednym z najpopularniejszych” wymaga źródła o popularności albo usunięcia.
-- [implementacja.md](../chapters/implementacja.md), 6.3: „Po wielu próbach wybrano” wymaga powodu (jeden plik wersji dla wszystkich narzędzi, działa na każdym z trzech systemów).
+- [implementacja.md](../chapters/implementacja.md), 6.3: „Wybrano narzędzie `mise`” wymaga powodu (jeden plik wersji dla wszystkich narzędzi, działa na każdym z trzech systemów).
+- CrowdSec i Renovate nie mają opisu w Technologiach, choć projekt na nich polega: jedno zdanie, dlaczego są poza wyborem, albo krótki opis z alternatywami i źródłem.
 - [wstep.md](../chapters/wstep.md), akapit o self-hostingu: promotor zaproponował „wielokrotnie [REF]”. Jest jedno źródło, więc słowo pominięto; wróci, jeśli dojdzie druga i trzecia definicja.
+- Nowe źródło do przeczytania: `bitwarden-sm-plany`, limity darmowego planu.
 
 ## 5. Wykaz użycia GSI
 

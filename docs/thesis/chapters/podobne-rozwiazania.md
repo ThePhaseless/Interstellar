@@ -10,13 +10,13 @@ Znaleziono dwa projekty najbliższe opisywanemu^[Aktualne na dzień 2026-12-12].
 
 ## Projekt `home-ops`
 
-`home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` to 3 minikomputery, na których jest zainstalowany bezpośrednio system Talos Linux, z narzędziami Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS) (rysunek \ref{fig:home-ops}). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
+`home-ops` [@onedr0p-home-ops] użytkownika `onedr0p` działa na 3 minikomputerach, na których jest zainstalowany bezpośrednio system Talos Linux, z narzędziami Flux zamiast Argo CD oraz 1Password do haseł zamiast Bitwarden Secrets Manager (BWS) (rysunek \ref{fig:home-ops}). Autor sam deklaruje, że większość infrastruktury jest zarządzana samodzielnie, choć częściowo polega na usługach chmurowych.
 
 ![Budowa projektu home-ops na podstawie jego dokumentacji \protect\citegsi{claude-code}](figures/home-ops.tex){#fig:home-ops}
 
 ## Porównanie rozwiązań
 
-Aby odpowiednio porównać ten projekt z innymi, zostały wprowadzone następujące kryteria oraz zostało sprawdzone, jak projekty je realizują (tabela \ref{tbl:porownanie}):
+Aby odpowiednio porównać ten projekt z innymi, wprowadzono następujące kryteria i sprawdzono, jak projekty je realizują (tabela \ref{tbl:porownanie}):
 
 | Kryterium | Ten projekt | `bhamm-lab` | `home-ops` |
 | --- | --- | --- | --- |
@@ -34,4 +34,4 @@ Ten projekt ma jednak cechy, których żaden z porównanych projektów nie posia
 - dostęp bezpośredni z internetu za pomocą publicznego domowego IP, gdzie dostęp do usług jest zarządzany przez system logowania Authentik. Pozostałe repozytoria używają Cloudflare Tunnel do wystawiania usług, a `bhamm-lab` systemu Authelia do logowania
 - repatriacja i koszt jako część celów projektu
 
-Jedną z cech natomiast, którą można uznać za brakującą w tym projekcie, są regularne testy odtwarzania, deklarowane w projekcie `bhamm-lab`.
+Cechą, której brakuje w tym projekcie, są regularne testy odtwarzania, deklarowane w projekcie `bhamm-lab`.
