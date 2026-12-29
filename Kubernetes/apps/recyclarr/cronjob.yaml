@@ -43,6 +43,9 @@ spec:
               volumeMounts:
                 - name: config
                   mountPath: /config/configs
+                - name: config
+                  mountPath: /config/settings.yml
+                  subPath: settings
               resources:
                 requests:
                   cpu: 50m

@@ -116,16 +116,27 @@ sonarr:
         assign_scores_to:
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
             score: 7
-      # Below min_format_score, so upscaled releases are rejected outright; the
-      # guide's -10000 would only demote them, and the anime profile does not
-      # score them at all.
+      # Below min_format_score, so matching releases are rejected outright: the
+      # guide's -10000 would only demote upscales, and the anime profile does
+      # not score them at all. The two language formats (configs/no-english-*.json)
+      # leave Polish and Japanese titles their original language or English, and
+      # every other title only releases that contain English.
       - trash_ids:
           - 23297a736ca77c0fc8e70f8edd7ee56c # Upscaled
+          - 2dc2b83adf4517e1815f7ad775025ebb # Language: No English or Original
+          - 4f6eb1d59610a343137bae4486d74c24 # Language: No English, Polish or Japanese
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
             score: -10000000
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
             score: -10000000
+      # Ranks the original language above English. The guide scores this in the
+      # WEB profile only.
+      - trash_ids:
+          - ae575f95ab639ba5d15f663bf019e3e8 # Language: Not Original
+        assign_scores_to:
+          - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+            score: -10000
       # Season packs over singles. Old shows survive as live season packs
       # (mostly x265) while many single-episode releases are dead. Sonarr
       # grabs the best-ranked release first and skips everything overlapping

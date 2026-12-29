@@ -58,6 +58,9 @@ radarr:
         # TRaSH's 0 rejects any negative total, leaving old/niche movies whose
         # only releases hit "unwanted" CFs (LQ, x265-HD, 3D, ...) ungrabbed.
         min_format_score: -1000000
+        # The guide's "Original" is a hard filter that rejects English-only
+        # releases; the language formats below decide instead.
+        language: Any
         reset_unmatched_scores:
           enabled: true
         upgrade:
@@ -70,16 +73,23 @@ radarr:
         assign_scores_to:
           - trash_id: d1d310673359205736b4b84acd5ea8c8 # Remux 2160p (Combined)
             score: 100
-      # Below min_format_score, so upscaled releases are rejected outright; the
-      # guide's -10000 would only demote them.
+      # Below min_format_score, so matching releases are rejected outright: the
+      # guide's -10000 would only demote upscales. The language formats are
+      # explained in sonarr.yaml.
       - trash_ids:
           - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+          - 2dc2b83adf4517e1815f7ad775025ebb # Language: No English or Original
+          - 4f6eb1d59610a343137bae4486d74c24 # Language: No English, Polish or Japanese
         assign_scores_to:
           - trash_id: d1d310673359205736b4b84acd5ea8c8 # Remux 2160p (Combined)
             score: -10000000
 
     custom_format_groups:
       add:
+        # Ranks the original language above English.
+        - trash_id: 13856622cf7a6c9925d3a83f8812d679 # [Optional] Language Profiles
+          select:
+            - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original
         - trash_id: ff204bbcecdd487d1cefcefdbf0c278d # [Optional] Golden Rule UHD
         - trash_id: f993ad37540147e4d00e66503545d81b # [Streaming Services] Anime
         - trash_id: 9337080378236ce4c0b183e35790d2a7 # [Optional] Miscellaneous

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/master/schemas/settings-schema.json
+
+resource_providers:
+  - name: local-sonarr
+    type: custom-formats
+    service: sonarr
+    path: configs
+  - name: local-radarr
+    type: custom-formats
+    service: radarr
+    path: configs
