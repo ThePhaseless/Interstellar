@@ -6,13 +6,13 @@
 
 Z każdym rokiem coraz bardziej można zauważyć odejście firm od tradycyjnych płatności jednorazowych za gotowy produkt na rzecz subskrypcji [@lindstrom-2024, s. 257]. Nie dość, że wymagają one ciągłych płatności, które prędzej czy później przekraczają koszt jednorazowego zakupu, na przykład w Microsoft 365 [@microsoft-365-ceny], to nie dają również pewności, czy ich koszt nagle nie wzrośnie [@uokik-netflix-2025].
 
-Ta praktyka zazębia się z drugą --- utrudnianie [@ue-2023-2854, motywy 79, 82] bądź, w szczególnych przypadkach, uniemożliwienie [@syrmoudis-2021, s. 360, 364] migracji danych pomiędzy alternatywnymi serwisami, zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
+Ta praktyka zazębia się z drugą --- utrudnianie bądź, w szczególnych przypadkach, uniemożliwienie migracji danych pomiędzy alternatywnymi serwisami [@ue-2023-2854, motywy 79, 82] [@syrmoudis-2021, s. 360, 364], zniechęcając użytkowników do próby rezygnacji z subskrypcji. W połączeniu ze zmiennymi cenami powoduje to sytuację, w której użytkownicy są w pewnym sensie zmuszeni do ciągłych płatności za dane, którymi nie są w stanie w pełni zarządzać [@engels-2016].
 
 ### Self-hosting, homelab i repatriacja
 
 Self-hosting został wytłumaczony przez Gröber i innych w 2023 roku jako praktyka utrzymywania usług pod własną kontrolą zamiast usług współdzielonych od stron trzecich [@grober-2023, s. 2492]. Głównymi motywami tej praktyki są prywatność i autonomia, często koegzystujące ze sobą [@grober-2023, s. 2496]. Osoby, które własnoręcznie zarządzają swoimi serwisami, nie są jednak, według późniejszej pracy Gröber i innych, bardziej wrażliwe na prywatność niż ogół populacji [@grober-2024, s. 6057].
 
-Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych [@roslan-2026, s. 415] to coraz większy bodziec, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
+Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych to coraz większy bodziec, aby, pomimo że tylko częściowo, przejść na zasoby zarządzane samodzielnie [@roslan-2026, s. 410, 415, 418].
 
 W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym (_home_) do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów (_lab_ --- _laboratory_).
 
@@ -20,16 +20,16 @@ W tej pracy przyjęta została definicja homelaba jako systemu w środowisku dom
 
 W liceum, testując nowego dostawcę internetu, odkryłem port USB z tyłu starego routera, dzięki któremu udało mi się stworzyć pierwszy zasób sieciowy w postaci publicznego serwera FTP. Po wczesnej euforii związanej z dyskiem dostępnym w każdym miejscu z internetem szybko się domyśliłem, że prosty serwer FTP za zwykłym loginem i hasłem na konsumenckim routerze nie jest bezpieczną ani trwałą opcją. W niedługim czasie zakupiłem używany mini PC z wpiętym obok dyskiem HDD na dane. Po wielokrotnych konfliktach pomiędzy ręcznie pobieranym oprogramowaniem a wymaganiami w repozytorium ówczesnego Ubuntu zmieniłem podejście z lokalnie instalowanych pakietów na kontenery Docker.
 
-Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose [@portainer-stacks], umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@docker-compose-docs]. Zamiast zapamiętywania uruchomionych serwisów i szukania ich na serwerze teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian, bez potrzeby pamiętania każdej komendy. Trudności z odtwarzaniem danych w aplikacjach skłoniły mnie do poprawnego podejścia do kopii zapasowych.
+Przez brak doświadczenia z terminalem jakakolwiek chęć modyfikacji systemu kończyła się przytłoczeniem, frustracją i często utratą danych, dlatego po przeszukaniu internetu przełączyłem się na Portainera. Używa on bezpośrednio funkcjonalności Docker Compose, umożliwiającej definiowanie serwisów w jednym czytelnym pliku `compose.yaml` [@portainer-stacks; @docker-compose-docs]. Zamiast zapamiętywania uruchomionych serwisów i szukania ich na serwerze teraz wystarczyło wprowadzić swoje zmiany w przeglądarce i trzymać kopię tego pliku. Wygoda tego rozwiązania przerodziła się potem w chęć posiadania jak największej części logiki w kodzie, który zawarty jest w jednym folderze, gdzie trzymana jest cała historia zmian, bez potrzeby pamiętania każdej komendy. Trudności z odtwarzaniem danych w aplikacjach skłoniły mnie do poprawnego podejścia do kopii zapasowych.
 
 ## Układ pracy
 
 Praca została podzielona na następujące rozdziały:
 
-1. Wstęp --- motywacja i cel projektu
-2. Technologie --- wymagania, argumentacja doboru technologii oraz kryteria sukcesu projektu
+1. Wstęp --- problem, motywacja, cel i zakres projektu, pojęcia oraz podobne rozwiązania
+2. Technologie --- wymagania, założenia, argumentacja doboru technologii oraz kryteria sukcesu projektu
 3. Projekt --- aktualny stan systemu
-4. Implementacja --- przygotowanie, budowa i utrzymanie systemu
+4. Implementacja --- przygotowanie, budowa i utrzymanie systemu oraz historia jego rozwoju
 5. Weryfikacja --- sprawdzenie warunków postawionych w rozdziale _Technologie_
 6. Koszty --- porównanie kosztów utrzymania rocznego usług lokalnych z sumą odpowiadających im subskrypcji
 7. Podsumowanie --- ocena celów i ich ograniczenia
@@ -99,7 +99,7 @@ Pomimo że według Roslana i in. wspomniana repatriacja jest używana w kontekś
 
 ### Infrastruktura jako kod (Infrastructure as Code)
 
-Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu [@morris-iac-3, s. 2]. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 2--3].
+Wyjaśnienie tej praktyki znajduje się w książce Morrisa, gdzie IaC znaczy tyle, co infrastruktura tworzona i zmieniana kodem, nie ręcznie w konsoli ani klikaniem w panelu. Sama praktyka odnosi się również do podejścia, narzędzi, wersjonowania i testowania infrastruktury [@morris-iac-3, s. 2--3].
 
 Druga definicja została opisana przez Rahmana i in. jako automatyczne tworzenie instancji lokalnych oraz zdalnych, zależności oraz ich konfigurowanie [@rahman-2019, s. 65].
 
@@ -132,13 +132,13 @@ Definicja OpenGitOps składa się z czterech głównych zasad [@opengitops-v1]:
 
 ### Zasada przechowania danych 3-2-1
 
-To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najniższe, poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1]:
+To podstawowa zasada upewnienia się, że szanse na utratę danych są jak najniższe, poprzez trzymanie się liczb w nazwie praktyki [@ruggiero-2012, s. 1, 5]:
 
 - 3 kopie chronionych danych
 - na 2 różnych typach nośników danych
-- gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze [@ruggiero-2012, s. 5]
+- gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze
 
-Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na domowych dyskach HDD i SSD, a druga na zasobach chmurowych [@ruggiero-2012, s. 1--3] --- pomijając dodatkową kopię lokalną.
+Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim tylko 2 kopie danych --- jedna na domowych dyskach HDD i SSD, a druga na zasobach chmurowych --- pomijając dodatkową kopię lokalną.
 
 ## Podobne rozwiązania
 
