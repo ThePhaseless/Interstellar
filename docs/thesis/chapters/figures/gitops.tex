@@ -1,0 +1,13 @@
+\begin{tikzpicture}[rysunek]
+  \node[osoba]    (autor) at (0,0) {Autor zmiany};
+  \node[magazyn]  (repo)  at (4.1,0) {Repozytorium Git\\stan pożądany};
+  \node[czynnosc] (por)   at (8.4,0) {Porównanie\\stanów};
+  \node[element]  (sys)   at (12.6,0) {System\\stan aktualny};
+  \node[czynnosc] (wdr)   at (8.4,-1.9) {Wdrożenie zmian,\\cofnięcie dryfu};
+  \draw[->] (autor) -- (repo);
+  \draw[->] (repo) -- (por);
+  \draw[->, dashed] (sys) -- (por);
+  \draw[->] (por) -- (wdr);
+  \draw[->] (wdr) -| (sys);
+\end{tikzpicture}%
+\objasnienia{\ciagla{kierunek zmiany}\przerywana{stały odczyt stanu}}%

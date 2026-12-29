@@ -35,6 +35,7 @@ Narzędzie brało udział w:
 - wyszukiwaniu oraz wstępnym doborze literatury
   - wszystkie cytowane fragmenty zostały przeczytane
 - planowaniu podziału materiału na rozdziały i podrozdziały
+- tworzeniu schematów i wykresu na podstawie projektu i źródeł
 - wstępnym recenzowaniu rozdziałów
 - poprawianiu literówek, interpunkcji, słownictwa oraz spójności terminów
 
@@ -43,6 +44,6 @@ Narzędzie miało natomiast całkowity zakaz:
 - pisania całych zdań
 - dokładania nowej zawartości projektu bez powodu, np. żeby dopełnić pracę
 - tworzenia całych akapitów
-- wypełniania tabel oraz tworzenia wykresów
+- wypełniania tabel
 
 Pozostałe informacje dostępne są w wykazie narzędzi generatywnej sztucznej inteligencji na końcu pracy.

@@ -4,7 +4,7 @@
 
 Aktualna implementacja projektu ma 5 warstw (rysunek \ref{fig:warstwy}), gdzie każda następna korzysta z poprzednich.
 
-![Warstwy systemu od sprzętu do aplikacji](figures/warstwy.tex){#fig:warstwy}
+![Warstwy systemu od sprzętu do aplikacji \protect\citegsi{claude-code}](figures/warstwy.tex){#fig:warstwy}
 
 Host fizyczny to komputer stacjonarny o nazwie sieciowej `carbon`, z zainstalowanym systemem Proxmox. Jest konfigurowany przez Ansible oraz służy jako bezpośredni serwer do NFS 4.2. Specyfikacja komputera to:
 
@@ -70,7 +70,7 @@ Wcześniej wspomniane IaC wymaga jednego źródła kodu. Dlatego system używa a
 
 Gdy deweloper potrzebuje wprowadzić zmiany do systemu, wystarczy je zapisać i przesłać do repozytorium Git. W zależności od ich rodzaju (rysunek \ref{fig:przeplyw}) nastąpi jedno z 3 działań.
 
-![Przepływ zmiany od repozytorium do infrastruktury](figures/przeplyw.tex){#fig:przeplyw}
+![Przepływ zmiany od repozytorium do infrastruktury \protect\citegsi{claude-code}](figures/przeplyw.tex){#fig:przeplyw}
 
 Jeżeli zmiana dotyczy plików Terraform, automatycznie uruchamia się workflow GitHub Actions, który wykonuje `terraform plan -out=tfplan`, a następnie, jeżeli istnieją różnice, wdraża zmiany za pomocą `terraform apply tfplan`. Analogicznie wdrażane są zmiany w podkatalogu `Terraform/apps/` dedykowanym aplikacjom już działającym na klastrze, takim jak Sonarr, Jellyfin, AdGuard Home.
 
@@ -101,23 +101,25 @@ Dryf w narzędziach Terraform i Ansible jest poprawiany wyłącznie w momencie i
 
 ## Sieć i dostęp
 
-Aby można było z internetu uzyskać dostęp do usług, został utworzony w Cloudflare rekord DNS na zakupioną domenę `nerine.dev`. Ruch taki może być przenoszony przez proxy Cloudflare dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Bez proxy ruch zewnętrzny trafia bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą żądania sieciowe.
+Aby można było z internetu uzyskać dostęp do usług (rysunek \ref{fig:dostep}), został utworzony w Cloudflare rekord DNS na zakupioną domenę `nerine.dev`. Ruch taki może być przenoszony przez proxy Cloudflare dla zwiększonego bezpieczeństwa. Z tej opcji jednak zrezygnowano na rzecz CrowdSec (blokowanie szkodliwych adresów IP). Bez proxy ruch zewnętrzny trafia bezpośrednio do serwera i widoczne są wszystkie adresy IP, z których przychodzą żądania sieciowe.
 
-![Droga żądania do usług: publiczna i administracyjna](figures/dostep.tex){#fig:dostep}
+![Droga żądania do usług: publiczna i administracyjna \protect\citegsi{claude-code}](figures/dostep.tex){#fig:dostep}
 
 Do sieci domowej przypisany jest publiczny, ale zmienny adres IP. Z tego powodu potrzebna jest również usługa `cloudflare-ddns`, która okresowo sprawdza i przypisuje aktualny adres w Cloudflare DNS, podczas gdy Terraform tworzy rekordy z wartością wstępną.
 
-W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 (rysunek \ref{fig:dostep}) na IP rozgłaszane przez Cilium dla reverse proxy --- Traefik. Zarządza on również szyfrowaniem TLS przez Let's Encrypt i na nim się ono kończy, więc ruch wewnątrz klastra nie jest szyfrowany, a usługi otrzymują nieszyfrowane żądania HTTP.
+W routerze domowym stworzono ręcznie regułę na otwarcie oraz przekierowanie portów 80 i 443 na IP rozgłaszane przez Cilium dla reverse proxy --- Traefik. Zarządza on również szyfrowaniem TLS przez Let's Encrypt i na nim się ono kończy, więc ruch wewnątrz klastra nie jest szyfrowany, a usługi otrzymują nieszyfrowane żądania HTTP.
 
 Osoby z sieci lokalnej nie mają żadnego specjalnego przekierowania. Router zawraca ich ruch na adres publiczny (hairpin NAT) bez wychodzenia do internetu, dzięki czemu łącze do serwera ma prędkość niezależną od internetu.
 
 ## Utrzymanie i aktualizacje
 
-Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach. Aktualnie Renovate tworzy propozycje aktualizacji kontenerów, wersji Talos Linux, pakietów Helm, dostawców Terraform oraz GitHub Actions na następujących zasadach:
+Ważną częścią systemu jest oprogramowanie Renovate. Pozwala na tworzenie propozycji zmian w kodzie (tzw. Pull Requestów) z opcją automatycznego wdrażania przy spełnionych warunkach (rysunek \ref{fig:renovate}). Aktualnie Renovate tworzy propozycje aktualizacji kontenerów, wersji Talos Linux, pakietów Helm, dostawców Terraform oraz GitHub Actions na następujących zasadach:
 
 - min. 3 dni po wydaniu wersji
 - bez automatycznych aktualizacji, jeżeli zmienia się wersja główna (_major_)
 - bez automatycznych aktualizacji wersji pobocznych (_minor_) Kubernetes (wersja zależna od Talos), Cilium (CNI wymienia się na każdym węźle), Authentik, Longhorn i Grafana (migracje bez możliwości powrotu) oraz każdej wersji wtyczki CrowdSec w Traefik (błąd wtyczki wyłącza wszystkie trasy do usług)
+
+![Pull Request utworzony i wdrożony przez Renovate](renovate.png){#fig:renovate width=95%}
 
 ## Bezpieczeństwo dostępu (F2)
 
@@ -128,10 +130,12 @@ Dostęp do usług przez przeglądarkę jest zabezpieczony na kilku płaszczyznac
 - WAF (_Web Application Firewall_), który weryfikuje lokalnie zawartość żądań na podstawie schematów w CrowdSec
 - limit 500 jednoczesnych żądań do każdej usługi
 - Każde nowe konto w systemie Authentik musi zostać potwierdzone przez dowolnego członka z grupy `admins`
-- Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` (tożsamość potwierdzana wyłącznie kontem Google) z następującymi wyjątkami:
+- Osoba niezalogowana przenoszona jest na stronę logowania dzięki pośrednikowi `authentik` (tożsamość potwierdzana wyłącznie kontem Google, rysunek \ref{fig:logowanie}) z następującymi wyjątkami:
   - Jellyfin i Immich mają własne logowanie, również używające systemu Authentik w postaci OIDC
   - Copyparty na ścieżce `/public` --- zawiera pliki publiczne, aby dowolna osoba w internecie mogła je pobrać
   - serwery gier na portach 25565–25600 oraz 2456 (Valheim), przekierowanych w routerze na adres `192.168.1.13`, z pominięciem Traefik, CrowdSec i Authentik
+
+![Strona logowania dla osoby niezalogowanej](logowanie.png){#fig:logowanie width=45%}
 
 Dostęp może również zostać przypisany na podstawie grup, które można dowolnie łączyć. Aktualnie dostępne są grupy:
 
@@ -166,9 +170,11 @@ Od zasady prywatności obowiązują wyjątki (podrozdział \ref{sec:wymagania}).
 
 ## Kopia zapasowa (F5)
 
-Pomimo częściowego zastosowania technik trwałości danych, takich jak repliki Longhorn oraz RAIDZ, nie można traktować ich jako poprawnej kopii zapasowej, ponieważ uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1 wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej 2 kopie danych na 2 różnych nośnikach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa Hetzner), w tym 1 poza domem. Kopie są również monitorowane przez powiadomienia w systemie Grafana, informujące o braku udanej kopii zapasowej od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury, przekodowane filmy w Immich oraz główny katalog publiczny na serwerze plików.
+Pomimo częściowego zastosowania technik trwałości danych, takich jak repliki Longhorn oraz RAIDZ, nie można traktować ich jako poprawnej kopii zapasowej, ponieważ uzależnione są od tej samej puli dysków i miejsca fizycznego. Na wzór metody 3-2-1 wprowadzono jej uproszczoną wersję, 2-2-1. Są w niej 2 kopie danych na 2 różnych nośnikach (lokalne dyski HDD i SSD oraz przestrzeń sieciowa Hetzner, rysunek \ref{fig:kopia}), w tym 1 poza domem. Kopie są również monitorowane przez powiadomienia w systemie Grafana, informujące o braku udanej kopii zapasowej od 36 godzin. Z kopii celowo wykluczono dane, które mogą zostać odtworzone, np. biblioteka mediów, miniatury, przekodowane filmy w Immich oraz główny katalog publiczny na serwerze plików.
 
-Aktualnie w usłudze Hetzner Storage Box (rysunek \ref{fig:kopia}) zapisywane są dane codziennie, w godzinach 03:00--05:00 UTC:
+![Położenie danych i droga kopii zapasowej \protect\citegsi{claude-code}](figures/kopia.tex){#fig:kopia}
+
+Aktualnie w usłudze Hetzner Storage Box zapisywane są dane codziennie, w godzinach 03:00--05:00 UTC:
 
 - 03:00: zdjęcia użytkowników Immich, pliki osobiste, skany dokumentów, zrzuty baz danych narzędziami PostgreSQL
 - 03:30–03:50: Mimir, Grafana, Loki, certyfikaty TLS Traefik, CrowdSec
@@ -177,9 +183,7 @@ Aktualnie w usłudze Hetzner Storage Box (rysunek \ref{fig:kopia}) zapisywane s�
 - 04:45: panel Pelican
 - 05:00: serwery gier Pelican
 
-![Położenie danych i droga kopii zapasowej](figures/kopia.tex){#fig:kopia}
-
-Przechowywane są kopie (rysunek \ref{fig:kopia}) z ostatnich:
+Przechowywane są kopie z ostatnich:
 
 - 7 dni
 - 4 tygodni
@@ -195,6 +199,8 @@ Wszelkie sekrety klastra ustawiane przez człowieka lub Terraform powinny być z
 - GitHub Actions CI runner
 - Komputer dewelopera
 
+Zapewniony został również brak sekretów w aktualnym kodzie (listing \ref{lst:sekret}) dzięki narzędziom stworzonym do wykrywania ich w historii repozytorium Git oraz blokadzie przesłania, gdy zmiana może zawierać w sobie sekret.
+
 ```{#lst:sekret .hcl caption="Hasło wylosowane i zapisane w BWS przez Terraform"}
 resource "random_password" "grafana_admin_password" {
   length = 32
@@ -206,5 +212,3 @@ resource "bitwarden-secrets_secret" "grafana_admin_password" {
   project_id = local.bitwarden_generated_project_id
 }
 ```
-
-Zapewniony został również brak sekretów w aktualnym kodzie (listing \ref{lst:sekret}) dzięki narzędziom stworzonym do wykrywania ich w historii repozytorium Git oraz blokadzie przesłania, gdy zmiana może zawierać w sobie sekret.

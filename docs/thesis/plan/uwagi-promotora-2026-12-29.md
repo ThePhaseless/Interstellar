@@ -41,15 +41,14 @@ Promotor chce dla każdego: omówienie, budowę, cechy, obraz i popularność. D
   - schemat `bhamm-lab`: <https://github.com/blake-hamm/bhamm-lab/blob/main/docker/docs-site/docs/assets/diagram.png> (ciemne tło i drobny tekst, w druku słabo czytelny; pokazuje jeszcze kopię w R2)
   - schemat sieci `home-ops`: README, sekcja „Networking”: <https://github.com/onedr0p/home-ops>
 
-## 3. Grafiki w Technologiach i Projekcie
+## 3. Grafiki
 
-Zrzuty robisz sam, bez adresów IP, e-maili i nazw kont innych osób:
+Wstawione 2026-12-29: pętla GitOps (2.3), zasada 3-2-1 i 2-2-1 (2.5), budowa `bhamm-lab` i `home-ops` (3.1, 3.2), mapa technologii (4.3), pull request Renovate (5.5), strona logowania (5.6), historia z liczbą commitów (6.9). Schematy zrobione z Claude mają w podpisie numer z wykazu GSI ([PO9] §2–3).
+
+Zostały zrzuty, które wymagają zalogowania; robisz je sam, bez adresów e-mail i nazw kont innych osób:
 
 - Argo CD: widok `app-of-apps` jako Synced i Healthy, przy 4.3.6 albo 5.3;
-- Grafana: panel dostępności usług, przy 4.3.9 (ten sam panel przyda się w rozdziale 7);
-- Authentik: strona logowania albo biblioteka aplikacji, przy 4.3.12 albo 5.6;
-- Renovate: przykładowy pull request, przy 5.5;
-- wykres popularności orkiestratorów z danych [@cncf-survey-2025], przy 4.3.2.
+- Grafana: panel dostępności usług, przy 4.3.9 (ten sam przyda się w rozdziale 7).
 
 ## 4. Twierdzenia bez dowodu
 

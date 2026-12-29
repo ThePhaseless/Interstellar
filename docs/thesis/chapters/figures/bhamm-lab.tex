@@ -1,0 +1,20 @@
+\begin{tikzpicture}[rysunek, pole/.style={draw, align=center, inner sep=1pt, minimum height=0.95cm, anchor=south west}]
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.1,0.47) {Chmura};
+  \node[pole, minimum width=6.20cm] at (0.00,0.00) {Backblaze B2\\{\scriptsize kopia zapasowa}};
+  \node[pole, minimum width=6.20cm] at (6.30,0.00) {Cloudflare Tunnel\\{\scriptsize dostęp z internetu}};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.1,1.54) {Sprzęt};
+  \node[pole, minimum width=6.20cm] at (0.00,1.07) {Serwery Supermicro};
+  \node[pole, minimum width=6.20cm] at (6.30,1.07) {2 $\times$ Framework\\{\scriptsize modele AI}};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.1,2.61) {System};
+  \node[pole, minimum width=6.20cm] at (0.00,2.14) {Proxmox z maszynami Talos Linux};
+  \node[pole, minimum width=6.20cm] at (6.30,2.14) {Talos Linux};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.1,3.68) {Platforma};
+  \node[pole, minimum width=3.05cm] at (0.00,3.21) {Traefik, Authelia\\{\scriptsize wejście, logowanie}};
+  \node[pole, minimum width=3.05cm] at (3.15,3.21) {Cilium\\{\scriptsize sieć}};
+  \node[pole, minimum width=3.05cm] at (6.30,3.21) {Vault, SOPS, ESO\\{\scriptsize sekrety}};
+  \node[pole, minimum width=3.05cm] at (9.45,3.21) {Ceph\\{\scriptsize wolumeny}};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.1,4.75) {Wdrażanie};
+  \node[pole, minimum width=4.10cm] at (0.00,4.28) {OpenTofu};
+  \node[pole, minimum width=4.10cm] at (4.20,4.28) {Ansible};
+  \node[pole, minimum width=4.10cm] at (8.40,4.28) {Argo CD};
+\end{tikzpicture}%

@@ -69,7 +69,9 @@ Ze względu na optymalizację złożoności bądź kosztów utrzymania projektu 
 
 ## Wybór technologii
 
-Na podstawie przyjętych wymagań, jak deklaratywność czy koszt, oraz granic można porównać dostępne technologie i wybrać narzędzie odpowiednie do zadania.
+Na podstawie przyjętych wymagań, jak deklaratywność czy koszt, oraz granic można porównać dostępne technologie i wybrać narzędzie odpowiednie do zadania (rysunek \ref{fig:technologie}).
+
+![Wybrane technologie i ich role \protect\citegsi{claude-code}](figures/technologie.tex){#fig:technologie}
 
 Część z tych technologii, takich jak Cloudflare albo Traefik, została jednak wybrana jako pozostałość po poprzednich implementacjach, z racji wcześniejszej ich znajomości.
 

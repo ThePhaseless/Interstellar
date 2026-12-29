@@ -42,6 +42,10 @@
     {Ą}{{\k A}}1 {Ć}{{\'C}}1 {Ę}{{\k E}}1 {Ł}{{\L}}1 {Ń}{{\'N}}1 {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1}
 \renewcommand{\lstlistingname}{Listing}
 \usepackage{booktabs}
+\usepackage{float} % [H] z figures.lua
+% \miejsce{5cm}: nowa strona, gdy na tej zostało mniej (jak \needspace)
+\makeatletter\newcommand{\miejsce}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\break\fi\endgroup}\makeatother
 \usepackage{siunitx}
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
 \graphicspath{{images/}}

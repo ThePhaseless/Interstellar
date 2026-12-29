@@ -23,7 +23,9 @@ Pojęciami związanymi z tą praktyką są:
 
 ## GitOps
 
-GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenGitOps) [@opengitops-v1], które określają sposób, w jaki zmiany z repozytorium Git są przenoszone i utrzymywane w systemie.
+GitOps to zbiór praktyk zdefiniowanych przez grupę GitOps Working Group (OpenGitOps) [@opengitops-v1], które określają sposób, w jaki zmiany z repozytorium Git są przenoszone i utrzymywane w systemie (rysunek \ref{fig:gitops}).
+
+![Pętla uzgadniania stanu w GitOps \protect\citegsi{claude-code}](figures/gitops.tex){#fig:gitops}
 
 Najważniejszymi pojęciami w tym temacie są:
 
@@ -51,4 +53,6 @@ Zasada 3-2-1 to podstawowa metoda zmniejszania ryzyka utraty danych, opisana lic
 - na 2 różnych typach nośników danych
 - gdzie 1 powinna być w innym fizycznym miejscu, na przykład w chmurze
 
-Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1. Istnieją w nim 2 kopie danych --- jedna na domowych dyskach HDD i SSD, a druga na zasobach chmurowych --- pomijając dodatkową kopię lokalną.
+Podczas tworzenia projektu, w związku z nagłym wzrostem kosztów przestrzeni dyskowej [@computerbase-2026], podjęto decyzję o utrzymaniu pochodnego typu 2-2-1 (rysunek \ref{fig:kopie-321}). Istnieją w nim 2 kopie danych --- jedna na domowych dyskach HDD i SSD, a druga na zasobach chmurowych --- pomijając dodatkową kopię lokalną.
+
+![Zasada 3-2-1 i jej wariant użyty w projekcie \protect\citegsi{claude-code}](figures/kopie-321.tex){#fig:kopie-321}

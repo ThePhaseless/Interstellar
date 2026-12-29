@@ -56,7 +56,7 @@ W Markdownie twarda spacja to ukośnik i spacja: `w\ procesie`, `Terraform\ \cit
 
 Plik leży w `images/` i jest w formacie PNG, JPG albo PDF (pdflatex nie czyta SVG). Pandoc robi z tego `figure` z podpisem i etykietą `fig:schemat`. Obraz bez `width` zostaje zmniejszony do szerokości i wysokości strony, jeśli się nie mieści. Przypis w podpisie (`![Podpis[^1]](…)`) działa.
 
-Filtr `spacje.lua` wstawia twarde spacje (po jednoliterowych słowach, po „np.”, po liczbach, przed myślnikiem), więc `\ ` ręcznie nie trzeba. Filtr `figures.lua` daje każdemu rysunkowi umieszczenie `[htbp]` (inne ustawia atrybut, np. `{#fig:schemat latex-placement="p"}`); bez tego rysunek tuż pod tytułem rozdziału ucieka na osobną stronę. Rodzaj pliku rozpoznaje ten sam filtr po rozszerzeniu. Plik `.tex` (np. sam `tikzpicture`) leży w `chapters/figures/`, a ścieżkę podaje się względem rozdziału; wchodzi do rysunku przez `\input` zamiast `\includegraphics`, z tym samym podpisem i etykietą:
+Filtr `spacje.lua` wstawia twarde spacje (po jednoliterowych słowach, po „np.”, po liczbach, przed myślnikiem), więc `\ ` ręcznie nie trzeba. Filtr `figures.lua` daje każdemu rysunkowi umieszczenie `[htbp]` (inne ustawia atrybut, np. `{#fig:schemat latex-placement="p"}`); bez tego rysunek tuż pod tytułem rozdziału ucieka na osobną stronę. Rysunek wstawiony zaraz pod akapitem, który ma do niego `\ref`, stoi z tym akapitem na jednej stronie; tak samo listing. Rodzaj pliku rozpoznaje ten sam filtr po rozszerzeniu. Plik `.tex` (np. sam `tikzpicture`) leży w `chapters/figures/`, a ścieżkę podaje się względem rozdziału; wchodzi do rysunku przez `\input` zamiast `\includegraphics`, z tym samym podpisem i etykietą:
 
 ```markdown
 ![Warstwy systemu](figures/warstwy.tex){#fig:warstwy}

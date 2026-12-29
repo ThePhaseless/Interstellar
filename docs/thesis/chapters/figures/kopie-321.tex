@@ -1,0 +1,15 @@
+\begin{tikzpicture}[rysunek]
+  \node[tytul, font=\footnotesize\itshape] (a) at (0,1.2) {3-2-1: dom};
+  \node[magazyn, minimum width=2.6cm] (a1) at (1.4,0) {Oryginał\\nośnik 1};
+  \node[magazyn, minimum width=2.6cm] (a2) at (4.9,0) {Kopia 1\\nośnik 2};
+  \node[granica, fit=(a)(a1)(a2)] {};
+  \node[magazyn, minimum width=2.6cm] (a3) at (1.4,-2.5) {Kopia 2\\inne miejsce};
+  \draw[->] (a1) -- (a2);
+  \draw[->] (a1) -- (a3);
+  \node[tytul, font=\footnotesize\itshape] (b) at (8.7,1.2) {2-2-1 (ten projekt): dom};
+  \node[magazyn, minimum width=2.6cm] (b1) at (10.8,0) {Oryginał\\HDD i SSD};
+  \node[granica, fit=(b)(b1)] {};
+  \node[magazyn, minimum width=2.6cm] (b3) at (10.8,-2.5) {Kopia\\Hetzner};
+  \draw[->] (b1) -- (b3);
+\end{tikzpicture}%
+\objasnienia{\ciagla{tworzenie kopii}\ramka{miejsce fizyczne}}%

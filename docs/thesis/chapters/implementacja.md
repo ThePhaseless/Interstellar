@@ -66,7 +66,7 @@ Pozostałe sekrety znajdują się już w wyżej wymienionym BWS, więc wystarczy
 
 Gdy wszystkie sekrety zostały już załadowane, można zacząć tworzenie zasobów z katalogu `Terraform/` (krok 1 na rysunku \ref{fig:budowa}, listing \ref{lst:krok1}).
 
-![Kolejność i zależności kroków budowy środowiska](figures/budowa.tex){#fig:budowa}
+![Kolejność i zależności kroków budowy środowiska \protect\citegsi{claude-code}](figures/budowa.tex){#fig:budowa}
 
 ```{#lst:krok1 .bash caption="Krok 1: pierwsze wdrożenie infrastruktury"}
 # stan lokalnie: kontener na plik stanu tworzy dopiero ten apply
@@ -153,7 +153,9 @@ Terraform stworzy wszystkie zasoby w aplikacjach takich jak Authentik, Jellyfin 
 
 ## Historia i rozwój
 
-Poniżej opisane są główne etapy rozwoju projektu.
+Poniżej opisane są główne etapy rozwoju projektu (rysunek \ref{fig:historia}).
+
+![Etapy projektu i zmiany w kodzie na miesiąc, bez automatów \protect\citegsi{claude-code}](figures/historia.tex){#fig:historia}
 
 1 stycznia 2024 roku zostało założone repozytorium z tym projektem. Zawierało wtedy pliki Docker Compose oraz kilka skryptów. Wszystko było wdrażane ręcznie, ale powstawały już skrypty ułatwiające przyszłe odtworzenia systemu. Dodatkowo cały ruch był przekierowywany przez VPS na Oracle, czego przyczyną był CG-NAT, czyli brak publicznego adresu IP od dostawcy internetu.
 
