@@ -8,11 +8,26 @@ spec:
     - name: http
       port: 8080
       targetPort: http
+  selector:
+    app: qbittorrent
+---
+# The home router forwards 49016 TCP+UDP to this IP by hand; the port must match Session\Port in config-init.sh.
+apiVersion: v1
+kind: Service
+metadata:
+  name: qbittorrent-bittorrent
+  namespace: media
+  annotations:
+    lbipam.cilium.io/ips: "192.168.1.14"
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  ports:
     - name: bittorrent-tcp
-      port: 6881
+      port: 49016
       targetPort: bittorrent-tcp
     - name: bittorrent-udp
-      port: 6881
+      port: 49016
       targetPort: bittorrent-udp
       protocol: UDP
   selector:

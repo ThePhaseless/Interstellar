@@ -41,6 +41,9 @@ cp.read(f)
 if not cp.has_section('BitTorrent'):
     cp.add_section('BitTorrent')
 updates = {
+    # The router forwards exactly this port to the qbittorrent-bittorrent
+    # Service, so a random or UI-changed one would cut off incoming peers.
+    'Session\\Port': '49016',
     'Session\\QueueingSystemEnabled': 'true',
     'Session\\GlobalMaxRatio': '2',
     'Session\\GlobalMaxSeedingMinutes': '10080',

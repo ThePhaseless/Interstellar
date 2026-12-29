@@ -40,9 +40,9 @@ spec:
             - name: http
               containerPort: 8080
             - name: bittorrent-tcp
-              containerPort: 6881
+              containerPort: 49016
             - name: bittorrent-udp
-              containerPort: 6881
+              containerPort: 49016
               protocol: UDP
           volumeMounts:
             - name: config

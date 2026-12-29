@@ -105,6 +105,20 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  name: allow-qbittorrent-peers
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app: qbittorrent
+  ingress:
+    - ports:
+        - { port: 49016 }
+        - { port: 49016, protocol: UDP }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: allow-byparr-from-indexers
   namespace: media
 spec:
