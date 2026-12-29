@@ -25,10 +25,10 @@ spec:
   ports:
     - name: bittorrent-tcp
       port: 49016
-      targetPort: bittorrent-tcp
+      targetPort: 49016 # by number: see "Changing a containerPort" in Kubernetes/AGENTS.md
     - name: bittorrent-udp
       port: 49016
-      targetPort: bittorrent-udp
+      targetPort: 49016
       protocol: UDP
   selector:
     app: qbittorrent
