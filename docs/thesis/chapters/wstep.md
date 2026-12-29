@@ -14,7 +14,7 @@ Self-hosting został wytłumaczony przez Gröber i innych w 2023 roku jako prakt
 
 Równie ważne jest też podejście firm. Chęć własnoręcznej ochrony sekretów firmy i tematów poufnych [@roslan-2026, s. 410] oraz zwiększenie komfortu pracy poprzez zmniejszenie opóźnień sieciowych [@roslan-2026, s. 415] to coraz większy bodziec, aby, pomimo że tylko częściowo [@roslan-2026, s. 418], przejść na zasoby zarządzane samodzielnie.
 
-Słowo homelab wywodzi się z połączenia słów _home_ oraz _laboratory_. W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym (_home_) do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów (_lab_ - _laboratory_).
+W tej pracy przyjęta została definicja homelaba jako systemu w środowisku domowym (_home_) do własnoręcznego hostowania serwisów oraz nauki nowych technologii i eksperymentów (_lab_ --- _laboratory_).
 
 ## Motywacja
 
