@@ -1,6 +1,6 @@
 # Technologie
 
-Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Ważny jest również roczny koszt utrzymania, którego celem jest poziom sumy subskrypcji, a warunek zakłada pozostanie poniżej jej dwukrotności.
+Projekt był tworzony z pięcioma kluczowymi cechami wraz z ich weryfikowalnym wymogiem, posortowanymi istotnością malejąco: prywatność, dostępność, trwałość danych, bezpieczeństwo dostępu oraz zgodność z kodem. Ważny jest również roczny koszt utrzymania, którego celem jest poziom sumy subskrypcji, a warunek zakłada pozostanie poniżej jej dwukrotności (zapas na usługi spoza porównania, np. Jellyfin i obsługa drukarki, oraz ewentualne przyszłe usługi).
 
 ## Wymagania {#sec:wymagania}
 
@@ -15,7 +15,7 @@ Aby dało się ustalić zasady osiągnięcia celów, należało ustanowić wymag
 | F5 | Zgodna z oryginałem kopia zapasowa | Kopie są codzienne i sprawdzone pod kątem uszkodzenia | Sprawdzenie przebiegu oraz integralności kopii, porównanie próbki z jej oryginałem |
 | N1 | Maksymalizacja prywatności | Serwisy zewnętrzne posiadają (tam, gdzie to możliwe, zaszyfrowane) dane lub metadane tylko te wymienione pod tabelą | Sprawdzenie przepływu ruchu sieciowego przez Hubble |
 | N2 | Brak sekretów w kodzie | Repozytorium oraz jego historia nie zawierają w sobie aktywnych sekretów | Projekt sprawdzony narzędziem `gitleaks` |
-| N3 | Repozytorium źródłem prawdy | Każda dotychczasowa zmiana w systemie ma swój zapis | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
+| N3 | Repozytorium źródłem prawdy | Zmiany trzymane w kodzie, a manualne kroki opisane w dokumentacji | Dwa przypadki awarii naprawione kodem lub kroki dodano do dokumentacji |
 | N4 | Dostępność SLO | Minimum 99% dostępności wszystkich serwisów z F1 | Weryfikacja błędnych kodów odpowiedzi sieciowych, mierzenie czasu gotowości podów i jej braku |
 | N5 | Koszt | <= 2 × (Google AI Plus 2 TB + NextDNS Pro + G-Portal) = 2374,24 zł rocznie | Monitorowanie poboru prądu w czasie z gniazdka, cen prądu oraz opłat za serwisy zewnętrzne |
 
@@ -49,7 +49,7 @@ Serwisy zewnętrzne i dane, które mogą odczytywać (N1):
 
 **Wymagania niesprawdzane**
 
-Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób w takich samych warunkach.
+Pełne odtworzenie danych oraz przywrócenie kopii zapasowej zostały zastąpione próbką. Decyzję podjęto na podstawie założenia, że reszta danych jest przechowywana w taki sam sposób --- wszystko jest szyfrowane oraz trzymane w Borgu.
 
 Monitorowane są tylko serwisy z części F1, bez całej maszyny. Nie zapisuje się również metryk niezależnych od systemu, takich jak:
 
