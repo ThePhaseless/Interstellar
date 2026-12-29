@@ -1,0 +1,25 @@
+{
+  "trash_id": "076281aae18402c506c320f7b464442c",
+  "name": "Language: No English",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Not English",
+      "implementation": "LanguageSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 1
+      }
+    },
+    {
+      "name": "Not Dual",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": "^(?!.*\\bhin(?:di)?\\b).*\\bdual(?:audio)?\\b(?![ ._-]*sub)"
+      }
+    }
+  ]
+}

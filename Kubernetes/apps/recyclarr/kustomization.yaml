@@ -14,6 +14,7 @@ configMapGenerator:
     files:
       - configs/sonarr.yaml
       - configs/radarr.yaml
+      - configs/no-english.json
       - configs/no-english-or-original.json
       - configs/no-english-polish-or-japanese.json
       # Recyclarr reads every .yml/.yaml in configs/ as an instance config.

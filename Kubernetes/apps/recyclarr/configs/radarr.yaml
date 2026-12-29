@@ -83,10 +83,15 @@ radarr:
         assign_scores_to:
           - trash_id: d1d310673359205736b4b84acd5ea8c8 # Remux 2160p (Combined)
             score: -10000000
+      - trash_ids:
+          - 076281aae18402c506c320f7b464442c # Language: No English
+        assign_scores_to:
+          - trash_id: d1d310673359205736b4b84acd5ea8c8 # Remux 2160p (Combined)
+            score: -20000
 
     custom_format_groups:
       add:
-        # Ranks the original language above English.
+        # Ranks English with the original above English alone.
         - trash_id: 13856622cf7a6c9925d3a83f8812d679 # [Optional] Language Profiles
           select:
             - d6e9318c875905d6cfb5bee961afcea9 # Language: Not Original

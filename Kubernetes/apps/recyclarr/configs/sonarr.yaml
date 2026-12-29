@@ -130,8 +130,16 @@ sonarr:
             score: -10000000
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
             score: -10000000
-      # Ranks the original language above English. The guide scores this in the
-      # WEB profile only.
+      # Best first: English with the original, English alone, then the original
+      # alone, which only Polish and Japanese titles may have.
+      - trash_ids:
+          - 076281aae18402c506c320f7b464442c # Language: No English
+        assign_scores_to:
+          - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
+            score: -20000
+          - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+            score: -20000
+      # The guide scores this in the WEB profile only.
       - trash_ids:
           - ae575f95ab639ba5d15f663bf019e3e8 # Language: Not Original
         assign_scores_to:
