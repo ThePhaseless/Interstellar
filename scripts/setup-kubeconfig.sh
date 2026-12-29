@@ -120,7 +120,7 @@ if [[ -z "$talos_node" ]]; then
 fi
 
 if [[ -z "$talos_ip" ]]; then
-    talos_ip=$(getent hosts "$talos_node" 2>/dev/null | awk '{print $1}')
+    talos_ip=$(getent hosts "$talos_node" 2>/dev/null | awk '{print $1}' || true) # macOS has no getent
     if [[ -z "$talos_ip" ]]; then
         talos_ip="$talos_node"
     fi
@@ -133,7 +133,8 @@ chmod 700 "$KUBE_DIR"
 
 if talosctl -e "$talos_ip" -n "$talos_ip" kubeconfig "$KUBE_CONFIG" --force 2>/dev/null; then
     chmod 600 "$KUBE_CONFIG"
-    sed -i "s|server: https://[0-9.]\+:6443|server: https://${talos_ip}:6443|" "$KUBE_CONFIG"
+    sed -i.bak "s|server: https://[0-9.]*:6443|server: https://${talos_ip}:6443|" "$KUBE_CONFIG" # BSD sed needs the suffix
+    rm -f "$KUBE_CONFIG.bak"
     log_success "Kubeconfig written to ${KUBE_CONFIG}"
 else
     log_error "Failed to generate kubeconfig. Is the node reachable?"

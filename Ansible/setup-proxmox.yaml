@@ -73,6 +73,24 @@
       loop: "{{ nfs_exports }}"
       notify: Re-export NFS shares
 
+    # VMs mount these shares: NFS starts before them and, in reverse order, stops after them.
+    - name: Create the NFS server drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/nfs-server.service.d
+        state: directory
+        mode: "0755"
+
+    - name: Order the NFS server before the VMs
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nfs-server.service.d/override.conf
+        mode: "0644"
+        content: |
+          [Unit]
+          # NFS must be available before VMs start (VMs mount NFS shares)
+          # Systemd stops services in reverse order, so NFS will stop after VMs
+          Before=pve-guests.service
+      notify: Reload systemd
+
     - name: Enable and start NFS server
       ansible.builtin.systemd:
         name: nfs-kernel-server
@@ -321,6 +339,12 @@
         mode: "0600"
         content: "{{ lookup('ansible.builtin.env', 'DISCORD_WEBHOOK_URL') }}\n"
       no_log: true
+      tags:
+        - alerts
+
+    - name: Install jq for the smartd alert script
+      ansible.builtin.apt:
+        name: jq
       tags:
         - alerts
 
@@ -598,6 +622,10 @@
         - ssh
 
   handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
     - name: Re-export NFS shares
       ansible.builtin.command:
         cmd: exportfs -ra

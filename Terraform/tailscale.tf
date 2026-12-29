@@ -8,6 +8,10 @@ provider "tailscale" {
 # Applied first: its tagOwners are what let the provider (tag:ci) assign the tags below.
 resource "tailscale_acl" "main" {
   acl = file("${path.module}/../Tailscale/policy.hujson")
+
+  # On a fresh tailnet the policy already holds the hand-added tagOwners. `terraform import` cannot
+  # adopt it: import configures every provider, and some need the cluster's certificates.
+  overwrite_existing_content = true
 }
 
 resource "tailscale_tailnet_key" "cluster" {

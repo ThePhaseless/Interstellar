@@ -516,6 +516,7 @@ Stan na 2026-12-29, `main` w commicie `7d9586a2`. Tu jest tylko to, co zmienia o
   - minory Talosa czekają na człowieka tak jak minory Kubernetesa, a plan pada, gdy Talos nie obsługuje wersji Kubernetesa (`a55302c6`, PR #850);
   - dyski systemowe VM bez `writethrough`, bo rozpakowywanie obrazów głodziło etcd przy drenowaniu (`a1b158ae`, PR #854).
 - **2026-12-26 → 2026-12-27:** własna usługa `subtitle-sync` synchronizuje napisy z mową (`ac824d40`, `7f7a9c26`, `cb840166`, PR #853, #859, #860).
+- **2026-12-29:** krok A budowy od zera bez `terraform import` (padał, bo import konfiguruje wszystkich dostawców, a certyfikatów klastra jeszcze nie ma): najpierw `terraform apply -target=talos_machine_secrets.cluster`, potem pełny `apply`; ACL Tailscale nadpisuje ręczną politykę (`overwrite_existing_content`); `mise run install` instaluje kolekcje Ansible; `jq` i kolejność startu NFS przed VM-ami są w playbooku.
 
 Skutek dla pracy: data stanu przesunięta na 2026-12-29 (`chapters/koncepcja.md`), zasady Renovate, wyjątki od logowania i wyjątki od BWS poprawione w rozdziałach.
 

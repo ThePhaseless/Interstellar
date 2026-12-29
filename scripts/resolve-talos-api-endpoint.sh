@@ -41,7 +41,11 @@ if [[ -z "$magicdns_domain" ]]; then
     exit 1
 fi
 
-mapfile -t talos_hosts < <(
+# No mapfile: macOS ships bash 3.2.
+talos_hosts=()
+while IFS= read -r host; do
+    talos_hosts+=("$host")
+done < <(
     jq -r '
         .Peer
         | to_entries[]
