@@ -37,7 +37,7 @@ spec:
       containers:
         - name: device
           # Moves with the panel image in one Renovate group; see the image comment in Kubernetes/apps/pagewire/deployment.yaml.
-          image: ghcr.io/thephaseless/pagewire-device:main@sha256:6baad912d0929d45e2b5a44407fef9e6ce0e5c7cdf8b27e6c94fa8ab91f907ed
+          image: ghcr.io/thephaseless/pagewire-device:main@sha256:f65cb7a6815b9f14fc07ecdc95a4c4ffa61d47b1a075786e4768501eca9947bf
           imagePullPolicy: Always
           env:
             - name: PAGEWIRE_PANEL_URL
