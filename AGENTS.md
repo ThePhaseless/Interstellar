@@ -31,7 +31,7 @@ Detailed conventions and gotchas live in `Kubernetes/AGENTS.md` and `Terraform/A
 # Environment (requires BWS_ACCESS_TOKEN in .env or exported)
 mise trust
 mise install
-mise run install                          # uv sync --frozen into .venv
+mise run install                          # uv sync into .venv, Ansible collections
 source scripts/setup-env.sh               # when Bitwarden-backed secrets are needed in this shell
 
 # Linting (also runs in CI)

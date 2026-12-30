@@ -22,8 +22,8 @@ python.uv_venv_auto = "create|source"
 _.file = ".env"
 
 [tasks.install]
-description = "Install Python deps into .venv"
-run = "uv sync --frozen"
+description = "Install Python deps into .venv and the Ansible collections"
+run = ["uv sync --frozen", "uv run --frozen ansible-galaxy install -r Ansible/requirements.yaml"]
 
 [tasks.lint]
 description = "Run all repository lint tasks"

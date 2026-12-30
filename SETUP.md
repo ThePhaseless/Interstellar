@@ -50,7 +50,7 @@ Create each of these in project `interstellar` before the first `terraform apply
 | `tmdb-api-key`                      | TMDB API key                                                                                  | For Jellyfin Enhanced. The apps root (step E) reads it.                                                                                                                                             |
 | `seerr-api-key`                     | API key from Seerr, Settings > General                                                        | For Jellyfin Enhanced. Seerr generates it, so add it after Seerr's first start and before step E.                                                                                                   |
 
-On a fresh tailnet, first add `"tagOwners": {"tag:ci": ["autogroup:admin"]}` to the tailnet policy in the admin console. Tags exist only once `tagOwners` defines them (https://tailscale.com/docs/features/tags), and the OAuth client needs `tag:ci`. Terraform later replaces the whole policy with `Tailscale/policy.hujson`.
+On a fresh tailnet, first add `"tagOwners": {"tag:ci": ["autogroup:admin"], "tag:proxmox": ["autogroup:admin"]}` to the tailnet policy in the admin console. Tags exist only once `tagOwners` defines them (https://tailscale.com/docs/features/tags), the OAuth client needs `tag:ci`, and the Ansible inventory finds the Proxmox host by `tag:proxmox`. Terraform later replaces the whole policy with `Tailscale/policy.hujson`.
 
 Create the GitHub App on the repository owner's account with repository permissions Secrets: Read and write, Variables: Read and write, Metadata: Read, and install it on the repository.
 
@@ -71,7 +71,7 @@ Create the GitHub App on the repository owner's account with repository permissi
 2. **mise** installed and activated in your shell (for zsh: `eval "$(mise activate zsh)"`; replace `zsh` with your shell as needed)
 3. System CLIs not managed by this repo: `tailscale` and `gh`
 
-Mise installs the pinned repo toolchain (`terraform`, `bws`, `kubectl`, `kustomize`, `helm`, `jq`, `talosctl`, `tflint`, `kube-linter`, `yq`, `uv`), and `mise run install` syncs the Python-based tools from `uv.lock` into `.venv`.
+Mise installs the pinned repo toolchain (`terraform`, `bws`, `kubectl`, `kustomize`, `helm`, `jq`, `talosctl`, `tflint`, `kube-linter`, `yq`, `uv`), and `mise run install` syncs the Python-based tools from `uv.lock` into `.venv` and installs the Ansible collections from `Ansible/requirements.yaml`.
 
 ### 1. Environment Setup
 
@@ -108,11 +108,11 @@ terraform {
 }
 EOF
 terraform init
-terraform import tailscale_acl.main acl
+terraform apply -target=talos_machine_secrets.cluster
 terraform apply
 ```
 
-The import adopts the tailnet policy you edited for `tagOwners`; the Tailscale provider refuses to create its ACL over a policy that is no longer the default. `backend_override.tf` is gitignored and keeps state local until step C.
+The first apply only generates the cluster secrets: the `restful` provider builds its client certificate from them, and planning fails while they are unknown. `backend_override.tf` is gitignored and keeps state local until step C.
 
 Once the cluster answers, the same apply installs Cilium and Argo CD with `app-of-apps` (`Terraform/kubernetes.tf`), rendering `Kubernetes/bootstrap/cilium` and `Kubernetes/bootstrap/argocd` with the Helm 3 that mise pins. Before Argo CD, it creates the `external-secrets` namespace, the Bitwarden token and the `bitwarden-sdk-server` TLS certificate (Secret `bitwarden-tls-certs`, renewed by later applies). Argo CD then syncs the rest of `Kubernetes/` from `main` by itself.
 

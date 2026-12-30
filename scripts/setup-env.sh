@@ -125,7 +125,8 @@ setup_oci() {
     printf "%s\n" "$oci_key_content" >"$key_path"
 
     if grep -q '^key_file=' "$config_path" 2>/dev/null; then
-        sed -i "s|^key_file=.*|key_file=$key_path|" "$config_path"
+        sed -i.bak "s|^key_file=.*|key_file=$key_path|" "$config_path" # BSD sed needs the suffix
+        rm -f "$config_path.bak"
     else
         echo "key_file=$key_path" >>"$config_path"
     fi

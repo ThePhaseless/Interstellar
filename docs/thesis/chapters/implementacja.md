@@ -74,8 +74,9 @@ Gdy wszystkie sekrety zostały już załadowane, można zacząć tworzenie zasob
 printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
 # pobranie dostawców (providerów)
 terraform init
-# przejęcie zasad Tailscale zmienionych ręcznie (tag:ci)
-terraform import tailscale_acl.main acl
+# najpierw certyfikaty klastra, potrzebne dostawcom do planowania
+terraform apply -target=talos_machine_secrets.cluster
+# cała infrastruktura
 terraform apply
 ```
 
